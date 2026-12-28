@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Ta xét một hình trụ không đồng nhất có hai nửa được làm từ hai vật liệu có khối lượng riêng khác nhau. Hình trụ có bán kính $r$ và chiều dài $L$, tiết diện ngang của nó được vẽ ở Hình 1a. Nửa dưới làm từ vật liệu có khối lượng riêng $1\\ \\mathrm{kg/m^3}$, còn nửa trên làm từ vật liệu có khối lượng riêng $c\\ \\mathrm{kg/m^3}$, trong đó $c$ là một tham số $0<c<1$. Trong bài này, ta có thể dùng kết quả: đối với một nửa hình trụ bán kính $r$, khối tâm (CM) nằm cách trục của nửa hình trụ một khoảng $\\frac{4r}{3\\pi}$, như trên Hình 1b.\n{{fig:fig1a}}\n{{fig:fig1b}}",
+  "Hãy tính khối lượng toàn phần $M$ của cả hình trụ không đồng nhất, và khoảng cách $d$ giữa tâm hình học và khối tâm của cả hình trụ. Biểu diễn đáp số theo $r,L,c$.",
+  "Hãy tính momen quán tính $I$ của cả hình trụ không đồng nhất đối với trục hình học của nó. Biểu diễn đáp số theo $r,L,c$.",
+  "Trục hình học của hình trụ được cố định ở vị trí nằm ngang, nhưng hình trụ có thể quay tự do không ma sát quanh trục. Nếu hình trụ dao động quanh vị trí cân bằng bền của nó với biên độ nhỏ, hãy tính chu kì dao động của hình trụ. Biểu diễn đáp số theo $M,I,r,d$ và gia tốc trọng trường $g$.",
+  "Bây giờ ta giả sử hình trụ hoàn toàn tự do chuyển động trên một mặt bàn nằm ngang dưới tác dụng của trọng lực. Ta giả sử hệ số ma sát nghỉ giữa hình trụ và mặt bàn là vô cùng lớn, nên hình trụ không thể trượt. Giả sử tại thời điểm $t=0$, hình trụ ở vị trí cân bằng của nó với tốc độ góc ban đầu $\\omega_0$.",
+  "Nếu $\\omega_0$ đủ nhỏ, hình trụ sẽ thực hiện chuyển động tuần hoàn quanh vị trí cân bằng bền của nó. Chu kì dao động là bao nhiêu nếu biên độ dao động nhỏ? Biểu diễn đáp số theo $M,I,r,d,g$.",
+  "Giá trị nhỏ nhất của $\\omega_0$ để hình trụ có thể lăn mãi mãi theo cùng một chiều là bao nhiêu? Biểu diễn đáp số theo $M,I,r,d$."
+ ],
+ "2": [
+  "Một bình kín được chia thành ba ngăn A, B và C bởi hai vách ngăn $D_1$ và $D_2$, như trên Hình 3. Mỗi ngăn chứa cùng một loại khí lí tưởng đơn nguyên tử có áp suất $P$, thể tích $V$ và nhiệt độ tuyệt đối $T$ như trên hình. Vách ngăn $D_1$ có khối lượng $m$ và có thể trượt tự do không ma sát, còn vách ngăn $D_2$ được cố định và trên đó có một van nhỏ. Bây giờ, van trên vách ngăn $D_2$ được mở, cho phép khí ở các ngăn B và C trộn lẫn và toàn bộ hệ đạt đến cân bằng trong khi nhiệt độ được giữ không đổi $T_0$.\n{{fig:fig2}}",
+  "Áp suất và thể tích của khí trong các ngăn A, B và C là bao nhiêu sau khi toàn bộ hệ đạt đến cân bằng?",
+  "Tổng nhiệt lượng mà khí trong các ngăn B và C hấp thụ trong quá trình toàn bộ hệ đạt đến cân bằng là bao nhiêu?",
+  "Hãy tính độ biến thiên entropi $\\Delta S$ của toàn bộ hệ trong quá trình đạt đến cân bằng."
+ ],
+ "3": [
+  "Một quả cầu (được coi là điện tích điểm có độ lớn $q>0$) khối lượng $m$ bị nhốt trong một hốc hình cầu bán kính $R$ được khoét trong một vật dẫn vô hạn nối đất. Điện tích ở cách tâm một khoảng $z$. Trong bài này, có thể bỏ qua trọng lực.\n{{fig:fig3}}",
+  "Hãy phác họa các đường sức điện bên trong hốc hình cầu.",
+  "Hãy tìm lực điện $F(z)$ tác dụng lên quả cầu theo $q$, $z$ và $R$.",
+  "Nếu quả cầu được thả ra tại tâm với tốc độ rất nhỏ, hãy tìm tốc độ $v$ của quả cầu khi nó ở cách tâm vật dẫn một khoảng $R/2$. Biểu diễn đáp số theo $q,m,R$."
+ ],
+ "4": [
+  "Trong câu hỏi này, mọi đáp số không được biểu diễn qua bất kì hàm lượng giác nào.\n\nMột bán cầu nước đá có bán kính $R$ và chiết suất $n$ nằm trên một mặt bàn phẳng ấm và tan chảy chậm. Tốc độ truyền nhiệt từ mặt bàn sang nước đá tỉ lệ với diện tích tiếp xúc giữa chúng. Biết rằng bán cầu nước đá tan hết trong thời gian $T_0$. Trong suốt quá trình, một chùm laze chiếu vào nước đá từ phía trên. Chùm laze chiếu tới theo phương thẳng đứng, cách trục đối xứng một khoảng $R/2$ (xem hình).\n{{fig:fig4a}}\n{{fig:fig4b}}\nGiả sử nhiệt độ của nước đá và của không khí xung quanh là $0^\\circ\\mathrm{C}$ và không đổi trong quá trình tan chảy. Chùm laze không truyền năng lượng cho nước đá. Nước tan ra lập tức chảy khỏi mặt bàn, và nước đá không dịch chuyển trên mặt bàn.",
+  "Vị trí của điểm trên mặt bàn mà chùm sáng chiếu tới tại thời điểm $t=0$, $x_0=x(t=0)$, là bao nhiêu? Biểu diễn đáp số theo $n$ và $R$.",
+  "Chiều cao $z(t)$ của khối nước đá theo thời gian $t$ là bao nhiêu? Biểu diễn đáp số theo $R$ và $T_0$.",
+  "Vị trí $x(t)$ của điểm trên mặt bàn mà chùm sáng chiếu tới khi $t\\ge0$ là bao nhiêu? Biểu diễn đáp số theo $n,R,T_0$ và $t$."
+ ]
+}

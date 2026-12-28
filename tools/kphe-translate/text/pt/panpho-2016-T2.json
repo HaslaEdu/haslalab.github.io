@@ -1,0 +1,32 @@
+{
+ "1": [
+  "O campo gravitacional de um corpo massivo exerce uma ação de condensação, semelhante à de uma lente, sobre a radiação que passa por ele. Uma lente gravitacional simulada foi construída em Plexiglas para uso na demonstração do fenômeno de lente.\n\nDe acordo com a relatividade geral, um raio de luz que passa a uma distância de máxima aproximação $r$ do centro de um corpo esfericamente simétrico de massa $M$ será desviado em direção ao corpo por um ângulo que, para pequenos desvios, é dado por\n$$\\varepsilon = \\frac{4GM}{rc^2}$$\nem que $G$ é a constante gravitacional e $c$ é a velocidade da luz. Portanto, exigimos do nosso simulador que ele desvie a luz transmitida por um ângulo\n$$\\varepsilon = \\frac{R}{r}$$\nem que $R$ é uma constante.\n\nA lente, ilustrada em corte transversal na Fig. 1, é projetada para ser segurada na mão a uma distância do observador entre aproximadamente um pé e o comprimento de um braço. Supõe-se que o objeto a ser visto esteja a uma distância muito maior que um metro, do lado esquerdo da lente. Isso implica que se pode supor que o raio de luz incidente seja normal à superfície frontal plana da lente e, assim, supõe-se que a refração ocorra inteiramente na superfície posterior. O ângulo de incidência do raio de luz na superfície posterior é designado por $\\theta$, o ângulo de refração por $\\theta'$ e o ângulo de desvio por $\\varepsilon$, todos supostos pequenos. O índice de refração da lente é $n$.\n{{fig:fig1}}",
+  "Deduza a expressão $dx/dr$ para a inclinação da superfície refratora posterior da lente em termos de $\\varepsilon$ e $n$.",
+  "Deduza a expressão $x(r)$ da superfície refratora posterior da lente. Expresse a sua resposta em termos de $n$, $R$ e $r_1$.",
+  "Um raio de luz incide com parâmetro de impacto $r$ igual a $2\\ \\mathrm{cm}$. Se exigirmos que o raio cruze o eixo da lente a uma distância horizontal de $30\\ \\mathrm{cm}$ do ponto em que ele sai da lente, encontre $R$.",
+  "Encontre a massa gravitacional efetiva da lente."
+ ],
+ "2": [
+  "Nesta questão, todos os movimentos oscilatórios são supostos pequenos.\n\nComo mostrado na Fig. 2, uma corda de massa $m$ e comprimento $l$, com tração $\\tau$, tem uma massa $M$ presa à extremidade. A massa $M$ pode deslizar na direção vertical sobre uma haste sem atrito em $x = l$. A forma da corda é descrita por uma função $y(x, t)$. A corda está fixa na origem $y(0, t) = 0$.\n{{fig:fig2}}",
+  "Primeiro, suponha que a massa $M$ seja mantida fixa em $y = 0$. Escreva a solução geral $y(x, t)$ para as ondas estacionárias na corda. Expresse a sua resposta em termos dos parâmetros dados e de constantes arbitrárias.",
+  "Agora suponha que a massa $M$ possa deslizar para cima e para baixo sobre uma haste sem atrito em $x = l$. Qual é a condição de contorno para $y(x, t)$ em $x = l$? Você pode supor que as oscilações sejam pequenas.",
+  "Escreva uma equação para as frequências das ondas estacionárias na corda quando a massa $M$ está livre para deslizar. Você não precisa resolver a equação.",
+  "Se $m \\ll M$, encontre as duas frequências mais baixas dos modos normais.",
+  "Para $m \\ll M$, calcule a razão entre a energia cinética da corda e a da massa $M$ na frequência mais baixa dos modos normais.",
+  "Se $m \\gg M$, encontre as duas frequências mais baixas dos modos normais.",
+  "Para $m \\gg M$, calcule a razão entre a energia cinética da corda e a da massa $M$ na frequência mais baixa dos modos normais.",
+  "Uma onda progressiva de frequência angular $\\omega$ é gerada perto da extremidade $x = l$. Ela se propaga em direção à massa $M$ e é refletida com uma defasagem de $\\pi/2$. Qual é o valor de $\\omega$ em termos de $\\tau$, $m$, $M$ e $l$?"
+ ],
+ "3": [
+  "Considere uma estrela de massa $M$ e raio $R$. Suponha que a sua densidade seja uniforme.",
+  "A sua energia potencial gravitacional $U$ pode ser calculada considerando o trabalho realizado para trazer uma fina camada de material e depositá-la na superfície de uma protoestrela esférica de raio $r$, quando $r$ cresce gradualmente de $0$ até $R$. Calcule $U$. Expresse a sua resposta em termos de $G$, $M$ e $R$, em que $G$ é a constante gravitacional.",
+  "Suponha que a estrela seja composta de prótons e elétrons, ambos se comportando como gases ideais. Sabe-se que, durante a formação da estrela, metade da perda de energia potencial gravitacional é convertida em energia térmica, enquanto a outra metade é irradiada. Deduza a temperatura $T$ da estrela em termos de $G$, $M$, $R$, $\\bar m$ e $k_B$, em que $\\bar m$ é a massa média dos prótons e elétrons e $k_B$ é a constante de Boltzmann.",
+  "Deduza a pressão do gás $P_g$ da estrela em termos de $G$, $M$ e $R$.",
+  "O teorema do virial afirma que a pressão total em uma estrela está relacionada à energia potencial gravitacional por $P = -b\\frac{U}{V}$. Qual é o valor de $b$?",
+  "Em altas temperaturas, os fótons na estrela também contribuem para a pressão. Deduza a pressão de radiação $P_r$ aplicando a teoria cinética dos gases em uma caixa cúbica de volume $L^3$, na qual os momentos lineares dos fótons são descritos pela relação de de Broglie. Expresse o seu resultado em termos da densidade de energia dos fótons $u$.",
+  "Sabe-se que a densidade de energia dos fótons é dada por $u = aT^4$, em que $a$ é determinado a partir de constantes fundamentais. Mostre que $\\frac{P_r}{P_g} \\propto M^c$. Qual é o valor de $c$?",
+  "Calcule a razão $\\frac{P_r}{P_g}$ para o Sol. Você pode usar os seguintes parâmetros:\n$a = 7.565\\times 10^{-16}\\ \\mathrm{J\\,K^{-4}\\,m^{-3}}$, $G = 6.673\\times 10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, $\\bar m = 8.368\\times 10^{-28}\\ \\mathrm{kg}$, $M_{Sun} = 1.989\\times 10^{30}\\ \\mathrm{kg}$, $k_B = 1.381\\times 10^{-23}\\ \\mathrm{J\\,K^{-1}}$.",
+  "Para estrelas mais massivas que o Sol, a pressão de radiação torna-se cada vez mais significativa e a estrela se torna instável. Isso implica que há um limite superior para a massa das estrelas estáveis. Suponha que, nesse limite, a pressão de radiação se torne igual a $1/3$ da pressão do gás. Calcule a temperatura em termos de $a$, $k_B$, $\\bar m$, $M$ e $R$.",
+  "Usando o teorema do virial da parte (d), encontre esse limite superior da massa estelar. Expresse a sua resposta em unidades de massa solar."
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "1": [
+  "Sebuah meson tersusun atas dua kuark dengan interaksi yang cukup rumit di antara keduanya. Untuk mempelajari fisika di dalam meson, elektron berenergi tinggi biasanya digunakan untuk bertumbukan secara tidak lenting dengan meson. Proses ini sangat sulit ditafsirkan, dan untuk menangkap unsur-unsur pokoknya dikembangkanlah model Parton. Model ini mengasumsikan bahwa elektron yang datang bertumbukan secara lenting hanya dengan sebagian meson, yaitu hanya dengan satu kuark. Kuark tersebut kemudian meneruskan energinya kepada meson induknya. Inti model ini dapat diilustrasikan dengan model berikut yang sangat disederhanakan. Elektron bermassa $m_1$ dan berenergi kinetik $E$ bertumbukan secara lenting dengan sebuah kuark bermassa $m_2$ di dalam meson. Kuark yang lain bermassa $m_3$. Kedua kuark dihubungkan oleh pegas tak bermassa. Sebelum tumbukan kedua kuark diam dan pegas berada pada panjang alaminya. Semua gerak hanya sepanjang satu dimensi, dan abaikan semua efek relativistik. Tentukan energi dalam meson yang diwakili oleh energi getaran pegas, dan energi kinetik meson secara keseluruhan setelah tumbukan.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Sebuah katrol besi seragam dengan massa total $M_1$ dan jari-jari $R$ dipasang tetap di atas tanah. Katrol dapat berputar bebas terhadap pusatnya. Beban tambahan berupa banyak magnet kecil dengan massa total $M_2$ dapat ditempelkan pada katrol. Seutas benang panjang dililitkan pada tepinya, dan pada ujungnya tergantung beban bermassa $M_3$ pada ketinggian $H$ dari tanah yang dapat dilepaskan secara tiba-tiba. Asumsikan bahwa tidak ada selip antara benang dan katrol.\n{{fig:fig2}}",
+  "Bagaimana magnet-magnet tersebut harus ditempatkan dengan simetri melingkar pada katrol sehingga kelajuan akhir $M_3$ minimum ketika mencapai tanah?",
+  "Tentukan kelajuan minimum tersebut."
+ ],
+ "3": [
+  "Sebuah bejana silinder berjari-jari $R$ diisi air (massa jenis $\\rho$) hingga ketinggian $H$.\n{{fig:fig3}}",
+  "Hitung gaya yang dikerjakan air pada sebuah jalur vertikal sempit dengan lebar $d$ ($\\ll R < H$) pada dinding silinder.",
+  "Bejana tersebut kemudian diletakkan di atas platform yang berputar dengan kelajuan sudut $\\omega$ ($< \\sqrt{gh}/R$). Sumbu rotasi berimpit dengan sumbu pusat bejana. Air berputar dengan kelajuan sudut yang sama dengan platform. Tentukan bentuk permukaan air, dan gaya tambahan yang dikerjakan air pada jalur tersebut akibat perputaran. ($g$ adalah percepatan gravitasi.)"
+ ],
+ "4": [
+  "Sebuah silinder dengan volume tetap $V$ dibagi menjadi ruang kiri dan ruang kanan yang dipisahkan oleh piston yang dapat bergerak dan massanya dapat diabaikan. Ruang kiri dan kanan berturut-turut diisi dengan $n_L$ dan $n_R$ mol gas ideal yang sama, pada suhu awal $T_L$ dan $T_R$.",
+  "Berapakah volume awal ruang kiri dan kanan $V_L$ dan $V_R$ ketika sistem berada dalam kesetimbangan?",
+  "Misalkan kalor dapat dipertukarkan antara kedua ruang tetapi tidak ada pertukaran kalor antara silinder dan dunia luar. Jumlah aliran kalor per satuan waktu $\\frac{\\Delta Q_{L\\to R}}{\\Delta t}$ dari ruang kiri ke ruang kanan sebanding dengan perbedaan suhu antara kedua ruang, yaitu $\\frac{\\Delta Q_{L\\to R}}{\\Delta t} = k(T_L - T_R)$. Tentukan perbedaan suhu, $T_L - T_R$, sebagai fungsi waktu.",
+  "Tentukan bagaimana $V_L$ dan $V_R$ berubah terhadap waktu.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Sebuah batas datar di $y = 0$ memisahkan dua medium nonmagnetik dengan indeks bias $n_1$ (real) dan $n_2$ (dapat bernilai kompleks). Gelombang elektromagnetik $E_I = E_0 x_0 e^{i(k_1 y - \\omega t)}$ datang pada batas tersebut, dan gelombang pantul serta gelombang transmisinya berturut-turut diberikan oleh $E_R = E_r x_0 e^{i(-k_1 y - \\omega t)}$ dan $E_T = E_t x_0 e^{i(k_2 y - \\omega t)}$.",
+  "Gunakan syarat batas medan listrik dan medan magnet untuk menentukan $r \\equiv E_r / E_0$ dan $tr \\equiv E_t / E_0$ dinyatakan dalam $n_1$ dan $n_2$.",
+  "Untuk $n_1 = 1$, $n_2 = 2.0i$, dengan $i \\equiv \\sqrt{-1}$, tentukan refleksi $R \\equiv |r|^2$.",
+  "Untuk $n_1 = 1$, $n_2 = 1.0 + 2.0i$, tentukan pergeseran fase gelombang pantul relatif terhadap gelombang datang.\n{{fig:fig5}}"
+ ],
+ "6": [
+  "Berapakah tekanan gas ideal ketika suhunya menuju nol mutlak?",
+  "Casmir mengusulkan pada tahun 1950-an bahwa vakum sebenarnya terisi oleh gelombang elektromagnetik virtual, dan energi yang tersimpan dalam vakum menghasilkan gaya yang dapat diamati antara dua pelat logam sejajar yang terpisah sejauh $d$. Energi elektromagnetik yang tersimpan di antara pelat diberikan dalam Mekanika Kuantum oleh $E = \\frac{1}{2}\\sum_{n<p} E_n$, dengan $E_n = \\hbar c k_n$, $c$ adalah kecepatan cahaya dan $\\hbar$ adalah konstanta fundamental yang disebut konstanta Planck, $p$ ($\\gg 1$) adalah bilangan besar yang bergantung pada sifat bahan pelat. $k_n \\equiv 2\\pi/\\lambda_n$, dengan $\\lambda_n$ adalah panjang gelombang dari gelombang elektromagnetik berdiri yang pas di dalam ruang antara kedua pelat.",
+  "Asumsikan bahwa gelombang berbentuk $\\sin k_n x$. Berapakah nilai-nilai $k_n$ yang mungkin sehingga pada permukaan pelat $x = 0$ dan $x = d$ gelombang berdiri bernilai nol?",
+  "Tunjukkan bahwa gaya elektromagnetik vakum berbentuk $a/d^2$. Berapakah konstanta $a$?",
+  "Berapakah gaya akibat gelombang elektromagnetik vakum di luar kedua pelat?",
+  "Tentukan besar gaya ketika $d = 1.0\\ \\mathrm{mm}$. (Petunjuk: Jika Anda tidak dapat memperoleh $a$ pada (b), gunakan analisis dimensi untuk memperkirakan orde besarnya.)\n\n($\\hbar = 1.05\\times 10^{-34}$ (Joule*sekon); $p = 2000$; $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$.)\n{{fig:fig6}}"
+ ],
+ "7": [
+  "Elektron dan beberapa atom memiliki momentum sudut permanen yang disebut **spin** ($\\vec{S}$) yang besarnya tetap sedangkan arahnya dapat diubah oleh torsi luar. Terkait dengan spin tersebut adalah momen magnetik yang menjadikan masing-masing sebagai dipol magnetik $\\vec{m} = \\mu_B \\vec{S}$, dengan $\\mu_B$ adalah konstanta yang disebut magneton. Untuk menyederhanakan, kita asumsikan bahwa elektron dan atom di sini memiliki besar spin $S$ dan magneton yang sama.\n{{fig:fig7}}",
+  "Lihat Gambar-A di bawah. Dipol-A berada di $r = 0$ dan searah $z_0$, dan Dipol-B berada di $r = a x_0$ dan searah $y_0$. Tentukan torsi Dipol-A pada Dipol-B.",
+  "Tentukan arah Dipol-B setelah selang waktu singkat $\\Delta t$, dengan mengasumsikan bahwa arah Dipol-A tetap tidak berubah.",
+  "Gambar-B adalah skema suatu domain magnetik pada $(x_0, x_0 + 2b)$ yang mengandung banyak atom (Dipol-B). Arah dipol-dipol tersebut tersusun teratur, seperti ditunjukkan. Dipol-B berada pada tempat-tempat tetap dengan jarak yang sama sepanjang sumbu $x$ (dalam ruang $2b$ terdapat $10^4$ dipol-B). Sebuah elektron (Dipol-A) terbang melintas dan aksinya pada Dipol-B sama dengan jawaban Anda pada (b). Gambar-C menunjukkan profil sudut awal dipol-dipol tersebut. Dipol di $x_0 + b$ searah $y_0$, dipol di $x \\leq x_0$ searah $-x_0$, dan dipol di $x \\geq x_0 + 2b$ searah $x_0$. Dipol yang searah $-x_0$ tidak dapat lagi berotasi. Dipol yang searah $x_0$ juga tidak dapat berotasi, kecuali yang dekat dengan tepi domain, yang dapat berotasi bebas seperti dipol yang menunjuk ke arah lain. Jika arus listrik yang dibawa oleh elektron adalah $I$, tentukan kelajuan gerak pusat domain ketika arus baru saja dinyalakan. (Anggap muatan elektron $e$ diketahui)",
+  "Tentukan waktu yang diperlukan agar seluruh domain melewati titik $x_0 + 2b$.\n\n(Petunjuk: Medan magnet $\\vec{B}(\\vec{r})$ pada posisi $\\vec{r}$ akibat dipol magnetik $\\vec{m}$ di titik asal koordinat diberikan oleh $\\vec{B}(\\vec{r}) = \\frac{\\mu_0}{4\\pi r^3}\\left[\\frac{3(\\vec{m} \\cdot \\vec{r})\\vec{r}}{r^2} - \\vec{m}\\right]$. Torsi $\\vec{N}$ medan magnet $\\vec{B}$ pada dipol $\\vec{m}$ adalah $\\vec{N} = \\vec{m} \\times \\vec{B}$.)"
+ ],
+ "8": [
+  "Teorema keunikan dalam teori medan listrik menjamin bahwa muatan virtual dapat ditempatkan di **luar** ruang tertutup tempat medan listrik hendak ditentukan untuk meniru syarat batas yang sebenarnya. Sebagai contoh, pada Gambar-A di bawah, untuk menentukan medan listrik ketika muatan titik $q$ ditempatkan di depan konduktor datar yang besar pada potensial nol, muatan virtual, atau muatan 'bayangan', $-q$ ditempatkan pada posisi bayangan cermin sehingga kontribusi gabungan kedua muatan membuat potensial di mana-mana pada bidang tersebut nol. Gaya pada $q$ oleh bidang tersebut kemudian sama dengan gaya oleh muatan bayangan.\n{{fig:fig8}}",
+  "Tinjau gaya oleh bola konduktor berjari-jari $R$ yang dipertahankan pada potensial nol pada muatan titik $q$ yang berjarak $d$ ($> R$) dari pusat bola. Muatan bayangan $q'$ harus berada di dalam bola (di luar ruang yang berada di luar bola) dan pada garis yang menghubungkan pusat bola dan $q$, seperti ditunjukkan pada Gambar-B. Kontribusi gabungan $q$ dan $q'$ membuat potensial di mana-mana pada permukaan bola nol. Tentukan posisi dan nilai $q'$.",
+  "Seperti ditunjukkan pada Gambar-C, masalah yang sering dijumpai dalam mikroskopi gaya atom adalah menentukan gaya sampel pada ujung probe, yang berupa bola konduktor berjari-jari $R$ yang dipertahankan pada potensial listrik $V$ pada jarak $h_0$ dari permukaan sampel konduktor besar yang berpotensial nol. Berikut ini kita akan menerapkan metode 'muatan bayangan' langkah demi langkah untuk menentukan gaya tersebut.",
+  "Kita mulai dengan menempatkan muatan titik $q_0$ di dalam bola sehingga permukaan bola merupakan permukaan ekuipotensial dengan tegangan $V$, sambil mengabaikan pengaruh pelat konduktor. Tentukan $q_0$ dinyatakan dalam $V$ dan $R$.",
+  "Tentukan nilai dan posisi ($h_1$) muatan bayangan dari $q_0$ dan sebut muatan itu $q_1$, sehingga kontribusi gabungan keduanya membuat permukaan sampel menjadi bidang berpotensial nol.",
+  "Kehadiran $q_1$ kini membuat permukaan bola konduktor tidak lagi ekuipotensial. Tempatkan muatan titik lain $q_2$ di dalam bola sehingga efek gabungan $q_0$, $q_1$, dan $q_2$ membuat potensial pada permukaan bola kembali sama dengan $V$. Tentukan $q_2$ dan posisinya $h_2$.",
+  "Ulangi (b) untuk menentukan muatan bayangan $q_3$ dari $q_2$, dan ulangi (c) untuk menentukan muatan bayangan $q_4$ dari $q_3$. Turunkan ungkapan umum antara $h_{2n}$ dan $h_{2(n+1)}$, $q_{2n}$ dan $q_{2(n+1)}$, serta $q_{2n+1}$ dan $q_{2(n+1)+1}$, $n = 0, 1, 2 \\ldots$",
+  "Turunkan gaya total sampel pada bola ***dalam bentuk penjumlahan deret tak hingga***.",
+  "Misalkan gaya pada (e) adalah $1.1\\times 10^{-12}\\ \\mathrm{N}$ ketika $V = V_0$, $R = 1.0\\times 10^{-8}\\ \\mathrm{m}$, dan $h_0 = 5.0\\times 10^{-8}\\ \\mathrm{m}$. Tentukan gaya ketika $V = 2V_0$, $R = 1.0\\ \\mathrm{m}$, dan $h_0 = 5.0\\ \\mathrm{m}$.",
+  "Diketahui $R/h_0 = 1/51$. Untuk menentukan gaya pada (e) hingga ketelitian ~$1\\%$, suku-suku manakah yang harus dipertahankan?",
+  "Perkirakan orde besar kesalahan relatif yang disebabkan oleh suku-suku yang diabaikan pada (g)."
+ ]
+}

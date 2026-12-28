@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Considere um satélite em forma de placa, de área superficial $A$ e espessura $d\\ll\\sqrt{A}$. O satélite pode converter energia solar em energia elétrica e carregar as baterias de bordo aproveitando a diferença de temperatura. A densidade de fluxo de energia solar [potência solar por unidade de área] na posição do satélite é $S$, e o satélite está voltado para o Sol. Suponha que a emissividade de ambos os lados do satélite seja $\\epsilon$, que as temperaturas dos dois lados do satélite sejam $T_1$ e $T_2$, respectivamente, e que $\\sigma$ seja a constante de Stefan-Boltzmann.\n{{fig:fig1}}",
+  "Qual é o fluxo de calor líquido [energia por segundo] absorvido pelo lado iluminado (o lado voltado para o Sol) do satélite?",
+  "Qual é o fluxo de calor líquido [energia por segundo] liberado pelo lado escuro do satélite?",
+  "Qual é o valor da emissividade $\\epsilon$ para se obter a potência de carga máxima teórica $P_{\\mathrm{max}}$?",
+  "Encontre uma condição para a temperatura $T_1$ de modo a obter a potência de carga máxima teórica $P_{\\mathrm{max}}$ fornecida pelo satélite. Expresse a condição em termos da variável adimensional $x=\\frac{\\sigma T_1^4}{S}$. Não é necessário resolver a equação nesta parte.",
+  "Qual é a potência de carga máxima teórica $P_{\\mathrm{max}}$ fornecida pelo satélite? Calcule o valor numérico de $\\frac{P_{\\mathrm{max}}}{AS}$. Sua resposta deve estar correta com pelo menos 2 algarismos significativos."
+ ],
+ "2": [
+  "Sistema solar de sóis binários: considere um par binário de sóis idênticos de massa $M$ que orbitam no plano $x-y$ em uma órbita centrada na origem. A constante gravitacional é $G$. Agora adicione um planeta de massa $m$ com uma condição inicial no eixo $z$, acima do centro de massa dos dois sóis, e com velocidade ao longo da direção $z$. Pela simetria do sistema, o pequeno planeta permanecerá no eixo $z$, os sóis terão coordenadas $z$ iguais e o centro de massa dos dois sóis também permanecerá no eixo $z$.\n{{fig:fig2}}\n\nUsamos coordenadas cartesianas para descrever a dinâmica do sistema: a coordenada do planeta é $(0,0,u)$, e as coordenadas dos dois sóis são $(\\pm R\\cos\\theta,\\pm R\\sin\\theta,Z)$.",
+  "Qual é a energia cinética total, $T$, do sistema? Expresse a resposta em termos de $R,\\theta,Z,u$ e suas derivadas temporais.",
+  "Qual é a energia potencial total, $V$, do sistema? Expresse a resposta em termos de $R,\\theta,Z,u$ e suas derivadas temporais.",
+  "Qual é o momento linear total, $P$, do sistema? Expresse a resposta em termos de $R,\\theta,Z,u$ e suas derivadas temporais.",
+  "Qual é o momento angular total, $L$, do sistema em relação ao eixo $z$? Expresse a resposta em termos de $R,\\theta,Z,u$ e suas derivadas temporais.",
+  "De agora em diante, introduzimos as variáveis dinâmicas $q(t)=u-Z$ e a coordenada do centro de massa do sistema $Q(t)=\\frac{mu+2MZ}{m+2M}$.",
+  "Determine a equação de movimento para $q(t)$. Expresse sua resposta em termos de $\\ddot{q},q,R$ e dos parâmetros físicos dados.",
+  "Determine a equação de movimento para $R(t)$. Expresse sua resposta em termos de $\\ddot{R},R,q,L$ e dos parâmetros físicos dados.",
+  "No limite de pequena massa planetária $m\\ll M$, podemos ignorar o efeito do planeta sobre o movimento dos sóis. Determine a solução explícita para o movimento dos sóis $R(t)$ para órbitas com pequena excentricidade $\\epsilon\\ll1$. Escreva sua solução como movimento circular mais um termo proporcional a $e$, isto é, $R(t)=R_0+\\epsilon R_1(t)$, em que $R_0$ é o raio da órbita circular. Você pode supor a condição inicial $R(0)=R_0(1+\\epsilon)$.",
+  "Obtenha a equação de movimento para $q(t)$ no limite $m\\ll M$. Você pode ver que $q(t)$ é um oscilador não linear acionado por um termo de força não linear."
+ ],
+ "3": [
+  "Uma haste sem massa pode girar sem atrito em torno do ponto de apoio em seu centro. Luz, que se propaga como uma onda plana, propaga-se da esquerda para a direita, ao longo do eixo $x$. O campo elétrico da luz é dado por\n$$\\vec{E}(x,t)=E_0\\hat{y}\\cos(kx-\\omega t)$$\nem que $\\vec{k}=k\\hat{x}$ e $E_0$ é um número real. O ângulo entre a haste e $\\hat{y}$ é denotado por $\\theta$.\n{{fig:fig3}}\n\nCentrados nas extremidades da haste há discos, cada um com um lado perfeitamente espelhado, com $100\\%$ de reflexão, e o outro lado com $100\\%$ de absorção. Os discos estão orientados de modo que a luz na parte superior da haste (acima do ponto de apoio) sempre atinge uma superfície absorvedora, enquanto na parte inferior ela atinge uma superfície refletora. Cada um dos discos tem massa $m$ e raio $r$. Suponha que a distância $R$ do ponto de apoio ao centro de cada disco satisfaça $R\\gg r$.\n\nO vetor de Poynting, que descreve a densidade de fluxo de energia (isto é, a energia por unidade de área por unidade de tempo), é dado por\n$$\\vec{S}=\\frac{1}{\\mu_0}\\left(\\vec{E}\\times\\vec{B}\\right),$$\nem que $\\mu_0$ é a permeabilidade do vácuo. A densidade de momento linear $\\vec{p}$ transportada pela onda EM é\n$$\\vec{p}=\\frac{1}{c^2}\\vec{S},$$\nem que $c$ é a velocidade da luz no vácuo.",
+  "Quais são a frequência $f$, o comprimento de onda $\\lambda$ e o campo magnético $\\vec{B}(x,t)$ da luz?",
+  "Qual é a média temporal do vetor de Poynting da luz incidente?",
+  "Qual é o torque total que a luz fornece ao sistema haste mais discos em torno do ponto de apoio para um dado ângulo $\\theta$? Qual é o torque médio em uma rotação completa da haste?",
+  "Determine a aceleração angular média da haste em uma revolução."
+ ],
+ "4": [
+  "Um cilindro vertical, isolado termicamente e vedado, de área da seção transversal $A$, tem em seu interior um êmbolo isolante de massa $m$, cuja espessura é desprezível em comparação com o comprimento do cilindro. No início, o êmbolo está fixo no centro do cilindro, dividindo-o em duas câmaras de ar de mesmo comprimento $l$, como mostra a figura. Suponha que as câmaras de gás superior e inferior do cilindro contenham, cada uma, $n$ mols de gás ideal monoatômico à temperatura $T_0$. Nos problemas a seguir, pode-se supor que há pouco atrito entre o êmbolo e a parede do cilindro e que $l$ é muito maior que a distância percorrida pelo êmbolo $(\\gg z)$.\n{{fig:fig4}}",
+  "Solte o êmbolo do repouso no instante $t=0$, de modo que ele possa mover-se livremente para cima e para baixo. Determine a trajetória do êmbolo $z(t)$. Você pode desprezar o atrito entre o êmbolo e o cilindro nesta parte.",
+  "Como varia a temperatura das câmaras superior e inferior do cilindro com a posição do êmbolo, $z$?",
+  "Embora haja pouco atrito entre o êmbolo e o cilindro, o êmbolo acabará parando depois de muito tempo. Determine a posição do êmbolo, $z_f$, quando ele para, e a temperatura, $T_f$, do gás no cilindro nesse momento. Podemos supor que a capacidade térmica do cilindro e do êmbolo é desprezível, que a temperatura das câmaras superior e inferior acabará por se igualar devido ao movimento do êmbolo e que todo o calor perdido por atrito será transferido para a energia interna do gás."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Considera un polígono regular de $2017$ lados. Hay $2016$ cargas puntuales, cada una de carga $q$ y situada en un vértice del polígono. Otra carga puntual $Q$ está situada en el centro del polígono. La distancia del centro del polígono regular a sus vértices es $a$. Halla la fuerza que experimenta $Q$."
+ ],
+ "2": [
+  "(a-c) Considera dos agrupaciones de cargas eléctricas. La agrupación A consta de $N$ cargas $q_1, q_2, \\ldots, q_N$, situadas en las posiciones $\\vec r_1, \\vec r_2, \\ldots, \\vec r_N$ respectivamente. La agrupación B consta de $M$ cargas $q'_1, q'_2, \\ldots, q'_M$, situadas en las posiciones $\\vec r'_1, \\vec r'_2, \\ldots, \\vec r'_M$ respectivamente.",
+  "Escribe el potencial eléctrico $\\phi_A(\\vec r)$ en la posición $\\vec r$ debido a las cargas de la agrupación A.",
+  "Escribe la energía potencial eléctrica $E_{B|A}$ de la agrupación B debida al potencial eléctrico $\\phi_A$.",
+  "¿Cuál es la relación entre $E_{B|A}$ y $E_{A|B}$?",
+  "Considera dos grandes placas conductoras como se muestra en la Fig. 1a. La placa superior tiene una densidad superficial de carga uniforme $\\sigma'$ y la placa inferior está conectada a tierra. Halla la densidad superficial de carga de la placa inferior y el potencial $\\phi'(z)$, donde $z$ es la altura de un lugar arbitrario respecto a la placa inferior.\n{{fig:fig1a}}",
+  "Una carga puntual $q$ se coloca entre dos placas conductoras paralelas muy grandes conectadas a tierra. Si $z_0$ es la distancia entre $q$ y la placa inferior, halla la carga total inducida en la placa superior en función de $q$, $z_0$ y $l$, donde $l$ es la distancia entre las placas, como se muestra en la Fig. 1b.\n{{fig:fig1b}}"
+ ],
+ "3": [
+  "Envolvente de seguridad: Un cañón situado en el suelo puede disparar una bala de cañón con una rapidez fija $u$ en cualquier dirección. La envolvente de seguridad es la curva dentro de la cual un blanco puede ser alcanzado por la bala de cañón, y fuera de la cual no hay ninguna posibilidad de que un blanco sea alcanzado por ella. Halla la ecuación de la envolvente de seguridad en el espacio.",
+  "Una bomba explota a una altura $H$ en muchos fragmentos pequeños. Se sabe que después de la explosión los fragmentos tienen la misma rapidez $u$ y una distribución angular uniforme en todas las direcciones. Al cabo de un tiempo todos los fragmentos llegan al suelo y las colisiones con el suelo son perfectamente inelásticas. Halla el radio $R$ de la distribución de los restos.",
+  "Una bomba explota en el suelo. Sus fragmentos salen proyectados con la misma rapidez $u$, y la distribución angular es uniforme dentro de un ángulo estrecho $\\alpha$ respecto a la dirección vertical hacia arriba. Al cabo de un tiempo todos los fragmentos llegan al suelo. Sea $M$ la masa de la bomba. Halla el radio $R$ de la distribución de los restos hasta el orden $\\alpha$. Calcula la distribución radial de densidad $\\rho(r)$ dentro del radio $R$ hasta el orden $r^2$, donde $\\rho(r)2\\pi r\\,dr$ es la masa de los restos situados a una distancia de $r$ a $r + dr$ del centro de la distribución.\n\n[Observación: $\\tan\\varepsilon \\approx \\varepsilon\\left(1 + \\frac{\\varepsilon^2}{3}\\right)$ y $\\sin\\varepsilon \\approx \\varepsilon\\left(1 - \\frac{\\varepsilon^2}{6}\\right)$ para $\\varepsilon \\ll 1$.]"
+ ],
+ "4": [
+  "Una varilla delgada de longitud $L$, masa $m$ y densidad uniforme está situada sobre el eje $y$ con su punto medio en el origen. Un objeto puntual A de masa $m$ que viaja con velocidad $u$ en la dirección $x$ positiva golpea la varilla con parámetro de impacto $h$, donde $-L/2 \\le h < L/2$, como se muestra en la Fig. 2a. La colisión es perfectamente inelástica.\n{{fig:fig2a}}",
+  "Halla la energía cinética total justo después de la colisión entre A y la varilla.",
+  "Halla la velocidad $v$ del punto C, en el extremo superior de la varilla, en función de $h$.",
+  "Halla $H$ tal que $v(H) = 0$.",
+  "Supón que otro objeto puntual B de masa $m$ está situado muy cerca del punto C, en el lado izquierdo, como se muestra en la Fig. 2b. Supón además que el objeto puntual A golpea la varilla en el extremo inferior. Halla la velocidad del objeto puntual B justo después de que la varilla colisione elásticamente con él.\n{{fig:fig2b}}"
+ ],
+ "5": [
+  "Considera el ciclo termodinámico de un gas ideal monoatómico mostrado en el diagrama $pV$ de la Fig. 3. El ciclo consta de cuatro procesos:\nA → B: Expansión isobárica a presión $rp$, donde $r > 1$\nB → C: Expansión isotérmica a temperatura $T_2$\nC → D: Compresión isobárica a presión $p$\nD → A: Compresión isotérmica a temperatura $T_1$\n{{fig:fig3}}",
+  "Escribe la temperatura más alta $T_H$ y la temperatura más baja $T_C$ del ciclo. No se requiere demostración.",
+  "Escribe el rendimiento $e_C$ de una máquina de Carnot que funciona con un foco caliente a temperatura $T_H$ y un foco frío a temperatura $T_C$.",
+  "Dado que el gas está en contacto térmico con un foco caliente a temperatura $T_H$ siempre que se añade calor al gas, y en contacto térmico con un foco frío a temperatura $T_C$ siempre que se extrae calor del gas, halla el rendimiento $e$ de una máquina que ejecuta el ciclo del diagrama $pV$. Expresa tu respuesta en función de $T_C$, $T_H$, $p$ y $r$.",
+  "Halla el cociente $\\frac{e}{e_C}$. A partir de ello, sugiere un régimen de parámetros en el que el rendimiento se aproxime al de la máquina ideal."
+ ]
+}

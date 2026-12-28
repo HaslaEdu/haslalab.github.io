@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Tinjau poligon beraturan bersisi $2017$. Terdapat $2016$ muatan titik, masing-masing bermuatan $q$ dan terletak di sebuah titik sudut poligon. Muatan titik lain $Q$ terletak di pusat poligon. Jarak dari pusat poligon beraturan ke titik-titik sudutnya adalah $a$. Tentukan gaya yang dialami $Q$."
+ ],
+ "2": [
+  "(a-c) Tinjau dua gugus muatan listrik. Gugus A terdiri atas $N$ muatan $q_1, q_2, \\ldots, q_N$, yang berturut-turut terletak di posisi $\\vec r_1, \\vec r_2, \\ldots, \\vec r_N$. Gugus B terdiri atas $M$ muatan $q'_1, q'_2, \\ldots, q'_M$, yang berturut-turut terletak di posisi $\\vec r'_1, \\vec r'_2, \\ldots, \\vec r'_M$.",
+  "Tuliskan potensial listrik $\\phi_A(\\vec r)$ di posisi $\\vec r$ akibat muatan-muatan dalam gugus A.",
+  "Tuliskan energi potensial listrik $E_{B|A}$ gugus B akibat potensial listrik $\\phi_A$.",
+  "Bagaimana hubungan antara $E_{B|A}$ dan $E_{A|B}$?",
+  "Tinjau dua pelat konduktor besar seperti ditunjukkan pada Gambar 1a. Pelat atas membawa rapat muatan permukaan seragam $\\sigma'$ dan pelat bawah dibumikan. Tentukan rapat muatan permukaan pelat bawah dan potensial $\\phi'(z)$, dengan $z$ adalah ketinggian suatu lokasi sembarang dari pelat bawah.\n{{fig:fig1a}}",
+  "Sebuah muatan titik $q$ ditempatkan di antara dua pelat konduktor sejajar yang sangat besar dan dibumikan. Jika $z_0$ adalah jarak antara $q$ dan pelat bawah, tentukan muatan total yang terinduksi pada pelat atas dinyatakan dalam $q$, $z_0$, dan $l$, dengan $l$ adalah jarak antara kedua pelat, seperti ditunjukkan pada Gambar 1b.\n{{fig:fig1b}}"
+ ],
+ "3": [
+  "Selubung keselamatan: Sebuah meriam di permukaan tanah dapat menembakkan peluru meriam dengan kelajuan tetap $u$ ke segala arah. Selubung keselamatan adalah kurva yang di dalamnya suatu sasaran dapat terkena peluru meriam, dan di luarnya tidak ada kemungkinan suatu sasaran terkena peluru meriam. Tentukan persamaan selubung keselamatan dalam ruang.",
+  "Sebuah bom meledak pada ketinggian $H$ menjadi banyak pecahan kecil. Diketahui bahwa setelah ledakan, pecahan-pecahan tersebut memiliki kelajuan yang sama $u$ dan distribusi sudut yang seragam ke segala arah. Setelah beberapa waktu semua pecahan menumbuk tanah dan tumbukan dengan tanah bersifat tidak lenting sama sekali. Tentukan jari-jari $R$ sebaran pecahan tersebut.",
+  "Sebuah bom meledak di permukaan tanah. Pecahan-pecahannya terlempar dengan kelajuan yang sama $u$, dan distribusi sudutnya seragam di dalam sudut sempit $\\alpha$ terhadap arah vertikal ke atas. Setelah beberapa waktu semua pecahan menumbuk tanah. Misalkan massa bom adalah $M$. Tentukan jari-jari $R$ sebaran pecahan tersebut hingga orde $\\alpha$. Hitung distribusi kerapatan radial $\\rho(r)$ di dalam jari-jari $R$ hingga orde $r^2$, dengan $\\rho(r)2\\pi r\\,dr$ adalah massa pecahan yang terletak pada jarak $r$ sampai $r + dr$ dari pusat sebaran.\n\n[Keterangan: $\\tan\\varepsilon \\approx \\varepsilon\\left(1 + \\frac{\\varepsilon^2}{3}\\right)$ dan $\\sin\\varepsilon \\approx \\varepsilon\\left(1 - \\frac{\\varepsilon^2}{6}\\right)$ untuk $\\varepsilon \\ll 1$.]"
+ ],
+ "4": [
+  "Sebuah batang tipis dengan panjang $L$, massa $m$, dan massa jenis seragam terletak pada sumbu $y$ dengan titik tengahnya di titik asal. Sebuah benda titik A bermassa $m$ yang bergerak dengan kecepatan $u$ dalam arah $x$ positif menumbuk batang dengan parameter impak $h$, dengan $-L/2 \\le h < L/2$, seperti ditunjukkan pada Gambar 2a. Tumbukan bersifat tidak lenting sama sekali.\n{{fig:fig2a}}",
+  "Tentukan energi kinetik total tepat setelah tumbukan antara A dan batang.",
+  "Tentukan kecepatan $v$ titik C di ujung atas batang sebagai fungsi $h$.",
+  "Tentukan $H$ sehingga $v(H) = 0$.",
+  "Misalkan benda titik lain B bermassa $m$ terletak sangat dekat dengan titik C, di sisi kiri, seperti ditunjukkan pada Gambar 2b. Selanjutnya misalkan benda titik A menumbuk batang di ujung bawah. Tentukan kecepatan benda titik B tepat setelah batang bertumbukan secara lenting dengannya.\n{{fig:fig2b}}"
+ ],
+ "5": [
+  "Tinjau siklus termodinamika gas monatomik ideal yang ditunjukkan dalam diagram $pV$ pada Gambar 3. Siklus tersebut terdiri atas empat proses:\nA → B: Ekspansi isobarik pada tekanan $rp$, dengan $r > 1$\nB → C: Ekspansi isotermal pada suhu $T_2$\nC → D: Kompresi isobarik pada tekanan $p$\nD → A: Kompresi isotermal pada suhu $T_1$\n{{fig:fig3}}",
+  "Tuliskan suhu tertinggi $T_H$ dan suhu terendah $T_C$ dalam siklus tersebut. Tidak diperlukan pembuktian.",
+  "Tuliskan efisiensi $e_C$ mesin Carnot yang bekerja dengan reservoir panas pada suhu $T_H$ dan reservoir dingin pada suhu $T_C$.",
+  "Diketahui bahwa gas berada dalam kontak termal dengan reservoir panas bersuhu $T_H$ setiap kali kalor ditambahkan ke gas, dan berada dalam kontak termal dengan reservoir dingin bersuhu $T_C$ setiap kali kalor dikeluarkan dari gas. Tentukan efisiensi $e$ mesin yang menjalankan siklus dalam diagram $pV$ tersebut. Nyatakan jawaban Anda dalam $T_C$, $T_H$, $p$, dan $r$.",
+  "Tentukan perbandingan $\\frac{e}{e_C}$. Dari sini usulkan rezim parameter yang membuat efisiensi mendekati efisiensi mesin ideal."
+ ]
+}

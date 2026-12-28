@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Xét một đa giác đều $2017$ cạnh. Có $2016$ điện tích điểm, mỗi điện tích có giá trị $q$ và nằm ở một đỉnh của đa giác. Một điện tích điểm khác $Q$ nằm ở tâm đa giác. Khoảng cách từ tâm đa giác đều đến các đỉnh của nó là $a$. Tìm lực tác dụng lên $Q$."
+ ],
+ "2": [
+  "(a-c) Xét hai cụm điện tích. Cụm A gồm $N$ điện tích $q_1, q_2, \\ldots, q_N$, lần lượt nằm ở các vị trí $\\vec r_1, \\vec r_2, \\ldots, \\vec r_N$. Cụm B gồm $M$ điện tích $q'_1, q'_2, \\ldots, q'_M$, lần lượt nằm ở các vị trí $\\vec r'_1, \\vec r'_2, \\ldots, \\vec r'_M$.",
+  "Viết điện thế $\\phi_A(\\vec r)$ tại vị trí $\\vec r$ do các điện tích trong cụm A gây ra.",
+  "Viết thế năng điện $E_{B|A}$ của cụm B do điện thế $\\phi_A$ gây ra.",
+  "Hệ thức giữa $E_{B|A}$ và $E_{A|B}$ là gì?",
+  "Xét hai bản dẫn điện lớn như trên Hình 1a. Bản trên mang điện với mật độ điện tích mặt đều $\\sigma'$ và bản dưới được nối đất. Tìm mật độ điện tích mặt của bản dưới và điện thế $\\phi'(z)$, trong đó $z$ là độ cao của một vị trí bất kì so với bản dưới.\n{{fig:fig1a}}",
+  "Một điện tích điểm $q$ được đặt giữa hai bản dẫn điện song song rất lớn nối đất. Nếu $z_0$ là khoảng cách giữa $q$ và bản dưới, tìm điện tích cảm ứng toàn phần trên bản trên theo $q$, $z_0$ và $l$, trong đó $l$ là khoảng cách giữa hai bản, như trên Hình 1b.\n{{fig:fig1b}}"
+ ],
+ "3": [
+  "Đường bao an toàn: Một khẩu pháo đặt trên mặt đất có thể bắn đạn với tốc độ cố định $u$ theo mọi hướng. Đường bao an toàn là đường cong mà mục tiêu ở bên trong nó có thể bị đạn bắn trúng, còn mục tiêu ở bên ngoài nó không có khả năng bị đạn bắn trúng. Tìm phương trình của đường bao an toàn trong không gian.",
+  "Một quả bom nổ ở độ cao $H$ thành nhiều mảnh nhỏ. Cho biết sau vụ nổ các mảnh có cùng tốc độ $u$ và phân bố góc đều theo mọi hướng. Sau một thời gian, tất cả các mảnh chạm đất và va chạm với mặt đất là hoàn toàn không đàn hồi. Tìm bán kính $R$ của vùng phân bố các mảnh vỡ.",
+  "Một quả bom nổ trên mặt đất. Các mảnh của nó được bắn ra với cùng tốc độ $u$, và phân bố góc là đều trong một góc hẹp $\\alpha$ so với phương thẳng đứng hướng lên. Sau một thời gian, tất cả các mảnh chạm đất. Gọi khối lượng của quả bom là $M$. Tìm bán kính $R$ của vùng phân bố các mảnh vỡ đến bậc $\\alpha$. Tính phân bố mật độ theo bán kính $\\rho(r)$ trong phạm vi bán kính $R$ đến bậc $r^2$, trong đó $\\rho(r)2\\pi r\\,dr$ là khối lượng của các mảnh vỡ nằm ở khoảng cách từ $r$ đến $r + dr$ tính từ tâm của vùng phân bố.\n\n[Ghi chú: $\\tan\\varepsilon \\approx \\varepsilon\\left(1 + \\frac{\\varepsilon^2}{3}\\right)$ và $\\sin\\varepsilon \\approx \\varepsilon\\left(1 - \\frac{\\varepsilon^2}{6}\\right)$ với $\\varepsilon \\ll 1$.]"
+ ],
+ "4": [
+  "Một thanh mảnh chiều dài $L$, khối lượng $m$ và mật độ đều nằm trên trục $y$ với trung điểm ở gốc tọa độ. Một chất điểm A khối lượng $m$ chuyển động với vận tốc $u$ theo chiều dương của trục $x$ va vào thanh với tham số va chạm $h$, trong đó $-L/2 \\le h < L/2$, như trên Hình 2a. Va chạm là hoàn toàn không đàn hồi.\n{{fig:fig2a}}",
+  "Tìm động năng toàn phần ngay sau va chạm giữa A và thanh.",
+  "Tìm vận tốc $v$ của điểm C ở đầu trên của thanh theo $h$.",
+  "Tìm $H$ sao cho $v(H) = 0$.",
+  "Giả sử một chất điểm khác B khối lượng $m$ nằm rất gần điểm C, ở phía bên trái, như trên Hình 2b. Giả sử thêm rằng chất điểm A va vào thanh ở đầu dưới. Tìm vận tốc của chất điểm B ngay sau khi thanh va chạm đàn hồi với nó.\n{{fig:fig2b}}"
+ ],
+ "5": [
+  "Xét chu trình nhiệt động lực học của một khí lí tưởng đơn nguyên tử được cho trên giản đồ $pV$ ở Hình 3. Chu trình gồm bốn quá trình:\nA → B: Giãn nở đẳng áp ở áp suất $rp$, trong đó $r > 1$\nB → C: Giãn nở đẳng nhiệt ở nhiệt độ $T_2$\nC → D: Nén đẳng áp ở áp suất $p$\nD → A: Nén đẳng nhiệt ở nhiệt độ $T_1$\n{{fig:fig3}}",
+  "Viết nhiệt độ cao nhất $T_H$ và nhiệt độ thấp nhất $T_C$ trong chu trình. Không cần chứng minh.",
+  "Viết hiệu suất $e_C$ của một động cơ Carnot hoạt động với nguồn nóng ở nhiệt độ $T_H$ và nguồn lạnh ở nhiệt độ $T_C$.",
+  "Biết rằng khí tiếp xúc nhiệt với nguồn nóng có nhiệt độ $T_H$ mỗi khi nhiệt được cung cấp cho khí, và tiếp xúc nhiệt với nguồn lạnh có nhiệt độ $T_C$ mỗi khi nhiệt được lấy ra khỏi khí, tìm hiệu suất $e$ của một động cơ hoạt động theo chu trình trên giản đồ $pV$. Biểu diễn đáp số của bạn theo $T_C$, $T_H$, $p$ và $r$.",
+  "Tìm tỉ số $\\frac{e}{e_C}$. Từ đó đề xuất một miền tham số mà ở đó hiệu suất tiến gần đến hiệu suất của động cơ lí tưởng."
+ ]
+}

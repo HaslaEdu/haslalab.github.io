@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Xét một vệ tinh có dạng một tấm phẳng với diện tích bề mặt $A$ và bề dày $d\\ll\\sqrt{A}$. Vệ tinh có thể biến đổi năng lượng mặt trời thành điện năng và nạp điện cho các acquy trên vệ tinh nhờ sự chênh lệch nhiệt độ. Mật độ dòng năng lượng mặt trời [công suất bức xạ mặt trời trên một đơn vị diện tích] tại vị trí của vệ tinh là $S$ và vệ tinh hướng mặt về phía Mặt Trời. Giả sử độ phát xạ của cả hai mặt vệ tinh là $\\epsilon$, nhiệt độ ở hai mặt của vệ tinh lần lượt là $T_1$ và $T_2$, và $\\sigma$ là hằng số Stefan-Boltzmann.\n{{fig:fig1}}",
+  "Dòng nhiệt tổng hợp [năng lượng trong một giây] mà mặt sáng (mặt hướng về phía Mặt Trời) của vệ tinh hấp thụ là bao nhiêu?",
+  "Dòng nhiệt tổng hợp [năng lượng trong một giây] tỏa ra từ mặt tối của vệ tinh là bao nhiêu?",
+  "Độ phát xạ $\\epsilon$ phải có giá trị bằng bao nhiêu để đạt được công suất nạp lớn nhất về mặt lí thuyết $P_{\\mathrm{max}}$?",
+  "Hãy tìm điều kiện đối với nhiệt độ $T_1$ để vệ tinh cung cấp công suất nạp lớn nhất về mặt lí thuyết $P_{\\mathrm{max}}$. Biểu diễn điều kiện này theo biến không thứ nguyên $x=\\frac{\\sigma T_1^4}{S}$. Bạn không cần giải phương trình trong phần này.",
+  "Công suất nạp lớn nhất về mặt lí thuyết $P_{\\mathrm{max}}$ mà vệ tinh cung cấp là bao nhiêu? Hãy tính giá trị bằng số của $\\frac{P_{\\mathrm{max}}}{AS}$. Đáp số của bạn phải chính xác đến ít nhất 2 chữ số có nghĩa."
+ ],
+ "2": [
+  "Hệ hành tinh có hai mặt trời: Xét một cặp mặt trời giống hệt nhau có khối lượng $M$ chuyển động trong mặt phẳng $x-y$ trên quỹ đạo có tâm ở gốc tọa độ. Hằng số hấp dẫn là $G$. Bây giờ thêm vào một hành tinh khối lượng $m$ với điều kiện ban đầu là nằm trên trục $z$ ở phía trên khối tâm của hai mặt trời và có vận tốc dọc theo phương $z$. Do tính đối xứng của hệ, hành tinh nhỏ sẽ luôn ở trên trục $z$, hai mặt trời sẽ có tọa độ $z$ bằng nhau và khối tâm của hai mặt trời cũng sẽ luôn ở trên trục $z$.\n{{fig:fig2}}\n\nTa dùng hệ tọa độ Descartes để mô tả động lực học của hệ: tọa độ của hành tinh là $(0,0,u)$, và tọa độ của hai mặt trời là $(\\pm R\\cos\\theta,\\pm R\\sin\\theta,Z)$.",
+  "Động năng toàn phần $T$ của hệ là bao nhiêu? Biểu diễn đáp số theo $R,\\theta,Z,u$ và các đạo hàm theo thời gian của chúng.",
+  "Thế năng toàn phần $V$ của hệ là bao nhiêu? Biểu diễn đáp số theo $R,\\theta,Z,u$ và các đạo hàm theo thời gian của chúng.",
+  "Động lượng toàn phần $P$ của hệ là bao nhiêu? Biểu diễn đáp số theo $R,\\theta,Z,u$ và các đạo hàm theo thời gian của chúng.",
+  "Momen động lượng toàn phần $L$ của hệ đối với trục $z$ là bao nhiêu? Biểu diễn đáp số theo $R,\\theta,Z,u$ và các đạo hàm theo thời gian của chúng.",
+  "Từ đây trở đi, ta đưa vào biến động lực học $q(t)=u-Z$ và tọa độ khối tâm của hệ $Q(t)=\\frac{mu+2MZ}{m+2M}$.",
+  "Hãy tìm phương trình chuyển động của $q(t)$. Biểu diễn đáp số của bạn theo $\\ddot{q},q,R$ và các tham số vật lí đã cho.",
+  "Hãy tìm phương trình chuyển động của $R(t)$. Biểu diễn đáp số của bạn theo $\\ddot{R},R,q,L$ và các tham số vật lí đã cho.",
+  "Trong giới hạn khối lượng hành tinh nhỏ $m\\ll M$, ta có thể bỏ qua ảnh hưởng của hành tinh lên chuyển động của hai mặt trời. Hãy tìm nghiệm tường minh $R(t)$ cho chuyển động của hai mặt trời đối với các quỹ đạo có tâm sai nhỏ $\\epsilon\\ll1$. Hãy viết nghiệm của bạn dưới dạng chuyển động tròn cộng với một số hạng tỉ lệ với $e$, tức là $R(t)=R_0+\\epsilon R_1(t)$, trong đó $R_0$ là bán kính của quỹ đạo tròn. Bạn có thể giả sử điều kiện ban đầu $R(0)=R_0(1+\\epsilon)$.",
+  "Hãy thu được phương trình chuyển động của $q(t)$ trong giới hạn $m\\ll M$. Bạn có thể thấy rằng $q(t)$ là một dao động tử phi tuyến được cưỡng bức bởi một số hạng lực phi tuyến."
+ ],
+ "3": [
+  "Một thanh không khối lượng có thể quay không ma sát quanh điểm tựa ở tâm của nó. Ánh sáng, truyền dưới dạng sóng phẳng, truyền từ trái sang phải, dọc theo trục $x$. Điện trường của ánh sáng được cho bởi\n$$\\vec{E}(x,t)=E_0\\hat{y}\\cos(kx-\\omega t)$$\ntrong đó $\\vec{k}=k\\hat{x}$ và $E_0$ là một số thực. Góc giữa thanh và $\\hat{y}$ được kí hiệu là $\\theta$.\n{{fig:fig3}}\n\nỞ hai đầu thanh có gắn các đĩa, tâm đĩa trùng với đầu thanh; mỗi đĩa có một mặt là gương hoàn hảo phản xạ $100\\%$ và mặt kia hấp thụ $100\\%$. Các đĩa được định hướng sao cho ánh sáng ở phần trên của thanh (phía trên điểm tựa) luôn đập vào mặt hấp thụ, còn ở phần dưới thì đập vào mặt phản xạ. Mỗi đĩa có khối lượng $m$ và bán kính $r$. Giả sử khoảng cách $R$ từ điểm tựa đến tâm mỗi đĩa thỏa mãn $R\\gg r$.\n\nVectơ Poynting, mô tả mật độ dòng năng lượng (tức là năng lượng trên một đơn vị diện tích trong một đơn vị thời gian), được cho bởi\n$$\\vec{S}=\\frac{1}{\\mu_0}\\left(\\vec{E}\\times\\vec{B}\\right),$$\ntrong đó $\\mu_0$ là độ từ thẩm của chân không. Mật độ động lượng $\\vec{p}$ mà sóng điện từ mang theo là\n$$\\vec{p}=\\frac{1}{c^2}\\vec{S},$$\ntrong đó $c$ là tốc độ ánh sáng trong chân không.",
+  "Tần số $f$, bước sóng $\\lambda$ và từ trường $\\vec{B}(x,t)$ của ánh sáng là gì?",
+  "Vectơ Poynting trung bình theo thời gian của ánh sáng tới là gì?",
+  "Momen lực toàn phần mà ánh sáng tác dụng lên hệ gồm thanh và các đĩa đối với điểm tựa tại một góc $\\theta$ đã cho là bao nhiêu? Momen lực trung bình trong một vòng quay trọn vẹn của thanh là bao nhiêu?",
+  "Hãy tìm gia tốc góc trung bình của thanh trong một vòng quay."
+ ],
+ "4": [
+  "Một xilanh thẳng đứng, cách nhiệt và kín, có diện tích tiết diện ngang $A$, bên trong có một pit-tông cách nhiệt khối lượng $m$ với bề dày không đáng kể so với chiều dài xilanh. Ban đầu, pit-tông được giữ cố định ở chính giữa xilanh, chia xilanh thành hai ngăn khí có cùng chiều dài $l$, như trên hình. Giả sử các ngăn khí phía trên và phía dưới của xilanh, mỗi ngăn chứa $n$ mol khí lí tưởng đơn nguyên tử ở nhiệt độ $T_0$. Trong các câu hỏi sau, có thể giả sử ma sát giữa pit-tông và thành xilanh rất nhỏ, và $l$ lớn hơn nhiều so với quãng đường pit-tông dịch chuyển $(\\gg z)$.\n{{fig:fig4}}",
+  "Thả pit-tông từ trạng thái nghỉ tại thời điểm $t=0$ để nó có thể chuyển động tự do lên xuống. Hãy tìm quy luật chuyển động $z(t)$ của pit-tông. Bạn có thể bỏ qua ma sát giữa pit-tông và xilanh trong phần này.",
+  "Nhiệt độ của ngăn trên và ngăn dưới trong xilanh thay đổi như thế nào theo vị trí $z$ của pit-tông?",
+  "Mặc dù ma sát giữa pit-tông và xilanh rất nhỏ, sau một thời gian dài pit-tông cuối cùng sẽ dừng lại. Hãy tìm vị trí $z_f$ của pit-tông khi nó đứng yên và nhiệt độ $T_f$ của khí trong xilanh lúc đó. Ta có thể giả sử nhiệt dung của xilanh và pit-tông không đáng kể, nhiệt độ của ngăn trên và ngăn dưới cuối cùng sẽ bằng nhau do chuyển động của pit-tông, và toàn bộ nhiệt lượng mất mát do ma sát sẽ chuyển thành nội năng của khí."
+ ]
+}

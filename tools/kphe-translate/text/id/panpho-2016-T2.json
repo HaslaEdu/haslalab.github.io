@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Medan gravitasi suatu benda masif memberikan aksi pemusatan seperti lensa pada radiasi yang melewatinya. Sebuah lensa gravitasi tiruan dibuat dari Plexiglas untuk digunakan dalam mendemonstrasikan fenomena lensa tersebut.\n\nMenurut relativitas umum, sinar cahaya yang lewat pada jarak terdekat $r$ ke pusat benda simetris bola bermassa $M$ akan dibelokkan mendekati benda tersebut sebesar sudut yang, untuk defleksi kecil, diberikan oleh\n$$\\varepsilon = \\frac{4GM}{rc^2}$$\ndengan $G$ adalah konstanta gravitasi dan $c$ adalah kelajuan cahaya. Oleh karena itu, kita mensyaratkan bahwa simulator kita membelokkan cahaya yang diteruskan sebesar sudut\n$$\\varepsilon = \\frac{R}{r}$$\ndengan $R$ adalah konstanta.\n\nLensa tersebut, yang penampangnya diilustrasikan pada Gambar 1, dirancang untuk dipegang dengan tangan dalam rentang antara kira-kira satu kaki (foot) dan sepanjang lengan dari pengamat. Benda yang diamati diasumsikan berada pada jarak yang jauh lebih besar daripada satu meter di sisi kiri lensa. Ini menyiratkan bahwa sinar cahaya datang dapat diasumsikan normal terhadap permukaan depan lensa yang datar sehingga pembiasan diasumsikan terjadi seluruhnya di permukaan belakang. Sudut datang sinar cahaya pada permukaan belakang dinyatakan dengan $\\theta$, sudut bias dengan $\\theta'$, dan sudut defleksi dengan $\\varepsilon$, yang semuanya diasumsikan sebagai sudut kecil. Indeks bias lensa adalah $n$.\n{{fig:fig1}}",
+  "Turunkan ungkapan $dx/dr$ untuk kemiringan permukaan bias belakang lensa dinyatakan dalam $\\varepsilon$ dan $n$.",
+  "Turunkan ungkapan $x(r)$ untuk permukaan bias belakang lensa. Nyatakan jawaban Anda dalam $n$, $R$, dan $r_1$.",
+  "Sebuah sinar cahaya datang pada parameter impak $r$ sebesar $2\\ \\mathrm{cm}$. Jika kita mensyaratkan sinar tersebut memotong sumbu lensa pada jarak horizontal $30\\ \\mathrm{cm}$ dari titik tempat sinar meninggalkan lensa, tentukan $R$.",
+  "Tentukan massa gravitasi efektif lensa."
+ ],
+ "2": [
+  "Dalam soal ini, semua gerak osilasi diasumsikan kecil.\n\nSeperti ditunjukkan pada Gambar 2, seutas tali bermassa $m$ dan panjang $l$ dengan tegangan $\\tau$ memiliki massa $M$ yang dipasang di ujungnya. Massa $M$ dapat meluncur dalam arah vertikal pada batang tanpa gesekan di $x = l$. Bentuk tali dideskripsikan oleh fungsi $y(x, t)$. Tali tersebut terikat tetap di titik asal $y(0, t) = 0$.\n{{fig:fig2}}",
+  "Mula-mula asumsikan bahwa massa $M$ ditahan tetap di $y = 0$. Tuliskan solusi umum $y(x, t)$ untuk gelombang berdiri pada tali. Nyatakan jawaban Anda dalam parameter yang diberikan dan konstanta sembarang.",
+  "Sekarang asumsikan bahwa massa $M$ dapat meluncur naik dan turun pada batang tanpa gesekan di $x = l$. Apakah syarat batas pada $y(x, t)$ di $x = l$? Anda boleh mengasumsikan bahwa osilasinya kecil.",
+  "Tuliskan persamaan untuk frekuensi gelombang berdiri pada tali ketika massa $M$ bebas meluncur. Anda tidak perlu menyelesaikan persamaan tersebut.",
+  "Jika $m \\ll M$, tentukan dua frekuensi ragam normal terendah.",
+  "Untuk $m \\ll M$, hitung perbandingan energi kinetik tali terhadap energi kinetik massa $M$ pada frekuensi ragam normal terendah.",
+  "Jika $m \\gg M$, tentukan dua frekuensi ragam normal terendah.",
+  "Untuk $m \\gg M$, hitung perbandingan energi kinetik tali terhadap energi kinetik massa $M$ pada frekuensi ragam normal terendah.",
+  "Sebuah gelombang berjalan dengan frekuensi sudut $\\omega$ dibangkitkan di dekat ujung $x = l$. Gelombang tersebut merambat menuju massa $M$ dan dipantulkan dengan pergeseran fase $\\pi/2$. Berapakah nilai $\\omega$ dinyatakan dalam $\\tau$, $m$, $M$, dan $l$?"
+ ],
+ "3": [
+  "Tinjau sebuah bintang bermassa $M$ dan berjari-jari $R$. Asumsikan bahwa massa jenisnya seragam.",
+  "Energi potensial gravitasinya $U$ dapat dihitung dengan meninjau usaha yang dilakukan untuk membawa lapisan tipis materi dan mengendapkannya pada permukaan protobintang berbentuk bola berjari-jari $r$ ketika $r$ berangsur-angsur tumbuh dari $0$ sampai $R$. Hitung $U$. Nyatakan jawaban Anda dalam $G$, $M$, dan $R$, dengan $G$ adalah konstanta gravitasi.",
+  "Asumsikan bahwa bintang tersusun atas proton dan elektron, keduanya berperilaku sebagai gas ideal. Diketahui bahwa selama pembentukan bintang, setengah dari kehilangan energi potensial gravitasi diubah menjadi energi termal, sedangkan setengah lainnya diradiasikan keluar. Turunkan suhu $T$ bintang dinyatakan dalam $G$, $M$, $R$, $\\bar m$, dan $k_B$, dengan $\\bar m$ adalah massa rata-rata proton dan elektron, dan $k_B$ adalah konstanta Boltzmann.",
+  "Turunkan tekanan gas $P_g$ bintang dinyatakan dalam $G$, $M$, dan $R$.",
+  "Teorema virial menyatakan bahwa tekanan total dalam bintang terkait dengan energi potensial gravitasi melalui $P = -b\\frac{U}{V}$. Berapakah nilai $b$?",
+  "Pada suhu tinggi, foton dalam bintang juga berkontribusi terhadap tekanan. Turunkan tekanan radiasi $P_r$ dengan menerapkan teori kinetik gas dalam kotak kubus bervolume $L^3$, dengan momentum foton dideskripsikan oleh hubungan de Broglie. Nyatakan hasil Anda dalam rapat energi foton $u$.",
+  "Diketahui bahwa rapat energi foton diberikan oleh $u = aT^4$, dengan $a$ ditentukan dari konstanta-konstanta fundamental. Tunjukkan bahwa $\\frac{P_r}{P_g} \\propto M^c$. Berapakah nilai $c$?",
+  "Hitung perbandingan $\\frac{P_r}{P_g}$ untuk Matahari. Anda boleh menggunakan parameter berikut:\n$a = 7.565\\times 10^{-16}\\ \\mathrm{J\\,K^{-4}\\,m^{-3}}$, $G = 6.673\\times 10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, $\\bar m = 8.368\\times 10^{-28}\\ \\mathrm{kg}$, $M_{Sun} = 1.989\\times 10^{30}\\ \\mathrm{kg}$, $k_B = 1.381\\times 10^{-23}\\ \\mathrm{J\\,K^{-1}}$.",
+  "Untuk bintang yang lebih masif daripada Matahari, tekanan radiasi menjadi semakin signifikan dan bintang menjadi tidak stabil. Ini menyiratkan bahwa terdapat batas atas massa bintang yang stabil. Misalkan tekanan radiasi menjadi sama dengan $1/3$ tekanan gas pada batas ini. Hitung suhu dinyatakan dalam $a$, $k_B$, $\\bar m$, $M$, dan $R$.",
+  "Dengan menggunakan teorema virial pada bagian (d), tentukan batas atas massa bintang ini. Nyatakan jawaban Anda dalam satuan massa matahari."
+ ]
+}

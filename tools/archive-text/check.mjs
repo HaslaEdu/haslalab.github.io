@@ -184,6 +184,7 @@ export function checkRecord(rec, want, {root = HERE, katexCheck = true, format =
         const stripped = t.replace(MATH, '');
         if (/(?<!\\)\$/.test(stripped)) E(`${bat}: ${l} has an unpaired $`);
         if (/\\n(?!(?:eq?|u|abla|ot|eg|i|mid|leq|geq|atural|ewline|onumber|otin)\b)/.test(stripped)) E(`${bat}: ${l} has a written-out \\n: use a real line break`);
+        if (/\\["']/.test(stripped)) E(`${bat}: ${l} has a backslash before a quotation mark`);
         if (/\\(?:frac|sqrt|alpha|beta|omega|theta|cdot|times|mathrm|vec)\b/.test(stripped)) E(`${bat}: ${l} has LaTeX outside $…$`);
         for (const m of t.matchAll(FIG_MARK)) { if (!figs.has(m[1])) E(`${bat}: ${l} marker {{fig:${m[1]}}} has no figure`); else if (!pfigs.includes(m[1])) E(`${bat}: {{fig:${m[1]}}} not in this problem's figures`); }
         if (l === src && katexCheck) for (const m of ms) { const err = katexErrors(m); if (err) E(`${bat}: KaTeX cannot parse ${m.slice(0, 60)}: ${err}`); }

@@ -1,0 +1,69 @@
+{
+ "1": [
+  "Một hạt cườm khối lượng $m$ và tốc độ ban đầu $v_0$ va vuông góc vào một đầu của một thanh mảnh đồng chất khối lượng $m$ và chiều dài $L$, ban đầu nằm yên trên một mặt phẳng ngang.\n{{fig:fig1}}",
+  "Nếu đầu kia của thanh được gắn cố định vào một bản lề cho phép thanh quay tự do trong mặt phẳng ngang, và hạt dính vào thanh sau va chạm, hãy tìm phần cơ năng mất đi do va chạm.",
+  "Nếu thanh được tự do chuyển động trên mặt phẳng và hạt dính vào thanh sau va chạm, hãy tìm phần cơ năng mất đi do va chạm.",
+  "Thanh được tự do chuyển động trên mặt phẳng. Va chạm là đàn hồi. Ngay sau va chạm, vận tốc của hạt vuông góc với thanh. Tìm tốc độ góc của thanh, tốc độ của hạt và tốc độ khối tâm của thanh."
+ ],
+ "2": [
+  "Xét một cặp sao có khối lượng lần lượt là $m_1$ và $m_2$, liên kết với nhau bằng lực hấp dẫn tương hỗ (hệ sao đôi). Kí hiệu vị trí của chúng lần lượt là $\\vec r_1(t)$ và $\\vec r_2(t)$.",
+  "Viết các phương trình vi phân cho $\\vec r_1(t)$ và $\\vec r_2(t)$.",
+  "Đặt $\\vec r_c(t) = \\frac{m_1\\vec r_1(t) + m_2\\vec r_2(t)}{m_1 + m_2}$, $\\vec r(t) = \\vec r_1(t) - \\vec r_2(t)$, tìm các phương trình vi phân cho $\\vec r_c$ và $\\vec r$.",
+  "Giả sử ban đầu $\\vec r_c(t = 0) = 0$, và $\\frac{d\\vec r_c}{dt}(t = 0) = 0$, hãy giải phương trình ở câu b) để tìm $\\vec r_c(t)$.",
+  "Giả sử $|\\vec r(t)| = a$ và $a$ là một hằng số không phụ thuộc thời gian, tìm nghiệm ở câu b) của $\\vec r(t)$ với điều kiện ban đầu $\\vec r(t = 0) = a\\vec x_0$.",
+  "Chu kì chuyển động quỹ đạo của một hệ sao đôi, gồm hai sao nơtron mỗi sao có khối lượng $1.0$ lần khối lượng Mặt Trời, là $T = 3.0\\times 10^{4}\\ \\mathrm{s}$. Tìm khoảng cách giữa hai sao. ($G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$, Khối lượng Mặt Trời $= 2.0\\times 10^{30}\\ \\mathrm{kg}$,)"
+ ],
+ "3": [
+  "Một vỏ cầu dẫn điện hoàn hảo bán kính $R$ trung hòa về điện. Tâm của nó ở gốc tọa độ X-Y. Đáp số của các câu sau phải được biểu diễn theo $L$, $R$, $Q$ và một hằng số cơ bản, trong đó $L < R$.",
+  "Tìm công do lực tĩnh điện thực hiện khi di chuyển một điện tích điểm $q_1 = Q$ từ tâm vỏ cầu đến $(L, 0)$.",
+  "Một điện tích điểm khác $q_2 = \\frac{L}{R}Q$ được gắn cố định tại $\\left(\\frac{R^2}{L}, 0\\right)$, tìm công do lực tĩnh điện thực hiện khi di chuyển điện tích điểm $q_1$ từ tâm vỏ cầu đến $(L, 0)$.",
+  "Nếu điện tích $q_1$ được gắn cố định tại $(L, 0)$, tìm công do lực tĩnh điện thực hiện khi di chuyển điện tích $q_2$ từ $(\\infty, 0)$ đến $\\left(\\frac{R^2}{L}, 0\\right)$.",
+  "Nếu điện tích $q_1$ được gắn cố định tại $(L, 0)$, tìm công do lực tĩnh điện thực hiện khi di chuyển điện tích $q_2$ từ $(0, \\infty)$ đến $\\left(0, \\frac{R^2}{L}\\right)$."
+ ],
+ "4": [
+  "Xét một vật ở xa có tốc độ $v$ và cách chúng ta một khoảng $L$. Tại một thời điểm, chúng ta nhìn thấy nó ở một vị trí nào đó trên bầu trời. Sau một khoảng thời gian $\\Delta t$, ta thấy nó đã dịch chuyển một góc nhỏ $\\Delta\\alpha$. Về mặt thị giác, quãng đường theo phương ngang mà vật đi được là $L\\cdot\\Delta\\alpha$, và tốc độ biểu kiến theo phương ngang của nó là $v_{\\mathrm{visual}} = \\frac{L\\cdot\\Delta\\alpha}{\\Delta t}$. Vận tốc thực $\\vec v$ của vật hợp với đường ngắm một góc $\\theta$.",
+  "Nếu ta quan sát vật bằng cách thu ánh sáng do nó phát ra, tìm $v_{\\mathrm{visual}}$. Hãy kiểm tra xem $v_{\\mathrm{visual}}$ có vượt quá tốc độ ánh sáng $c$ không khi $v = 0.9c$ và $\\theta = 45^\\circ$.",
+  "Nếu ta quan sát vật bằng âm thanh (tốc độ âm là $v_s$) mà nó phát ra, giống như con dơi theo dõi con bướm đêm, tìm $v_{\\mathrm{visual}}$, và khoảng tốc độ của vật sao cho vật dường như chuyển động theo hướng ngược lại so với câu a).",
+  "Nếu ta quan sát vật bằng cách thu các hạt rắn nhỏ phát ra từ nó, với tốc độ tương đối giữa các hạt và vật là $v_b$. Mọi tốc độ đều nhỏ hơn nhiều so với tốc độ ánh sáng. Tìm $v_{\\mathrm{visual}}$. Vật có thể dường như chuyển động theo hướng ngược lại so với câu a) không?",
+  "Đáp số chỉ được biểu diễn theo $\\theta$ và các tốc độ liên quan $v$, $c$, $v_s$ hoặc $v_b$."
+ ],
+ "5": [
+  "Xét quá trình bơm một lốp xe bị xẹp. Nhiệt độ khí quyển là $T_a$. Áp suất khí quyển là $P_a$. Áp suất ban đầu bên trong lốp là $P_i$, và nhiệt độ bên trong cũng là $T_a$. Sau khi bơm, lốp đạt đến áp suất cực đại $P_{\\mathrm{max}}$ và nhiệt độ $T_{\\mathrm{max}}$. Sau đó lốp nguội dần về nhiệt độ $T_a$, và áp suất giảm xuống áp suất mong muốn $P_f$.\n\nLưu ý:\n1. Không khí là khí lí tưởng với tỉ số nhiệt dung $\\gamma$.\n2. Thể tích của lốp là một hằng số $V_0$.\n3. Quá trình bơm là đoạn nhiệt.\n4. Biểu diễn đáp số của bạn theo $\\gamma$, $V_0$, $P_i$, $T_a$, $P_a$, $P_f$, $R$, và $V_p$ đối với phần b.",
+  "**Bơm bằng một máy nén lớn**\n\nÁp suất không khí bên trong máy nén là $P_c$. Nhiệt độ là $T_a$. Cả hai không đổi trong quá trình bơm. Tìm (i) công do máy nén thực hiện, (ii) nội năng mà không khí bên trong lốp nhận được (kể cả không khí được bơm vào lốp), và (iii) giá trị $P_c$ nhỏ nhất cần thiết để thu được áp suất cuối mong muốn $P_f$.",
+  "**Bơm bằng một bơm tay nhỏ**\n\nThể tích của bơm là $V_p$. Không khí bên trong ban đầu ở áp suất khí quyển $P_a$. Vì $V_p$ rất nhỏ nên cần một số lớn lần bơm tay. Giả sử trong lần bơm thứ $j$, áp suất bên trong lốp tăng từ $P_{j-1}$ đến $P_j$, trong đó $P_0 = P_i$. Mô hình của chúng ta là không khí bên trong bơm trước hết bị nén đoạn nhiệt để áp suất của nó tăng từ $P_a$ đến $P_j$. Sau đó nó được chuyển vào lốp dưới áp suất không đổi $P_j$. (i) Tìm số lần bơm cần thiết để bơm đầy lốp. (ii) Tìm nội năng mà khí nhận được sau lần bơm thứ $j$ theo $P_j$ và các tham số đã cho. (iii) Bằng cách dùng tích phân làm phép gần đúng cho tổng rời rạc, hãy chứng minh rằng áp suất bên trong lốp ngay sau khi bơm là\n$$P_{\\mathrm{max}} = P_i\\left[1 + \\left(\\frac{P_a}{P_i}\\right)^{\\frac{1}{\\gamma}}\\left(\\frac{P_f - P_i}{P_a}\\right)\\right]^{\\gamma}$$"
+ ],
+ "6": [
+  "Một vật dẫn hình trụ có một độ tự cảm điện từ nhất định do hiệu ứng Faraday. Việc tính chính xác nó khá khó về mặt toán học. Tuy nhiên, bậc độ lớn của nó giống như trong mô hình ở câu a).",
+  "Xét một hình trụ dài vô hạn bán kính $r$. Dòng điện phân bố đều trên tiết diện vuông góc với trục hình trụ. Trên bề mặt hình trụ có một lớp vỏ dẫn điện mỏng cách điện với hình trụ và mang dòng điện theo chiều ngược lại. Tìm độ tự cảm trên một đơn vị chiều dài.",
+  "Trong phần còn lại của bài toán, không có lớp vỏ trên hình trụ như ở câu a).\n\nTrong một vật dẫn thực, các êlectron (khối lượng $m$) chuyển động dưới tác dụng của điện trường ngoài liên tục va chạm với các khuyết tật và tạp chất. Tác dụng trung bình của các va chạm này giống như một lực nhớt $\\vec f_c = -m\\vec v/\\tau$, trong đó $\\tau$ là một tham số không đổi gọi là thời gian va chạm.",
+  "Viết phương trình vi phân cho vận tốc $\\vec v(t)$ của một êlectron trong vật dẫn đặt trong điện trường ngoài $\\vec E(t)$. Bỏ qua tương tác êlectron-êlectron.",
+  "Giả sử $\\vec E(t) = \\vec E_0 e^{i\\omega t}$, tìm vận tốc của êlectron.",
+  "Giả sử mật độ số êlectron trong vật dẫn là $n$, tìm mật độ dòng điện $J$.",
+  "Đối với một vật dẫn hình trụ (chiều dài $D$ và bán kính $r$), tìm hệ thức giữa hiệu điện thế giữa hai đầu và dòng điện. Tạm thời có thể bỏ qua độ tự cảm ở câu a).",
+  "Từ đáp số ở câu e), hãy xác định số hạng nào giống như một điện trở và số hạng nào giống như một cuộn cảm $L_I$. $L_I$ được gọi là độ tự cảm quán tính vì nó không phải do định luật Faraday.",
+  "Điện trở của một dây kim loại dài $1.0\\ \\mu\\mathrm{m}$ là $1.0$ ôm và thời gian va chạm là $\\tau = 2.0\\times 10^{-9}\\ \\mathrm{s}$ ở nhiệt độ thấp, tìm giá trị của $L_I$, và so sánh nó với độ tự cảm do hiệu ứng Faraday. Cái nào lớn hơn nhiều? ($\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{N/A^2}$)",
+  "Đối với một sóng $A = A_0\\cos(kx - \\omega t)$, trong đó $\\omega = ck$, $c$ là tốc độ sóng. Đối với các vật liệu thông thường, $c$ gần như là một hằng số, nên $k$ tăng khi $\\omega$ tăng. Tuy nhiên, đối với một số vật liệu nhân tạo đặc biệt, $c$ phụ thuộc mạnh vào $\\omega$, mạnh đến mức $k$ giảm khi $\\omega$ tăng. Hiện tượng như vậy được gọi là khúc xạ âm. Nó giống như có một chiết suất âm. Xét một chuỗi dài vô hạn các cuộn cảm-tụ điện ($LC$) như trên hình vẽ. Chiều dài của mỗi đoạn $LC$ là $a$.\n{{fig:fig6}}",
+  "Tìm phương trình vi phân liên hệ $V_{m-1}(t)$, $V_m(t)$ và $V_{m+1}(t)$.",
+  "Giả sử nghiệm có dạng sóng $V_m(t) = V_0 e^{i(\\omega t - mka)}$, tìm hệ thức giữa $\\omega$ và $k$.",
+  "Đáp số ở câu i) có hàm ý khúc xạ âm không?"
+ ],
+ "7": [
+  "Sóng hấp dẫn (GW) là sự biến dạng, như giãn/nén, của không gian. Biên độ của một GW được cho bởi $\\varepsilon = \\Delta L/L$, trong đó $L$ là chiều dài ban đầu của không gian và $\\Delta L$ là độ biến thiên chiều dài. Như vậy GW giống như sóng đàn hồi trong chất rắn, chỉ khác là ở đây không gian là môi trường truyền sóng.\n\nCác hằng số cần thiết để trả lời các câu hỏi sau được cho dưới đây.\n\nTốc độ ánh sáng trong chân không $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\nKhối lượng Mặt Trời $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\nHằng số hấp dẫn, $G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nKhoảng cách Mặt Trời-Trái Đất $= 1.5\\times 10^{11}\\ \\mathrm{m}$\nHằng số Boltzmann $= 1.4\\times 10^{-23}\\ \\mathrm{J/K}$\nKhối lượng Trái Đất $= 6.0\\times 10^{24}\\ \\mathrm{kg}$",
+  "**Sự phát sóng hấp dẫn của một hệ sao đôi**",
+  "Trên hình vẽ là sự biến dạng của không gian do một khối lượng lớn gây ra. Xét hai ngôi sao liên kết với nhau bằng lực hấp dẫn tương hỗ trên một quỹ đạo tròn. Khối lượng của chúng lần lượt là $M_1$ và $M_2$. Nếu nhìn từ phía bên (trong mặt phẳng quỹ đạo) từ Trái Đất, khi khoảng cách (nhìn thấy) giữa hai ngôi sao là lớn nhất/nhỏ nhất, không gian giữa hai ngôi sao bị giãn hay bị nén?\n{{fig:fig7a}}",
+  "Nhiễu loạn không gian như ở câu a) lan truyền trong không gian dưới dạng sóng hấp dẫn. Giả sử tần số góc của chuyển động quỹ đạo ở câu a) là $\\omega$, và bán kính quỹ đạo là $R$, khi đó công suất phát GW $L_G$ của hệ sao đôi được cho bởi biểu thức $L_G = A^a B^b M^2 R^4\\omega^6$, trong đó $M$ được gọi là khối lượng rút gọn, $M \\equiv M_1M_2/(M_1 + M_2)$. Hằng số $A$ là một hằng số vật lí cơ bản liên quan đến thuyết tương đối, và hằng số $B$ là một hằng số vật lí cơ bản liên quan đến hấp dẫn. Hãy xác định hai hằng số này và các số mũ $a$ và $b$ của chúng bằng phân tích thứ nguyên.",
+  "Giả sử chuyển động và cơ năng của hệ sao đôi có thể được mô tả bằng cơ học cổ điển, tìm cơ năng toàn phần của chuyển động quỹ đạo của hệ sao đôi theo chu kì quỹ đạo của chúng.",
+  "Hãy ước lượng giá trị bằng số của tốc độ giảm chu kì quỹ đạo $\\frac{dT}{dt}$ do phát sóng hấp dẫn của một cặp sao nơtron, mỗi sao có khối lượng $1.0$ lần khối lượng Mặt Trời, với chu kì quỹ đạo $T = 3.0\\times 10^{4}\\ \\mathrm{s}$.",
+  "Hệ Mặt Trời-Trái Đất cũng có thể được coi là một hệ đôi. Tìm thời gian cần thiết, tính theo năm, để chu kì quỹ đạo của Trái Đất giảm đi $1$ giây.",
+  "**Ước lượng công suất phát của một cặp lỗ đen ngay trước khi hợp nhất**",
+  "Một lỗ đen có thể được coi là một vật điểm khối lượng $M$. Tìm khoảng cách $R_s$ tính từ lỗ đen mà tại đó vận tốc thoát bằng tốc độ ánh sáng $c$.",
+  "Hãy ước lượng giá trị bằng số của công suất phát của một cặp lỗ đen giống hệt nhau, mỗi lỗ đen có khối lượng gấp $2$ lần khối lượng Mặt Trời, ngay trước khi hợp nhất bằng cách dùng quy trình sau: i) Bắt đầu từ kết quả ở câu b), thay $R\\omega$ bằng tốc độ quỹ đạo $v$; ii) Lấy khoảng cách giữa hai lỗ đen là $2R_s$; iii) Thay $M$ bằng $R_s$; iv) Lấy $v \\approx c$.",
+  "**Phát hiện sóng hấp dẫn**",
+  "Hãy ước lượng độ giãn của không gian xung quanh một lỗ đen bằng quy trình sau. Như trên hình vẽ, xét một chùm sáng đi từ A đến B. Khi không có lỗ đen tại O, ánh sáng sẽ đi theo đường thẳng AOB. Khi có lỗ đen, không gian bị biến dạng mạnh và chùm sáng sẽ đi theo nửa đường tròn ACB. Độ biến dạng của không gian $\\varepsilon$ gần với $0.1$, $1$ hay $10$?\n{{fig:fig7b}}",
+  "Giả sử biên độ GW ở khoảng cách $R_s$ tính từ một lỗ đen là giá trị bạn đã chọn ở câu h), biết rằng thông lượng năng lượng của GW tỉ lệ với bình phương biên độ, hãy ước lượng biên độ của sóng hấp dẫn ở cách xa $10^{4}$ năm ánh sáng.",
+  "Một loại máy dò GW là một thanh nhôm thẳng đồng chất. Khi thanh bị GW làm giãn ra một đoạn $\\Delta L$, biến dạng đó tồn tại trong thanh trong vài nghìn giây dưới dạng một sóng âm dừng, có thể được phát hiện bằng các thiết bị điện tử nhạy. Trong dự án phát hiện GW AURIGA ở Ý, chiều dài của thanh là $3.0\\ \\mathrm{m}$ và tốc độ âm trong nhôm là $6.4\\times 10^{3}\\ \\mathrm{m/s}$, hãy xác định tần số cộng hưởng thấp nhất của thanh.",
+  "Chiều dài của thanh không giữ nguyên ngay cả khi không có GW, do thăng giáng nhiệt. Biên độ của thăng giáng chiều dài có thể được xác định bằng cách coi dao động của thanh như hai nửa khối lượng ($1.1\\times 10^{3}\\ \\mathrm{kg}$) nối với nhau bằng một lò xo có tần số riêng bằng tần số cộng hưởng của thanh ở câu j). Tìm biên độ dao động trung bình ở $4.2\\ \\mathrm{K}$ do thăng giáng nhiệt.",
+  "Tìm khoảng cách lớn nhất mà trong phạm vi đó AURIGA có thể phát hiện một sự kiện hợp nhất lỗ đen như ở câu g).",
+  "Ở khoảng cách như vậy ở câu l), giả sử một phần triệu ($10^{-6}$) năng lượng giải phóng trong quá trình hợp nhất ở câu g) ở dạng sóng điện từ (EM) thay vì GW, hãy so sánh cường độ năng lượng sóng EM mà Trái Đất phải hứng chịu với cường độ từ Mặt Trời, bằng $1.4\\times 10^{3}\\ \\mathrm{W/m^2}$. Chúng ta có nguy cơ bị hủy diệt toàn cầu nếu điều này xảy ra không?"
+ ]
+}

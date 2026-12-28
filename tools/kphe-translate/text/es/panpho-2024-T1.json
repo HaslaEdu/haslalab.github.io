@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Consideramos un cilindro no homogéneo cuyas mitades están hechas de dos materiales de densidades distintas. El cilindro tiene radio $r$ y longitud $L$, y su sección transversal se muestra en la Fig. 1a. La mitad inferior está hecha de un material de densidad $1\\ \\mathrm{kg/m^3}$, mientras que la mitad superior está hecha de un material de densidad $c\\ \\mathrm{kg/m^3}$, donde $c$ es un parámetro $0<c<1$. En el problema podemos usar el hecho de que, para un semicilindro de radio $r$, el centro de masa (CM) está situado a una distancia $\\frac{4r}{3\\pi}$ del eje del semicilindro, como se muestra en la Fig. 1b.\n{{fig:fig1a}}\n{{fig:fig1b}}",
+  "Calcule la masa total $M$ de todo el cilindro no homogéneo y la distancia $d$ entre el centro geométrico y el centro de masa de todo el cilindro. Exprese la respuesta en función de $r,L,c$.",
+  "Calcule el momento de inercia $I$ de todo el cilindro no homogéneo respecto de su eje geométrico. Exprese la respuesta en función de $r,L,c$.",
+  "El eje geométrico del cilindro está fijo en posición horizontal, pero el cilindro puede girar libremente sin rozamiento alrededor del eje. Si el cilindro oscila alrededor de su posición de equilibrio estable con amplitud pequeña, calcule el período de oscilación del cilindro. Exprese la respuesta en función de $M,I,r,d$ y la aceleración de la gravedad $g$.",
+  "Ahora suponemos que el cilindro puede moverse con total libertad sobre una mesa horizontal bajo la acción de la gravedad. Suponemos que el coeficiente de rozamiento estático entre el cilindro y la mesa es infinito, de modo que el cilindro no puede deslizar. Suponga que en el instante $t=0$ el cilindro está en su posición de equilibrio con una velocidad angular inicial $\\omega_0$.",
+  "Si $\\omega_0$ es suficientemente pequeña, el cilindro realizará un movimiento periódico alrededor de su equilibrio estable. ¿Cuál es el período de oscilación si la amplitud de la oscilación es pequeña? Exprese la respuesta en función de $M,I,r,d,g$.",
+  "¿Cuál es el valor mínimo de $\\omega_0$ que permite que el cilindro ruede indefinidamente en el mismo sentido? Exprese la respuesta en función de $M,I,r,d$."
+ ],
+ "2": [
+  "Un recipiente cerrado está dividido en tres compartimentos, A, B y C, por dos tabiques, $D_1$ y $D_2$, como se muestra en la Figura 3. Cada compartimento está lleno del mismo gas ideal monoatómico con presión $P$, volumen $V$ y temperatura absoluta $T$, como se muestra en la figura. La masa del tabique $D_1$ es $m$ y puede deslizar libremente sin rozamiento, mientras que el tabique $D_2$ está fijo y tiene una pequeña válvula. Ahora se abre la válvula del tabique $D_2$, lo que permite que los gases de los compartimentos B y C se mezclen y que todo el sistema alcance el equilibrio mientras se mantiene una temperatura constante $T_0$.\n{{fig:fig2}}",
+  "¿Cuáles son las presiones y los volúmenes de los gases de los compartimentos A, B y C después de que todo el sistema alcanza el equilibrio?",
+  "¿Cuánto calor total absorben los gases de los compartimentos B y C durante el proceso en que todo el sistema alcanza el equilibrio?",
+  "Calcule la variación de entropía $\\Delta S$ de todo el sistema durante el proceso de alcanzar el equilibrio."
+ ],
+ "3": [
+  "Una bola (modelada como una carga puntual de valor $q>0$) de masa $m$ está atrapada en una cavidad esférica de radio $R$ excavada en un conductor infinito conectado a tierra. La carga está a una distancia $z$ del centro. En el problema se puede ignorar la gravedad.\n{{fig:fig3}}",
+  "Dibuje las líneas de campo eléctrico dentro de la cavidad esférica.",
+  "Halle la fuerza eléctrica $F(z)$ que actúa sobre la bola en función de $q$, $z$ y $R$.",
+  "Si la bola se suelta en el centro con una rapidez muy pequeña, halle la rapidez de la bola $v$ cuando está a una distancia $R/2$ del centro del conductor. Exprese la respuesta en función de $q,m,R$."
+ ],
+ "4": [
+  "En esta pregunta, ninguna de las respuestas puede expresarse en términos de funciones trigonométricas.\n\nUna semiesfera de hielo de radio $R$ e índice de refracción $n$ está apoyada sobre una mesa plana caliente y se funde lentamente. La tasa de transferencia de calor de la mesa al hielo es proporcional al área de contacto entre ambos. Se sabe que la semiesfera de hielo se funde por completo en un tiempo $T_0$. Durante todo el proceso, un haz láser incide sobre el hielo desde arriba. El haz incide verticalmente a una distancia $R/2$ del eje de simetría (véase la figura).\n{{fig:fig4a}}\n{{fig:fig4b}}\nSuponga que la temperatura del hielo y de la atmósfera circundante es $0^\\circ\\mathrm{C}$ y permanece constante durante el proceso de fusión. El haz láser no transfiere energía al hielo. El agua de la fusión se escurre inmediatamente de la mesa, y el hielo no se mueve a lo largo de la mesa.",
+  "¿Cuál es la posición del punto de la mesa, $x_0=x(t=0)$, donde incide el haz en el instante $t=0$? Exprese la respuesta en función de $n$ y $R$.",
+  "¿Cuál es la altura del hielo $z(t)$ en función del tiempo $t$? Exprese la respuesta en función de $R$ y $T_0$.",
+  "¿Cuál es la posición del punto de la mesa, $x(t)$, donde incide el haz para $t\\ge0$? Exprese la respuesta en función de $n,R,T_0$ y $t$."
+ ]
+}

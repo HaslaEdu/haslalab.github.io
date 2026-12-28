@@ -1,0 +1,65 @@
+{
+ "1-1": [
+  "Một con lắc vật lí gồm một thanh cứng đồng chất khối lượng $m$, chiều dài $L$ và một quả cầu nhỏ khối lượng $m$ gắn vào đầu thanh, như trên hình vẽ. Đầu trên của thanh được gắn vào khớp trên trần, quanh đó thanh có thể quay tự do. Tìm tần số dao động điều hòa của con lắc.\n{{fig:fig1-1a}}",
+  "Hai điện tích điểm $q$ và $2q$ được gắn cố định trên một thanh ray nằm ngang nhẵn, cách nhau một khoảng $L$. Một xe nhỏ mang điện tích $q$ và có khối lượng $m$ có thể chuyển động tự do trên thanh ray, như trên hình vẽ. Tìm tần số dao động điều hòa của xe.\n{{fig:fig1-1b}}",
+  "**Gợi ý toán học** (in ở đầu Phần 1): $(1+x)^{\\alpha} \\approx 1+\\alpha x$ với $x \\ll 1$, $\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1},\\ n \\neq -1$."
+ ],
+ "1-2": [
+  "Khối lượng nghỉ của êlectron, tính theo đơn vị năng lượng bằng hệ thức tương đương khối lượng-năng lượng, là $0.511\\times 10^{6}\\ \\mathrm{eV}$, hay $0.511\\ \\mathrm{MeV}$, trong đó eV là êlectron-vôn. Tìm động lượng của êlectron, theo đơn vị $\\mathrm{MeV}/c$ ($c$ là tốc độ ánh sáng trong chân không) và chỉ giữ hai chữ số, khi động năng của nó là (i) $1.0\\times 10^{-6}\\ \\mathrm{MeV}$, (ii) $1.0\\ \\mathrm{MeV}$, và (iii) $1.0\\times 10^{6}\\ \\mathrm{MeV}$."
+ ],
+ "1-3": [
+  "Tìm điện dung trên một đơn vị chiều dài giữa hai vật dẫn hình trụ song song bán kính $R$, cách nhau một khoảng $d$ ($\\gg R$), như trên Hình a.\n{{fig:fig1-3a}}",
+  "Một vật dẫn hình trụ bán kính $R$ được đặt ở khoảng cách $d$ ($\\gg R$) phía trên một bản dẫn nối đất, như trên Hình b. Tìm điện dung trên một đơn vị chiều dài giữa hai vật dẫn.\n{{fig:fig1-3b}}"
+ ],
+ "1-4": [
+  "Bài toán này chứng minh tại sao mật độ năng lượng của trường hấp dẫn là âm.",
+  "Trước hết, xét hai tấm phẳng lớn song song cách nhau một khoảng $D$, một tấm mang điện đều với mật độ điện tích mặt $\\sigma$, và tấm kia mang $-\\sigma$.",
+  "Tìm lực điện do một tấm tác dụng lên một đơn vị diện tích của tấm kia.",
+  "Tìm điện trường $E$ ở gần các tấm.",
+  "Giả sử diện tích toàn phần của một tấm là $A$. Cho khoảng cách $D$ giảm đi một lượng nhỏ $\\delta D$. Tìm công do lực điện thực hiện.",
+  "Dùng đáp số ở câu (iii), tìm mật độ năng lượng của điện trường và biểu diễn mật độ năng lượng này theo $E$.",
+  "Bây giờ, xét hai tấm phẳng trung hòa song song có mật độ khối lượng mặt đều $\\sigma$, cách nhau một khoảng $D$.",
+  "Tìm lực hấp dẫn do một tấm tác dụng lên một đơn vị diện tích của tấm kia.",
+  "Tìm trường hấp dẫn $g$ ở gần các tấm.",
+  "Giả sử diện tích toàn phần của một tấm là $A$. Cho khoảng cách $D$ giảm đi một lượng nhỏ $\\delta D$. Tìm công do lực hấp dẫn thực hiện.",
+  "Dùng đáp số ở câu (iii), tìm mật độ năng lượng của trường hấp dẫn và biểu diễn mật độ năng lượng này theo $g$."
+ ],
+ "1-5": [
+  "Có thể đặt một tấm trong suốt ‘thần kì’ lên màn hình của máy tính xách tay để chống nhìn trộm từ các góc lớn. Hãy giải thích ngắn gọn một nguyên lí hoạt động có thể có của tấm như vậy.\n{{fig:fig1-5}}"
+ ],
+ "1-6": [
+  "Hoạt động của động cơ đốt trong ở ô tô có thể được mô hình hóa bằng chu trình bốn kì sau trên giản đồ áp suất-thể tích ($P$-$V$) như trên hình vẽ:\nA) Nén đoạn nhiệt từ $V_1$ đến $V_2$.\nB) Đun nóng làm tăng nhiệt độ từ $T_1$ đến $T_2$ ở thể tích không đổi.\nC) Giãn nở đoạn nhiệt từ $V_2$ đến $V_1$, sinh công cơ học.\nD) Làm lạnh ở thể tích không đổi, hạ nhiệt độ từ $T_3$ đến $T_4$.\n\nGọi $n$ là số mol khí hoạt động trong một chu trình, $C_V$ và $C_P$ lần lượt là nhiệt dung mol đẳng tích và đẳng áp của khí. Đồng thời đặt $\\gamma = C_P/C_V$.\n{{fig:fig1-6}}",
+  "Biểu diễn các tỉ số nhiệt độ $T_2/T_3$ và $T_1/T_4$ theo tỉ số thể tích $V_1/V_2$.",
+  "Gọi $Q$ là nhiệt lượng mà khí hấp thụ trong kì đun nóng, và $W_1$ và $W_3$ lần lượt là công do khí thực hiện trong kì nén và kì giãn nở. Tính các tỉ số $W_1/Q$ và $W_3/Q$.",
+  "Tìm hiệu suất của động cơ theo $V_1$, $V_2$ và $\\gamma$."
+ ],
+ "2-1": [
+  "Nơtrinô là các hạt rất nhẹ có khối lượng dưới $10\\ \\mathrm{eV}$. Hãy ước lượng tốc độ của một nơtrinô có năng lượng toàn phần $10^{8}\\ \\mathrm{eV}$ theo đơn vị tốc độ ánh sáng trong chân không $c$.",
+  "Nơtrinô có một tính chất kì thú mà không hạt nào khác có, đó là chúng liên tục biến đổi từ loại này sang loại khác rồi biến đổi trở lại theo thời gian. Ví dụ, một nơtrinô êlectron (trạng thái 1) sẽ biến đổi thành nơtrinô muon (trạng thái 2) rồi biến đổi trở lại trong khoảng thời gian một chu kì $T$. Khối lượng của nó sẽ thay đổi từ $m_1$ ở trạng thái 1 sang $m_2$ ở trạng thái 2. Hiện tượng này được gọi là dao động nơtrinô. Cơ học lượng tử cho biết chu kì $T$ được xác định bởi $T = \\frac{h}{|E_1-E_2|}$, trong đó $E_1$ và $E_2$ lần lượt là năng lượng toàn phần của nơtrinô ở trạng thái 1 và trạng thái 2, $|E_2-E_1|$ là giá trị tuyệt đối của hiệu năng lượng, và $h$ là hằng số Planck. Với một nơtrinô có động lượng cố định $p$, tìm $T$ theo $m_1$, $m_2$, $h$, $p$ và $c$.",
+  "Giả sử các nơtrinô êlectron có năng lượng $10^{8}\\ \\mathrm{eV}$ biến đổi thành nơtrinô muon sau khi đi xuyên qua Trái Đất, (Bạn cần nhớ lại gần đúng bậc độ lớn của đường kính Trái Đất.) hãy ước lượng giá trị nhỏ nhất của $|m_1^2-m_2^2|$ theo đơn vị $(\\mathrm{eV})^2$. Bạn có thể thấy hằng số $hc = 1.24\\times 10^{-6}\\ \\mathrm{eV\\cdot m}$ hữu ích.",
+  "**Gợi ý toán học** (in ở đầu Phần 2): $\\int \\cos(x)\\,dx = \\sin(x)$; $(1+x)^{\\alpha} \\approx 1+\\alpha x$ với $x \\ll 1$."
+ ],
+ "2-2": [
+  "Đường đi của ánh sáng bị bẻ cong bởi trường hấp dẫn là một hiệu ứng của thuyết tương đối rộng. Tuy nhiên, ta có thể phân tích hiện tượng này và thu được một đáp số gần đúng bằng cơ học Newton bằng cách giả sử rằng một chùm sáng gồm các phôtôn chuyển động với tốc độ $c$, với khối lượng hiệu dụng của mỗi phôtôn bằng $m = E/c^2$, trong đó $E$ là năng lượng của phôtôn. Trước hết, ta hãy xét trường hợp một hạt cổ điển bay ngang qua một chất điểm cố định khối lượng $M$ với tốc độ ban đầu lớn $v$. Quỹ đạo của hạt sẽ bị bẻ cong do lực hấp dẫn của chất điểm. Do tốc độ của hạt lớn, góc lệch rất nhỏ và có thể được tính gần đúng theo cách sau.",
+  "Giả sử quỹ đạo của hạt vẫn thẳng, như thể không có chất điểm ở đó. Khoảng cách từ quỹ đạo đến chất điểm cố định là $b$, như trên hình vẽ. Hãy tính tổng xung lượng mà hạt nhận được từ chất điểm khi nó đi từ rất xa bên trái đến rất xa bên phải, theo $M$, $b$, hằng số hấp dẫn vũ trụ $G$ và khối lượng $m$ của hạt. Bạn có thể thấy dễ hơn nếu dùng góc $\\theta$ làm biến tích phân.\n{{fig:fig2-2a}}",
+  "Xác định góc lệch của hạt.",
+  "Khoảng cách góc của hai ngôi sao trên bầu trời tình cờ bằng đúng đường kính góc của Mặt Trời.",
+  "Khoảng cách Mặt Trời-Trái Đất là $1.5\\times 10^{11}\\ \\mathrm{m}$, và đường kính Mặt Trời là $1.4\\times 10^{9}\\ \\mathrm{m}$. Tính đường kính góc của Mặt Trời trên bầu trời.",
+  "Khi Mặt Trời tình cờ nằm đúng ở giữa hai ngôi sao trên bầu trời, các ngôi sao dường như bị Mặt Trời ‘đẩy ra ngoài’, như trên hình vẽ. Hãy vẽ một sơ đồ để giải thích ngắn gọn hiện tượng này.\n{{fig:fig2-2b}}\n[Hình: các chấm phía ngoài có nhãn Apparent Position (vị trí biểu kiến), các chấm phía trong có nhãn Original Position (vị trí ban đầu).]",
+  "Tính khoảng cách góc biểu kiến giữa hai ngôi sao ở câu (ii). Khối lượng của Mặt Trời là $2.0\\times 10^{30}\\ \\mathrm{kg}$. Tốc độ ánh sáng trong chân không là $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$. Hằng số hấp dẫn vũ trụ là $G = 6.67\\times 10^{-11}\\ \\mathrm{N\\cdot m^2/kg^2}$.",
+  "Với công nghệ hiện nay, tại sao hiện tượng ở câu (ii) chỉ có thể được quan sát khi có nhật thực toàn phần?",
+  "Nếu kích thước quỹ đạo của Mặt Trăng tăng gấp đôi, chúng ta có còn quan sát được nhật thực toàn phần không?"
+ ],
+ "2-3": [
+  "Định lí duy nhất trong lí thuyết điện trường và từ trường bảo đảm rằng có thể đặt các điện tích ảo (điện tích ảnh) ở bên ngoài vùng không gian kín cần xác định trường để mô phỏng các điều kiện biên ban đầu. Khi đó trường trong vùng không gian kín giống như trường do các điện tích thực bên trong vùng và các điện tích ảo bên ngoài vùng gây ra. Đối với một mặt phân cách không có điện tích tự do và dòng điện tự do, các điều kiện biên của điện trường $\\vec{E}$, vectơ điện dịch $\\vec{D}$, từ trường $\\vec{B}$ và trường phụ $\\vec{H}$ là $\\vec{E}_1^{/\\!/} = \\vec{E}_2^{/\\!/}$, $\\vec{D}_1^{\\perp} = \\vec{D}_2^{\\perp}$, $\\vec{B}_1^{\\perp} = \\vec{B}_2^{\\perp}$, $\\vec{H}_1^{/\\!/} = \\vec{H}_2^{/\\!/}$. Ở đây ‘$\\perp$’ có nghĩa là các thành phần vuông góc với mặt phân cách, và ‘$/\\!/$’ có nghĩa là các thành phần song song với mặt phân cách.",
+  "Xét trường hợp một điện tích điểm $q$ nằm trong môi trường 1, cách mặt phân cách giữa hai môi trường điện môi thông thường có hằng số điện môi lần lượt là $\\varepsilon_1$ và $\\varepsilon_2$ một khoảng $d$. Trục $Z$ vuông góc với mặt phân cách, điện tích điểm $q$ nằm trên trục $Z$, và mặt phân cách ở $z = 0$. Hai điện tích ảnh $q_1$ và $q_2$ được dùng để giải bài toán này. Trong môi trường 2, điện trường bằng điện trường do một điện tích điểm $(q_1 + q/\\varepsilon_1)$ tại vị trí $(0, 0, d)$ gây ra. Trường trong môi trường 1 bằng trường toàn phần do một điện tích điểm $q/\\varepsilon_1$ tại vị trí $(0, 0, d)$ và một điện tích điểm $q_2$ tại vị trí $(0, 0, -d)$ gây ra.\n{{fig:fig2-3}}",
+  "Áp dụng các điều kiện biên nêu trên để xác định $q_1$ và $q_2$.",
+  "Xác định mật độ điện tích mặt toàn phần tại mặt phân cách.",
+  "Kiểm tra đáp số của bạn với điều kiện đặc biệt $\\varepsilon_1 = \\varepsilon_2$.",
+  "Kiểm tra đáp số của bạn với điều kiện đặc biệt $\\varepsilon_1 \\ll \\varepsilon_2$.",
+  "Một lưỡng cực từ gồm một cực nam và một cực bắc. Điều thú vị là cho đến nay chưa từng phát hiện được đơn cực từ nào, tức là các vật chỉ mang một cực nam hoặc một cực bắc. Nếu một đơn cực từ có ‘từ tích’ $g$ tồn tại, nó sẽ tạo ra một từ trường theo cùng cách như một điện tích điểm tạo ra điện trường. Gần đây, người ta đã tiên đoán bằng lí thuyết các giả hạt có tính chất giống đơn cực từ, được tạo ra bởi chuyển động tập thể của các êlectron trong một loại vật liệu đặc biệt gọi là ‘chất cách điện tôpô’. Hạt như vậy có thể được cảm ứng bởi một điện tích điểm bên ngoài. Tương tự như phần a, một điện tích điểm $q$ được đặt cách mặt phân cách một khoảng $d$, mặt phân cách này nằm giữa một môi trường điện môi thông thường (môi trường 1) có hằng số điện môi $\\varepsilon_1$ và độ từ thẩm $\\mu_1$, và một chất cách điện tôpô (môi trường 2) có hằng số điện môi $\\varepsilon_2$, độ từ thẩm $\\mu_2$ và hằng số liên kết từ-điện $\\beta$. Các hệ thức giữa các trường khác nhau trong môi trường 1 là $\\vec{D}_1 = \\varepsilon_1\\vec{E}_1$, và $\\vec{H}_1 = \\frac{\\vec{B}_1}{\\mu_1}$. Các hệ thức trong môi trường 2 là $\\vec{D}_2 = \\varepsilon_2\\vec{E}_2 - \\beta\\vec{B}_2$, và $\\vec{H}_2 = \\frac{\\vec{B}_2}{\\mu_2} + \\beta\\vec{E}_2$. Điện trường và từ trường trong cả hai môi trường lại có thể được tìm bằng cách dùng các điện tích ảnh như ở phần a. Để đơn giản, ta dùng một hệ đơn vị được chọn đặc biệt sao cho điện trường tại vị trí $\\vec{r}$ do một điện tích điểm $q$ tại vị trí $\\vec{r}_0$ gây ra là $\\vec{E}(\\vec{r}) = q\\frac{\\vec{r}-\\vec{r}_0}{|\\vec{r}-\\vec{r}_0|^3}$, và từ trường do một đơn cực từ có từ tích $g$ trong bố trí không gian tương tự gây ra là $\\vec{B}(\\vec{r}) = g\\frac{\\vec{r}-\\vec{r}_0}{|\\vec{r}-\\vec{r}_0|^3}$. Trong môi trường 2, điện trường do một điện tích điểm $(q_1 + q/\\varepsilon_1)$ tại vị trí $(0, 0, d)$ gây ra, và từ trường do một đơn cực từ có từ tích $g_1$ tại vị trí $(0, 0, d)$ gây ra. Trong môi trường 1, điện trường do một điện tích điểm $q/\\varepsilon_1$ tại vị trí $(0, 0, d)$ và một điện tích điểm $q_2$ tại vị trí $(0, 0, -d)$ gây ra, và từ trường do một đơn cực từ có từ tích $g_2$ tại vị trí $(0, 0, -d)$ gây ra.",
+  "Dùng các điều kiện biên để xác định $q_1$, $q_2$, $g_1$ và $g_2$.",
+  "Tìm mật độ điện tích mặt toàn phần tại mặt phân cách. Để rút gọn đáp số, bạn có thể coi $q_1$ và $g_1$ là đã biết.",
+  "Tìm mật độ dòng điện toàn phần tại mặt phân cách. Vì mật độ dòng điện là một vectơ, bạn phải tìm cả thành phần song song và thành phần vuông góc với mặt phân cách. Để rút gọn đáp số, bạn có thể coi $q_1$ và $g_1$ là đã biết."
+ ]
+}

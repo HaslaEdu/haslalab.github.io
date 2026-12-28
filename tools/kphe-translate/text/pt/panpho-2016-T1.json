@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Considere um polígono regular de $2017$ lados. Há $2016$ cargas pontuais, cada uma com carga $q$ e localizada em um vértice do polígono. Outra carga pontual $Q$ está localizada no centro do polígono. A distância do centro do polígono regular aos seus vértices é $a$. Encontre a força que atua sobre $Q$."
+ ],
+ "2": [
+  "(a-c) Considere dois aglomerados de cargas elétricas. O aglomerado A consiste em $N$ cargas $q_1, q_2, \\ldots, q_N$, localizadas nas posições $\\vec r_1, \\vec r_2, \\ldots, \\vec r_N$, respectivamente. O aglomerado B consiste em $M$ cargas $q'_1, q'_2, \\ldots, q'_M$, localizadas nas posições $\\vec r'_1, \\vec r'_2, \\ldots, \\vec r'_M$, respectivamente.",
+  "Escreva o potencial elétrico $\\phi_A(\\vec r)$ na posição $\\vec r$ devido às cargas do aglomerado A.",
+  "Escreva a energia potencial elétrica $E_{B|A}$ do aglomerado B devida ao potencial elétrico $\\phi_A$.",
+  "Qual é a relação entre $E_{B|A}$ e $E_{A|B}$?",
+  "Considere duas grandes placas condutoras, como mostrado na Fig. 1a. A placa superior tem densidade superficial de carga uniforme $\\sigma'$ e a placa inferior está aterrada. Encontre a densidade superficial de carga da placa inferior e o potencial $\\phi'(z)$, em que $z$ é a altura de um ponto arbitrário em relação à placa inferior.\n{{fig:fig1a}}",
+  "Uma carga pontual $q$ é colocada entre duas placas condutoras paralelas aterradas muito grandes. Se $z_0$ é a distância entre $q$ e a placa inferior, encontre a carga total induzida na placa superior em termos de $q$, $z_0$ e $l$, em que $l$ é a distância entre as placas, como mostrado na Fig. 1b.\n{{fig:fig1b}}"
+ ],
+ "3": [
+  "Envoltória de segurança: Um canhão em solo pode disparar uma bala de canhão com velocidade fixa $u$ em qualquer direção. A envoltória de segurança é a curva dentro da qual um alvo pode ser atingido pela bala e fora da qual não há possibilidade de um alvo ser atingido pela bala. Encontre a equação da envoltória de segurança no espaço.",
+  "Uma bomba explode a uma altura $H$ em muitos fragmentos pequenos. É dado que, após a explosão, os fragmentos têm a mesma velocidade $u$ e uma distribuição angular uniforme em todas as direções. Depois de algum tempo, todos os fragmentos atingem o solo, e as colisões com o solo são perfeitamente inelásticas. Encontre o raio $R$ da distribuição dos destroços.",
+  "Uma bomba explode no solo. Os seus fragmentos são lançados com a mesma velocidade $u$, e a distribuição angular é uniforme dentro de um ângulo estreito $\\alpha$ com a direção vertical para cima. Depois de algum tempo, todos os fragmentos atingem o solo. Seja $M$ a massa da bomba. Encontre o raio $R$ da distribuição dos destroços até a ordem $\\alpha$. Calcule a distribuição radial de densidade $\\rho(r)$ dentro do raio $R$ até a ordem $r^2$, em que $\\rho(r)2\\pi r\\,dr$ é a massa dos destroços localizados a uma distância entre $r$ e $r + dr$ do centro da distribuição.\n\n[Observação: $\\tan\\varepsilon \\approx \\varepsilon\\left(1 + \\frac{\\varepsilon^2}{3}\\right)$ e $\\sin\\varepsilon \\approx \\varepsilon\\left(1 - \\frac{\\varepsilon^2}{6}\\right)$ para $\\varepsilon \\ll 1$.]"
+ ],
+ "4": [
+  "Uma barra fina de comprimento $L$, massa $m$ e densidade uniforme está sobre o eixo $y$, com o ponto médio na origem. Um objeto pontual A de massa $m$, que se desloca com velocidade $u$ no sentido positivo de $x$, atinge a barra com parâmetro de impacto $h$, em que $-L/2 \\le h < L/2$, como mostrado na Fig. 2a. A colisão é perfeitamente inelástica.\n{{fig:fig2a}}",
+  "Encontre a energia cinética total logo após a colisão entre A e a barra.",
+  "Encontre a velocidade $v$ do ponto C, na extremidade superior da barra, em função de $h$.",
+  "Encontre $H$ tal que $v(H) = 0$.",
+  "Suponha que outro objeto pontual B de massa $m$ esteja localizado muito perto do ponto C, do lado esquerdo, como mostrado na Fig. 2b. Suponha ainda que o objeto pontual A atinja a barra na extremidade inferior. Encontre a velocidade do objeto pontual B logo após a barra colidir elasticamente com ele.\n{{fig:fig2b}}"
+ ],
+ "5": [
+  "Considere o ciclo termodinâmico de um gás ideal monoatômico mostrado no diagrama $pV$ da Fig. 3. O ciclo consiste em quatro processos:\nA → B: Expansão isobárica à pressão $rp$, em que $r > 1$\nB → C: Expansão isotérmica à temperatura $T_2$\nC → D: Compressão isobárica à pressão $p$\nD → A: Compressão isotérmica à temperatura $T_1$\n{{fig:fig3}}",
+  "Escreva a temperatura mais alta $T_H$ e a temperatura mais baixa $T_C$ do ciclo. Não é necessária demonstração.",
+  "Escreva o rendimento $e_C$ de uma máquina de Carnot que opera com um reservatório quente à temperatura $T_H$ e um reservatório frio à temperatura $T_C$.",
+  "Dado que o gás está em contato térmico com um reservatório quente à temperatura $T_H$ sempre que calor é fornecido ao gás, e em contato térmico com um reservatório frio à temperatura $T_C$ sempre que calor é retirado do gás, encontre o rendimento $e$ de uma máquina que opera segundo o ciclo do diagrama $pV$. Expresse a sua resposta em termos de $T_C$, $T_H$, $p$ e $r$.",
+  "Encontre a razão $\\frac{e}{e_C}$. A partir disso, sugira um regime de parâmetros em que o rendimento se aproxima do rendimento da máquina ideal."
+ ]
+}

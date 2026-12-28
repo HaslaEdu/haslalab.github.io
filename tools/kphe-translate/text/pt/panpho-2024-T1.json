@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Consideramos um cilindro não homogêneo cujas metades são feitas de dois materiais de densidades diferentes. O cilindro tem raio $r$ e comprimento $L$, e sua seção transversal é mostrada na Fig. 1a. A metade inferior é feita de um material cuja densidade é $1\\ \\mathrm{kg/m^3}$, enquanto a metade superior é feita de um material cuja densidade é $c\\ \\mathrm{kg/m^3}$, em que $c$ é um parâmetro $0<c<1$. No problema, podemos usar o fato de que, para um meio cilindro de raio $r$, o centro de massa (CM) está localizado a uma distância de $\\frac{4r}{3\\pi}$ do eixo do meio cilindro, como mostra a Fig. 1b.\n{{fig:fig1a}}\n{{fig:fig1b}}",
+  "Calcule a massa total $M$ de todo o cilindro não homogêneo e a distância $d$ entre o centro geométrico e o centro de massa do cilindro inteiro. Expresse a resposta em termos de $r,L,c$.",
+  "Calcule o momento de inércia $I$ de todo o cilindro não homogêneo em relação ao seu eixo geométrico. Expresse as respostas em termos de $r,L,c$.",
+  "O eixo geométrico do cilindro está fixo em posição horizontal, mas o cilindro pode girar livremente, sem nenhum atrito, em torno do eixo. Se o cilindro oscila em torno de sua posição de equilíbrio estável com pequena amplitude, calcule o período de oscilação do cilindro. Expresse a resposta em termos de $M,I,r,d$ e da aceleração da gravidade $g$.",
+  "Agora supomos que o cilindro está completamente livre para se mover sobre uma mesa horizontal sob a ação da gravidade. Supomos que o coeficiente de atrito estático entre o cilindro e a mesa seja infinito, de modo que o cilindro não pode deslizar. Suponha que, no instante $t=0$, o cilindro esteja em sua posição de equilíbrio com velocidade angular inicial $\\omega_0$.",
+  "Se $\\omega_0$ for suficientemente pequena, o cilindro realizará um movimento periódico em torno de seu equilíbrio estável. Qual é o período de oscilação se a amplitude da oscilação for pequena? Expresse a resposta em termos de $M,I,r,d,g$.",
+  "Qual é o valor mínimo de $\\omega_0$ que permite que o cilindro role para sempre no mesmo sentido? Expresse a resposta em termos de $M,I,r,d$."
+ ],
+ "2": [
+  "Um recipiente fechado é dividido em três compartimentos, A, B e C, por duas divisórias, $D_1$ e $D_2$, como mostra a Figura 3. Cada compartimento está cheio do mesmo gás ideal monoatômico, com pressão $P$, volume $V$ e temperatura absoluta $T$, como mostra a figura. A massa da divisória $D_1$ é $m$, e ela pode deslizar livremente sem atrito, enquanto a divisória $D_2$ é fixa e tem uma pequena válvula. Agora, a válvula da divisória $D_2$ é aberta, permitindo que os gases dos compartimentos B e C se misturem e que todo o sistema atinja o equilíbrio, mantendo-se uma temperatura constante $T_0$.\n{{fig:fig2}}",
+  "Quais são as pressões e os volumes dos gases nos compartimentos A, B e C depois que todo o sistema atinge o equilíbrio?",
+  "Quanto calor total é absorvido pelos gases nos compartimentos B e C durante o processo em que todo o sistema atinge o equilíbrio?",
+  "Calcule a variação de entropia $\\Delta S$ de todo o sistema durante o processo de atingir o equilíbrio."
+ ],
+ "3": [
+  "Uma bola (modelada como uma carga pontual de módulo $q>0$) de massa $m$ está presa em uma cavidade esférica de raio $R$ escavada em um condutor infinito aterrado. A carga está a uma distância $z$ do centro. No problema, a gravidade pode ser ignorada.\n{{fig:fig3}}",
+  "Esboce as linhas de campo elétrico dentro da cavidade esférica.",
+  "Determine a força elétrica $F(z)$ que atua sobre a bola em termos de $q$, $z$ e $R$.",
+  "Se a bola é solta no centro com uma velocidade muito pequena, determine a velocidade $v$ da bola quando ela está a uma distância $R/2$ do centro do condutor. Expresse a resposta em termos de $q,m,R$."
+ ],
+ "4": [
+  "Nesta questão, nenhuma resposta pode ser expressa em termos de funções trigonométricas.\n\nUm hemisfério de gelo de raio $R$ e índice de refração $n$ está sobre uma mesa plana e quente e derrete lentamente. A taxa de transferência de calor da mesa para o gelo é proporcional à área de contato entre eles. Sabe-se que o hemisfério de gelo derrete completamente no tempo $T_0$. Durante todo o processo, um feixe de laser incide sobre o gelo por cima. O feixe incide verticalmente a uma distância de $R/2$ do eixo de simetria (ver figura).\n{{fig:fig4a}}\n{{fig:fig4b}}\nSuponha que a temperatura do gelo e a da atmosfera ao redor sejam de $0^\\circ\\mathrm{C}$ e permaneçam constantes durante o processo de derretimento. O feixe de laser não transfere energia para o gelo. A água do derretimento escorre imediatamente para fora da mesa, e o gelo não se move ao longo da mesa.",
+  "Qual é a posição do ponto da mesa, $x_0=x(t=0)$, em que o feixe incide no instante $t=0$? Expresse a resposta em termos de $n$ e $R$.",
+  "Qual é a altura do gelo $z(t)$ em função do tempo $t$? Expresse a resposta em termos de $R$ e $T_0$.",
+  "Qual é a posição do ponto da mesa, $x(t)$, em que o feixe incide para $t\\ge0$? Expresse a resposta em termos de $n,R,T_0$ e $t$."
+ ]
+}

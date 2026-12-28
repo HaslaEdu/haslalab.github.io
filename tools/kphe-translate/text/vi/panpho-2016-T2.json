@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Trường hấp dẫn của một vật có khối lượng lớn có tác dụng hội tụ giống như thấu kính lên bức xạ đi qua nó. Một thấu kính hấp dẫn mô phỏng đã được chế tạo từ Plexiglas để dùng trong việc biểu diễn hiện tượng thấu kính.\n\nTheo thuyết tương đối rộng, một tia sáng đi qua với khoảng cách gần nhất $r$ đến tâm của một vật đối xứng cầu khối lượng $M$ sẽ bị lệch về phía vật một góc mà đối với các độ lệch nhỏ được cho bởi\n$$\\varepsilon = \\frac{4GM}{rc^2}$$\ntrong đó $G$ là hằng số hấp dẫn và $c$ là tốc độ ánh sáng. Vì vậy, ta yêu cầu bộ mô phỏng của mình làm lệch ánh sáng truyền qua một góc\n$$\\varepsilon = \\frac{R}{r}$$\ntrong đó $R$ là một hằng số.\n\nThấu kính, có mặt cắt được minh họa ở Hình 1, được thiết kế để cầm tay trong khoảng từ chừng một foot đến một tầm tay duỗi thẳng tính từ người quan sát. Vật cần quan sát được giả định ở khoảng cách lớn hơn nhiều so với một mét về phía bên trái của thấu kính. Điều này có nghĩa là ta có thể giả sử tia sáng tới vuông góc với mặt trước phẳng của thấu kính và do đó coi như sự khúc xạ xảy ra hoàn toàn ở mặt sau. Góc tới của tia sáng tại mặt sau được kí hiệu là $\\theta$, góc khúc xạ là $\\theta'$, và góc lệch là $\\varepsilon$; tất cả đều được giả sử là các góc nhỏ. Chiết suất của thấu kính là $n$.\n{{fig:fig1}}",
+  "Hãy thiết lập biểu thức $dx/dr$ của độ dốc mặt khúc xạ phía sau của thấu kính theo $\\varepsilon$ và $n$.",
+  "Hãy thiết lập biểu thức $x(r)$ của mặt khúc xạ phía sau của thấu kính. Biểu diễn đáp số của bạn theo $n$, $R$ và $r_1$.",
+  "Một tia sáng tới với tham số va chạm $r$ bằng $2\\ \\mathrm{cm}$. Nếu ta yêu cầu tia sáng cắt trục thấu kính ở khoảng cách theo phương ngang $30\\ \\mathrm{cm}$ tính từ điểm mà nó rời khỏi thấu kính, tìm $R$.",
+  "Tìm khối lượng hấp dẫn hiệu dụng của thấu kính."
+ ],
+ "2": [
+  "Trong câu hỏi này, mọi dao động đều được giả sử là nhỏ.\n\nNhư trên Hình 2, một sợi dây khối lượng $m$ và chiều dài $l$ với lực căng $\\tau$ có một vật khối lượng $M$ gắn ở đầu. Vật khối lượng $M$ có thể trượt theo phương thẳng đứng trên một thanh không ma sát tại $x = l$. Hình dạng của sợi dây được mô tả bằng một hàm $y(x, t)$. Sợi dây được giữ cố định tại gốc tọa độ $y(0, t) = 0$.\n{{fig:fig2}}",
+  "Trước hết giả sử vật khối lượng $M$ được giữ cố định tại $y = 0$. Hãy viết nghiệm tổng quát $y(x, t)$ cho các sóng dừng trên dây. Biểu diễn đáp số của bạn theo các tham số đã cho và các hằng số tùy ý.",
+  "Bây giờ giả sử vật khối lượng $M$ có thể trượt lên xuống trên một thanh không ma sát tại $x = l$. Điều kiện biên của $y(x, t)$ tại $x = l$ là gì? Bạn có thể giả sử các dao động là nhỏ.",
+  "Hãy viết một phương trình cho các tần số của các sóng dừng trên dây khi vật khối lượng $M$ được tự do trượt. Bạn không cần giải phương trình này.",
+  "Nếu $m \\ll M$, tìm hai tần số thấp nhất của các mode chuẩn.",
+  "Với $m \\ll M$, tính tỉ số giữa động năng của sợi dây và động năng của vật khối lượng $M$ ở tần số mode chuẩn thấp nhất.",
+  "Nếu $m \\gg M$, tìm hai tần số thấp nhất của các mode chuẩn.",
+  "Với $m \\gg M$, tính tỉ số giữa động năng của sợi dây và động năng của vật khối lượng $M$ ở tần số mode chuẩn thấp nhất.",
+  "Một sóng chạy tần số góc $\\omega$ được tạo ra ở gần đầu $x = l$. Nó lan truyền về phía vật khối lượng $M$ và bị phản xạ với độ lệch pha $\\pi/2$. Giá trị của $\\omega$ theo $\\tau$, $m$, $M$ và $l$ là bao nhiêu?"
+ ],
+ "3": [
+  "Xét một ngôi sao khối lượng $M$ và bán kính $R$. Giả sử khối lượng riêng của nó là đều.",
+  "Thế năng hấp dẫn $U$ của nó có thể được tính bằng cách xét công thực hiện khi đưa một lớp vật chất mỏng đến và phủ lên bề mặt của một tiền sao hình cầu bán kính $r$ khi $r$ tăng dần từ $0$ đến $R$. Tính $U$. Biểu diễn đáp số của bạn theo $G$, $M$ và $R$, trong đó $G$ là hằng số hấp dẫn.",
+  "Giả sử ngôi sao được cấu tạo từ prôtôn và êlectron, cả hai đều có tính chất như khí lí tưởng. Người ta biết rằng trong quá trình hình thành ngôi sao, một nửa phần thế năng hấp dẫn mất đi được chuyển hóa thành nhiệt năng, còn nửa kia bị bức xạ đi. Hãy tìm nhiệt độ $T$ của ngôi sao theo $G$, $M$, $R$, $\\bar m$ và $k_B$, trong đó $\\bar m$ là khối lượng trung bình của prôtôn và êlectron, và $k_B$ là hằng số Boltzmann.",
+  "Hãy tìm áp suất khí $P_g$ của ngôi sao theo $G$, $M$ và $R$.",
+  "Định lí virial phát biểu rằng áp suất toàn phần trong một ngôi sao liên hệ với thế năng hấp dẫn bởi $P = -b\\frac{U}{V}$. Giá trị của $b$ là bao nhiêu?",
+  "Ở nhiệt độ cao, các phôtôn trong ngôi sao cũng đóng góp vào áp suất. Hãy tìm áp suất bức xạ $P_r$ bằng cách áp dụng thuyết động học chất khí trong một hộp lập phương thể tích $L^3$, trong đó động lượng của các phôtôn được mô tả bởi hệ thức de Broglie. Biểu diễn kết quả của bạn theo mật độ năng lượng phôtôn $u$.",
+  "Người ta biết rằng mật độ năng lượng phôtôn được cho bởi $u = aT^4$, trong đó $a$ được xác định từ các hằng số cơ bản. Hãy chứng minh rằng $\\frac{P_r}{P_g} \\propto M^c$. Giá trị của $c$ là bao nhiêu?",
+  "Tính tỉ số $\\frac{P_r}{P_g}$ đối với Mặt Trời. Bạn có thể dùng các tham số sau:\n$a = 7.565\\times 10^{-16}\\ \\mathrm{J\\,K^{-4}\\,m^{-3}}$, $G = 6.673\\times 10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, $\\bar m = 8.368\\times 10^{-28}\\ \\mathrm{kg}$, $M_{Sun} = 1.989\\times 10^{30}\\ \\mathrm{kg}$, $k_B = 1.381\\times 10^{-23}\\ \\mathrm{J\\,K^{-1}}$.",
+  "Đối với các ngôi sao nặng hơn Mặt Trời, áp suất bức xạ ngày càng trở nên đáng kể và ngôi sao trở nên không bền. Điều này hàm ý rằng có một giới hạn trên đối với khối lượng của các ngôi sao bền. Giả sử tại giới hạn này áp suất bức xạ bằng $1/3$ áp suất khí. Tính nhiệt độ theo $a$, $k_B$, $\\bar m$, $M$ và $R$.",
+  "Dùng định lí virial ở phần (d), tìm giới hạn trên này của khối lượng sao. Biểu diễn đáp số của bạn theo đơn vị khối lượng Mặt Trời."
+ ]
+}

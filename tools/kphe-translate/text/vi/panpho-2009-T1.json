@@ -1,0 +1,56 @@
+{
+ "1": [
+  "Hai bản dẫn điện hình vuông lớn song song $C_1$ và $C_2$ có cạnh $a$ được ngăn cách bởi hai loại môi trường. Mặt cắt ngang được cho trên hình vẽ. Khoảng cách giữa hai bản là $d$. Môi trường 2 là một tấm cách điện hình hộp chữ nhật có hằng số điện môi $\\varepsilon_2$, bề dày $d/2$, và các cạnh lần lượt là $a$ và $a/2$. Phần không gian còn lại giữa hai bản được lấp đầy bằng môi trường 1 có độ dẫn điện $\\sigma_1$ và hằng số điện môi $\\varepsilon_1$. Tìm điện trở và điện dung giữa hai bản.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Một thiên hà gồm nhiều ngôi sao quay quanh tâm của nó trên các quỹ đạo tròn. Một cách để các nhà khoa học nghiên cứu các thiên hà là đo mối liên hệ giữa tốc độ quay $v$ của một ngôi sao trong thiên hà và khoảng cách $r$ từ nó đến tâm. Biểu diễn mối liên hệ này là $v \\propto r^n$, các nhà khoa học đặc biệt chú ý đến số mũ $n$.",
+  "Nếu lực hấp dẫn tác dụng lên ngôi sao đang khảo sát chủ yếu là do một lỗ đen có khối lượng rất lớn ở tâm thiên hà, hãy tìm giá trị của $n$.",
+  "Giả sử không có lỗ đen ở tâm và các ngôi sao trong thiên hà phân bố đều sao cho khối lượng của thiên hà phân bố đều trong một đĩa phẳng. Xét một ngôi sao trong đĩa ở khoảng cách $r$ tính từ tâm. Lực hấp dẫn tổng hợp lên ngôi sao này do các ngôi sao nằm bên trong quỹ đạo tròn của nó gây ra có thể được tính như thể chúng tập trung ở tâm. Lực hấp dẫn tổng hợp lên ngôi sao do các ngôi sao nằm bên ngoài quỹ đạo gây ra bằng không. (Điều này giống như trường hợp quả cầu có mật độ đều.) Hãy tìm giá trị của $n$.",
+  "Điều mà các nhà khoa học tìm thấy từ các thiên hà thực là đối với hầu hết chúng, $n$ lớn hơn $1$. Hãy đưa ra lời giải thích ngắn gọn của bạn cho câu đố khoa học này."
+ ],
+ "3": [
+  "Như hình vẽ, một khối có khối lượng $m_1$ được nối với một lò xo độ cứng $k$ trên mặt nghiêng nhẵn (góc nghiêng $\\theta$) của một nêm khối lượng $m_2$ đặt trên sàn nhẵn. Khi khối bị tác động một nhiễu nhỏ, hệ bắt đầu dao động. Trong quá trình dao động, khối luôn tiếp xúc với mặt nghiêng, và nêm luôn tiếp xúc với sàn. Tìm tần số dao động, và kiểm tra đáp số của bạn cho hai trường hợp đặc biệt $\\theta = 0$ và $\\theta = 90^{\\circ}$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Một sóng điện từ (EM) truyền dọc theo hướng $z_0$ trong một môi trường dẫn điện không từ tính có độ dẫn điện $\\sigma$ và hằng số điện môi $\\varepsilon$. Cả hai hằng số đều là số thực. Điện trường của nó là $E(z,t) = E_0x_0e^{i(\\tilde kz-\\omega t)}$, trong đó $E_0$ và $\\omega$ là các hằng số thực còn $\\tilde k = \\frac{\\omega}{c}\\sqrt{\\varepsilon} + i\\frac{\\sigma}{2}\\sqrt{\\frac{\\mu_0}{\\varepsilon\\varepsilon_0}}$.",
+  "Tìm từ trường của sóng EM.",
+  "Tìm vectơ Poynting trung bình theo thời gian (trong một chu kì) $\\langle S\\rangle = \\frac{1}{\\mu_0}\\langle(E\\times B)\\rangle$.",
+  "Đại lượng $q = -\\frac{d\\langle S\\rangle}{dz}$ mô tả sự mất mát năng lượng của sóng EM cho một đơn vị thể tích của môi trường. Hãy tính $q$.",
+  "Tìm công suất tiêu thụ bởi một đơn vị thể tích của môi trường bằng cách tính trực tiếp nhiệt Joule trung bình trong một chu kì của sóng $\\langle J\\cdot E\\rangle$, trong đó $J$ là mật độ dòng điện.",
+  "So sánh các đáp số ở câu (c) và câu (d) và giải thích tại sao chúng bằng nhau hoặc không bằng nhau."
+ ],
+ "5": [
+  "Xét một chất khí **không lí tưởng** có nội năng $U$ cho bởi $U = 3PV$, trong đó $P$ và $V$ lần lượt là áp suất và thể tích của khí.",
+  "Tìm hệ thức giữa $P$ và $V$ trong một quá trình đoạn nhiệt.",
+  "Thí nghiệm cho thấy nhiệt độ $T$ của khí chỉ phụ thuộc vào $P$, bất kể thể tích của nó. Thang nhiệt độ có thể được cố định bằng cách đặt $T = 1$ khi $P = 1$. Xét quá trình Carnot sau đây\n{{fig:fig5}}\n[Hình: $(P_1, V_1) \\to (P_1, V_2)$: đẳng nhiệt; $(P_1, V_2) \\to (P_2, V_3)$: đoạn nhiệt; $(P_2, V_3) \\to (P_2, V_4)$: đẳng nhiệt; $(P_2, V_4) \\to (P_1, V_1)$: đoạn nhiệt]",
+  "Tính nhiệt lượng $Q_1$ mà khí hấp thụ trong quá trình đẳng nhiệt thứ nhất.",
+  "Tính nhiệt lượng $Q_2$ mà khí hấp thụ trong quá trình đẳng nhiệt thứ hai.",
+  "Nhiệt độ $T$ có thể được định nghĩa bởi $\\frac{T_1}{T_2} = -\\frac{Q_1}{Q_2}$. Tìm hệ thức $P \\sim T$.",
+  "Tìm nhiệt dung đẳng tích của khí.",
+  "Tìm entropi $S$ của khí theo $P$ và $V$, biết rằng $S = 0$ khi $T = 0$."
+ ],
+ "6": [
+  "Trong thời kì đầu của hệ Mặt Trời, khi các hành tinh chưa hình thành, Mặt Trời được bao quanh bởi một quả cầu khí lớn đứng yên. Khối lượng của Mặt Trời là $M_s$. Để đơn giản, giả sử khí là lí tưởng và gồm một loại phân tử duy nhất có khối lượng phân tử $m$, và tổng khối lượng của khí nhỏ hơn nhiều so với $M_s$; bạn cần tìm phân bố của khí ở khoảng cách $r$ ($\\gg$ đường kính của Mặt Trời) tính từ Mặt Trời.",
+  "Giả sử toàn bộ khí ở cùng một nhiệt độ $T_0$. Phân bố khối lượng riêng của khí có thể được biểu diễn là $\\rho = \\rho_0e^{\\alpha/r}$. Tìm $\\alpha$.",
+  "Biểu thức khối lượng riêng ở câu (a) có một thiếu sót lớn. Hãy chỉ ra thiếu sót đó.",
+  "Trong một mô hình cải tiến, giả sử Mặt Trời phát ra một lượng nhiệt năng $J_0$ mỗi giây, và không có mất mát năng lượng khi nhiệt năng truyền từ Mặt Trời ra khối khí bằng dẫn nhiệt, hãy tìm mật độ dòng năng lượng (năng lượng qua một đơn vị diện tích trong mỗi giây) ở khoảng cách $r$ tính từ Mặt Trời.",
+  "Mật độ dòng nhiệt năng $I(r)$ ở câu (c) tỉ lệ với građien nhiệt độ. Nghĩa là $I(r) = -\\sigma\\frac{dT}{dr}$, trong đó $\\sigma$ là một hằng số dương gọi là độ dẫn nhiệt. Dấu trừ xuất phát từ việc nhiệt luôn truyền từ vùng có $T$ cao đến vùng có $T$ thấp. Tìm nhiệt độ ở khoảng cách $r$ tính từ Mặt Trời.",
+  "Bây giờ áp suất có thể được biểu diễn là $P = P_0(r/r_0)^{-\\beta}$. Tìm $\\beta$ và phân bố khối lượng riêng.",
+  "Từ câu (d) có thể thấy rằng vượt quá một khoảng cách $r_0$ nào đó tính từ Mặt Trời, nhiệt độ thấp hơn nhiệt độ của nước đá. Hãy ước lượng $r_0$ theo bán kính quỹ đạo của một hành tinh trong hệ Mặt Trời hiện nay."
+ ],
+ "7": [
+  "Êlectron có mômen động lượng vĩnh cửu gọi là **spin** ($S$), có độ lớn cố định $h/4\\pi$, trong đó $h$ là hằng số Planck, còn hướng của nó có thể bị thay đổi bởi các tương tác bên ngoài. Xét một dây mảnh mang dòng điện $I$, nửa dưới của nó làm bằng vật dẫn bị từ hóa và nửa trên làm bằng vật dẫn không từ tính. Theo cơ học lượng tử, spin của êlectron chỉ có thể hướng theo một trong hai hướng, đó là cùng chiều hoặc ngược chiều dòng điện. Trong đoạn dây bị từ hóa, có một tỉ phần $\\alpha$ ($> 50\\%$) các êlectron có spin cùng chiều dòng điện, còn trong đoạn không từ tính, số êlectron có spin theo hai hướng là bằng nhau. Số êlectron dư có spin cùng chiều dòng điện trong đoạn từ tính sẽ tức thời lật sang hướng ngược lại khi chúng đi qua mặt phân cách và vào đoạn không từ tính. Do đó, có một mômen lực tổng hợp tác dụng lên dây.\n{{fig:fig7a}}",
+  "Tìm mômen lực theo $h$, $I$, $\\alpha$ và điện tích êlectron $e$.",
+  "Để đo mômen lực, một cánh bên dẫn điện được gắn cứng vào dây nhưng cách điện với dây, như trên hình vẽ. Dây được căng treo giữa hai điểm cố định A và B. Dưới dòng điện không đổi $I_0$, mômen lực spin sẽ xoắn toàn bộ dây quanh trục AB đến một góc nhỏ $\\theta_0$, cho đến khi nó được cân bằng bởi mômen lực đàn hồi kéo về $\\tau_e = -\\kappa\\theta_0$, trong đó $\\kappa$ là một hằng số dương, tại hai điểm cố định. Biết mômen quán tính của toàn bộ cấu trúc đối với trục AB là $J$, và còn có một mômen lực ma sát $-\\eta\\frac{d\\theta}{dt}$, trong đó $\\eta$ là một hằng số dương, hãy tìm góc $\\theta$ theo thời gian $t$ sau khi dòng điện đột ngột bị ngắt tại $t = 0$.\n{{fig:fig7b}}",
+  "Khi đặt một dòng điện xoay chiều $I = I_0e^{i\\omega t}$, dây sẽ xoắn qua lại. Cánh bên chiều dài $L$ ở khoảng cách $d$ tính từ dây chuyển động theo chuyển động xoắn của dây. Một từ trường $B$ được đặt vuông góc với cánh bên, như mũi tên liền nét trên hình vẽ. Từ trường này không làm thay đổi các spin. Tìm suất điện động giữa hai đầu của cánh bên."
+ ],
+ "8": [
+  "Giống như êlectron, hầu hết các hạt nhân có mômen động lượng vĩnh cửu gọi là **spin** ($S$), có độ lớn cố định trong khi hướng của chúng có thể bị thay đổi bởi một mômen lực ngoài. Gắn với spin là các mômen từ khiến chúng như những lưỡng cực từ riêng lẻ $m = \\mu S$, trong đó $\\mu$ là một hằng số. Ở đây chúng ta sẽ nghiên cứu động lực học spin bằng cơ học cổ điển.",
+  "Một hạt nhân có spin $S$ được đặt trong một từ trường tĩnh $B_0z_0$ trong phòng thí nghiệm, như trên hình vẽ. Tìm chuyển động của spin hạt nhân khi nhìn trong hệ quy chiếu phòng thí nghiệm.\n{{fig:fig8}}",
+  "Trong một hệ quy chiếu quay với vận tốc góc $\\omega_0$, spin của hạt nhân có vẻ đứng yên. Tìm hệ quy chiếu đó.",
+  "Đáp số đúng của câu (b) cho thấy rằng trong một hệ quy chiếu quay với vận tốc góc $\\omega$, spin chịu thêm một từ trường $B_\\omega$. Tìm từ trường bổ sung này.",
+  "Trở lại hệ quy chiếu phòng thí nghiệm, một từ trường thứ hai được đặt vào. Từ trường thứ hai có độ lớn $B_1$, luôn vuông góc với $z_0$ nhưng hướng của nó quay trong mặt phẳng XY với tốc độ góc không đổi $-\\omega_1$. Chuyển sang hệ quy chiếu quay cùng với từ trường thứ hai, hãy tìm từ trường toàn phần mà hạt nhân chịu tác dụng.",
+  "Khi $\\omega_0 = \\omega_1$, tìm thời gian ngắn nhất cần thiết để lật spin từ $+z_0$ sang $-z_0$. (Tình huống này được gọi là cộng hưởng từ hạt nhân)",
+  "Khi $\\omega_0 \\neq \\omega_1$, tìm chuyển động của spin quan sát được trong hệ quy chiếu quay."
+ ]
+}

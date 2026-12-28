@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Wir betrachten einen inhomogenen Zylinder, dessen Hälften aus zwei Materialien unterschiedlicher Dichte bestehen. Der Zylinder hat den Radius $r$ und die Länge $L$; sein Querschnitt ist in Abb. 1a gezeigt. Die untere Hälfte besteht aus einem Material der Dichte $1\\ \\mathrm{kg/m^3}$, während die obere Hälfte aus einem Material der Dichte $c\\ \\mathrm{kg/m^3}$ besteht, wobei $c$ ein Parameter mit $0<c<1$ ist. In dieser Aufgabe können wir verwenden, dass der Massenmittelpunkt (CM) eines Halbzylinders mit dem Radius $r$ im Abstand $\\frac{4r}{3\\pi}$ von der Achse des Halbzylinders liegt, wie in Abb. 1b gezeigt.\n{{fig:fig1a}}\n{{fig:fig1b}}",
+  "Berechnen Sie die Gesamtmasse $M$ des gesamten inhomogenen Zylinders und den Abstand $d$ zwischen dem geometrischen Mittelpunkt und dem Massenmittelpunkt des gesamten Zylinders. Drücken Sie die Antwort durch $r,L,c$ aus.",
+  "Berechnen Sie das Trägheitsmoment $I$ des gesamten inhomogenen Zylinders bezüglich seiner geometrischen Achse. Drücken Sie die Antwort durch $r,L,c$ aus.",
+  "Die geometrische Achse des Zylinders ist in waagerechter Lage fixiert, der Zylinder kann sich jedoch reibungsfrei um die Achse drehen. Berechnen Sie die Schwingungsdauer des Zylinders, wenn er mit kleiner Amplitude um seine stabile Gleichgewichtslage schwingt. Drücken Sie die Antwort durch $M,I,r,d$ und die Fallbeschleunigung $g$ aus.",
+  "Nun nehmen wir an, dass sich der Zylinder unter dem Einfluss der Schwerkraft völlig frei auf einem waagerechten Tisch bewegen kann. Wir nehmen an, dass die Haftreibungszahl zwischen dem Zylinder und dem Tisch unendlich groß ist, sodass der Zylinder nicht gleiten kann. Zum Zeitpunkt $t=0$ befinde sich der Zylinder in seiner Gleichgewichtslage und habe die Anfangswinkelgeschwindigkeit $\\omega_0$.",
+  "Wenn $\\omega_0$ hinreichend klein ist, führt der Zylinder eine periodische Bewegung um sein stabiles Gleichgewicht aus. Wie groß ist die Schwingungsdauer, wenn die Amplitude der Schwingung klein ist? Drücken Sie die Antwort durch $M,I,r,d,g$ aus.",
+  "Wie groß ist der kleinste Wert von $\\omega_0$, bei dem der Zylinder für immer in dieselbe Richtung rollen kann? Drücken Sie die Antwort durch $M,I,r,d$ aus."
+ ],
+ "2": [
+  "Ein geschlossener Behälter ist durch zwei Trennwände, $D_1$ und $D_2$, in drei Kammern A, B und C unterteilt, wie in Abbildung 3 gezeigt. Jede Kammer ist mit demselben einatomigen idealen Gas mit dem Druck $P$, dem Volumen $V$ und der absoluten Temperatur $T$ gefüllt, wie in der Abbildung gezeigt. Die Trennwand $D_1$ hat die Masse $m$ und kann reibungsfrei gleiten, während die Trennwand $D_2$ befestigt ist und ein kleines Ventil besitzt. Nun wird das Ventil an der Trennwand $D_2$ geöffnet, sodass sich die Gase in den Kammern B und C mischen können und das gesamte System ins Gleichgewicht kommt, wobei eine konstante Temperatur $T_0$ aufrechterhalten wird.\n{{fig:fig2}}",
+  "Wie groß sind die Drücke und Volumina der Gase in den Kammern A, B und C, nachdem das gesamte System das Gleichgewicht erreicht hat?",
+  "Wie viel Wärme nehmen die Gase in den Kammern B und C insgesamt auf, während das gesamte System ins Gleichgewicht kommt?",
+  "Berechnen Sie die Entropieänderung $\\Delta S$ des gesamten Systems während des Übergangs ins Gleichgewicht."
+ ],
+ "3": [
+  "Eine Kugel (modelliert als Punktladung vom Betrag $q>0$) der Masse $m$ ist in einem kugelförmigen Hohlraum mit dem Radius $R$ eingeschlossen, der aus einem unendlich ausgedehnten geerdeten Leiter herausgearbeitet ist. Die Ladung befindet sich im Abstand $z$ vom Mittelpunkt. In dieser Aufgabe kann die Schwerkraft vernachlässigt werden.\n{{fig:fig3}}",
+  "Skizzieren Sie die elektrischen Feldlinien im Inneren des kugelförmigen Hohlraums.",
+  "Bestimmen Sie die auf die Kugel wirkende elektrische Kraft $F(z)$ in Abhängigkeit von $q$, $z$ und $R$.",
+  "Die Kugel wird im Mittelpunkt mit sehr kleiner Geschwindigkeit losgelassen. Bestimmen Sie die Geschwindigkeit $v$ der Kugel, wenn sie sich im Abstand $R/2$ vom Mittelpunkt des Leiters befindet. Drücken Sie die Antwort durch $q,m,R$ aus."
+ ],
+ "4": [
+  "In dieser Aufgabe dürfen die Antworten keine trigonometrischen Funktionen enthalten.\n\nEine Halbkugel aus Eis mit dem Radius $R$ und dem Brechungsindex $n$ liegt auf einem warmen ebenen Tisch und schmilzt langsam. Die Rate der Wärmeübertragung vom Tisch auf das Eis ist proportional zu ihrer Kontaktfläche. Bekanntlich schmilzt die Eishalbkugel in der Zeit $T_0$ vollständig. Während des gesamten Vorgangs trifft ein Laserstrahl von oben auf das Eis. Der Strahl fällt senkrecht im Abstand $R/2$ von der Symmetrieachse ein (siehe Abbildung).\n{{fig:fig4a}}\n{{fig:fig4b}}\nNehmen Sie an, dass die Temperatur des Eises und der umgebenden Atmosphäre $0^\\circ\\mathrm{C}$ beträgt und während des Schmelzvorgangs konstant bleibt. Der Laserstrahl überträgt keine Energie auf das Eis. Das Schmelzwasser fließt sofort vom Tisch ab, und das Eis bewegt sich nicht auf dem Tisch.",
+  "Wo liegt der Punkt auf dem Tisch, $x_0=x(t=0)$, auf den der Strahl zum Zeitpunkt $t=0$ trifft? Drücken Sie die Antwort durch $n$ und $R$ aus.",
+  "Wie groß ist die Höhe $z(t)$ des Eises als Funktion der Zeit $t$? Drücken Sie die Antwort durch $R$ und $T_0$ aus.",
+  "Wo liegt der Punkt auf dem Tisch, $x(t)$, auf den der Strahl für $t\\ge0$ trifft? Drücken Sie die Antwort durch $n,R,T_0$ und $t$ aus."
+ ]
+}

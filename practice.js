@@ -756,7 +756,9 @@
   const paperTexts=new Map();
   /* the archive text's **bold** and *italic*, outside $…$ math */
   /* bold may hold inline math (**(2) Motion in a field $\vec B$**); italics only in plain text */
-  const mdLite=h=>h.replace(/\*\*((?:\$[^$]*\$|[^*$])+?)\*\*/g,'<b>$1</b>').split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/(^|[\s(>])\*([^*\s][^*]*?)\*(?=[\s.,;:)!?<]|$)/g,'$1<i>$2</i>')).join('');
+  /* a Markdown escape (\_ \* \+ \|) outside maths is the bare character: as an entity, so it can't open bold or italics */
+  const mdUnesc=h=>h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/\\([*_+|])/g,(m,c)=>`&#${c.charCodeAt(0)};`)).join('');
+  const mdLite=h=>mdUnesc(h).replace(/\*\*((?:\$[^$]*\$|[^*$])+?)\*\*/g,'<b>$1</b>').split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/(^|[\s(>])\*([^*\s][^*]*?)\*(?=[\s.,;:)!?<]|$)/g,'$1<i>$2</i>')).join('');
   async function paperText(item,dir='paper-text'){
     let m=String(item.id).match(/^(.*)-Q([0-9A-Za-z.]+)$/);
     /* a problem filed under its own id (inpho-2026-Q1 → paper-text/inpho-2026-Q1.json) is that whole file */
@@ -801,7 +803,7 @@
   function paperBlockHtml(x){
     x=String(x).replace(/(\d)\s*\^\s*\{?0\}?(?![0-9])/g,'$1^\\circ');
     const isRow=l=>/^\s*\|.*\|\s*$/.test(l),isSep=l=>/^\s*\|(\s*:?-{2,}:?\s*\|)+\s*$/.test(l);
-    const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+    const cells=l=>l.trim().replace(/^\||\|$/g,'').replace(/\\\|/g,'\u0001').split('|').map(c=>c.trim().replace(/\u0001/g,'\\|'));
     return x.split(/\n{2,}/).map(par=>{
       const ls=par.split('\n').filter(l=>l.trim());
       if(ls.length>=2&&ls.every(isRow)&&isSep(ls[1])){

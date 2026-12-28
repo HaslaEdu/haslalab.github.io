@@ -140,7 +140,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 function inline(s) {
   // protect math, escape the rest
   const parts = s.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g);
-  return parts.map((x, i) => i % 2 ? esc(x) : esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')).join('');
+  return parts.map((x, i) => i % 2 ? esc(x) : esc(x).replace(/\\([*_+|])/g, (m, c) => `&#${c.charCodeAt(0)};`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')).join('');
 }
 function figureHtml(rec, id, lang) {
   const own = path.join(FIGS, rec.id, id + '_' + lang + '.png'), base = path.join(FIGS, rec.id, id + '.png');

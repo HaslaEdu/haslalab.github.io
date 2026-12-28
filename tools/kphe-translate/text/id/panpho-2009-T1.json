@@ -1,0 +1,56 @@
+{
+ "1": [
+  "Dua pelat konduktor persegi sejajar yang besar, $C_1$ dan $C_2$, dengan panjang sisi $a$ dipisahkan oleh dua jenis medium. Penampangnya ditunjukkan pada gambar. Jarak antara kedua pelat adalah $d$. Medium-2 adalah lempeng isolator berbentuk persegi panjang dengan konstanta dielektrik $\\varepsilon_2$, tebal $d/2$, dan panjang sisi berturut-turut $a$ dan $a/2$. Sisa ruang di antara kedua pelat diisi dengan medium-1 yang berkonduktivitas $\\sigma_1$ dan berkonstanta dielektrik $\\varepsilon_1$. Tentukan hambatan dan kapasitansi antara kedua pelat.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Sebuah galaksi tersusun atas banyak bintang yang berevolusi mengelilingi pusatnya pada orbit lingkaran. Salah satu cara ilmuwan mempelajari galaksi adalah dengan mengukur hubungan antara kelajuan revolusi $v$ suatu bintang dalam galaksi dan jaraknya $r$ dari pusat. Dengan menyatakan hubungan tersebut sebagai $v \\propto r^n$, ilmuwan memberi perhatian khusus pada pangkat eksponen $n$.",
+  "Jika gaya gravitasi pada bintang yang diselidiki terutama berasal dari lubang hitam masif di pusat galaksi, turunkan nilai $n$.",
+  "Misalkan tidak ada lubang hitam di pusat dan bintang-bintang dalam galaksi tersebar merata sehingga massa galaksi terdistribusi merata dalam cakram datar. Tinjau sebuah bintang dalam cakram pada jarak $r$ dari pusat. Gaya gravitasi total pada bintang tersebut dari bintang-bintang yang dilingkupi orbit lingkarannya dapat diperlakukan seolah-olah bintang-bintang itu terpusat di pusat. Gaya gravitasi total pada bintang tersebut dari bintang-bintang di luar orbit adalah nol. (Ini serupa dengan kasus bola bermassa jenis seragam.) Turunkan nilai $n$.",
+  "Yang ditemukan ilmuwan dari galaksi nyata adalah bahwa untuk sebagian besar galaksi, $n$ lebih besar daripada $1$. Berikan penjelasan singkat Anda atas teka-teki ilmiah ini."
+ ],
+ "3": [
+  "Seperti ditunjukkan, sebuah balok bermassa $m_1$ dihubungkan dengan pegas berkonstanta gaya $k$ pada bidang miring licin (sudut kemiringan $\\theta$) dari sebuah baji bermassa $m_2$ yang diletakkan di atas lantai licin. Balok diberi gangguan kecil dan sistem mulai berosilasi. Selama gerak osilasi, balok tetap bersentuhan dengan bidang miring, dan baji tetap bersentuhan dengan lantai. Tentukan frekuensi osilasi, dan periksa jawaban Anda untuk dua kasus khusus $\\theta = 0$ dan $\\theta = 90^{\\circ}$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Gelombang elektromagnetik (EM) merambat sepanjang arah $z_0$ dalam medium penghantar nonmagnetik dengan konduktivitas $\\sigma$ dan konstanta dielektrik $\\varepsilon$. Kedua konstanta tersebut adalah bilangan real. Medan listriknya adalah $E(z,t) = E_0x_0e^{i(\\tilde kz-\\omega t)}$, dengan $E_0$ dan $\\omega$ konstanta real sedangkan $\\tilde k = \\frac{\\omega}{c}\\sqrt{\\varepsilon} + i\\frac{\\sigma}{2}\\sqrt{\\frac{\\mu_0}{\\varepsilon\\varepsilon_0}}$.",
+  "Tentukan medan magnet gelombang EM tersebut.",
+  "Tentukan vektor Poynting yang dirata-ratakan terhadap waktu (selama satu periode) $\\langle S\\rangle = \\frac{1}{\\mu_0}\\langle(E\\times B)\\rangle$.",
+  "Besaran $q = -\\frac{d\\langle S\\rangle}{dz}$ menggambarkan kehilangan energi gelombang EM ke satu satuan volume medium. Hitung $q$.",
+  "Tentukan daya yang diserap oleh satu satuan volume medium dengan menghitung secara langsung Kalor Joule yang dirata-ratakan selama satu periode gelombang $\\langle J\\cdot E\\rangle$, dengan $J$ adalah rapat arus.",
+  "Bandingkan jawaban pada (c) dan (d) dan jelaskan mengapa keduanya sama atau tidak sama."
+ ],
+ "5": [
+  "Tinjau gas **tidak ideal** dengan energi dalam $U$ yang diberikan oleh $U = 3PV$, dengan $P$ dan $V$ berturut-turut adalah tekanan dan volume gas.",
+  "Tentukan hubungan antara $P$ dan $V$ dalam proses adiabatik.",
+  "Percobaan menunjukkan bahwa suhu $T$ gas hanya bergantung pada $P$, tanpa memandang volumenya. Skala suhu dapat ditetapkan dengan mengambil $T = 1$ ketika $P = 1$. Tinjau Proses Carnot berikut\n{{fig:fig5}}\n[Gambar: $(P_1, V_1) \\to (P_1, V_2)$: isotermal; $(P_1, V_2) \\to (P_2, V_3)$: adiabatik; $(P_2, V_3) \\to (P_2, V_4)$: isotermal; $(P_2, V_4) \\to (P_1, V_1)$: adiabatik]",
+  "Hitung kalor $Q_1$ yang diserap gas dalam proses isotermal pertama.",
+  "Hitung kalor $Q_2$ yang diserap gas dalam proses isotermal kedua.",
+  "Suhu $T$ dapat didefinisikan sebagai $\\frac{T_1}{T_2} = -\\frac{Q_1}{Q_2}$. Tentukan hubungan $P \\sim T$.",
+  "Tentukan kapasitas kalor gas pada volume konstan.",
+  "Tentukan entropi $S$ gas dinyatakan dalam $P$ dan $V$, dengan $S = 0$ ketika $T = 0$."
+ ],
+ "6": [
+  "Pada masa awal tata surya kita ketika planet-planet belum terbentuk, matahari dikelilingi oleh bola gas besar yang diam. Massa matahari adalah $M_s$. Untuk menyederhanakan, asumsikan bahwa gas tersebut ideal dan terdiri atas satu jenis molekul bermassa molekul $m$, dan massa total gas jauh lebih kecil daripada $M_s$. Anda diminta menentukan distribusi gas pada jarak $r$ ($\\gg$ diameter matahari) dari matahari.",
+  "Misalkan seluruh gas berada pada suhu yang sama $T_0$. Distribusi massa jenis gas dapat dinyatakan sebagai $\\rho = \\rho_0e^{\\alpha/r}$. Tentukan $\\alpha$.",
+  "Terdapat kelemahan besar dalam ungkapan massa jenis pada (a). Tunjukkan kelemahan tersebut.",
+  "Dalam model yang disempurnakan, misalkan matahari memancarkan energi termal sebesar $J_0$ per detik, dan tidak ada kehilangan energi ketika energi termal mengalir dari matahari ke luar menuju gas melalui konduksi termal. Tentukan rapat arus energi (energi yang melalui satu satuan luas per detik) pada jarak $r$ dari matahari.",
+  "Rapat arus energi termal $I(r)$ pada (c) sebanding dengan gradien suhu. Artinya, $I(r) = -\\sigma\\frac{dT}{dr}$, dengan $\\sigma$ adalah konstanta positif yang disebut konduktivitas termal. Tanda minus berasal dari fakta bahwa kalor selalu mengalir dari daerah $T$ tinggi ke daerah $T$ rendah. Tentukan suhu pada jarak $r$ dari matahari.",
+  "Tekanan sekarang dapat dinyatakan sebagai $P = P_0(r/r_0)^{-\\beta}$. Tentukan $\\beta$ dan distribusi massa jenis.",
+  "Dari (d) dapat dilihat bahwa di luar jarak tertentu $r_0$ dari matahari, suhu berada di bawah suhu es. Perkirakan $r_0$ dinyatakan dalam jari-jari orbit sebuah planet dalam tata surya saat ini."
+ ],
+ "7": [
+  "Sebuah elektron memiliki momentum sudut permanen yang disebut **spin** ($S$) yang besarnya tetap $h/4\\pi$, dengan $h$ adalah Konstanta Planck, sedangkan arahnya dapat diubah oleh interaksi luar. Tinjau kawat tipis dengan arus listrik $I$, yang paruh bawahnya terbuat dari konduktor termagnetisasi dan paruh atasnya konduktor nonmagnetik. Berdasarkan mekanika kuantum, spin elektron hanya dapat menunjuk ke salah satu dari dua arah, yaitu searah arus listrik atau berlawanan dengannya. Pada bagian kawat yang termagnetisasi terdapat bagian sebesar $\\alpha$ ($> 50\\%$) dari elektron dengan spin searah arus, sedangkan pada bagian nonmagnetik terdapat jumlah elektron yang sama dengan spin pada kedua arah. Kelebihan jumlah elektron dengan spin searah arus pada bagian magnetik akan seketika berbalik ke arah berlawanan begitu melewati batas dan memasuki bagian nonmagnetik. Akibatnya, torsi neto bekerja pada kawat.\n{{fig:fig7a}}",
+  "Tentukan torsi tersebut dinyatakan dalam $h$, $I$, $\\alpha$, dan muatan elektron $e$.",
+  "Untuk mengukur torsi tersebut, sebuah sayap samping konduktor dipasang tegar pada kawat tetapi terisolasi secara listrik darinya, seperti ditunjukkan pada gambar. Kawat digantungkan di antara dua titik tetap A dan B. Di bawah arus konstan $I_0$, torsi spin akan memuntir seluruh kawat terhadap sumbu AB hingga sudut kecil $\\theta_0$, sampai diimbangi oleh torsi pemulih elastis $\\tau_e = -\\kappa\\theta_0$, dengan $\\kappa$ adalah konstanta positif, di kedua titik tetap. Diketahui bahwa momen inersia seluruh struktur terhadap sumbu AB adalah $J$, dan terdapat pula torsi gesek $-\\eta\\frac{d\\theta}{dt}$, dengan $\\eta$ adalah konstanta positif. Tentukan sudut $\\theta$ sebagai fungsi waktu $t$ setelah arus tiba-tiba dimatikan pada $t = 0$.\n{{fig:fig7b}}",
+  "Ketika arus listrik bolak-balik $I = I_0e^{i\\omega t}$ diberikan, kawat akan terpuntir bolak-balik. Sayap samping dengan panjang $L$ pada jarak $d$ dari kawat mengikuti gerak puntiran kawat. Medan magnet $B$ diberikan tegak lurus terhadap sayap samping, seperti ditunjukkan oleh panah tebal pada gambar. Medan tersebut tidak akan mengubah spin. Tentukan gaya gerak listrik antara kedua ujung sayap samping."
+ ],
+ "8": [
+  "Seperti elektron, sebagian besar inti atom memiliki momentum sudut permanen yang disebut **spin** ($S$) yang besarnya tetap sedangkan arahnya dapat diubah oleh torsi luar. Terkait dengan spin tersebut adalah momen magnetik yang menjadikan masing-masing sebagai dipol magnetik $m = \\mu S$, dengan $\\mu$ adalah konstanta. Di sini kita akan mempelajari dinamika spin menggunakan mekanika klasik.",
+  "Sebuah inti dengan spin $S$ ditempatkan dalam medan magnet statis $B_0z_0$ di laboratorium, seperti ditunjukkan pada gambar. Tentukan gerak spin inti sebagaimana terlihat dalam kerangka acuan laboratorium.\n{{fig:fig8}}",
+  "Dalam kerangka acuan yang berotasi dengan kecepatan sudut $\\omega_0$, spin inti tampak diam. Tentukan kerangka acuan tersebut.",
+  "Jawaban yang benar pada (b) menunjukkan bahwa dalam kerangka acuan yang berotasi dengan kecepatan sudut $\\omega$ terdapat medan magnet tambahan $B_\\omega$ yang dirasakan oleh spin. Tentukan medan magnet tambahan tersebut.",
+  "Kembali ke kerangka acuan laboratorium, medan magnet kedua diberikan. Medan kedua dengan kekuatan $B_1$ selalu tegak lurus terhadap $z_0$ tetapi arahnya berotasi pada bidang XY dengan kelajuan sudut konstan $-\\omega_1$. Dengan beralih ke kerangka acuan yang berotasi bersama medan magnet kedua, tentukan medan magnet total yang dirasakan oleh inti.",
+  "Ketika $\\omega_0 = \\omega_1$, tentukan waktu minimum yang diperlukan untuk membalikkan spin dari $+z_0$ ke $-z_0$. (Keadaan ini disebut Resonansi Magnetik Inti)",
+  "Ketika $\\omega_0 \\neq \\omega_1$, tentukan gerak spin yang diamati dalam kerangka yang berotasi."
+ ]
+}
