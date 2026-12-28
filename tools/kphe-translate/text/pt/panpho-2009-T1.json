@@ -1,0 +1,56 @@
+{
+ "1": [
+  "Duas grandes placas condutoras quadradas paralelas, $C_1$ e $C_2$, de lado $a$, são separadas por dois tipos de meio. A seção transversal é mostrada na figura. A distância entre as placas é $d$. O meio 2 é uma placa isolante retangular de constante dielétrica $\\varepsilon_2$, espessura $d/2$ e lados $a$ e $a/2$, respectivamente. O restante do espaço entre as placas é preenchido pelo meio 1, de condutividade $\\sigma_1$ e constante dielétrica $\\varepsilon_1$. Encontre a resistência e a capacitância entre as duas placas.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Uma galáxia é composta de muitas estrelas que giram em torno do seu centro em órbitas circulares. Uma das maneiras pelas quais os cientistas estudam galáxias é medir a relação entre a velocidade de revolução $v$ de uma estrela na galáxia e a sua distância $r$ ao centro. Expressando a relação como $v \\propto r^n$, os cientistas prestam atenção especial ao expoente $n$.",
+  "Se a força gravitacional sobre a estrela em estudo provém principalmente de um buraco negro massivo no centro da galáxia, deduza o valor de $n$.",
+  "Suponha que não haja buraco negro no centro e que as estrelas da galáxia estejam uniformemente distribuídas, de modo que a massa da galáxia esteja uniformemente distribuída em um disco plano. Considere uma estrela no disco a uma distância $r$ do centro. A força gravitacional total sobre a estrela exercida pelas estrelas contidas em sua órbita circular pode ser tratada como se elas estivessem concentradas no centro. A força gravitacional total sobre a estrela exercida pelas estrelas fora da órbita é zero. (Isso é como o caso de uma esfera de densidade uniforme.) Deduza o valor de $n$.",
+  "O que os cientistas descobriram em galáxias reais é que, para a maioria delas, $n$ é maior que $1$. Dê a sua breve explicação para esse enigma científico."
+ ],
+ "3": [
+  "Como mostrado, um bloco de massa $m_1$ está ligado a uma mola de constante elástica $k$ sobre a rampa lisa (ângulo de inclinação $\\theta$) de uma cunha de massa $m_2$ colocada sobre um piso liso. Dá-se uma pequena perturbação ao bloco, e o sistema começa a oscilar. Durante o movimento de oscilação, o bloco se mantém em contato com a rampa, e a cunha mantém contato com o piso. Encontre a frequência de oscilação e verifique a sua resposta para os dois casos especiais $\\theta = 0$ e $\\theta = 90^{\\circ}$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Uma onda eletromagnética (EM) propaga-se ao longo da direção $z_0$ em um meio condutor não magnético de condutividade $\\sigma$ e constante dielétrica $\\varepsilon$. Ambas as constantes são números reais. O seu campo elétrico é $E(z,t) = E_0x_0e^{i(\\tilde kz-\\omega t)}$, em que $E_0$ e $\\omega$ são constantes reais, enquanto $\\tilde k = \\frac{\\omega}{c}\\sqrt{\\varepsilon} + i\\frac{\\sigma}{2}\\sqrt{\\frac{\\mu_0}{\\varepsilon\\varepsilon_0}}$.",
+  "Encontre o campo magnético da onda EM.",
+  "Encontre a média temporal (em um período) do vetor de Poynting $\\langle S\\rangle = \\frac{1}{\\mu_0}\\langle(E\\times B)\\rangle$.",
+  "A grandeza $q = -\\frac{d\\langle S\\rangle}{dz}$ descreve a perda de energia da onda EM para uma unidade de volume do meio. Calcule $q$.",
+  "Encontre a potência consumida por uma unidade de volume do meio calculando diretamente o calor Joule médio em um período da onda, $\\langle J\\cdot E\\rangle$, em que $J$ é a densidade de corrente.",
+  "Compare as respostas de (c) e (d) e explique por que elas são iguais ou diferentes."
+ ],
+ "5": [
+  "Considere um gás **não ideal** com energia interna $U$ dada por $U = 3PV$, em que $P$ e $V$ são a pressão e o volume do gás, respectivamente.",
+  "Encontre a relação entre $P$ e $V$ em um processo adiabático.",
+  "Experimentos mostram que a temperatura $T$ do gás depende somente de $P$, independentemente do seu volume. A escala de temperatura pode ser fixada tomando $T = 1$ quando $P = 1$. Considere o seguinte processo de Carnot\n{{fig:fig5}}\n[Figura: $(P_1, V_1) \\to (P_1, V_2)$: isotérmico; $(P_1, V_2) \\to (P_2, V_3)$: adiabático; $(P_2, V_3) \\to (P_2, V_4)$: isotérmico; $(P_2, V_4) \\to (P_1, V_1)$: adiabático]",
+  "Calcule o calor $Q_1$ absorvido pelo gás no primeiro processo isotérmico.",
+  "Calcule o calor $Q_2$ absorvido pelo gás no segundo processo isotérmico.",
+  "A temperatura $T$ pode ser definida por $\\frac{T_1}{T_2} = -\\frac{Q_1}{Q_2}$. Encontre a relação $P \\sim T$.",
+  "Encontre a capacidade térmica a volume constante do gás.",
+  "Encontre a entropia $S$ do gás em termos de $P$ e $V$, dado que $S = 0$ quando $T = 0$."
+ ],
+ "6": [
+  "Nos primórdios do nosso sistema solar, quando os planetas ainda não estavam formados, o Sol estava cercado por uma grande bola de gás em repouso. A massa do Sol é $M_s$. Suponha, por simplicidade, que o gás seja ideal e composto de um único tipo de moléculas de massa molecular $m$, e que a massa total do gás seja muito menor que $M_s$; você deve encontrar a distribuição do gás a uma distância $r$ ($\\gg$ diâmetro do Sol) do Sol.",
+  "Suponha que todo o gás esteja à mesma temperatura $T_0$. A distribuição da massa específica do gás pode ser expressa como $\\rho = \\rho_0e^{\\alpha/r}$. Encontre $\\alpha$.",
+  "Há uma falha importante na expressão da massa específica em (a). Aponte a falha.",
+  "Em um modelo aperfeiçoado, suponha que o Sol emita uma quantidade $J_0$ de energia térmica por segundo e que não haja perda de energia quando a energia térmica flui do Sol para o gás por condução térmica; encontre a densidade de corrente de energia (energia através de uma unidade de área por segundo) a uma distância $r$ do Sol.",
+  "A densidade de corrente de energia térmica $I(r)$ em (c) é proporcional ao gradiente de temperatura. Isto é, $I(r) = -\\sigma\\frac{dT}{dr}$, em que $\\sigma$ é uma constante positiva chamada condutividade térmica. O sinal de menos vem do fato de que o calor sempre flui da região de $T$ alta para a região de $T$ baixa. Encontre a temperatura à distância $r$ do Sol.",
+  "A pressão pode agora ser expressa como $P = P_0(r/r_0)^{-\\beta}$. Encontre $\\beta$ e a distribuição da massa específica.",
+  "A partir de (d), pode-se ver que, além de certa distância $r_0$ do Sol, a temperatura fica abaixo da temperatura do gelo. Estime $r_0$ em termos do raio da órbita de um planeta do sistema solar atual."
+ ],
+ "7": [
+  "Um elétron tem momento angular permanente, chamado **spin** ($S$), de módulo fixo $h/4\\pi$, em que $h$ é a constante de Planck, enquanto a sua direção pode ser alterada por interações externas. Considere um fio fino com corrente elétrica $I$, cuja metade inferior é feita de um condutor magnetizado e a metade superior, de um condutor não magnético. Devido à mecânica quântica, os spins dos elétrons só podem apontar em um de dois sentidos: no sentido da corrente elétrica ou no sentido oposto a ela. Na seção magnetizada do fio há uma fração $\\alpha$ ($> 50\\%$) dos elétrons com spins no sentido da corrente, enquanto na seção não magnética há números iguais de elétrons com spins nos dois sentidos. O número excedente de elétrons com spins no sentido da corrente na seção magnética inverterá instantaneamente para o sentido oposto assim que eles cruzarem a fronteira e entrarem na seção não magnética. Como resultado, um torque resultante é exercido sobre o fio.\n{{fig:fig7a}}",
+  "Encontre o torque em termos de $h$, $I$, $\\alpha$ e da carga do elétron $e$.",
+  "Para medir o torque, uma asa lateral condutora é presa rigidamente ao fio, mas isolada eletricamente dele, como mostrado na figura. O fio está suspenso entre dois pontos fixos A e B. Sob corrente constante $I_0$, o torque de spin torcerá o fio inteiro em torno do eixo AB até um pequeno ângulo $\\theta_0$, até ser equilibrado pelo torque elástico restaurador $\\tau_e = -\\kappa\\theta_0$ nos dois pontos fixos, em que $\\kappa$ é uma constante positiva. Dado que o momento de inércia de toda a estrutura em relação ao eixo AB é $J$ e que há também um torque de atrito $-\\eta\\frac{d\\theta}{dt}$, em que $\\eta$ é uma constante positiva, encontre o ângulo $\\theta$ em função do tempo $t$ depois que a corrente é desligada repentinamente em $t = 0$.\n{{fig:fig7b}}",
+  "Quando uma corrente elétrica alternada $I = I_0e^{i\\omega t}$ é aplicada, o fio torcerá para um lado e para o outro. A asa lateral, de comprimento $L$, a uma distância $d$ do fio, acompanha o movimento de torção do fio. Um campo magnético $B$ é aplicado perpendicularmente à asa lateral, como mostrado pela seta cheia na figura. O campo não alterará os spins. Encontre a força eletromotriz entre as duas extremidades da asa lateral."
+ ],
+ "8": [
+  "Assim como os elétrons, a maioria dos núcleos tem momento angular permanente, chamado **spin** ($S$), de módulo fixo, enquanto a sua direção pode ser alterada por um torque externo. Associados aos spins estão os momentos magnéticos, que fazem deles dipolos magnéticos individuais $m = \\mu S$, em que $\\mu$ é uma constante. Aqui estudaremos a dinâmica dos spins usando a mecânica clássica.",
+  "Um núcleo com spin $S$ é colocado em um campo magnético estático $B_0z_0$ em um laboratório, como mostrado na figura. Encontre o movimento do spin do núcleo visto no referencial do laboratório.\n{{fig:fig8}}",
+  "Em um referencial girante com velocidade angular $\\omega_0$, o spin do núcleo parece estar parado. Encontre esse referencial.",
+  "A resposta correta de (b) indica que, em um referencial girante com velocidade angular $\\omega$, há um campo magnético adicional $B_\\omega$ visto pelo spin. Encontre o campo magnético adicional.",
+  "De volta ao referencial do laboratório, um segundo campo magnético é aplicado. O segundo campo, de intensidade $B_1$, é sempre perpendicular a $z_0$, mas a sua direção gira no plano XY com velocidade angular constante $-\\omega_1$. Passando para o referencial que gira com o segundo campo magnético, encontre o campo magnético total visto pelo núcleo.",
+  "Quando $\\omega_0 = \\omega_1$, encontre o tempo mínimo necessário para inverter o spin de $+z_0$ para $-z_0$. (Essa situação é chamada de ressonância magnética nuclear)",
+  "Quando $\\omega_0 \\neq \\omega_1$, encontre o movimento do spin observado no referencial girante."
+ ]
+}

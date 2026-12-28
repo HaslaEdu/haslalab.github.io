@@ -1,0 +1,56 @@
+{
+ "1": [
+  "Dos grandes placas conductoras cuadradas paralelas $C_1$ y $C_2$ de lado $a$ están separadas por dos tipos de medios. La sección transversal se muestra en la figura. La distancia entre las placas es $d$. El medio 2 es una lámina aislante rectangular de constante dieléctrica $\\varepsilon_2$, espesor $d/2$ y longitudes de lado $a$ y $a/2$, respectivamente. El resto del espacio entre las placas está lleno del medio 1, de conductividad $\\sigma_1$ y constante dieléctrica $\\varepsilon_1$. Halla la resistencia y la capacitancia entre las dos placas.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Una galaxia está formada por muchas estrellas que giran alrededor de su centro en órbitas circulares. Una manera en que los científicos estudian las galaxias es medir la relación entre la rapidez de revolución $v$ de una estrella de la galaxia y su distancia $r$ al centro. Expresando la relación como $v \\propto r^n$, los científicos prestan especial atención al exponente $n$.",
+  "Si la fuerza gravitatoria sobre la estrella estudiada se debe principalmente a un agujero negro masivo en el centro de la galaxia, deduce el valor de $n$.",
+  "Supón que no hay ningún agujero negro en el centro y que las estrellas de la galaxia están distribuidas uniformemente, de modo que la masa de la galaxia está distribuida uniformemente en un disco plano. Considera una estrella del disco a una distancia $r$ del centro. La fuerza gravitatoria total sobre la estrella debida a las estrellas encerradas por su órbita circular puede tratarse como si estuvieran concentradas en el centro. La fuerza gravitatoria total sobre la estrella debida a las estrellas fuera de la órbita es cero. (Esto es como el caso de una esfera de densidad uniforme.) Deduce el valor de $n$.",
+  "Lo que los científicos encontraron en las galaxias reales es que, para la mayoría de ellas, $n$ es mayor que $1$. Da tu breve explicación de este enigma científico."
+ ],
+ "3": [
+  "Como se muestra, un bloque de masa $m_1$ está unido a un resorte de constante elástica $k$ sobre la pendiente lisa (ángulo de inclinación $\\theta$) de una cuña de masa $m_2$ colocada sobre un suelo liso. Se da al bloque una pequeña perturbación y el sistema empieza a oscilar. Durante el movimiento oscilatorio el bloque se mantiene en contacto con la pendiente y la cuña mantiene el contacto con el suelo. Halla la frecuencia de oscilación y comprueba tu respuesta para los dos casos especiales $\\theta = 0$ y $\\theta = 90^{\\circ}$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Una onda electromagnética (EM) se propaga a lo largo de la dirección $z_0$ en un medio conductor no magnético de conductividad $\\sigma$ y constante dieléctrica $\\varepsilon$. Ambas constantes son números reales. Su campo eléctrico es $E(z,t) = E_0x_0e^{i(\\tilde kz-\\omega t)}$, donde $E_0$ y $\\omega$ son constantes reales, mientras que $\\tilde k = \\frac{\\omega}{c}\\sqrt{\\varepsilon} + i\\frac{\\sigma}{2}\\sqrt{\\frac{\\mu_0}{\\varepsilon\\varepsilon_0}}$.",
+  "Halla el campo magnético de la onda EM.",
+  "Halla el vector de Poynting promediado en el tiempo (sobre un período) $\\langle S\\rangle = \\frac{1}{\\mu_0}\\langle(E\\times B)\\rangle$.",
+  "La cantidad $q = -\\frac{d\\langle S\\rangle}{dz}$ describe la pérdida de energía de la onda EM cedida a una unidad de volumen del medio. Calcula $q$.",
+  "Halla la potencia consumida por una unidad de volumen del medio calculando directamente el calor de Joule promediado sobre un período de la onda $\\langle J\\cdot E\\rangle$, donde $J$ es la densidad de corriente.",
+  "Compara las respuestas de (c) y (d) y explica por qué son iguales o no lo son."
+ ],
+ "5": [
+  "Considera un gas **no ideal** con energía interna $U$ dada por $U = 3PV$, donde $P$ y $V$ son la presión y el volumen del gas, respectivamente.",
+  "Halla la relación entre $P$ y $V$ en un proceso adiabático.",
+  "Los experimentos muestran que la temperatura $T$ del gas depende solo de $P$, independientemente de su volumen. La escala de temperatura puede fijarse estableciendo $T = 1$ cuando $P = 1$. Considera el siguiente proceso de Carnot\n{{fig:fig5}}\n[Figura: $(P_1, V_1) \\to (P_1, V_2)$: isotérmico; $(P_1, V_2) \\to (P_2, V_3)$: adiabático; $(P_2, V_3) \\to (P_2, V_4)$: isotérmico; $(P_2, V_4) \\to (P_1, V_1)$: adiabático]",
+  "Calcula el calor $Q_1$ absorbido por el gas en el primer proceso isotérmico.",
+  "Calcula el calor $Q_2$ absorbido por el gas en el segundo proceso isotérmico.",
+  "La temperatura $T$ puede definirse mediante $\\frac{T_1}{T_2} = -\\frac{Q_1}{Q_2}$. Halla la relación $P \\sim T$.",
+  "Halla la capacidad calorífica a volumen constante del gas.",
+  "Halla la entropía $S$ del gas en función de $P$ y $V$, dado que $S = 0$ cuando $T = 0$."
+ ],
+ "6": [
+  "En los primeros tiempos de nuestro sistema solar, cuando los planetas aún no se habían formado, el Sol estaba rodeado por una gran bola de gas en reposo. La masa del Sol es $M_s$. Supón por simplicidad que el gas es ideal y está formado por un solo tipo de moléculas de masa molecular $m$, y que la masa total del gas es mucho menor que $M_s$; has de hallar la distribución del gas a una distancia $r$ ($\\gg$ diámetro del Sol) del Sol.",
+  "Supón que todo el gas está a la misma temperatura $T_0$. La distribución de densidad de masa del gas puede expresarse como $\\rho = \\rho_0e^{\\alpha/r}$. Halla $\\alpha$.",
+  "Hay un defecto importante en la expresión de la densidad de masa de (a). Señala el defecto.",
+  "En un modelo mejorado, supón que el Sol emite una cantidad $J_0$ de energía térmica por segundo y que no hay pérdida de energía cuando la energía térmica fluye del Sol hacia el gas por conducción térmica; halla la densidad de corriente de energía (energía a través de una unidad de área por segundo) a una distancia $r$ del Sol.",
+  "La densidad de corriente de energía térmica $I(r)$ de (c) es proporcional al gradiente de temperatura. Es decir, $I(r) = -\\sigma\\frac{dT}{dr}$, donde $\\sigma$ es una constante positiva llamada conductividad térmica. El signo menos proviene del hecho de que el calor siempre fluye de la región de $T$ alta a la región de $T$ baja. Halla la temperatura a una distancia $r$ del Sol.",
+  "La presión puede expresarse ahora como $P = P_0(r/r_0)^{-\\beta}$. Halla $\\beta$ y la distribución de densidad de masa.",
+  "De (d) se ve que más allá de cierta distancia $r_0$ del Sol la temperatura está por debajo de la temperatura del hielo. Estima $r_0$ en función del radio de la órbita de un planeta del sistema solar actual."
+ ],
+ "7": [
+  "Un electrón tiene un momento angular permanente llamado **espín** ($S$), cuya magnitud está fija en $h/4\\pi$, donde $h$ es la constante de Planck, mientras que su dirección puede cambiarse mediante interacciones externas. Considera un alambre delgado con corriente eléctrica $I$, cuya mitad inferior está hecha de un conductor magnetizado y cuya mitad superior es de un conductor no magnético. Debido a la mecánica cuántica, los espines de los electrones solo pueden apuntar en uno de dos sentidos: en el de la corriente eléctrica o en el opuesto. En la sección magnetizada del alambre hay una fracción $\\alpha$ ($> 50\\%$) de los electrones con espines en el sentido de la corriente, mientras que en la sección no magnética hay igual número de electrones con espines en los dos sentidos. El número excedente de electrones con espines en el sentido de la corriente en la sección magnética se invertirá instantáneamente al sentido opuesto una vez que crucen la frontera y entren en la sección no magnética. Como resultado, se ejerce un momento de fuerza neto sobre el alambre.\n{{fig:fig7a}}",
+  "Halla el momento de fuerza en función de $h$, $I$, $\\alpha$ y la carga del electrón $e$.",
+  "Para medir el momento de fuerza, se fija rígidamente al alambre un ala lateral conductora, pero aislada eléctricamente de él, como se muestra en la figura. El alambre está suspendido entre dos puntos fijos A y B. Bajo una corriente constante $I_0$, el momento de fuerza de espín torcerá todo el alambre alrededor del eje AB hasta un pequeño ángulo $\\theta_0$, hasta que lo equilibre el momento de fuerza elástico restaurador $\\tau_e = -\\kappa\\theta_0$, donde $\\kappa$ es una constante positiva, en los dos puntos fijos. Dado que el momento de inercia de toda la estructura respecto al eje AB es $J$ y que hay también un momento de fuerza de rozamiento $-\\eta\\frac{d\\theta}{dt}$, donde $\\eta$ es una constante positiva, halla el ángulo $\\theta$ en función del tiempo $t$ después de que la corriente se desconecte repentinamente en $t = 0$.\n{{fig:fig7b}}",
+  "Cuando se aplica una corriente eléctrica alterna $I = I_0e^{i\\omega t}$, el alambre se torcerá en un sentido y en el otro. El ala lateral, de longitud $L$ y a una distancia $d$ del alambre, sigue el movimiento de torsión del alambre. Se aplica un campo magnético $B$ perpendicular al ala lateral, como indica la flecha continua en la figura. El campo no cambiará los espines. Halla la fuerza electromotriz entre los dos extremos del ala lateral."
+ ],
+ "8": [
+  "Al igual que los electrones, la mayoría de los núcleos tienen un momento angular permanente llamado **espín** ($S$), de magnitud fija pero cuya dirección puede cambiarse mediante un momento de fuerza externo. Asociados a los espines están los momentos magnéticos, que los convierten en dipolos magnéticos individuales $m = \\mu S$, donde $\\mu$ es una constante. Aquí estudiaremos la dinámica del espín usando la mecánica clásica.",
+  "Un núcleo con espín $S$ se coloca en un campo magnético estático $B_0z_0$ en un laboratorio, como se muestra en la figura. Halla el movimiento del espín del núcleo visto en el sistema de referencia del laboratorio.\n{{fig:fig8}}",
+  "En un sistema de referencia que gira con velocidad angular $\\omega_0$ el espín del núcleo parece estacionario. Halla dicho sistema de referencia.",
+  "La respuesta correcta a (b) indica que en un sistema de referencia que gira con velocidad angular $\\omega$ hay un campo magnético adicional $B_\\omega$ que experimenta el espín. Halla el campo magnético adicional.",
+  "De vuelta en el sistema de referencia del laboratorio, se aplica un segundo campo magnético. El segundo campo, de intensidad $B_1$, es siempre perpendicular a $z_0$, pero su dirección gira en el plano XY con rapidez angular constante $-\\omega_1$. Pasando al sistema de referencia que gira con el segundo campo magnético, halla el campo magnético total que experimenta el núcleo.",
+  "Cuando $\\omega_0 = \\omega_1$, halla el tiempo mínimo necesario para invertir el espín de $+z_0$ a $-z_0$. (Esta situación se llama resonancia magnética nuclear)",
+  "Cuando $\\omega_0 \\neq \\omega_1$, halla el movimiento del espín observado en el sistema giratorio."
+ ]
+}

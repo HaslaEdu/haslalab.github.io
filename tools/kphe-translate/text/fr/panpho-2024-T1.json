@@ -1,0 +1,29 @@
+{
+ "1": [
+  "On considère un cylindre inhomogène dont les deux moitiés sont faites de deux matériaux de masses volumiques différentes. Le cylindre a un rayon $r$ et une longueur $L$, et sa section est représentée sur la Fig. 1a. La moitié inférieure est faite d'un matériau de masse volumique $1\\ \\mathrm{kg/m^3}$, tandis que la moitié supérieure est faite d'un matériau de masse volumique $c\\ \\mathrm{kg/m^3}$, où $c$ est un paramètre $0<c<1$. Dans ce problème, on peut utiliser le fait que, pour un demi-cylindre de rayon $r$, le centre de masse (CM) est situé à une distance $\\frac{4r}{3\\pi}$ de l'axe du demi-cylindre, comme le montre la Fig. 1b.\n{{fig:fig1a}}\n{{fig:fig1b}}",
+  "Calculer la masse totale $M$ du cylindre inhomogène entier, ainsi que la distance $d$ entre le centre géométrique et le centre de masse du cylindre entier. Exprimer la réponse en fonction de $r,L,c$.",
+  "Calculer le moment d'inertie $I$ du cylindre inhomogène entier par rapport à son axe géométrique. Exprimer les réponses en fonction de $r,L,c$.",
+  "L'axe géométrique du cylindre est fixé en position horizontale, mais le cylindre peut tourner librement, sans aucun frottement, autour de l'axe. Si le cylindre oscille autour de sa position d'équilibre stable avec une petite amplitude, calculer la période d'oscillation du cylindre. Exprimer la réponse en fonction de $M,I,r,d$ et de l'accélération de la pesanteur $g$.",
+  "On suppose maintenant que le cylindre est entièrement libre de se déplacer sur une table horizontale sous l'effet de la pesanteur. On suppose que le coefficient de frottement statique entre le cylindre et la table est infini, de sorte que le cylindre ne peut pas glisser. On suppose qu'à l'instant $t=0$ le cylindre est dans sa position d'équilibre avec une vitesse angulaire initiale $\\omega_0$.",
+  "Si $\\omega_0$ est suffisamment petite, le cylindre effectuera un mouvement périodique autour de son équilibre stable. Quelle est la période d'oscillation si l'amplitude de l'oscillation est petite ? Exprimer la réponse en fonction de $M,I,r,d,g$.",
+  "Quelle est la valeur minimale de $\\omega_0$ qui permet au cylindre de rouler indéfiniment dans le même sens ? Exprimer la réponse en fonction de $M,I,r,d$."
+ ],
+ "2": [
+  "Un récipient fermé est divisé en trois compartiments, A, B et C, par deux cloisons, $D_1$ et $D_2$, comme le montre la figure 3. Chaque compartiment est rempli du même gaz parfait monoatomique, de pression $P$, de volume $V$ et de température absolue $T$, comme le montre la figure. La masse de la cloison $D_1$ est $m$ et elle peut coulisser librement sans frottement, tandis que la cloison $D_2$ est fixe et porte une petite vanne. On ouvre maintenant la vanne de la cloison $D_2$, ce qui permet aux gaz des compartiments B et C de se mélanger et au système entier d'atteindre l'équilibre tout en maintenant une température constante $T_0$.\n{{fig:fig2}}",
+  "Quels sont les pressions et les volumes des gaz dans les compartiments A, B et C après que le système entier a atteint l'équilibre ?",
+  "Quelle quantité totale de chaleur est absorbée par les gaz des compartiments B et C pendant que le système entier atteint l'équilibre ?",
+  "Calculer la variation d'entropie $\\Delta S$ du système entier pendant qu'il atteint l'équilibre."
+ ],
+ "3": [
+  "Une boule (modélisée par une charge ponctuelle de valeur $q>0$) de masse $m$ est piégée dans une cavité sphérique de rayon $R$ creusée dans un conducteur infini relié à la terre. La charge se trouve à une distance $z$ du centre. Dans ce problème, on peut ignorer la pesanteur.\n{{fig:fig3}}",
+  "Tracer l'allure des lignes de champ électrique à l'intérieur de la cavité sphérique.",
+  "Trouver la force électrique $F(z)$ qui s'exerce sur la boule en fonction de $q$, $z$ et $R$.",
+  "Si la boule est lâchée au centre avec une très petite vitesse, trouver la vitesse de la boule $v$ lorsqu'elle est à une distance $R/2$ du centre du conducteur. Exprimer la réponse en fonction de $q,m,R$."
+ ],
+ "4": [
+  "Dans cette question, aucune réponse ne peut être exprimée à l'aide de fonctions trigonométriques.\n\nUn hémisphère de glace de rayon $R$ et d'indice de réfraction $n$ repose sur une table plane et chaude et fond lentement. Le taux de transfert thermique de la table à la glace est proportionnel à l'aire de contact entre elles. On sait que l'hémisphère de glace fond complètement en un temps $T_0$. Pendant tout le processus, un faisceau laser arrive sur la glace par le haut. Le faisceau est vertical et arrive à une distance $R/2$ de l'axe de symétrie (voir la figure).\n{{fig:fig4a}}\n{{fig:fig4b}}\nOn suppose que la température de la glace et de l'atmosphère environnante est de $0^\\circ\\mathrm{C}$ et reste constante pendant la fusion. Le faisceau laser ne transfère pas d'énergie à la glace. L'eau de fonte s'écoule immédiatement hors de la table, et la glace ne se déplace pas sur la table.",
+  "Quelle est la position du point de la table, $x_0=x(t=0)$, où arrive le faisceau à l'instant $t=0$ ? Exprimer la réponse en fonction de $n$ et de $R$.",
+  "Quelle est la hauteur de la glace $z(t)$ en fonction du temps $t$ ? Exprimer la réponse en fonction de $R$ et de $T_0$.",
+  "Quelle est la position du point de la table, $x(t)$, où arrive le faisceau pour $t\\ge0$ ? Exprimer la réponse en fonction de $n,R,T_0$ et $t$."
+ ]
+}

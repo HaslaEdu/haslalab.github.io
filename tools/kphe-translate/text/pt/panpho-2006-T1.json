@@ -1,0 +1,55 @@
+{
+ "1": [
+  "Um méson é composto de dois quarks com uma interação bastante complicada entre eles. Para conhecer a física no interior do méson, normalmente se usam elétrons de alta energia que colidem inelasticamente com os mésons. O processo é muito difícil de interpretar e, para captar os seus elementos essenciais, foi desenvolvido o modelo de pártons. O modelo supõe que o elétron incidente colide elasticamente com apenas uma parte do méson, isto é, com um único quark. O quark então passa a sua energia para o méson ao qual pertence. A essência do modelo pode ser ilustrada com o seguinte modelo drasticamente simplificado. O elétron, de massa $m_1$ e energia cinética $E$, colide elasticamente com um quark de massa $m_2$ em um méson. O outro quark tem massa $m_3$. Os dois quarks estão ligados por uma mola sem peso. Antes da colisão, os dois quarks estão em repouso e a mola está no seu comprimento natural. Todos os movimentos ocorrem em uma única dimensão; despreze todos os efeitos relativísticos. Encontre a energia interna do méson, representada pela energia de vibração da mola, e a energia cinética do méson como um todo após a colisão.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Uma polia uniforme de ferro, de massa total $M_1$ e raio $R$, está fixada acima do chão. Ela pode girar livremente em torno do seu centro. Pesos adicionais, na forma de muitos ímãs pequenos de massa total $M_2$, podem ser presos à polia. Um fio longo está enrolado em sua borda e, na extremidade do fio, pende um peso de massa $M_3$ a uma altura $H$ do chão, que pode ser solto repentinamente. Suponha que não haja deslizamento entre o fio e a polia.\n{{fig:fig2}}",
+  "Como os ímãs devem ser dispostos, com simetria circular, sobre a polia para que a velocidade final de $M_3$ seja mínima quando ele atingir o chão?",
+  "Encontre a velocidade mínima."
+ ],
+ "3": [
+  "Um recipiente cilíndrico de raio $R$ está cheio de água (densidade $\\rho$) até a altura $H$.\n{{fig:fig3}}",
+  "Calcule a força exercida pela água sobre uma faixa vertical estreita, de largura $d$ ($\\ll R < H$), da parede do cilindro.",
+  "O recipiente é então colocado sobre uma plataforma que gira com velocidade angular $\\omega$ ($< \\sqrt{gh}/R$). O eixo de rotação coincide com o eixo central do recipiente. A água gira com a mesma velocidade angular que a plataforma. Encontre a forma da superfície da água e a força adicional exercida pela água sobre a faixa devido à rotação. ($g$ é a aceleração da gravidade.)"
+ ],
+ "4": [
+  "Um cilindro de volume fixo $V$ é dividido em compartimentos esquerdo e direito, separados por um pistão móvel de massa desprezível. Os compartimentos esquerdo e direito contêm $n_L$ e $n_R$ mols do mesmo gás ideal, respectivamente, às temperaturas iniciais $T_L$ e $T_R$.",
+  "Quais são os volumes $V_L$ e $V_R$ dos compartimentos esquerdo e direito inicialmente, quando o sistema está em equilíbrio?",
+  "Suponha que possa haver troca de calor entre os dois compartimentos, mas que não haja troca de calor entre o cilindro e o mundo exterior. A quantidade de calor que flui por unidade de tempo $\\frac{\\Delta Q_{L\\to R}}{\\Delta t}$ do compartimento esquerdo para o direito é proporcional à diferença de temperatura entre os dois compartimentos, isto é, $\\frac{\\Delta Q_{L\\to R}}{\\Delta t} = k(T_L - T_R)$. Encontre a diferença de temperatura $T_L - T_R$ em função do tempo.",
+  "Descubra como $V_L$ e $V_R$ variam com o tempo.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Uma fronteira plana em $y = 0$ separa dois meios não magnéticos com índices de refração $n_1$ (real) e $n_2$ (pode ser complexo). Uma onda eletromagnética $E_I = E_0 x_0 e^{i(k_1 y - \\omega t)}$ incide sobre a fronteira, e as suas ondas refletida e transmitida são dadas por $E_R = E_r x_0 e^{i(-k_1 y - \\omega t)}$ e $E_T = E_t x_0 e^{i(k_2 y - \\omega t)}$, respectivamente.",
+  "Use as condições de contorno dos campos elétrico e magnético para encontrar $r \\equiv E_r / E_0$ e $tr \\equiv E_t / E_0$ em termos de $n_1$ e $n_2$.",
+  "Para $n_1 = 1$, $n_2 = 2.0i$, em que $i \\equiv \\sqrt{-1}$, encontre a refletância $R \\equiv |r|^2$.",
+  "Para $n_1 = 1$, $n_2 = 1.0 + 2.0i$, encontre a defasagem da onda refletida em relação à onda incidente.\n{{fig:fig5}}"
+ ],
+ "6": [
+  "Qual é a pressão de gases ideais quando a temperatura vai ao zero absoluto?",
+  "Casimir propôs nos anos 1950 que o vácuo está, na verdade, cheio de ondas eletromagnéticas virtuais, e que as energias armazenadas no vácuo produzem uma força observável entre duas placas metálicas paralelas separadas por uma distância $d$. A energia eletromagnética armazenada entre as placas é dada, na mecânica quântica, por $E = \\frac{1}{2}\\sum_{n<p} E_n$, em que $E_n = \\hbar c k_n$, $c$ é a velocidade da luz, $\\hbar$ é uma constante fundamental chamada constante de Planck e $p$ ($\\gg 1$) é um número grande que depende das propriedades do material das placas. $k_n \\equiv 2\\pi/\\lambda_n$, em que $\\lambda_n$ é o comprimento de onda de uma onda eletromagnética estacionária que cabe no espaço entre as placas.",
+  "Supondo que as ondas tenham a forma $\\sin k_n x$, quais são os valores possíveis de $k_n$ para que as ondas estacionárias se anulem nas superfícies das placas $x = 0$ e $x = d$?",
+  "Mostre que a força eletromagnética do vácuo é da forma $a/d^2$. Qual é a constante $a$?",
+  "Qual é a força devida às ondas eletromagnéticas do vácuo fora das duas placas?",
+  "Encontre o módulo da força quando $d = 1.0\\ \\mathrm{mm}$. (Dica: Se você não conseguir obter $a$ em (b), use análise dimensional para estimar a sua ordem de grandeza.)\n\n($\\hbar = 1.05\\times 10^{-34}$ (Joule*segundo); $p = 2000$; $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$.)\n{{fig:fig6}}"
+ ],
+ "7": [
+  "Os elétrons e alguns átomos têm momento angular permanente, chamado **spin** ($\\vec{S}$), de módulo fixo, enquanto a sua direção pode ser alterada por um torque externo. Associados aos spins estão os momentos magnéticos, que fazem deles dipolos magnéticos individuais $\\vec{m} = \\mu_B \\vec{S}$, em que $\\mu_B$ é uma constante chamada magnéton. Por simplicidade, supomos que os elétrons e os átomos aqui tenham o mesmo módulo de spin $S$ e o mesmo magnéton.\n{{fig:fig7}}",
+  "Consulte a Figura A abaixo. O dipolo A está em $r = 0$ e ao longo de $z_0$, e o dipolo B está em $r = a x_0$ e ao longo de $y_0$. Encontre o torque do dipolo A sobre o dipolo B.",
+  "Encontre a direção do dipolo B após um curto intervalo de tempo $\\Delta t$, supondo que a direção do dipolo A permaneça inalterada.",
+  "A Figura B é um esquema de um domínio magnético em $(x_0, x_0 + 2b)$ que contém muitos átomos (dipolos B). As direções dos dipolos apontam de forma ordenada, como mostrado. Os dipolos B estão em sítios fixos igualmente espaçados ao longo do eixo $x$ (no espaço de $2b$ há $10^4$ dipolos B). Um elétron (dipolo A) passa voando, e a sua ação sobre o dipolo B é a mesma da sua resposta em (b). A Figura C mostra o perfil angular inicial dos dipolos. Os dipolos em $x_0 + b$ estão ao longo de $y_0$, os dipolos em $x \\leq x_0$ estão ao longo de $-x_0$, e os que estão em $x \\geq x_0 + 2b$ estão ao longo de $x_0$. Os dipolos ao longo de $-x_0$ não podem mais girar. Os dipolos ao longo de $x_0$ também não podem girar, exceto os que estão próximos à borda do domínio, que podem girar livremente como os que apontam em outras direções. Dada a corrente elétrica $I$ transportada pelos elétrons, encontre a velocidade do movimento do centro do domínio quando a corrente acaba de ser ligada. (Considere conhecida a carga do elétron $e$)",
+  "Encontre o tempo que leva para o domínio inteiro passar pelo ponto $x_0 + 2b$.\n\n(Dica: O campo magnético $\\vec{B}(\\vec{r})$ na posição $\\vec{r}$ devido a um dipolo magnético $\\vec{m}$ na origem das coordenadas é dado por $\\vec{B}(\\vec{r}) = \\frac{\\mu_0}{4\\pi r^3}\\left[\\frac{3(\\vec{m} \\cdot \\vec{r})\\vec{r}}{r^2} - \\vec{m}\\right]$. O torque $\\vec{N}$ do campo magnético $\\vec{B}$ sobre um dipolo $\\vec{m}$ é $\\vec{N} = \\vec{m} \\times \\vec{B}$.)"
+ ],
+ "8": [
+  "O teorema da unicidade da teoria do campo elétrico garante que cargas virtuais podem ser colocadas **fora** do espaço fechado em que se quer determinar o campo elétrico, para imitar as condições de contorno reais. Por exemplo, na Figura A abaixo, para encontrar o campo elétrico quando uma carga pontual $q$ é colocada em frente a um grande condutor plano em potencial zero, uma carga virtual, ou 'imagem', $-q$ é colocada na posição da imagem especular, de modo que a contribuição combinada das duas cargas torne nulo o potencial em todos os pontos do plano. A força do plano sobre $q$ é então igual à força da carga imagem.\n{{fig:fig8}}",
+  "Considere a força de uma esfera condutora de raio $R$, mantida em potencial zero, sobre uma carga pontual $q$ a uma distância $d$ ($> R$) do centro da esfera. A carga imagem $q'$ deve estar dentro da esfera (fora do espaço exterior à esfera) e sobre a reta que une o centro da esfera e $q$, como mostrado na Figura B. A contribuição combinada de $q$ e $q'$ torna nulo o potencial em todos os pontos da superfície da esfera. Encontre a posição e o valor de $q'$.",
+  "Como mostrado na Figura C, um problema encontrado com frequência na microscopia de força atômica é determinar a força da amostra sobre a ponta da sonda, que é uma esfera condutora de raio $R$ mantida em potencial elétrico $V$ a uma distância $h_0$ da superfície de uma grande amostra condutora em potencial zero. A seguir, aplicaremos o método da 'carga imagem' passo a passo para encontrar a força.",
+  "Começamos colocando uma carga pontual $q_0$ dentro da esfera, de modo que a superfície da esfera seja equipotencial com tensão $V$, ignorando o efeito da placa condutora. Determine $q_0$ em termos de $V$ e $R$.",
+  "Determine o valor e a posição ($h_1$) da carga imagem de $q_0$, e chame-a de $q_1$, de modo que a contribuição combinada delas torne a superfície da amostra um plano de potencial zero.",
+  "A presença de $q_1$ faz agora com que a superfície da esfera condutora deixe de ser equipotencial. Coloque outra carga pontual $q_2$ dentro da esfera, de modo que o efeito combinado de $q_0$, $q_1$ e $q_2$ torne o potencial na superfície da esfera novamente igual a $V$. Determine $q_2$ e a sua posição $h_2$.",
+  "Repita (b) para determinar a carga imagem $q_3$ de $q_2$, e repita (c) para encontrar a carga imagem $q_4$ de $q_3$. Deduza a expressão geral entre $h_{2n}$ e $h_{2(n+1)}$, $q_{2n}$ e $q_{2(n+1)}$, e $q_{2n+1}$ e $q_{2(n+1)+1}$, $n = 0, 1, 2 \\ldots$",
+  "Deduza a força total da amostra sobre a esfera ***na forma de um somatório de uma série infinita***.",
+  "Suponha que a força em (e) seja $1.1\\times 10^{-12}\\ \\mathrm{N}$ quando $V = V_0$, $R = 1.0\\times 10^{-8}\\ \\mathrm{m}$ e $h_0 = 5.0\\times 10^{-8}\\ \\mathrm{m}$; encontre a força quando $V = 2V_0$, $R = 1.0\\ \\mathrm{m}$ e $h_0 = 5.0\\ \\mathrm{m}$.",
+  "Dado $R/h_0 = 1/51$, para determinar a força em (e) com exatidão de até ~$1\\%$, quais termos devem ser mantidos?",
+  "Estime a ordem de grandeza do erro relativo causado pelos termos desprezados em (g)."
+ ]
+}

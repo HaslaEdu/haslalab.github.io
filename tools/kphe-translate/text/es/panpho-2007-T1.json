@@ -1,0 +1,54 @@
+{
+ "1": [
+  "Un avión asciende inicialmente con rapidez $v_0$ formando un ángulo $\\theta$ con el horizonte. Halla la trayectoria del avión para la que pueda lograrse la condición de ingravidez en su interior."
+ ],
+ "2": [
+  "Como se muestra, dos pesas idénticas están fijadas en los dos extremos de una varilla rígida uniforme de longitud $L$. La pesa superior solo puede moverse sobre un riel horizontal liso y la varilla puede oscilar libremente a lo largo del riel. Las masas de las pesas y de la varilla son iguales. Halla la frecuencia de vibración de ángulo pequeño del sistema.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Un bloque de un medio material con forma de disco de radio $R$ y espesor $d$ ($\\ll R$) está magnetizado uniformemente con magnetización $M$ perpendicular al plano del disco. Halla el campo magnético en el punto O, situado sobre el eje central del disco a una distancia $h$ del centro de la cavidad.\n{{fig:fig3}}",
+  "Un medio cilíndrico largo y delgado está magnetizado uniformemente con magnetización $M$ a lo largo del eje longitudinal del cilindro. Halla el campo magnético dentro y fuera del medio."
+ ],
+ "4": [
+  "Una gran lámina dieléctrica plana de espesor $d$ y constante dieléctrica $\\varepsilon$ se mueve a lo largo de la dirección $x$ con rapidez $v$. El plano de su superficie grande es perpendicular al eje $y$. Se aplica un campo magnético de intensidad $B$ a lo largo de la dirección $z$. Halla la densidad superficial de carga ligada en las dos superficies grandes de la lámina y el campo eléctrico en la lámina.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "El espacio entre dos cascarones esféricos conductores concéntricos de radios $R_1$ y $R_3$ está lleno con dos tipos de medios. La constante dieléctrica y la conductividad del medio 1 y del medio 2 son $\\varepsilon_1, \\sigma_1$ y $\\varepsilon_2, \\sigma_2$, respectivamente. La diferencia de tensión entre los dos cascarones es $V_0$.",
+  "En el caso A, los medios forman dos cascarones concéntricos con los cascarones conductores, y el radio de la frontera entre los dos medios es $R_2$. Halla lo siguiente: (i) la corriente total del cascarón interior al exterior; (ii) la carga libre total en los dos cascarones conductores y en la frontera entre los dos medios.",
+  "En el caso B, el medio 1 llena el hemisferio superior y el medio 2 llena la otra mitad. Halla lo siguiente: (i) la corriente total del cascarón interior al exterior; (ii) la carga libre total en las mitades superior e inferior de los dos cascarones conductores.\n{{fig:fig5}}"
+ ],
+ "6": [
+  "Supón que la atmósfera está formada por un gas ideal diatómico en equilibrio adiabático. Determina la presión $P$, la temperatura $T$ y la densidad $\\rho$ del aire en función de la altitud $h$, dado que se conocen sus valores en $h = 0$. (Pista: Plantea una ecuación diferencial para una capa delgada de aire a cierta altitud. $\\int x^{\\alpha}\\,dx = \\frac{1}{\\alpha+1}x^{\\alpha+1}$, donde $\\alpha \\neq 1$ es una constante.)",
+  "Cuando la presión parcial del vapor de agua en el aire supera la presión de vapor de agua saturado ($P_s$) a una temperatura dada, el vapor de agua se condensa en gotas que caen en forma de lluvia. $P_s = 55.35\\ \\mathrm{mmHg}$ a $40^{\\circ}\\mathrm{C}$, y $P_s = 6.50\\ \\mathrm{mmHg}$ a $5^{\\circ}\\mathrm{C}$. La mezcla de aire y vapor puede considerarse un gas ideal diatómico y la masa de una molécula de agua es aproximadamente igual a la de una molécula de ‘aire’. En el aire húmedo al nivel del mar a $40^{\\circ}\\mathrm{C}$ la presión parcial del vapor de agua es el $90\\%$ de $P_s$. La densidad del aire es $\\rho_0 = 1.18\\ \\mathrm{kg\\ m^{-3}}$ a $20^{\\circ}\\mathrm{C}$ y $1.0\\ \\mathrm{atm}$. El aire húmedo asciende después adiabáticamente hasta una altitud donde la temperatura es $5^{\\circ}\\mathrm{C}$. Desprecia el cambio de presión del aire debido a la reducción del vapor de agua.",
+  "¿Cuánta lluvia puede generar un metro cúbico del aire húmedo al nivel del mar?",
+  "Usa los resultados de (a) para hallar la altitud a la que la temperatura es $5^{\\circ}\\mathrm{C}$."
+ ],
+ "7": [
+  "Halla el momento de fuerza sobre un dipolo eléctrico $p$ en un campo eléctrico uniforme $E$.",
+  "Un medio está polarizado uniformemente con polarización $P$ por un campo eléctrico $E$. Halla el momento de fuerza por unidad de volumen que el campo eléctrico ejerce sobre el medio.",
+  "Una onda electromagnética $E = E_0(x_0 + y_0)e^{i(kz-\\omega t)}$ se propaga a lo largo del eje $z$ en un medio isótropo. En tal medio la relación entre el desplazamiento eléctrico $D$ y $E$ viene dada por $D = \\varepsilon_0\\varepsilon E$, de modo que $D$ y $E$ apuntan siempre en la misma dirección. Halla el momento de fuerza por unidad de volumen que la onda electromagnética ejerce sobre el medio.",
+  "Una onda electromagnética $E = E_0(x_0e^{ik_1z} + y_0e^{ik_2z})e^{-i\\omega t}$ se propaga a lo largo del eje $z$ en un medio anisótropo. En tal medio el desplazamiento eléctrico es $D = \\varepsilon_0E_0(\\varepsilon_x x_0e^{ik_1z} + \\varepsilon_y y_0e^{ik_2z})e^{-i\\omega t}$, de modo que $D$ no es paralelo a $E$.\n\nNótese que $k_1 = \\frac{\\omega}{c}\\sqrt{\\varepsilon_x}$ y $k_2 = \\frac{\\omega}{c}\\sqrt{\\varepsilon_y}$, donde $c$ es la velocidad de la luz en el vacío. Halla el momento de fuerza por unidad de volumen, promediado en el tiempo (sobre un período), que la onda electromagnética ejerce sobre el medio.",
+  "Siguiendo con (iv), halla el momento de fuerza total promediado en el tiempo sobre una sección de un medio de forma cilíndrica, de sección transversal de área unidad y con su eje longitudinal a lo largo de la dirección $z$, desde $z = 0$ hasta $z = d$, y el menor valor de $d$ para el cual el momento de fuerza total es máximo."
+ ],
+ "8": [
+  "Considera una onda electromagnética estacionaria unidimensional de la forma $E(x) = A\\sin(k_x x)$ a lo largo de la dirección $x$, confinada en el espacio entre $x = 0$ y $x = a$. La onda debe anularse en estos dos extremos. Halla los valores permitidos de $k_x$.",
+  "La teoría de cuerdas predice que nuestro espacio tiene más de tres dimensiones y que las dimensiones ocultas adicionales están enrolladas como la dimensión $y$ sobre la superficie de un cilindro delgado que se muestra en la figura. Supón que el radio del cilindro es $b\\ (\\ll a)$ y que la onda electromagnética sobre la superficie toma ahora la forma $E(x, y) = A\\sin(k_x x)\\cos(k_y y)$, donde $y$ es la coordenada del espacio enrollado alrededor del cilindro. Halla los valores permitidos de $k_y$.\n{{fig:fig8}}",
+  "La energía del fotón viene dada por $W = \\frac{hc}{2\\pi}\\sqrt{k_x^2 + k_y^2}$, y $hc = 1239\\ (\\mathrm{eV}\\times\\mathrm{nanometer})$, donde eV significa electronvoltio y 1 nanómetro es $10^{-9}$ metros. Los fotones de mayor energía que el ser humano ha podido producir hasta ahora tienen aproximadamente $1.0\\times 10^{12}\\ \\mathrm{eV}$. Si esto es suficiente para crear un fotón en el espacio enrollado, ¿cuál debería ser el valor de $b$?"
+ ],
+ "9": [
+  "Un AFM se modela como una varilla rígida uniforme de longitud $l$ y masa $m_1$ con una masa puntual $m_2$ en un extremo (la punta); el otro extremo está fijo en el punto $O$, alrededor del cual la varilla puede girar libremente. A la punta está unido un resorte de constante elástica $K$. Halla la frecuencia de resonancia $\\omega_0$ del AFM.\n{{fig:fig9a}}",
+  "Dada una fuerza impulsora externa $F(t) = F_1\\cos(\\omega_1 t)$, deduce la ecuación diferencial para el pequeño desplazamiento vertical $x(t)$ de la punta respecto a su posición de equilibrio y resuélvela usando una solución de prueba $x(t) = A_1\\cos(\\omega_1 t + \\Phi_1)$, donde hay que determinar la amplitud $A_1$ y la fase $\\Phi_1$.",
+  "Dadas dos fuerzas impulsoras $F(t) = F_1\\cos(\\omega_1 t) + F_2\\cos(\\omega_2 t)$, halla $x(t)$.",
+  "La fuerza impulsora proviene del ruido térmico, que puede describirse como una suma de muchas fuerzas impulsoras armónicas $F_{\\mathrm{thermal}}(t) = \\sum_n F_n\\cos(\\omega_n t)$ en todo el rango de frecuencias. Halla $x(t)$ bajo la fuerza impulsora del ruido térmico.",
+  "Considera el filtro electrónico pasabanda que se muestra. Dada la tensión de entrada $V_{\\mathrm{in}}(t) = V_0e^{i\\omega t}$, halla el valor de la inductancia $L$ para el cual el **denominador** del valor absoluto de la tensión de salida es mínimo.\n{{fig:fig9b}}",
+  "La señal del AFM, que es proporcional a la solución $x(t)$ de (iv), se aplica como señal de entrada al filtro. Suponiendo que solo puede pasar por el filtro la señal con la frecuencia $\\omega_n = \\omega$, donde $\\omega$ hace mínimo el denominador de la amplitud de la tensión de salida en (v), dibuja un esquema de la amplitud de la tensión de salida en función de $L$ si $F_n = 1$ para todo $n$, y describe brevemente cómo puede hallarse experimentalmente la frecuencia de resonancia del AFM de (i)."
+ ],
+ "10": [
+  "La constante dieléctrica $\\varepsilon(\\omega)$ de un medio dieléctrico viene dada por la llamada relación de Lorentz-Lorenz $\\frac{\\varepsilon(\\omega)-1}{\\varepsilon(\\omega)+n}\\cdot\\varepsilon_0 = \\frac{1}{3}K(\\omega)$, donde $n$ es un número y $K$ es una constante relacionada con el material que depende explícitamente de la frecuencia $\\omega$ del campo eléctrico aplicado. Has de deducir la relación mediante los pasos siguientes.",
+  "Un átomo puede tratarse aproximadamente como formado por una densidad electrónica esférica uniforme (nube electrónica) de radio $R$ con carga total $-Ze$ y un núcleo de carga positiva $Ze$ en el centro, donde $e$ es la carga de un positrón. La masa del núcleo es mucho mayor que la masa de un electrón $m_e$. En un campo eléctrico externo uniforme $E_0$ la nube electrónica se desplaza ligeramente respecto al núcleo manteniendo su forma esférica. Halla el desplazamiento.\n{{fig:fig10}}",
+  "El átomo se coloca en un campo eléctrico uniforme oscilante $E(t) = A\\cos(\\omega t)$. Halla el momento dipolar inducido del átomo.",
+  "En un medio el número de átomos por unidad de volumen es $N$; halla la polarización $P$ del medio.",
+  "Nótese que en (iii) el campo eléctrico es el campo externo $E_{\\mathrm{ext}}$. Considera una esfera pequeña que contiene muchos átomos dentro del medio grande. El campo total $E_{\\mathrm{total}}$ en la esfera consta de dos contribuciones: la del medio dentro de la esfera $E_{\\mathrm{self}}$ y el campo externo $E_{\\mathrm{ext}}$. Dado que los campos eléctricos son uniformes dentro de la esfera, halla la relación entre $E_{\\mathrm{ext}}$ y $E_{\\mathrm{total}}$, y determina $n$ y $K$ en la relación de Lorentz-Lorenz.",
+  "Usa el resultado de (iv) para explicar brevemente el fenómeno del espejismo."
+ ]
+}

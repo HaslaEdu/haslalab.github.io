@@ -1,0 +1,55 @@
+{
+ "1": [
+  "Hai con sâu giống hệt nhau có chiều dài $L$ đang nằm trên một mặt phẳng ngang nhẵn. Khối lượng của mỗi con sâu phân bố đều dọc theo chiều dài cơ thể. Vị trí ban đầu của hai con sâu được cho trên hình vẽ. Tọa độ tâm của sâu A là $(0, 0)$. Sau đó sâu B bắt đầu bò chậm qua sâu A, thân của chúng luôn hợp với nhau một góc $\\theta$. Sau khi sâu B đã bò qua hoàn toàn sâu A, vị trí tâm của hai con sâu ở đâu?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Một bọt khí có thể tích $0.001\\ \\mathrm{m^3}$ và một bình cứng có cùng thể tích và cùng khối lượng với bọt khí được thả ra ở độ sâu $2.0\\ \\mathrm{km}$ dưới mặt biển. Bỏ qua ma sát. Nhiệt độ của bọt khí không đổi ở mọi độ sâu. Khối lượng riêng của không khí ở mực nước biển là $1.21\\ \\mathrm{kg/m^3}$, và áp suất khí quyển là $1.0\\times 10^{5}\\ \\mathrm{N/m^2}$. (gợi ý: $\\int_a^b \\frac{dx}{\\alpha + \\beta x} = \\frac{1}{\\beta}\\ln\\left(\\frac{\\alpha + \\beta b}{\\alpha + \\beta a}\\right)$)",
+  "Thể tích của bọt khí bằng bao nhiêu khi nó nổi lên đến mực nước biển?",
+  "Hãy thiết lập biểu thức của năng lượng toàn phần mà bọt khí và bình nhận được ở độ cao $h$.",
+  "Tìm vận tốc cuối của bọt khí và của bình khi chúng lên đến mực nước biển."
+ ],
+ "3": [
+  "Một người khối lượng $0.5M$ đứng trên một chiếc bàn tròn (hình đĩa, độ dày đều) đang quay với tốc độ góc $\\omega$. Khối lượng của bàn là $0.5M$ và ma sát giữa bàn và mặt đất không đáng kể. Người đó mang theo $10$ hòn đá, mỗi hòn có khối lượng $0.01M$. Bán kính của bàn là $R$ và người đó đứng cách tâm bàn một khoảng $r$ ($< R$).\n{{fig:fig3}}",
+  "Tìm mômen động lượng toàn phần của hệ.",
+  "Để làm bàn quay chậm lại, người đó quyết định ném các hòn đá ra phía ngoài bàn, mỗi hòn với tốc độ $v$ (so với người) và theo góc $\\vartheta$ so với phương bán kính (xem hình vẽ).",
+  "Hãy xác định tốc độ góc của bàn sau khi người đó ném hòn đá thứ nhất theo góc $\\vartheta$, và tìm góc $\\vartheta$ tối ưu để làm bàn quay chậm lại.",
+  "Tốc độ góc của bàn bằng bao nhiêu sau khi người đó đã ném hết các hòn đá, mỗi lần đều ném theo góc tối ưu? (Để kết quả dưới dạng tổng của nhiều số hạng.)"
+ ],
+ "4": [
+  "Một thanh đồng chất chiều dài $L$ và khối lượng $M$ nằm yên trong một bán cầu nhẵn bán kính $R$ ($> 0.5L$), như hình vẽ.\n{{fig:fig4}}",
+  "Tìm tần số dao động của thanh quanh vị trí cân bằng của nó.",
+  "Trong dao động đó, góc lệch cực đại của thanh so với vị trí cân bằng là $\\theta_{\\max}$. Gọi $N$ là độ lớn của lực tiếp xúc do bán cầu tác dụng lên thanh ở mỗi đầu. Hiệu giữa $N$ khi thanh ở $\\theta_{\\max}$ và khi thanh ở vị trí cân bằng có thể viết dưới dạng $\\Delta N = \\alpha M g \\theta_{\\max}^2$. Tìm $\\alpha$."
+ ],
+ "5": [
+  "Điện trường của một sóng điện từ (EM) là $\\vec{E} = E_0 \\vec{x}_0 e^{i(kZ - \\omega t)}$, trong đó $E_0$ là một hằng số thực, và $\\omega = \\frac{c}{\\tilde{n}} k$. Ở đây $\\omega$ là số thực, $c$ là tốc độ ánh sáng trong chân không, và $\\tilde{n}$ là hằng số điện môi phức của môi trường.",
+  "Hãy bàn luận ngắn gọn điều gì sẽ xảy ra với biên độ sóng EM khi nó truyền trong môi trường nếu $\\tilde{n}$ là số thực, số ảo hoặc số phức.",
+  "Tìm từ trường $\\vec{B}$, và vectơ Poynting trung bình theo thời gian (trong một chu kì) $\\langle \\vec{S} \\rangle = \\frac{1}{\\mu_0}\\langle \\vec{E} \\times \\vec{B} \\rangle$.",
+  "Đại lượng $q = \\frac{d\\langle \\vec{S} \\rangle}{dz}$ mô tả sự mất mát năng lượng của sóng EM cho môi trường. Hãy tính $q$ và bàn luận ngắn gọn ý nghĩa vật lí của các kết quả nếu $\\tilde{n}$ là số thực, số ảo hoặc số phức.",
+  "Dựa vào các kết quả trên, một sóng EM có biên độ giảm dần khi lan truyền có phải luôn mất năng lượng cho môi trường không?"
+ ],
+ "6": [
+  "Xét một từ trường đều $B$ trong vùng gạch chéo và hướng ra ngoài mặt phẳng giấy, như hình dưới đây.\n{{fig:fig6}}",
+  "Tìm hợp lực của từ trường tác dụng lên một vòng dây mảnh kín mang dòng điện không đổi $I$, toàn bộ vòng dây nằm bên trong vùng từ trường. Mặt phẳng vòng dây nằm trong mặt phẳng giấy.",
+  "Hợp lực của từ trường tác dụng lên vòng dây khi một phần của nó nằm ngoài vùng từ trường có thể được biểu diễn là $F = \\alpha w B I$, trong đó $w$ là khoảng cách giữa hai điểm mà vòng dây cắt cạnh dưới của vùng từ trường, và hướng của lực là lên trên hoặc xuống dưới tùy theo chiều dòng điện. Tìm giá trị của $\\alpha$.",
+  "Một vòng dây mảnh hình nửa đường tròn bán kính $r$, điện trở $R$ và khối lượng $m$ đang rơi xuống và ra khỏi vùng từ trường. Mặt phẳng của vòng dây luôn nằm trong mặt phẳng giấy, và cạnh thẳng của nó luôn song song với cạnh dưới nằm ngang của vùng từ trường. Bỏ qua hiện tượng tự cảm của vòng dây. Hãy thiết lập phương trình vi phân cho khoảng cách $y$ ($< R$) giữa cạnh thẳng của vòng dây và cạnh của vùng từ trường. Nếu chưa tìm được $\\alpha$ ở câu (b), bạn có thể coi nó là một hằng số đã biết khi giải phần này."
+ ],
+ "7": [
+  "Ta đã biết rõ rằng khi đặt điện trường và từ trường vuông góc với nhau vào một mẫu bán dẫn, một hiệu điện thế $V_H$ vuông góc với hướng chuyển động của điện tích sẽ xuất hiện (xem hình vẽ). Hiện tượng này được gọi là hiệu ứng Hall.\n{{fig:fig7a}}",
+  "Giả sử mẫu bán dẫn là một tấm vuông kích thước $W \\times W$. Dòng điện là do chuyển động của các hạt tải điện dương, mỗi hạt mang điện tích $e$. Mật độ mặt của các hạt tải là $n$, và độ dẫn điện của bán dẫn là $\\sigma$. Ngoài ra còn có một nền điện tích âm nên mọi nơi đều trung hòa điện, trừ ở các cạnh bên. Điện trường trong bán dẫn là đều. Một từ trường $B$ được đặt theo hướng vuông góc với tấm. Khi đặt một hiệu điện thế $V$, ngoài dòng điện $\\vec{j}$ còn xuất hiện một hiệu điện thế $V_H$ giữa hai cạnh song song với dòng điện dọc theo hướng $x$. Khi đạt đến trạng thái dừng, hãy tìm hệ số Hall $R_H \\equiv V_H / V$. (Lưu ý rằng $\\vec{j}$ là một đại lượng chưa biết)",
+  "Ngày nay người ta cũng biết rằng đối với một số cấu trúc bán dẫn, hiệu ứng Hall spin cũng xảy ra. Hiệu ứng này gắn với mômen từ $\\vec{m}$ của các hạt tải điện. Đối với các cấu trúc hai chiều, người ta biết rằng có một lực bổ sung $\\vec{F}_R = \\eta_R(\\vec{m} \\times \\vec{v})$ (gọi là lực Rashba) tác dụng lên các hạt tải, trong đó $\\vec{v}$ là vận tốc của các hạt tải trên mặt phẳng 2 chiều (X-Y), và $\\eta_R$ là một hằng số. Mômen từ $\\vec{m}$ chỉ có thể hướng vuông góc với mặt phẳng, tức là $\\vec{m} = \\pm m\\hat{z}$. Không có từ trường ngoài. Bỏ qua tương tác lưỡng cực từ giữa các hạt tải.",
+  "Vẫn giả sử rằng điện trường là đều và lực của nó dọc theo trục $x$ mạnh hơn nhiều so với $\\vec{F}_R$, hãy tìm các dòng điện chạy theo hướng $y$ theo hiệu điện thế $V$ và các tham số khác đã cho ở câu (a). Các dòng điện này liên hệ với $\\vec{m}$ như thế nào?\n{{fig:fig7b}}",
+  "Do va chạm với biên, các hạt tải có mômen từ xác định sẽ mất định hướng của chúng trong một 'thời gian sống' $\\tau$ sau khi đến cạnh. Nói cách khác, mỗi giây có $n_m/\\tau$ hạt tải mất hướng mômen của chúng trên một đơn vị chiều dài của cạnh, trong đó $n_m$ là mật độ mặt của các hạt tải vẫn còn giữ được hướng mômen ($\\pm\\hat{z}$). Tìm độ từ hóa $\\vec{M}$ ở gần các cạnh."
+ ],
+ "8": [
+  "Chất lỏng điện lưu biến (ER), gồm các quả cầu điện môi nhỏ lơ lửng trong một chất lỏng cách điện như dầu silicon, là vật liệu có thể chuyển từ dạng giống chất lỏng sang dạng giống chất rắn dưới tác dụng của điện trường ngoài. Một bố trí thử nghiệm điển hình của chất lỏng ER được cho trên hình vẽ, trong đó chất lỏng ER được đổ đầy giữa hai bản dẫn điện song song có diện tích $A$ cách nhau một khoảng $D$. Khi không có hiệu điện thế giữa hai bản, chất lỏng ER ở dạng giống chất lỏng nên các bản có thể dịch chuyển theo phương ngang gần như không ma sát.\n{{fig:fig8a}}\n\nKhi đặt một hiệu điện thế $V$, các quả cầu nhỏ bị phân cực và sắp xếp thành các cột thẳng đứng, và để dịch chuyển một bản dẫn so với bản kia một đoạn nhỏ $\\delta x$ cần một lực nhỏ $\\delta f$. Môđun trượt $\\eta$ được định nghĩa là $\\eta = \\frac{D}{A}\\frac{\\delta f}{\\delta x}$. Bán kính của các quả cầu là $R$ ($\\ll D$), hằng số điện môi của chúng là $\\varepsilon$, và tỉ phần thể tích của các quả cầu so với chất lỏng là $m$. Hằng số điện môi của chất lỏng khi không có các quả cầu là $1$. Bỏ qua trọng lực. Bạn cần tìm $\\eta$ theo các đại lượng vật lí đã cho ở trên.",
+  "Bước thứ nhất là tìm độ phân cực $\\vec{P}$ của một quả cầu cô lập trong điện trường ngoài đều $\\vec{E}_0$. Việc này có thể thực hiện bằng cách giải (a1) – (a3) dưới đây, và sử dụng sự kiện đã biết là trong điều kiện như vậy độ phân cực trong quả cầu là đều và song song với $\\vec{E}_0$.\n{{fig:fig8b}}",
+  "Tìm điện trường do độ phân cực $\\vec{P}$ gây ra tại tâm quả cầu.",
+  "Tìm điện trường toàn phần bên trong quả cầu.",
+  "Mômen lưỡng cực điện cảm ứng toàn phần của một quả cầu có thể biểu diễn là $\\vec{p}_0 = \\alpha\\vec{E}_0$. Tìm hằng số $\\alpha$.",
+  "Coi mỗi quả cầu như một lưỡng cực điện lí tưởng đặt tại tâm quả cầu, và giả sử mômen lưỡng cực chỉ phụ thuộc vào $\\vec{E}_0$. Nếu chưa tìm được $\\alpha$ ở câu (a3), bạn có thể coi nó là một hằng số đã biết khi giải các câu sau. (Gợi ý: Giữ các số hạng khai triển đến $d^2$, trong đó $d$ là chiều dài của lưỡng cực.)",
+  "Tìm năng lượng tĩnh điện của hai quả cầu tiếp xúc nhau trong cấu hình cạnh nhau và cấu hình trên-dưới, như trên các hình dưới đây.",
+  "Tìm lực tĩnh điện của bản dẫn tác dụng lên quả cầu đang tiếp xúc với bản.",
+  "Tìm lực kéo về theo phương ngang giữa hai quả cầu khi quả cầu phía trên trong cấu hình trên-dưới bị dịch chuyển theo phương ngang một đoạn nhỏ $\\delta a$, như hình vẽ.\n{{fig:fig8c}}",
+  "Giả sử dưới tác dụng của điện trường, tất cả các quả cầu tạo thành những cột mảnh liên tục, thẳng, xếp thành một hàng đơn giữa hai bản. Theo câu trả lời của bạn ở (b1), các cột có xu hướng tụ lại với nhau không? Chỉ xét lực giữa các quả cầu liền kề trong một cột; khi bản trên dịch chuyển một đoạn nhỏ $\\delta x$, quả cầu trên cùng của mỗi cột vẫn dính vào bản và dịch chuyển một đoạn như vậy. Như trên hình vẽ, mỗi quả cầu bên dưới trong cột khi đó dịch chuyển đều nhau so với quả cầu ngay phía trên nó. Các quả cầu dưới cùng vẫn gắn cố định với bản dưới. Tìm môđun trượt $\\eta$.\n{{fig:fig8d}}"
+ ]
+}
