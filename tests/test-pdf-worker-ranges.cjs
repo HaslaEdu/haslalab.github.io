@@ -90,17 +90,27 @@ test('missing releases and invalid routes retain their existing error responses'
 });
 test('a site PDF the release does not hold yet is read from the repository', async () => {
   const h = setup({ fetch: async u => u.includes('/releases/') ? new Response('missing', { status: 404 }) : new Response('%PDF', { status: 200, headers: { 'Content-Length': '4', 'Content-Type': 'application/octet-stream' } }) });
-  const res = await h.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/rupho/RuPhO_2016_T1_EN.pdf'));
+  const res = await h.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/rupho/RuPhO_2016_T1_RUS.pdf'));
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('Content-Type'), 'application/pdf');
-  assert.match(h.upstream[1][0], /^https:\/\/raw\.githubusercontent\.com\/HaslaEdu\/haslalab\.github\.io\/main\/pdfx\/rupho\/RuPhO_2016_T1_EN\.pdf\?/);
+  assert.match(h.upstream[1][0], /^https:\/\/raw\.githubusercontent\.com\/HaslaEdu\/haslalab\.github\.io\/main\/pdfx\/rupho\/RuPhO_2016_T1_RUS\.pdf\?/);
   const none = setup({ fetch: async () => new Response('missing', { status: 404 }) });
   assert.equal((await none.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/rupho/No_EN.pdf'))).status, 404);
+});
+test('a translated PDF is read from the repository first, from the release when that fails', async () => {
+  const link = 'https://haslalab-pdf.haslalab.workers.dev/pdf/l/rupho/RuPhO_2016_T1_ES.pdf';
+  const h = setup({ fetch: async () => new Response('%PDF', { status: 200, headers: { 'Content-Length': '4' } }) });
+  assert.equal((await h.run(new Request(link))).status, 200);
+  assert.equal(h.upstream.length, 1);
+  assert.match(h.upstream[0][0], /^https:\/\/raw\.githubusercontent\.com\/HaslaEdu\/haslalab\.github\.io\/main\/pdfx\/rupho\/RuPhO_2016_T1_ES\.pdf\?/);
+  const busy = setup({ fetch: async u => u.includes('raw.githubusercontent') ? new Response('slow down', { status: 429 }) : new Response('%PDF', { status: 200 }) });
+  assert.equal((await busy.run(new Request(link))).status, 200);
+  assert.match(busy.upstream[1][0], /\/releases\/download\/pdf-xrupho-es\/Xrupho_RuPhO_2016_T1_ES\.pdf\?/);
 });
 test('a site PDF is asked for by its own name and saved under it', async () => {
   const h = setup({ fetch: async () => new Response('%PDF', { status: 200, headers: { 'Content-Length': '4' } }) });
   const res = await h.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/ispho/ISPhO_2025_T1_KO.pdf'));
-  assert.match(h.upstream[0][0], /\/releases\/download\/pdf-xispho\/Xispho_ISPhO_2025_T1_KO\.pdf\?/);
+  assert.match(h.upstream[0][0], /\/main\/pdfx\/ispho\/ISPhO_2025_T1_KO\.pdf\?/);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('Content-Disposition'), 'inline; filename="ISPhO_2025_T1_KO.pdf"');
   assert.match(h.lookups[0].url, /\/pdf\/Xispho_ISPhO_2025_T1_KO\.pdf\?v=/);

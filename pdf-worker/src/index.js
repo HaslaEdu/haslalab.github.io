@@ -27,7 +27,11 @@ function releaseTag(prefix, name) {
 const DAY = 86400;
 /* Replacing assets in place keeps their download URLs, so cached copies would
  * outlive the swap.  Bump this after re-uploading files to drop every cached copy. */
-const CACHE_V = 109;         // PLANCKS / OPhO translations rebuilt
+const CACHE_V = 110;         // every translated paper rebuilt with its sub-question numbers, points and titles
+/* The translated papers (~19,000 files) are being rebuilt together and the release upload takes 1,000 requests an
+ * hour, so for days a release would still hold the old file.  Until it has caught up, these are read from the
+ * repository first and from the release only when that fails.  Remove once pdfx-release.yml reports nothing to do. */
+const REPO_FIRST = /_(EN|KO|ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN)\.pdf$/;
 
 export default {
   async fetch(req, env, ctx) {
@@ -54,14 +58,19 @@ export default {
     const lookup = range ? new Request(key, { headers: { Range: range } }) : key;
     let res = await cache.match(lookup);
     if (!res) {
-      let up = await fetch(`https://github.com/${REPO}/releases/download/${releaseTag(prefix, name)}/${name}?v=${version}`,
-                             { redirect: "follow", headers: range ? { Range: range } : {}, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": DAY, "404": 30, "500-599": 0 } } });
-      /* the site can list a new PDF before the release upload (which may queue for an hour or two) has reached it:
-       * until then the file is read from the repository itself */
-      if (up.status === 404 && l) {
-        const repo = await fetch(`https://raw.githubusercontent.com/${REPO}/main/pdfx/${l[1] ? l[1] + "/" : ""}${l[2]}?v=${version}`,
-                                 { headers: range ? { Range: range } : {}, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": DAY, "404": 30, "500-599": 0 } } });
-        if (repo.ok || repo.status === 416) up = repo;
+      const init = { redirect: "follow", headers: range ? { Range: range } : {}, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": DAY, "404": 30, "500-599": 0 } } };
+      const release = () => fetch(`https://github.com/${REPO}/releases/download/${releaseTag(prefix, name)}/${name}?v=${version}`, init);
+      const repo = () => fetch(`https://raw.githubusercontent.com/${REPO}/main/pdfx/${l[1] ? l[1] + "/" : ""}${l[2]}?v=${version}`, init);
+      const found = r => r.ok || r.status === 416;
+      let up;
+      if (l && REPO_FIRST.test(l[2])) {
+        up = await repo();
+        if (!found(up)) up = await release();
+      } else {
+        up = await release();
+        /* the site can list a new PDF before the release upload (which may queue for an hour or two) has reached it:
+         * until then the file is read from the repository itself */
+        if (up.status === 404 && l) { const r = await repo(); if (found(r)) up = r; }
       }
       if (range && up.status === 416) {
         const headers = { "Accept-Ranges": "bytes", "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges" };

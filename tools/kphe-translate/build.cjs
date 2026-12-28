@@ -122,6 +122,28 @@ const { WORD } = require('./math-words.cjs');
 const KEYS = Object.keys(WORD).sort((a, b) => b.length - a.length).join('|');
 const GLOSS = '[(（](?:(?:' + KEYS + ')(?:…の仕事率)? ?[=:：] ?[^,،、，()（）]+[,،、，]? ?)+[)）]';
 const CJK_GLOSS = new RegExp('(^|\\n)' + GLOSS + '[.,;:।。、，]? ?|[ ]?' + GLOSS + '|[ ]?[(（][甲乙丙][)）]| ?\\(内는 ‘안쪽’\\)', 'g');
+/* the same for the subscripts of other papers (F_{\text{тр}}, T_{\text{aer}}), paper by paper: math-words-papers.json holds
+   { "<paper>": { "<word>": "<subscript>" or { "<lang>": … }, "#<problem>": { overrides } } } */
+const PAPER_WORDS = fs.existsSync(path.join(__dirname, 'math-words-papers.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'math-words-papers.json'), 'utf8')) : {};
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function paperWords(text, rec, lang, n) {
+  const own = PAPER_WORDS[rec.id];
+  if (!own || (rec.source_language || '').toLowerCase() === lang) return text;
+  const map = Object.assign({}, own, own['#' + n]), keys = Object.keys(map).filter(k => k[0] !== '#' && k[0] !== '@' && k !== 'figures').sort((a, b) => b.length - a.length);
+  const say = k => typeof map[k] === 'string' ? map[k] : map[k][lang] ?? map[k].en;
+  const bare = keys.filter(k => /^[\u0400-\u04ff]+$/.test(k)), run = bare.length ? new RegExp('(?<![\\u0400-\\u04ff])(?:' + bare.map(reEsc).join('|') + ')(?![\\u0400-\\u04ff])', 'g') : null;
+  // "@": words of the running text; and the glosses the replaced words had: "(õhk = air)"
+  const prose = t => Object.entries(own['@'] || {}).reduce((t, [a, b]) => t.replaceAll(a, b), t);
+  const gloss = keys.length ? new RegExp('\\s?[(（](?:' + keys.map(reEsc).join('|') + ') ?[=:：] ?[^()（）$]+[)）]', 'g') : null;
+  if (gloss) text = text.replace(gloss, '');
+  return text.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/).map((m, i) => {
+    if (i % 2 === 0) return prose(m);
+    for (const [a, b] of Object.entries(own['@math'] || {})) m = m.replaceAll(a, b);   // "@math": whole formulas
+    const t = m.replace(/(\\(?:text|mathrm|textrm|mbox|operatorname|mathit|textit|mathbf)\*?)\{([^{}]+)\}/g, (all, cmd, w) => keys.includes(w) ? cmd + '{' + say(w) + '}' : all)
+      .replace(/_\{([^{}]+)\}/g, (all, w) => keys.includes(w) ? '_{' + say(w) + '}' : all);
+    return run ? t.replace(run, w => say(w)) : t;
+  }).join('');
+}
 function mathWords(text, rec, lang) {
   const from = (rec.source_language || '').toLowerCase();
   if (!/^(ja|zh)$/.test(from) || from === lang) return text;
@@ -131,8 +153,10 @@ function mathWords(text, rec, lang) {
     .replace(/\/日\}/g, () => { hit = true; return '}/\\text{' + WORD['日'][lang] + '}'; }));
   return hit ? t.replace(CJK_GLOSS, (m, start) => start || '').replace(/(\\text\{([^{}]+)\}\$) ?[(（]\2[)）]/g, '$1') : t;   // "= constant (constant)"
 }
-function clean(text, rec, lang, L) {
-  let t = mathWords(text, rec, lang);
+function clean(text, rec, lang, L, n) {
+  let t = paperWords(mathWords(text, rec, lang), rec, lang, n);
+  // a long list of numbers in one formula cannot break across lines: give each number its own
+  t = t.replace(/\$([-\d., ;]{60,})\$/g, (m, list) => list.trim().split(/(?<=[,;])\s*(?=[-\d])/).map(x => '$' + x.trim() + '$').join(' '));
   if (lang === 'ko') return t;   // nothing Korean to replace or explain
   // statement letters
   // (not where the letter names a shape: "an ㄴ-shaped hole", "en forma de ㄷ", "berbentuk ㄷ")
@@ -161,12 +185,17 @@ function clean(text, rec, lang, L) {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /* text with $…$ math, **bold**, | tables |, line breaks, {{fig:…}} figures, into HTML */
+/* under a figure that still prints the original's letters: "R_н = R_L" (math-words-papers.json, "figures") */
+function figureKey(rec, id, lang) {
+  const k = PAPER_WORDS[rec.id]?.figures?.[id];
+  return !k || (rec.source_language || '').toLowerCase() === lang ? '' : '<figcaption>' + k.map(([a, b]) => esc(a) + ' = ' + esc(b)).join(', ') + '</figcaption>';
+}
 function figureHtml(rec, id, lang) {
   const own = path.join(FIGS, rec.id, id + '_' + lang + '.png'), base = path.join(FIGS, rec.id, id + '.png');
   const f = fs.existsSync(own) ? own : base;
   if (!fs.existsSync(f)) throw new Error(rec.id + ': figure missing ' + id);
   const { width } = pngSize(f);
-  return `<figure><img src="${url(f)}" style="width:${Math.min(170, width * 0.127).toFixed(1)}mm"></figure>`;
+  return `<figure><img src="${url(f)}" style="width:${Math.min(170, width * 0.127).toFixed(1)}mm">${figureKey(rec, id, lang)}</figure>`;
 }
 function pngSize(f) { const b = fs.readFileSync(f); return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }; }
 
@@ -243,6 +272,38 @@ function fitWidth() {
   document.body.dataset.fit = '1';
 }
 
+/* the points printed beside a question */
+const few = n => Number.isInteger(n) && n >= 3 && n <= 10;
+const POINTS = { en: n => n + (n === 1 ? ' point' : ' points'), ko: n => n + '점', es: n => n + (n === 1 ? ' punto' : ' puntos'), pt: n => n + (n === 1 ? ' ponto' : ' pontos'),
+  fr: n => n + (n < 2 ? ' point' : ' points'), de: n => n + (n === 1 ? ' Punkt' : ' Punkte'), ru: n => n + ' балл.', id: n => n + ' poin', vi: n => n + ' điểm',
+  ja: n => n + '点', zh: n => n + '分', ar: n => n + (few(n) ? ' نقاط' : ' نقطة'), hi: n => n + ' अंक', bn: n => n + ' নম্বর' };
+// not where the text gives them itself: "(2 marks)", "**Problem 2 (100 points)**"
+const saysPoints = (text, n) => new RegExp('(?<![\\d.])' + reEsc(String(n)) + '(?:\\.0)?[\\s~-]*(?:points?|marks?|pts?|p)\\b|^\\W*\\(' + reEsc(String(n)) + '\\)|\\(' + reEsc(String(n)) + "['′]\\)", 'i').test(text || '');
+const pointsHtml = (n, text, lang) => n == null || !+n || saysPoints(text, n) ? '' : `<span class="pt">(${esc(POINTS[lang](+n))})</span> `;
+/* the number of a sub-question as printed: a, 2, iii → (a), (2), (iii); A.1, 2b, a(ii) as they are. '' where the text begins with it. */
+function labelHtml(label, text) {
+  if (label == null || !String(label).trim()) return '';
+  const l = String(label).trim(), core = l.replace(/^[([]|[)\].]$/g, '');
+  if (new RegExp('^[*\\s(\\[]*' + reEsc(core) + (/\d$|\)$/.test(core) ? '(?![\\w])(?!\\.\\d)(?!\\s*[-+=×\\\\])' : '\\s*[.):\\]]')).test(text || '')) return '';
+  return `<b class="q"><bdi dir="ltr">${esc(/^(?:[a-z]|\d{1,2}|[ivx]+)$/.test(l) ? '(' + l + ')' : l)}</bdi></b> `;
+}
+/* a mark set before the first words of a block */
+const lead = (mark, html) => !mark ? html : /^<p>/.test(html) ? html.replace('<p>', () => '<p>' + mark) : '<p>' + mark.trim() + '</p>\n' + html;
+/* the problem's printed title: translations by the English title (titles/<lang>.json) */
+const TITLES = {};
+function titleOf(p, lang) {
+  const en = p.title && p.title.en;
+  if (!en) return '';
+  const plain = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  // not where the text itself opens with the title: a first line, or bold words, holding little else
+  const first = String((p.blocks[0].text || {}).en || '').trim().split('\n')[0], bold = /^\*\*([^*]+)\*\*/.exec(first);
+  if ([first, bold && bold[1]].some(x => x && plain(x).includes(plain(en)) && plain(x).length <= plain(en).length + 30)) return '';
+  if (lang === 'en' || lang === 'ko') return p.title[lang] || en;
+  const all = TITLES[lang] || (TITLES[lang] = JSON.parse(fs.readFileSync(path.join(__dirname, 'titles', lang + '.json'), 'utf8')));
+  if (!all[en]) throw new Error(lang + ': no title for "' + en + '"');
+  return all[en];
+}
+
 function paperHtml(rec, lang) {
   const L = LANGS[lang], T = title(rec, L);
   /* a stem shared by several problems ("[7-9] …") is repeated in each problem's transcription: print it once,
@@ -255,11 +316,15 @@ function paperHtml(rec, lang) {
       if (i === 0 && /^\s*\[\d+\s*[-–~]\s*\d+\]/.test(key)) {
         if (key === shared) return '';
         shared = key;
-        head = `<section class="sh">${blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L), lang)}</section>`;
+        head = `<section class="sh">${blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L, p.n), lang)}</section>`;
         return '';
       }
-      return blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L), lang);
+      const mark = labelHtml(b.label, key) + (i === 0 && b.label == null ? '' : pointsHtml(b.points, key, lang));
+      return lead(mark, blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L, p.n), lang));
     });
+    const ti = titleOf(p, lang), pts = pointsHtml(p.points, (ti && p.title.en) + ' ' + p.blocks[0].text.en, lang);
+    if (ti) parts.unshift(`<div class="ti">${esc(ti)} ${pts}</div>`);
+    else if (pts) { const k = parts.findIndex(Boolean); if (k >= 0) parts[k] = lead(pts, parts[k]); else parts.push('<p>' + pts + '</p>'); }
     if (!/^\s*\[\d+\s*[-–~]\s*\d+\]/.test(p.blocks[0].text.en)) shared = null;
     // A problem longer than about half a page may break across pages; otherwise a long first problem leaves page 1 empty.
     const long = parts.join('').replace(/<[^>]+>/g, '').length > 1200 || /<figure/.test(parts.join(''));
@@ -290,9 +355,12 @@ body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:
 .sh{border:0.3mm solid #888;border-radius:1.5mm;padding:2.5mm 3.5mm 1mm;margin:0 0 4mm;break-inside:avoid-page}
 .sh p{margin:0 0 2mm}
 .pr p{margin:0 0 2mm}
+.ti{font-weight:700;font-size:11pt;line-height:1.35;margin:0 0 2mm;break-after:avoid}
+.pt{font-weight:400;font-size:9pt;color:#444}
 figure{margin:2mm 0 3mm;text-align:center}
+figcaption{font-size:9pt;color:#444;margin-top:1mm}
 figure img{max-width:100%;max-height:105mm;object-fit:contain}
-.ch{display:grid;gap:1.2mm 6mm;margin:2mm 0 1mm}
+.ch{display:grid;gap:1.2mm 6mm;margin:2mm 0 3mm}
 .tb{border-collapse:collapse;margin:2mm auto 3mm;font-size:9.4pt}
 .tb th,.tb td{border:0.25mm solid #555;padding:1mm 2.5mm;text-align:center}
 .dm{margin:1mm 0 2mm;text-align:center}
