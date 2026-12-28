@@ -65,7 +65,12 @@ function checkLang(lang) {
       p.blocks.forEach((b, i) => {
         // an English ordinal written as maths ($18^{\mathrm{th}}$) may be written the language's own way: it counts as its number
         const ord = x => x.replace(/\$\s*(\d+)\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, ' $1 ').replace(/\$\s*([a-zA-Z])\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, '$$$1$$');
-        const en = ord(b.text.en), t = typeof tr[i] === 'string' ? ord(tr[i]) : tr[i];
+        let en = ord(b.text.en), t = typeof tr[i] === 'string' ? ord(tr[i]) : tr[i];
+        // "$2.5$ billion" may become "$25$ 亿": the plain number leaves the maths and is compared with its unit
+        if (typeof t === 'string' && /\$\d+(?:\.\d+)?\$\s*[億亿萬万]/.test(t)) {
+          en = en.replace(/\$(\d+(?:\.\d+)?)\$(?=\s*(?:billion|million|thousand)\b)/gi, '$1');
+          t = t.replace(/\$(\d+(?:\.\d+)?)\$(?=\s*[億亿萬万])/g, '$1');
+        }
         if (typeof t !== 'string' || !t.trim()) { errs.push(`${rec.id} #${p.n}.${i}: empty`); ok = false; return; }
         for (const [name, fn] of [['figures', figs], ['math', maths], ['choices', marks], ['statement letters', letters], ['panels', panels]]) {
           if (fn(en) !== fn(t)) { errs.push(`${rec.id} #${p.n}.${i}: ${name} differ: en «${fn(en).slice(0, 160)}» vs «${fn(t).slice(0, 160)}»`); ok = false; }

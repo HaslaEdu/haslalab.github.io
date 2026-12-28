@@ -40,7 +40,7 @@ function records(contest = contestArg()) {
       const r = JSON.parse(line);
       if (r.contest === contest) out.push(r);
     }
-  return out.sort((a, b) => a.id.localeCompare(b.id));
+  return out.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));   // problem 2 before problem 10
 }
 
 /* overlay translations (tools/kphe-translate/text/<lang>/<id>.json: {"<problem n>": ["block text", …]}) for the
@@ -66,9 +66,13 @@ function complete(rec, lang) {
 const manifestPaper = (() => { const cache = {}; return rec => {
   const m = cache[rec.contest] || (cache[rec.contest] = (() => { const f = path.join(ROOT, 'tools/theory', rec.contest + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { years: [] }; })());
   const y = m.years.find(y => y.y === rec.year);
-  const f = y && y.files.find(f => f.kind === 'paper' && f.part === rec.code && !f.beside_original && /_[A-Z]{2}\.pdf$/.test(f.file));
+  const own = y ? y.files.filter(f => f.kind === 'paper' && !f.beside_original && /_[A-Z]{2}\.pdf$/.test(f.file)) : [];
+  // a problem transcribed on its own (NBPhO_2026_P1_EN.pdf, code T1) belongs to the year's whole paper (part T)
+  const base = path.basename(new URL(rec.paper).pathname);
+  const f = own.find(f => f.file === base) || own.find(f => f.part === rec.code) || (/^T\d+$/.test(rec.code) && own.find(f => f.part === 'T'));
   return f && f.file; }; })();
-const pdfName = rec => /_[A-Z]{2}\.pdf$/.test(path.basename(new URL(rec.paper).pathname)) ? path.basename(new URL(rec.paper).pathname) : manifestPaper(rec);
+/* the manifest's name first: a translation under any other name would never be listed on the site */
+const pdfName = rec => manifestPaper(rec) || (/_[A-Z]{2}\.pdf$/.test(path.basename(new URL(rec.paper).pathname)) ? path.basename(new URL(rec.paper).pathname) : undefined);
 const outName = (rec, lang) => pdfName(rec).replace(/_[A-Z]{2}\.pdf$/, '_' + lang.toUpperCase() + '.pdf');
 const outDir = rec => rec.contest === 'kphe' ? 'pdfx/kphe' : 'pdfx/' + rec.contest;
 /* problems published together in one original (EuPhO 2024–: theory problems 1–3 in EuPhO_<y>_T_EN.pdf) are translated
@@ -76,6 +80,11 @@ const outDir = rec => rec.contest === 'kphe' ? 'pdfx/kphe' : 'pdfx/' + rec.conte
 function merged(recs) {
   const groups = new Map();
   for (const r of recs) { const k = outDir(r) + '/' + outName(r, 'xx'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  // a paper transcribed both whole (PLANCKS-<y>-T) and problem by problem is printed once, from the whole record
+  for (const [k, g] of groups) {
+    const whole = g.find(r => r.code === 'T');
+    if (whole && g.length > 1) groups.set(k, [whole, ...g.filter(r => r !== whole && r.problems.some(p => !whole.problems.some(q => String(q.n) === String(p.n))))]);
+  }
   return [...groups.values()].map(g => g.length === 1 ? g[0] : Object.assign({}, g[0], { id: g.map(r => r.id).join('+'), code: 'T',
     problems: g.flatMap(r => r.problems.map(p => Object.assign({}, p, { _rec: r }))) }));
 }
