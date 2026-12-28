@@ -1,0 +1,33 @@
+{
+ "I": [
+  "Un aro cilíndrico delgado y homogéneo I tiene masa $M$ y radio $R$. Dentro del aro hay un cilindro macizo homogéneo II de masa $m$ y radio $r$, de la misma longitud que el aro. En la figura, $Oxy$ es el plano de la sección transversal perpendicular al eje del aro, y $A$ y $B$ son los puntos en los que el plano $Oxy$ corta a los dos ejes. Se aplica al aro una fuerza cuya línea de acción pasa por $A$, de modo que el aro rueda sin deslizar sobre el plano horizontal en el sentido positivo del eje $Ox$. El cilindro rueda sin deslizar dentro del aro, y el eje del cilindro se mantiene siempre paralelo al eje del aro.\n{{fig:fig1}}\n\nEn el instante $t$, el ángulo entre $AB$ y la vertical es $\\varphi$; la velocidad de $A$ es $v_A$, y la velocidad angular de $AB$ alrededor del eje que pasa por $A$ es $\\omega$.",
+  "Calcule la energía cinética del sistema en el instante $t$.",
+  "Determine la fuerza de rozamiento entre el aro y el cilindro, y la que hay entre el aro y el plano horizontal, en función de la aceleración $x''_A$ de $A$ y de la aceleración angular $\\varphi''$ del segmento $AB$ en el instante $t$.",
+  "Suponga que el eje del aro se mueve uniformemente.",
+  "Halle la aceleración angular $\\varphi''$ del segmento $AB$ en función de $\\varphi$, $R$, $r$, la aceleración de $A$ y la aceleración de la gravedad $g$.",
+  "Determine cómo varía $\\varphi$ con el tiempo si $\\varphi$ solo toma valores pequeños."
+ ],
+ "II": [
+  "El Sol (MT) se considera una masa esférica de gas ideal de centro $O$ y radio $R_S$, con densidad constante $\\rho_S$; visto desde la Tierra (TĐ), su diámetro angular es $2\\alpha_S = 32'$ (véase la figura). La Tierra gira alrededor del Sol en una órbita que en la práctica puede considerarse circular, de radio $R_0 = 149.5\\times 10^{6}\\ \\mathrm{km}$, con período $T = 365$ días. Datos: la constante de gravitación $G = \\frac{2}{3}\\times 10^{-10}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, la masa molar del gas solar $\\mu = 1.25\\times 10^{-3}\\ \\mathrm{kg\\,mol^{-1}}$ y la constante de los gases ideales $R = 8.31\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$.\n{{fig:fig2}}",
+  "Calcule el radio $R_S$ y la densidad $\\rho_S$.",
+  "Determine la presión $p(r)$ en un punto del interior del Sol cuya distancia al centro $O$ es $r$, suponiendo que la presión es $0$ en el borde del Sol. Calcule a partir de ello la presión $p_0$ y la temperatura $T_0$ en el centro del Sol.",
+  "Calcule la energía potencial gravitatoria del Sol en función de $G$, $R_S$ y $\\rho_S$, y después en función de la masa $M_S$ y el radio $R_S$ del Sol."
+ ],
+ "III": [
+  "Dos anillos metálicos delgados idénticos de radio $R$ tienen cada uno una carga $Q$ ($Q > 0$) distribuida uniformemente por todo el anillo. Los dos anillos están fijos, paralelos entre sí, en el vacío, a una distancia $2R$ uno del otro. Elija el eje de coordenadas $Ox$ a lo largo del eje de simetría de los dos anillos, con el origen $O$ en el punto equidistante de los dos anillos (véase la figura).\n{{fig:fig3}}",
+  "Determine la intensidad del campo eléctrico en un punto cualquiera del eje $x$.",
+  "Una carga positiva $q$ de masa $m$ se mueve a lo largo del eje $x$ desde el infinito hacia los dos anillos con velocidad inicial $v_0$. Usando un método gráfico, halle la condición que debe cumplir $v_0$ para que la carga $q$ pueda llegar al origen.",
+  "¿Existe alguna posición en la que la carga $q$ pueda colocarse en reposo? En caso afirmativo, ¿es una posición de equilibrio estable o inestable?",
+  "La carga $q$ se sujeta en el punto del eje $x$ de coordenada $x_0$ ($0 < x_0 \\ll R$). En el instante $t = 0$ se suelta suavemente la carga $q$. Determine la posición de $q$ en un instante cualquiera $t$."
+ ],
+ "IV": [
+  "Una corriente de un gas radiactivo monoatómico (período de semidesintegración $T$, masa de un átomo $m$) atraviesa una capa protectora de espesor $a$. El número de átomos de gas que se difunden en la dirección $Ox$ perpendicular a la superficie de la capa protectora, por unidad de área y por unidad de tiempo, es proporcional a la variación de la densidad del gas por unidad de longitud:\n$$dN = -D\\frac{dn}{dx}$$\ndonde $D$ es una constante positiva y $n$ es la densidad numérica del gas.\n{{fig:fig4}}\n\nSuponga que en régimen estacionario la densidad del gas en cada punto no varía con el tiempo. Halle:",
+  "La densidad de masa del gas en la capa protectora en función de la coordenada $x$.",
+  "El espesor $a$ para el cual la densidad del gas se reduce en un factor $10^6$ al salir el gas de la capa protectora."
+ ],
+ "V": [
+  "Se proporciona el siguiente material:\n- Un recipiente cilíndrico de vidrio delgado y abierto, con graduaciones de longitud grabadas en su pared;\n- Un bidón con el líquido transparente cuyo índice de refracción se quiere determinar;\n- Una plataforma giratoria conectada a un motor eléctrico de corriente alterna cuya velocidad de giro puede controlarse mediante la tensión suministrada al motor. Sobre la plataforma giratoria hay montado un sistema de mordazas que permite fijar el recipiente cilíndrico colocado en ella;\n- Una fuente de corriente alterna de $220\\ \\mathrm{V}$, un reóstato;\n- Un osciloscopio electrónico, una célula fotoeléctrica, un puntero láser;\n- Una regla con graduación adecuada, una red de difracción de transmisión de constante de red conocida $N$;\n- Un trozo delgado de papel de plata que puede usarse como superficie reflectante, una pantalla, y las pantallas protectoras, soportes, cables de conexión, interruptores, cinta adhesiva y rotuladores necesarios.\n\nRequisitos:",
+  "Describa el montaje experimental, el procedimiento y el tratamiento de los datos para determinar la longitud de onda del puntero láser y el índice de refracción del líquido del bidón.",
+  "Presente dos métodos experimentales para determinar la aceleración de la gravedad $g$, que incluyan:\n- la deducción de las fórmulas necesarias;\n- el montaje experimental y el procedimiento para recoger los datos;\n- la forma de procesar los datos para determinar $g$."
+ ]
+}

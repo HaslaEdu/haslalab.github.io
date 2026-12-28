@@ -33,7 +33,7 @@
   "Carilah persamaan diferensial (nonlinear) untuk beda fase $\\phi(t)$ sambungan dalam rangkaian pada Gambar 1c. Nyatakan jawaban Anda dalam $R$, $L$, $I_C$, $I_0$ dan $\\phi$.",
   "Sekarang, mari kita analisis dinamika rangkaian. Menariknya, kita akan melihat bahwa dinamikanya sangat bergantung pada tanda $I_0 - I_C$. Pada sisa soal ini, anggap kita mengamati sistem setelah waktu $t$ yang cukup lama, sehingga tidak ada lagi efek transien dalam sistem.",
   "Dengan menganggap $I_C \\geq I_0$, carilah sebuah solusi untuk $\\phi(t)$.",
-  "Dengan menganggap $I_C < I_0$, carilah $\\phi(t)$, dinyatakan dalam $I_C$, $I_0$, $L$, $R$. Anda mungkin ingin menggunakan integral tak wajar:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "Dengan menganggap $I_C < I_0$, carilah $\\phi(t)$, dinyatakan dalam $I_C$, $I_0$, $L$, $R$. Anda mungkin ingin menggunakan integral tak wajar:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\ndengan $\\alpha < 1$.",
   "Dengan menggunakan jawaban Anda pada bagian **b**, **c**, hitunglah nilai rata-rata tegangan $\\langle V_{AB}\\rangle$ (didefinisikan di bawah), dinyatakan dalam $R$, $I_0$, $I_C$. Buatlah sketsa $\\langle V_{AB}\\rangle$ ketika $I_0$ berubah.\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [

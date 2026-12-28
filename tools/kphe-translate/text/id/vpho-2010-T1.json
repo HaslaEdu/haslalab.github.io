@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Sebuah batang tegar homogen $AB$ dengan penampang seragam, bermassa $M$ dan panjang $AB = L$, dipasangi sebuah benda kecil bermassa $m = M/4$ di ujung $B$. Batang digantung mendatar oleh dua tali ringan tak dapat mulur $O_1A$ dan $O_2B$ (lihat gambar). Sudut antara tali $O_1A$ dan arah vertikal adalah $\\alpha_0$.\n{{fig:fig1}}",
+  "Hitunglah tegangan $T_0$ pada tali $O_1A$.",
+  "Tali $O_2B$ dipotong. Hitunglah tegangan $T$ pada tali $O_1A$ dan percepatan sudut batang segera setelah pemotongan."
+ ],
+ "2": [
+  "Sebuah bola es pada temperatur $t_0 = 0^\\circ\\mathrm{C}$ dimasukkan jauh ke dalam sebuah danau luas yang airnya bertemperatur seragam $t_1 = 20^\\circ\\mathrm{C}$ dan ditahan diam di sana. Karena pertukaran kalor, bola itu perlahan-lahan meleleh. Anggap pertukaran kalor antara air danau dan bola es hanya terjadi melalui konduksi kalor. Diketahui konduktivitas termal air $k = 0.6\\ \\mathrm{J\\,s^{-1}\\,m^{-1}\\,K^{-1}}$; kalor lebur es $\\lambda = 334\\times 10^{3}\\ \\mathrm{J\\,kg^{-1}}$; massa jenis es $\\rho = 920\\ \\mathrm{kg\\,m^{-3}}$; kalor yang merambat melalui luas $S$ yang tegak lurus terhadap arah perambatan kalor dalam waktu $dt$ adalah $dQ = -kS\\dfrac{dT}{dx}dt$, dengan $\\dfrac{dT}{dx}$ adalah perubahan temperatur per satuan panjang sepanjang arah perambatan kalor.\n\nTerhitung dari saat bola es memiliki jari-jari $R_0 = 1.5\\ \\mathrm{cm}$, tentukan:",
+  "Waktu hingga bola meleleh seluruhnya.",
+  "Waktu hingga jari-jari bola tinggal setengahnya."
+ ],
+ "3": [
+  "Diberikan sistem koordinat $Oxyz$ dengan sumbu $Oz$ berarah vertikal ke atas. Di daerah $z \\le 0$ terdapat medan magnet seragam dengan vektor induksi magnetik $\\vec{B} = (0, B, 0)$. Mula-mula, di daerah $z > 0$ (tanpa medan magnet) terdapat sebuah simpal superkonduktor yang tegar, tipis, dan berbentuk lingkaran dengan jari-jari $R$ dan induktansi diri $L$, yang dialiri arus konstan $I_0$. Kemudian, simpal tersebut dibawa masuk dan digantung di daerah $z < 0$ dengan seutas benang tipis yang tidak menghantarkan listrik. Ketika simpal berada dalam kesetimbangan stabil di dalam medan magnet, sudut antara vektor $\\vec{B}$ dan proyeksinya pada bidang simpal adalah $\\alpha$.",
+  "Gambarlah grafik $\\sin\\alpha$ sebagai fungsi $B$.",
+  "Diketahui $R = 8\\ \\mathrm{cm}$, $L = 10\\ \\mathrm{mH}$, $B = 0.5\\ \\mathrm{T}$ dan $I_0 = 2\\ \\mathrm{A}$. Hitunglah usaha yang dilakukan gaya magnetik hingga $1/3$ luas simpal telah ditarik perlahan-lahan keluar dari daerah bermedan magnet."
+ ],
+ "4": [
+  "Seberkas sinar putih dijatuhkan pada sisi samping sebuah prisma segitiga sama sisi dengan sudut datang $i = 45^\\circ$. Karena dispersi, sinar-sinar monokromatik keluar dari sisi samping kedua prisma dengan sudut deviasi yang berbeda-beda terhadap sinar putih. Diketahui bahwa indeks bias prisma berubah sangat lambat dari sinar merah hingga sinar ungu, dan indeks bias untuk sinar kuning adalah $n_v = 1.653$.",
+  "Hitunglah sudut deviasi $D_v$ sinar kuning setelah keluar dari prisma.",
+  "Diketahui dua sinar monokromatik yang keluar dari prisma membentuk sudut kecil $\\Delta i'$ satu sama lain. Tentukan selisih indeks bias $\\Delta n$ prisma untuk kedua sinar monokromatik ini. Hitunglah $\\Delta n$ jika $\\Delta i' = 2^\\circ$."
+ ],
+ "5": [
+  "Dalam awan uap air yang tebal dengan kerapatan seragam, setetes air berbentuk bola dengan jari-jari sangat kecil (dianggap sebagai partikel titik) jatuh dengan kecepatan awal $0$. Selama bergerak di dalam awan, massa tetes air bertambah karena air dari awan menempel padanya. Anggap laju pertambahan massa tetes air sebanding dengan luas permukaan luar tetes dan dengan kecepatannya, dengan konstanta kesebandingan $k$. Anggap tetes air selalu berbentuk bola. Percepatan gravitasi adalah $g$, massa jenis air $\\rho$ konstan, dan gaya hambat diabaikan. Diketahui bahwa setelah waktu yang cukup lama, tetes air masih berada di dalam awan dan bergerak dengan percepatan konstan. Selama tetes air bergerak dengan percepatan konstan tersebut, tentukan massa dan kecepatan tetes air sebagai fungsi waktu jatuh."
+ ],
+ "6": [
+  "Kelajuan cahaya dalam zat cair yang diam adalah $c/n$, dengan $c$ adalah kelajuan cahaya dalam vakum dan $n$ adalah indeks bias zat cair. Ternyata kelajuan cahaya $u$ (terhadap laboratorium) dalam aliran zat cair yang bergerak dengan kecepatan $v$ (terhadap laboratorium) dapat dinyatakan dalam bentuk:\n$$u = \\frac{c}{n} + kv$$\ndengan $k$ disebut koefisien seret.",
+  "Pada tahun 1851 Fizeau melakukan percobaan dengan aliran air ($n = 4/3$) dan memperoleh hasil pengukuran $k = 0.44$. Dari rumus penjumlahan kecepatan dalam teori relativitas, tentukan kembali nilai $k$.",
+  "Jika digunakan sumber cahaya monokromatik dengan panjang gelombang $\\lambda$ dan indeks bias zat cair bergantung pada panjang gelombang cahaya menurut $n(\\lambda) = a + \\dfrac{b}{\\lambda^2}$ ($a$ dan $b$ adalah koefisien yang bergantung pada jenis zat cair), berapakah koefisien $k$?\n\nAnggap $v \\ll c$ dan $(1 + x)^\\gamma \\approx 1 + \\gamma x$ jika $|x| \\ll 1$."
+ ],
+ "7": [
+  "Dalam tabung silinder berdiameter kecil, gas mengalir secara tunak menurut garis-garis alir yang sejajar dengan sumbu tabung. Kelajuan aliran berkurang secara bertahap dari sumbu tabung ke dinding tabung akibat gaya gesek internal antarlapisan aliran. Kelajuan aliran terbesar berada di sumbu tabung dan bernilai $0$ di dinding tabung. Gaya gesek internal antara dua lapisan gas yang berdekatan adalah $f_{ms} = \\eta A\\dfrac{dv}{dr}$, dengan $A$ adalah luas kontak antara kedua lapisan gas, $\\dfrac{dv}{dr}$ adalah perubahan kelajuan per satuan panjang dalam arah tegak lurus terhadap aliran, dan $\\eta$ adalah viskositas, yang nilainya bergantung pada diameter molekul gas $d$ dan temperatur $T$ gas menurut rumus berikut:\n$$\\eta = \\frac{2}{3d^2}\\left(\\frac{mk_BT}{\\pi^3}\\right)^{1/2}$$\ndengan $m$ adalah massa molekul gas dan $k_B$ adalah konstanta Boltzmann.\n\nDisediakan alat-alat berikut:\n- tabung gas nitrogen dengan tekanan keluaran konstan;\n- 1 katup untuk mengubah laju aliran gas;\n- 1 pipa kapiler silinder dengan panjang $L$ dan jari-jari $R$;\n- 1 alat ukur laju aliran gas;\n- 1 manometer air berbentuk U;\n- termometer untuk mengukur temperatur ruangan, serta pipa dan sambungan yang diperlukan.\n\nTugas:",
+  "Turunkan rumus laju aliran gas melalui pipa dinyatakan dalam ukuran pipa, perbedaan tekanan antara kedua ujung pipa, dan viskositas gas.",
+  "Usulkan rancangan percobaan: gambarlah skema percobaan dan sebutkan langkah-langkah pelaksanaan untuk menentukan diameter molekul gas nitrogen."
+ ]
+}

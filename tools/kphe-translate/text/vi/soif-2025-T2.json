@@ -33,7 +33,7 @@
   "Tìm một phương trình vi phân (phi tuyến) cho hiệu số pha $\\phi(t)$ của tiếp xúc trong mạch ở Hình 1c. Cho câu trả lời theo $R$, $L$, $I_C$, $I_0$ và $\\phi$.",
   "Bây giờ, ta hãy phân tích động lực học của mạch. Điều thú vị là ta sẽ thấy động lực học của nó phụ thuộc rất nhiều vào dấu của $I_0 - I_C$. Trong phần còn lại của bài này, coi rằng ta quan sát hệ sau một thời gian $t$ đủ dài, sao cho không còn các hiệu ứng quá độ trong hệ.",
   "Giả sử $I_C \\geq I_0$, hãy tìm một nghiệm cho $\\phi(t)$.",
-  "Giả sử $I_C < I_0$, hãy tìm $\\phi(t)$ theo $I_C$, $I_0$, $L$, $R$. Bạn có thể muốn dùng tích phân suy rộng:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "Giả sử $I_C < I_0$, hãy tìm $\\phi(t)$ theo $I_C$, $I_0$, $L$, $R$. Bạn có thể muốn dùng tích phân suy rộng:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\ntrong đó $\\alpha < 1$.",
   "Dùng các câu trả lời của bạn ở phần **b**, **c**, hãy tính giá trị trung bình của điện áp $\\langle V_{AB}\\rangle$ (được định nghĩa dưới đây) theo $R$, $I_0$, $I_C$. Vẽ phác $\\langle V_{AB}\\rangle$ khi $I_0$ thay đổi.\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [

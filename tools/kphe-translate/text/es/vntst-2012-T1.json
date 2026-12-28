@@ -1,0 +1,51 @@
+{
+ "I": [
+  "Una nave espacial, inicialmente muy lejos de un planeta y con velocidad $\\vec v_0$ respecto a él, vuela con el motor apagado hacia el planeta con parámetro de impacto $d$ como en la Figura 1, siguiendo una órbita hiperbólica. El planeta tiene masa $M$, radio $R$ y carece de atmósfera; la masa $m$ de la nave es muy pequeña en comparación con la masa del planeta, y durante el movimiento la nave no toca la superficie del planeta. Considere aislado el sistema formado por la nave y el planeta.\n{{fig:fig1}}",
+  "Determine:",
+  "El ángulo de desviación $\\theta$ entre la dirección de movimiento de la nave una vez que ha pasado junto al planeta y se ha alejado mucho de él y su dirección inicial.",
+  "La condición para que la nave no toque la superficie del planeta. Cuando se cumple esta condición, para una nave con velocidad inicial dada $v_0$, determine el ángulo de desviación $\\theta$ máximo y la variación máxima del momento lineal de la nave una vez que ha pasado junto al planeta y se ha alejado mucho de él.",
+  "Suponga que, cuando la nave llega al periapsis (el punto más cercano al planeta), está a una distancia $2R$ del centro del planeta y su dirección de movimiento se ha desviado un ángulo $45^\\circ$ respecto a su dirección en el infinito.",
+  "Halle la velocidad inicial $v_0$ y el parámetro de impacto $d$ de la nave en función de $R$, $M$.",
+  "Para que la nave aterrice en la superficie del planeta en el punto diametralmente opuesto respecto al centro del planeta, se enciende su motor durante un tiempo corto de modo que el gas se expulsa en la dirección de movimiento de la nave con velocidad $u$ respecto a la nave. ¿Qué fracción de la masa inicial de la nave debe representar el combustible quemado?"
+ ],
+ "II": [
+  "Una gotita de agua esférica flota en una posición fija en el aire, lejos del suelo y de otros objetos. Las temperaturas de la gotita y del aire son ambas $T$ y constantes. Cuando el agua se evapora de la superficie de la gotita y se difunde en el aire, el número de moléculas de vapor de agua que se difunden por unidad de tiempo a través de la unidad de área perpendicular a una dirección cualquiera $Ox$ viene dado por $N = -D\\dfrac{dn}{dx}$, donde $D$ es el coeficiente de difusión, que es constante, y $\\dfrac{dn}{dx}$ es la variación de la densidad numérica de moléculas de vapor por unidad de longitud a lo largo de $Ox$; el signo menos indica que el flujo de difusión de moléculas de vapor se dirige en el sentido de densidad decreciente. Desprecie la gravedad y trate el vapor de agua como un gas ideal.",
+  "La densidad del vapor saturado justo junto a la gotita es $\\rho_{bh}$, y la densidad del vapor de agua en puntos muy alejados de la gotita es $\\rho_\\infty$. Desprecie la dependencia de la densidad del vapor saturado $\\rho_{bh}$ justo en la superficie de la gotita con el radio de la gotita durante la evaporación. Considere que la evaporación es muy lenta.",
+  "Halle la masa $q$ de agua que se evapora por unidad de tiempo de una gotita de radio $a$.",
+  "Calcule el tiempo de evaporación completa de una gotita de radio inicial $a$.",
+  "Suponga que el vapor de agua en el aire que rodea la gotita es en todas partes vapor saturado a la misma temperatura $T$. Debido a la tensión superficial del agua, la gotita es esférica y la presión de vapor saturado justo en la superficie de la gotita es mayor que la presión de vapor saturado lejos de la gotita. Sea $p_{bh}$ la presión de vapor saturado justo junto a la gotita y $p_{bh\\infty}$ la presión de vapor saturado en puntos muy alejados de la gotita. A la temperatura $T$, la diferencia de presiones $p_{bh} - p_{bh\\infty}$ es pequeña en comparación con $p_{bh}$; el vapor justo en la superficie de la gotita tiene densidad $\\rho_{bh}$, la tensión superficial del agua es $\\sigma$, la densidad del agua es $\\rho_n$ y la masa molar del vapor de agua es $\\mu$.",
+  "Calcule la diferencia $p_{bh} - p_{bh\\infty}$ cuando la gotita tiene radio $a$.",
+  "Halle el tiempo necesario para que el radio de la gotita disminuya de $a$ a $a/3$ en la atmósfera llena de vapor de agua saturado descrita anteriormente."
+ ],
+ "III": [
+  "Considere el circuito mostrado en la Figura 2. Las fuentes de corriente continua $E_1$ y $E_2$ tienen ambas fem $5\\ \\mathrm{V}$ y resistencia interna despreciable. Las dos bobinas ideales $L_1$ y $L_2$ tienen inductancias $0.5\\ \\mathrm{H}$ y $0.25\\ \\mathrm{H}$, respectivamente. El condensador tiene capacidad $C = 200\\ \\mu\\mathrm{F}$, y la resistencia tiene valor $R$. El diodo rectificador Đ es ideal. Inicialmente el condensador está descargado, $K_1$ y $K_2$ están abiertos y $K_3$ está cerrado. En cierto instante se cierra $K_1$; cuando $K_1$ lleva cerrado un tiempo $t_1 = 0.1\\ \\mathrm{s}$, se cierra $K_2$. Cuando $K_2$ lleva cerrado un tiempo $t_2 = 0.2\\ \\mathrm{s}$, se abre $K_3$.\n{{fig:fig2}}\n\nHalle la dependencia temporal de la carga de la placa del condensador $C$ conectada a $B$ después de abrir $K_3$, y calcule la tensión máxima en el condensador $C$ en los siguientes casos:",
+  "$R = 5\\ \\Omega$.",
+  "$R = 60\\ \\Omega$."
+ ],
+ "IV": [
+  "Un haz de luz monocromática paralelo de longitud de onda $\\lambda$ y gran sección transversal contiene $n$ fotones por unidad de volumen.",
+  "El haz incide sobre una superficie plana en una dirección que forma un ángulo $i$ con la normal a la superficie. Determine la presión y la fuerza que ejerce la luz sobre la unidad de área de esta superficie en los dos casos siguientes:",
+  "La superficie iluminada es un espejo con coeficiente de reflexión $r$.",
+  "La superficie iluminada es una superficie rugosa que dispersa la luz. Suponga que todo fotón que incide sobre esta superficie se dispersa y que los fotones se dispersan uniformemente en todas las direcciones (los números de fotones dispersados desde un área muy pequeña, en el mismo tiempo, en ángulos sólidos iguales son todos iguales).",
+  "El haz incide sobre una esfera de radio $R$ ($R \\gg \\lambda$). La esfera está completamente dentro del haz. Calcule la fuerza que ejerce el haz sobre la esfera en los dos casos siguientes:",
+  "La superficie de la esfera es un espejo reflectante ideal.",
+  "La superficie de la esfera es una superficie rugosa con la propiedad indicada en el apartado 1b."
+ ],
+ "V": [
+  "Una esfera superconductora tiene masa $m$ y radio $R$, y no circula corriente por su superficie.",
+  "La esfera superconductora se coloca en un campo magnético uniforme de inducción $\\vec B_0$ (Figura 3).\n{{fig:fig3}}",
+  "Esboce las líneas de campo magnético en la región próxima a la esfera.",
+  "Halle el vector campo magnético producido por la esfera en un punto $M$ exterior a la esfera dado por $\\vec r = \\overrightarrow{OM}$.",
+  "La esfera superconductora se mueve a lo largo del eje hacia el centro de una espira circular fija de radio $a$ ($a \\gg R$). Por la espira circula siempre una corriente constante $I$. Sea $v$ la velocidad de la esfera cuando llega al punto situado a una distancia $h$ del centro de la espira. Halle $v$ para que la esfera pueda llegar al centro de la espira. Desprecie la gravedad y la resistencia del medio.",
+  "Nota: dentro de una esfera superconductora el campo magnético es siempre $0$.\n\nEl momento magnético de una corriente circular $I$ que circula alrededor de una superficie de área $A$ es $\\vec P_m = I.A.\\vec n$, donde $\\vec n$ es la normal a la superficie (Figura 4).\n{{fig:fig4}}\n\nEl campo magnético producido por un momento magnético $\\vec\\mu_m$ en un punto situado a una distancia $r$ de él, dado por $\\vec r$, es $\\vec B = \\dfrac{\\mu_0}{4\\pi}\\left[\\dfrac{3(\\vec\\mu_m.\\vec r).\\vec r}{r^5} - \\dfrac{\\vec\\mu_m}{r^3}\\right]$, donde $\\mu_0$ es la permeabilidad del vacío.\n\nUn momento magnético $\\vec\\mu_m$ colocado en un campo magnético $\\vec B$ experimenta un momento de fuerza $\\vec\\tau = \\vec\\mu_m \\wedge \\vec B$."
+ ],
+ "VI": [
+  "Considere el movimiento no relativista de un neutrón de masa $m_1$ y velocidad $\\vec v_1$ que choca con una partícula blanco de masa $m_2$ en reposo en el sistema de laboratorio. En el sistema del centro de masas el neutrón se dispersa en la dirección del vector unitario $\\vec n$, que forma un ángulo $\\Phi$ con la dirección de movimiento del neutrón incidente. Suponga que el choque es perfectamente elástico.",
+  "Exprese los momentos lineales después del choque, $\\vec p_1'$ del neutrón incidente y $\\vec p_2'$ de la partícula blanco, en el sistema de laboratorio, en la forma $\\alpha\\vec n + \\beta\\vec v_1$, con los coeficientes $\\alpha$ y $\\beta$ dados en función de $m_1$, $m_2$ y $v_1 = |\\vec v_1|$.",
+  "Demuestre que el cociente entre la energía cinética del neutrón dispersado y la del neutrón incidente, en el sistema de laboratorio, es\n$$x = \\frac{m_1^2 + m_2^2 + 2m_1m_2\\cos\\Phi}{(m_1 + m_2)^2}$$",
+  "La partícula blanco es un núcleo de número másico $A$, y el neutrón tiene una masa de aproximadamente $1$ unidad de masa atómica. Considere que la dispersión de neutrones es isótropa en el sistema del centro de masas. En el sistema de laboratorio:",
+  "Calcule la probabilidad de encontrar un neutrón dispersado con energía cinética entre $E'$ y $E' + dE'$ ($E'$ es la energía cinética del neutrón dispersado).",
+  "Calcule el cociente entre la energía cinética media del neutrón dispersado y la energía cinética del neutrón incidente cuando el blanco es un núcleo de boro ($A = 10$).",
+  "Un neutrón entra en una región que contiene muchas partículas blanco idénticas en reposo. Tras chocar con una partícula blanco, el neutrón puede chocar con la siguiente. Determine el número $k$ de choques con partículas blanco necesarios para que un neutrón incidente de energía $E_1 = 1\\ \\mathrm{MeV}$ se frene, tras $k$ choques, de modo que su energía sea solo $E_k = 0.05\\ \\mathrm{eV}$, en los siguientes casos:\n+ El blanco es un núcleo de hidrógeno con $A = 1$.\n+ El blanco es un núcleo de boro con $A = 10$.\n+ El blanco es un núcleo de hierro con $A = 56$.\n\nComente qué tipo de partícula blanco frena mejor los neutrones."
+ ]
+}

@@ -33,7 +33,7 @@
   "図1cの回路の接合の位相差 $\\phi(t)$ が満たす(非線形の)微分方程式を求めよ。答えを $R$、$L$、$I_C$、$I_0$、$\\phi$ を用いて表せ。",
   "次に、回路の動的なふるまいを分析しよう。興味深いことに、そのふるまいは $I_0 - I_C$ の符号に大きく依存することがわかる。この問題の残りの部分では、十分に長い時間 $t$ の後に系を観察しており、系にはもはや過渡的な効果がないとせよ。",
   "$I_C \\geq I_0$ と仮定して、$\\phi(t)$ の解を求めよ。",
-  "$I_C < I_0$ と仮定して、$\\phi(t)$ を $I_C$、$I_0$、$L$、$R$ を用いて求めよ。次の広義積分を用いるとよいかもしれない。\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "$I_C < I_0$ と仮定して、$\\phi(t)$ を $I_C$、$I_0$、$L$、$R$ を用いて求めよ。次の広義積分を用いるとよいかもしれない。\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\nここで $\\alpha < 1$ である。",
   "**b**、**c** の答えを用いて、(下で定義される)電圧の平均値 $\\langle V_{AB}\\rangle$ を、$R$、$I_0$、$I_C$ を用いて計算せよ。$I_0$ が変化するときの $\\langle V_{AB}\\rangle$ の概形を描け。\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [

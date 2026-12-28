@@ -33,7 +33,7 @@
   "Finde eine (nichtlineare) Differentialgleichung für die Phasendifferenz $\\phi(t)$ des Kontakts im Stromkreis von Abbildung 1c. Gib deine Antwort in Abhängigkeit von $R$, $L$, $I_C$, $I_0$ und $\\phi$ an.",
   "Nun untersuchen wir die Dynamik des Stromkreises. Interessanterweise werden wir sehen, dass seine Dynamik stark vom Vorzeichen von $I_0 - I_C$ abhängt. Nimm im Rest dieser Aufgabe an, dass wir das System nach einer hinreichend langen Zeit $t$ beobachten, sodass es keine Einschwingeffekte mehr im System gibt.",
   "Nimm an, dass $I_C \\geq I_0$ gilt, und finde eine Lösung für $\\phi(t)$.",
-  "Nimm an, dass $I_C < I_0$ gilt, und finde $\\phi(t)$ in Abhängigkeit von $I_C$, $I_0$, $L$, $R$. Du kannst dazu das uneigentliche Integral verwenden:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "Nimm an, dass $I_C < I_0$ gilt, und finde $\\phi(t)$ in Abhängigkeit von $I_C$, $I_0$, $L$, $R$. Du kannst dazu das uneigentliche Integral verwenden:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\nwobei $\\alpha < 1$ ist.",
   "Berechne mithilfe deiner Antworten zu den Teilen **b**, **c** den Mittelwert der Spannung $\\langle V_{AB}\\rangle$ (unten definiert) in Abhängigkeit von $R$, $I_0$, $I_C$. Skizziere $\\langle V_{AB}\\rangle$ bei Änderung von $I_0$.\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [

@@ -1,0 +1,43 @@
+{
+ "I": [
+  "Uma mola tem constante elástica $k$, comprimento natural $L_0$ e massa $M$ distribuída uniformemente ao longo do comprimento quando não está deformada. Uma extremidade da mola está fixa em $O$; a outra está presa a uma pequena esfera $A$ de massa $m$. A esfera pode se deslocar sem atrito ao longo de um eixo horizontal $Ox$ (Figura 1). Faz-se o eixo $Ox$ girar com velocidade angular constante $\\omega$ em torno de um eixo vertical que passa pela extremidade $O$ da mola. Seja $L$ o comprimento da mola quando o sistema está em equilíbrio.\n{{fig:fig1}}",
+  "Determine $L$ nos dois casos seguintes:",
+  "A massa $m$ é desprezível em comparação com $M$ ($m \\ll M$).",
+  "A massa $m$ não é desprezível em comparação com $M$.",
+  "Determine a energia cinética do sistema formado pela esfera e pela mola quando o sistema está em equilíbrio.",
+  "Dados: $\\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}} = \\arcsin x$; $\\int \\frac{x^2\\,\\mathrm{d}x}{\\sqrt{a^2 - x^2}} = \\frac{a^2}{2}\\left(\\arcsin\\frac{x}{a} - \\frac{x}{a}\\sqrt{1 - \\frac{x^2}{a^2}}\\right)$."
+ ],
+ "II": [
+  "Um dos métodos modernos de resfriamento que permitem atingir temperaturas muito baixas é a desmagnetização adiabática. Para compreender esse método, consideremos um modelo simples: um sistema de $N$ partículas idênticas, cada uma com momento magnético de módulo constante $\\mu$. Quando esse sistema de $N$ partículas é colocado em um campo magnético uniforme de indução $\\vec{B}$, suponha que os momentos magnéticos das partículas só possam se orientar na direção paralela ao campo e que a variação da energia do sistema se deva principalmente à interação dos momentos magnéticos com o campo. Quando o sistema está à temperatura $T$, a probabilidade de que um momento magnético esteja orientado no mesmo sentido do campo é $P_+ = A e^{-\\frac{E_+}{kT}}$ e a de que esteja orientado no sentido oposto ao do campo é $P_- = A e^{-\\frac{E_-}{kT}}$. Aqui, $A$ é o coeficiente de normalização, $E_+ = -\\mu B$ e $E_- = \\mu B$ são os valores da energia de uma partícula quando seu momento magnético tem o mesmo sentido do campo ou o sentido oposto, $k$ é a constante de Boltzmann e $T$ é a temperatura absoluta. Despreze a interação entre as partículas do sistema.",
+  "Calcule o coeficiente de normalização $A$ e a energia média do sistema.",
+  "Calcule a entropia $S$ do sistema em função da indução magnética $B$ e da temperatura $T$. Sabe-se que $\\lim_{T\\to 0} S = 0$.",
+  "A temperatura inicial do sistema é $100\\ \\mathrm{K}$ quando ele está em um campo magnético de indução $B = 1\\ \\mathrm{Tesla}$. Mantém-se o sistema isolado termicamente (adiabático) e reduz-se lentamente o campo magnético externo até $10^{-3}\\ \\mathrm{Tesla}$. Calcule a temperatura do sistema nesse momento.",
+  "A energia potencial das moléculas de um gás em certo campo central depende da distância ao centro do campo segundo a fórmula $U(r) = \\alpha r^2$, em que $\\alpha$ é uma constante positiva. Quando a temperatura do gás é $T$, a densidade do gás no centro do campo é $n_0$.",
+  "Demonstre que a densidade do gás em um ponto a uma distância $r$ do centro obedece à distribuição de Boltzmann $n(r) = n_0 e^{-\\frac{U(r)}{kT}} = n_0 e^{-\\frac{\\alpha r^2}{kT}}$, em que $k$ é a constante de Boltzmann.",
+  "Determine a razão entre o número de moléculas do gás com energia potencial entre $U$ e $U + \\mathrm{d}U$ e o número total de moléculas do gás no campo.",
+  "Para que a densidade de moléculas do gás no centro do campo aumente oito vezes, a temperatura do gás deve ser aumentada ou diminuída, e por qual fator?",
+  "Dado: $\\int_0^{\\infty} e^{-ax^2}\\,\\mathrm{d}x = \\frac{1}{2}\\sqrt{\\frac{\\pi}{a}}$."
+ ],
+ "III": [
+  "Considere o circuito da figura 2. As duas bobinas $L_1$ e $L_2$ são indutores puros, ambas de indutância $L$; os resistores $R_1$ e $R_2$ têm ambos resistência $R$; a fonte tem força eletromotriz $E$ e resistência interna desprezível. Inicialmente a chave $K$ está aberta. Tome como origem dos tempos, $t = 0$, o instante em que se fecha a chave $K$.\n{{fig:fig2}}",
+  "Fecha-se a chave $K$. Determine as correntes que passam pelas bobinas em função do tempo $t$ e esboce os gráficos dessas correntes em função de $t$.",
+  "Calcule a carga total que passa por $R_2$ depois que $K$ é fechada.",
+  "Substitui-se a bobina $L_1$ por um capacitor de capacitância $C$ (inicialmente descarregado). Fecha-se a chave $K$; calcule a corrente que passa pelo capacitor em função do tempo $t$."
+ ],
+ "IV": [
+  "Um bloco de vidro transparente em forma de prisma reto, cuja base é uma parte de um círculo (Figura 3) e cuja altura é $H$, é colocado no ar. O raio de curvatura da base é $R$ e a largura é $L = R$. Escolha o sistema de coordenadas $0xyz$ de modo que o plano $y0z$ coincida com a face lateral plana do prisma, a origem $0$ esteja no centro dessa face e o plano $x0y$ seja paralelo ao plano da base do prisma. O material do prisma tem índice de refração que depende da coordenada $x$ segundo a fórmula $n(x) = \\sqrt{3} + \\frac{2x}{R}$. Um feixe de laser largo, paralelo ao eixo $0x$, incide perpendicularmente no plano $y0z$ do prisma. A intensidade luminosa do feixe é uniforme na largura do feixe ao longo do eixo $z$, mas varia ao longo do eixo $y$ na forma $I(y) = I_0\\left(1 - \\frac{|y|}{R}\\right)$, em que $I_0$ é a intensidade em $y = 0$. Considere que os raios de laser não são refletidos nas superfícies do prisma.\n{{fig:fig3}}",
+  "Em que região os raios que emergem do prisma interceptam o plano $x0z$?",
+  "Determine a força exercida pelo feixe de laser sobre o prisma.",
+  "Desloca-se o prisma ao longo da direção $0y$ de uma distância $a\\ \\left(a < \\frac{R}{2}\\right)$. Suponha que o prisma não gire. Determine as componentes $F_x$, $F_y$ da força exercida pelo feixe de luz sobre o prisma."
+ ],
+ "V": [
+  "A Terra é considerada uma esfera de massa $M$, centro $O$ e raio $R$. O referencial ligado à Terra é considerado inercial. Da superfície, um satélite artificial é lançado em uma órbita circular em torno da Terra, a uma altura $h$ acima do solo (Figura 4). Quando o satélite está se movendo de modo estável à altura $h$, ele abre automaticamente seus painéis solares para os dois lados. O satélite pode então ser considerado, aproximadamente, um sistema de dois pontos materiais $A$, $B$ de mesma massa $m$, ligados por uma barra rígida leve de comprimento $2\\ell$, com centro de massa $C$ à altura $h$. A barra está no plano da órbita e forma com a direção $OC$ um ângulo $\\alpha$. $AB$ só pode girar em torno do eixo perpendicular ao plano da órbita que passa por $C$.\n{{fig:fig4}}",
+  "Determine os valores de $\\alpha$ correspondentes às posições de equilíbrio do satélite.",
+  "Enquanto o satélite se move, o painel solar realiza pequenas oscilações em torno da posição de equilíbrio estável. Calcule o período dessas oscilações."
+ ],
+ "VI": [
+  "Para determinar a resistência e a indutância de uma bobina dada, utiliza-se um circuito em ponte, com um galvanômetro $G$ para identificar o estado em que a ponte está equilibrada.\n\nSão fornecidos os seguintes instrumentos e componentes:\n- 01 bobina cuja indutância $L$ e cuja resistência $r$ devem ser determinadas;\n- 02 caixas de resistências, nas quais se podem ajustar os valores de resistência;\n- 01 resistor de valor conhecido;\n- 01 capacitor de capacitância $C$ conhecida;\n- 01 fonte de corrente contínua de tensão desconhecida;\n- 01 fonte de corrente alternada cuja frequência pode ser variada em uma faixa ampla, mas cujas tensão e frequência são desconhecidas;\n- 01 galvanômetro $G$ com modos que permitem identificar o estado em que a corrente contínua ou a corrente alternada que passa por ele é nula;\n- Fios de ligação e chaves $K$, conforme necessário.\n\nPede-se:",
+  "Desenhe o esquema do experimento e descreva os passos para determinar a resistência $r$ da bobina.",
+  "Apresente dois métodos experimentais diferentes para determinar a indutância $L$ da bobina. Para cada método: desenhe o esquema do experimento e descreva os passos para determinar $L$."
+ ]
+}

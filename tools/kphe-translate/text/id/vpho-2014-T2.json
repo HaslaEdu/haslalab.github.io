@@ -1,0 +1,37 @@
+{
+ "I": [
+  "Sebuah benda kecil bermassa $m = 10\\ \\mathrm{g}$ diletakkan di atas bidang yang miring terhadap bidang mendatar dengan sudut $\\alpha = 30^\\circ$. Benda dihubungkan ke titik tetap $O$ pada bidang miring dengan seutas tali tipis, ringan, dan tidak dapat mulur yang panjangnya $R = 40\\ \\mathrm{cm}$. Mula-mula benda ditahan diam di atas bidang miring pada posisi tali mendatar, lalu dilepaskan perlahan sehingga bergerak (Gambar 1). Benda membalik arah geraknya untuk pertama kali ketika tali telah berputar sebesar sudut $120^\\circ$ dari posisi awalnya. Selama gerak, tali selalu tegang. Gaya gesek berarah menyinggung lintasan dan berlawanan dengan arah gerak. Ambil $g = 10\\ \\mathrm{m/s^2}$.\n{{fig:fig1}}",
+  "Hitunglah koefisien gesek antara benda dan bidang miring.",
+  "Hitunglah kelajuan maksimum dan tegangan tali maksimum selama gerak benda.",
+  "Hitunglah jarak total yang ditempuh benda sejak dilepaskan sampai berhenti sama sekali."
+ ],
+ "II": [
+  "Suatu campuran air, uap air jenuh, dan udara berada di dalam silinder dengan piston logam yang rapat. Mula-mula tekanan parsial uap jenuh dan tekanan parsial udara sama besar. Piston digerakkan sangat lambat (tak hingga lambat) sehingga campuran mengalami proses ekspansi isotermal reversibel. Pada keadaan akhir, volume uap air dan udara bertambah menjadi $3$ kali semula, sedangkan tekanan campuran uap air dan udara pada dinding silinder berkurang menjadi $2$ kali lebih kecil daripada keadaan awal. Anggap volume air dalam wujud cair dapat diabaikan, dan uap air serta udara memenuhi persamaan keadaan gas ideal.",
+  "Buktikan bahwa uap air pada keadaan akhir merupakan uap kering (tak jenuh).",
+  "Hitunglah perbandingan massa air cair terhadap massa uap air jenuh yang terdapat di dalam silinder pada awalnya.",
+  "Buatlah sketsa grafik tekanan uap air dan udara pada dinding silinder terhadap volume ketika sistem berubah dari keadaan awal ke keadaan akhir."
+ ],
+ "III": [
+  "Arus tiga fase dengan frekuensi sudut $\\omega$ dialirkan ke tiga kumparan identik yang dililitkan pada tiga inti besi yang ditempatkan dengan selisih sudut $120^\\circ$ pada suatu lingkaran; kumparan-kumparan tersebut menjadi elektromagnet (Gambar 2). Induksi magnetik dalam setiap kumparan berubah secara harmonik dengan frekuensi yang sama dengan frekuensi arus dalam kumparan tersebut. Induksi magnetik di pusat lingkaran $0$ yang dihasilkan oleh ketiga kumparan berturut-turut adalah\n{{fig:fig2}}\n$$B_1 = B_0 \\sin \\omega t,\\quad B_2 = B_0 \\sin\\left(\\omega t - \\frac{2\\pi}{3}\\right),\\quad B_3 = B_0 \\sin\\left(\\omega t + \\frac{2\\pi}{3}\\right).$$\n\nPada sembarang saat, jika nilai ungkapan induksi magnetik di $0$ dari suatu kumparan positif, vektor induksi magnetiknya mengarah dari $0$ ke luar, tegak lurus terhadap permukaan kumparan; sedangkan jika nilai ungkapan induksi magnetik di $0$ dari suatu kumparan negatif, vektor induksi magnetiknya mengarah dari $0$ ke dalam, tegak lurus terhadap permukaan kumparan.",
+  "Buktikan bahwa besar vektor induksi magnetik resultan $\\vec B$ di $0$ tidak bergantung pada waktu. Hitunglah nilainya.",
+  "Buktikan bahwa vektor induksi magnetik resultan $\\vec B$ di $0$ berputar pada bidang yang sejajar dengan ketiga sumbu kumparan dengan kecepatan sudut konstan $\\omega$ yang tepat sama dengan frekuensi sudut arus tiga fase. Jika arah putaran medan magnet ingin dibalik (membalik arah putaran motor), apa yang harus dilakukan dalam praktik?",
+  "Sebuah loop kawat kecil berbentuk lingkaran ditempatkan di dalam medan magnet putar sehingga pusatnya berimpit dengan $0$. Loop dapat berputar mengelilingi diameternya $MN$. Diameter $MN$ tegak lurus terhadap bidang yang memuat ketiga sumbu kumparan. Loop memiliki luas $S$ dan hambatan $R$. Abaikan induktansi diri loop.",
+  "Loop ditahan tetap; pada saat $t = 0$ vektor induksi magnetik resultan $\\vec B$ di $0$ tegak lurus terhadap bidang loop. Tuliskan ungkapan ggl induksi dalam loop dan ungkapan momen gaya magnetik yang bekerja pada loop.",
+  "Loop dilepaskan sehingga dapat berputar bebas mengelilingi $MN$. Uraikan gerak loop di dalam medan magnet ini."
+ ],
+ "IV": [
+  "Sebuah balok kaca berbentuk silinder berongga memiliki penampang melintang seperti pada Gambar 3. Jari-jari luar dan jari-jari dalam balok tersebut berturut-turut adalah $R$ dan $R' = R/2$. Indeks bias medium di luar dan indeks bias udara di dalam rongga silinder keduanya bernilai $1$. Indeks bias kaca berubah terhadap jarak $r$ ke sumbu simetri menurut hukum\n{{fig:fig3}}\n$$n_r = \\sqrt{2 + \\frac{R^2}{4r^2}},\\quad (R/2 \\le r \\le R).$$\n\nSeberkas sinar cahaya datang pada permukaan luar balok kaca. Sinar ini terletak pada bidang yang tegak lurus terhadap sumbu simetri balok dan membentuk sudut $i$ dengan garis normal di titik datang.",
+  "Buktikan bahwa di suatu titik pada lintasan sinar yang berjarak $r$ dari sumbu, sudut $i_r$ antara sinar dan arah radial selalu memenuhi hubungan $n_r r \\sin i_r = \\mathrm{const}$.",
+  "Syarat apa yang harus dipenuhi sudut datang $i$ agar sinar dapat mencapai permukaan dalam balok?",
+  "Syarat apa yang harus dipenuhi sudut datang $i$ agar sinar dapat masuk ke dalam rongga silinder berisi udara?",
+  "Hitunglah sudut deviasi antara sinar datang dan sinar yang keluar dari balok untuk sudut datang $i = 30^\\circ$ dan $i = 60^\\circ$.",
+  "Diketahui: $\\int \\frac{dx}{x^2 + 1} = \\arctan x$."
+ ],
+ "V": [
+  "Untuk menentukan momen magnetik sebuah magnet batang (berorde $10\\ \\mathrm{A\\,m^2}$), diselidiki osilasi magnet batang yang digantung mendatar di dalam medan magnet.\n\nDiberikan alat dan bahan berikut:\n- Sebuah magnet batang berbentuk silinder dengan jari-jari $r$, panjang $\\ell$, massa $m$;\n- Benang ringan yang cukup panjang, lentur, tidak dapat mulur, dan tidak elastis;\n- Sebuah multimeter digital;\n- Sebuah stopwatch;\n- Sebuah kumparan rangka berbentuk silinder lingkaran yang sumbu simetri geometrisnya, yang tegak lurus terhadap penampang melintang rangka, telah diketahui. Rangka terdiri atas banyak lilitan dengan jari-jari rata-rata $R$ ($R$ jauh lebih besar daripada $\\ell$ dan $r$);\n- Sebuah sumber arus searah $9\\ \\mathrm{V}$;\n- Reostat, sakelar pembalik arus, kabel penghubung;\n- Penyangga dan penggantung untuk menyusun alat percobaan;\n- Mistar panjang, jangka sorong.\n\nKomponen mendatar medan magnet Bumi di tempat percobaan memiliki besar $B_{\\mathrm{TĐ}} \\approx 0.35\\times 10^{-4}\\ \\mathrm{T}$ dan arah yang telah diketahui.\n\nTugas:",
+  "Rancanglah susunan percobaan untuk menentukan momen magnetik magnet batang.",
+  "Susunlah landasan teori dan persamaan-persamaan yang diperlukan.",
+  "Turunkan ungkapan untuk menentukan momen magnetik magnet batang.",
+  "Sebutkan sumber-sumber kesalahan."
+ ]
+}

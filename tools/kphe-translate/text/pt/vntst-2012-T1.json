@@ -1,0 +1,51 @@
+{
+ "I": [
+  "Uma nave espacial, inicialmente muito distante de um planeta e com velocidade $\\vec v_0$ em relação a ele, voa com o motor desligado e se aproxima desse planeta com parâmetro de impacto $d$, como na Figura 1, em uma órbita hiperbólica. O planeta tem massa $M$, raio $R$ e não tem atmosfera; a massa $m$ da nave é muito pequena em comparação com a massa do planeta e, durante o movimento, a nave não toca a superfície do planeta. Considere isolado o sistema formado pela nave e pelo planeta.\n{{fig:fig1}}",
+  "Determine:",
+  "O ângulo de desvio $\\theta$ entre a direção de movimento da nave depois de passar pelo planeta e se afastar para longe dele e a direção inicial.",
+  "A condição para que a nave não toque a superfície do planeta. Satisfeita essa condição, para uma nave com velocidade inicial $v_0$ dada, determine o ângulo de desvio $\\theta$ máximo e a variação máxima do momento linear da nave depois de passar pelo planeta e se afastar para longe dele.",
+  "Suponha que, ao chegar ao periastro (o ponto mais próximo do planeta), a nave esteja a uma distância $2R$ do centro do planeta e que sua direção de movimento tenha sido desviada de um ângulo $45^\\circ$ em relação à direção que tinha no infinito.",
+  "Determine a velocidade inicial $v_0$ e o parâmetro de impacto $d$ da nave em termos de $R$, $M$.",
+  "Para que a nave pouse na superfície do planeta no ponto diametralmente oposto em relação ao centro do planeta, liga-se o motor da nave por um curto intervalo de tempo, de modo que o gás seja ejetado na direção de movimento da nave com velocidade $u$ em relação à nave. Que fração da massa inicial da nave deve corresponder à massa de combustível queimado?"
+ ],
+ "II": [
+  "Uma gota de água esférica está suspensa em uma posição fixa no ar, longe do solo e de outros objetos. As temperaturas da gota e do ar são ambas iguais a $T$ e constantes. Quando a água evapora da superfície da gota e se difunde no ar, o número de moléculas de vapor de água que se difundem, por unidade de tempo, através de uma unidade de área perpendicular a uma direção $Ox$ qualquer é dado pela fórmula $N = -D\\dfrac{dn}{dx}$, em que $D$ é o coeficiente de difusão, constante, e $\\dfrac{dn}{dx}$ é a variação da densidade numérica de moléculas de vapor de água por unidade de comprimento na direção $Ox$; o sinal negativo mostra que o fluxo de difusão das moléculas de vapor de água aponta no sentido da diminuição da densidade. Despreze o efeito da gravidade e considere o vapor de água um gás ideal.",
+  "A massa específica do vapor de água saturado junto à gota é $\\rho_{bh}$, e a massa específica do vapor de água em pontos muito distantes da gota é $\\rho_\\infty$. Despreze a dependência da massa específica do vapor saturado $\\rho_{bh}$ junto à superfície da gota em relação ao raio da gota durante a evaporação. Considere o processo de evaporação muito lento.",
+  "Determine a massa $q$ de água que evapora, por unidade de tempo, de uma gota de raio $a$.",
+  "Calcule o tempo de evaporação completa de uma gota de água de raio inicial $a$.",
+  "Suponha que o vapor de água no ar em torno da gota seja, em toda parte, vapor saturado à mesma temperatura $T$. Devido à tensão superficial da água, a gota tem forma esférica, e a pressão do vapor saturado junto à superfície da gota é maior que a pressão do vapor saturado longe da gota. Seja $p_{bh}$ a pressão do vapor saturado junto à gota e $p_{bh\\infty}$ a pressão do vapor saturado em pontos muito distantes da gota. Sabe-se que, à temperatura $T$, a diferença de pressão $p_{bh} - p_{bh\\infty}$ é pequena em comparação com $p_{bh}$; o vapor de água junto à superfície da gota tem massa específica $\\rho_{bh}$, a tensão superficial da água é $\\sigma$, a massa específica da água é $\\rho_n$ e a massa molar do vapor de água é $\\mu$.",
+  "Calcule a diferença $p_{bh} - p_{bh\\infty}$ quando a gota tem raio $a$.",
+  "Determine o tempo para que o raio da gota diminua de $a$ para $a/3$ na atmosfera repleta de vapor de água saturado descrita acima."
+ ],
+ "III": [
+  "Considere o circuito mostrado na Figura 2. As fontes de corrente contínua $E_1$ e $E_2$ têm ambas força eletromotriz $5\\ \\mathrm{V}$ e resistência interna desprezível. Os dois indutores ideais $L_1$ e $L_2$ têm indutâncias $0.5\\ \\mathrm{H}$ e $0.25\\ \\mathrm{H}$, respectivamente. O capacitor tem capacitância $C = 200\\ \\mu\\mathrm{F}$, e o resistor tem resistência $R$. O diodo retificador Đ é ideal. Inicialmente, o capacitor está descarregado, $K_1$ e $K_2$ estão abertas e $K_3$ está fechada. Em certo instante, fecha-se $K_1$; decorrido um tempo $t_1 = 0.1\\ \\mathrm{s}$ após o fechamento de $K_1$, fecha-se $K_2$. Decorrido um tempo $t_2 = 0.2\\ \\mathrm{s}$ após o fechamento de $K_2$, abre-se $K_3$.\n{{fig:fig2}}\n\nDetermine a dependência temporal da carga na placa do capacitor $C$ ligada a $B$ após a abertura de $K_3$ e calcule a tensão máxima no capacitor $C$ nos seguintes casos:",
+  "$R = 5\\ \\Omega$.",
+  "$R = 60\\ \\Omega$."
+ ],
+ "IV": [
+  "Um feixe paralelo de luz monocromática de comprimento de onda $\\lambda$ e grande seção transversal tem $n$ fótons por unidade de volume.",
+  "O feixe de luz acima incide em uma superfície plana em uma direção que forma um ângulo $i$ com a normal à superfície. Determine a pressão e a força exercidas pela luz sobre uma unidade de área dessa superfície nos dois casos seguintes:",
+  "A superfície iluminada é um espelho com coeficiente de reflexão $r$.",
+  "A superfície iluminada é uma superfície rugosa que espalha a luz. Suponha que todos os fótons que incidem nessa superfície sejam espalhados e que os fótons espalhados se distribuam por todas as direções (os números de fótons espalhados por uma área muito pequena, no mesmo tempo, em ângulos sólidos iguais são todos iguais).",
+  "O feixe de luz acima incide sobre uma esfera de raio $R$ ($R \\gg \\lambda$). A esfera está inteiramente dentro do feixe. Calcule a força exercida pelo feixe de luz sobre a esfera nos dois casos seguintes:",
+  "A superfície da esfera é um espelho refletor ideal.",
+  "A superfície da esfera é uma superfície rugosa com a propriedade descrita no item 1b."
+ ],
+ "V": [
+  "Uma esfera supercondutora tem massa $m$ e raio $R$, e não há corrente em sua superfície.",
+  "A esfera supercondutora acima é colocada em um campo magnético uniforme de indução magnética $\\vec B_0$ (Figura 3).\n{{fig:fig3}}",
+  "Esboce a forma das linhas de indução magnética na região do espaço próxima à esfera.",
+  "Determine o vetor indução magnética produzido pela esfera em um ponto $M$ externo à esfera, definido por $\\vec r = \\overrightarrow{OM}$.",
+  "A esfera supercondutora move-se ao longo do eixo de uma espira circular fixa de raio $a$ ($a \\gg R$), em direção ao centro da espira. A espira é sempre percorrida por uma corrente constante de intensidade $I$. Seja $v$ a velocidade da esfera ao chegar ao ponto situado a uma distância $h$ do centro da espira. Determine $v$ para que a esfera possa chegar ao centro da espira. Despreze o efeito da gravidade e a resistência do meio.",
+  "Observação: dentro de uma esfera supercondutora, o campo magnético é sempre igual a $0$.\n\nO momento magnético de uma corrente circular de intensidade $I$ que contorna uma superfície de área $A$ é $\\vec P_m = I.A.\\vec n$, em que $\\vec n$ é a normal à superfície (Figura 4).\n{{fig:fig4}}\n\nA indução magnética produzida por um momento magnético $\\vec\\mu_m$ em um ponto a uma distância $r$ dele, definido por $\\vec r$, é $\\vec B = \\dfrac{\\mu_0}{4\\pi}\\left[\\dfrac{3(\\vec\\mu_m.\\vec r).\\vec r}{r^5} - \\dfrac{\\vec\\mu_m}{r^3}\\right]$, em que $\\mu_0$ é a permeabilidade magnética do vácuo.\n\nQuando um momento magnético $\\vec\\mu_m$ é colocado em um campo magnético $\\vec B$, ele sofre um torque $\\vec\\tau = \\vec\\mu_m \\wedge \\vec B$."
+ ],
+ "VI": [
+  "Considere o movimento não relativístico de um nêutron de massa $m_1$ e velocidade $\\vec v_1$ que colide com uma partícula-alvo de massa $m_2$, em repouso no referencial do laboratório. O nêutron é espalhado na direção do vetor unitário $\\vec n$, que forma um ângulo $\\Phi$ com a direção de movimento do nêutron incidente no referencial do centro de massa. Suponha que a colisão seja perfeitamente elástica.",
+  "Expresse os momentos lineares após a colisão, $\\vec p_1'$ do nêutron incidente e $\\vec p_2'$ da partícula-alvo, no referencial do laboratório, na forma $\\alpha\\vec n + \\beta\\vec v_1$, com os coeficientes $\\alpha$ e $\\beta$ dados em termos de $m_1$, $m_2$ e $v_1 = |\\vec v_1|$.",
+  "Demonstre que a razão entre a energia cinética do nêutron espalhado e a do nêutron incidente, no referencial do laboratório, é:\n$$x = \\frac{m_1^2 + m_2^2 + 2m_1m_2\\cos\\Phi}{(m_1 + m_2)^2}$$",
+  "A partícula-alvo é um núcleo de número de massa $A$, e o nêutron tem massa aproximadamente igual a $1$ unidade de massa atômica. Considere o espalhamento do nêutron isotrópico no referencial do centro de massa. No referencial do laboratório:",
+  "Calcule a probabilidade de encontrar o nêutron espalhado com energia cinética no intervalo entre $E'$ e $E' + dE'$ ($E'$ é a energia cinética do nêutron espalhado).",
+  "Calcule a razão entre a energia cinética média do nêutron espalhado e a energia cinética do nêutron incidente no caso em que a partícula-alvo é um núcleo de boro ($A = 10$).",
+  "Um nêutron chega a uma região com muitas partículas-alvo do mesmo tipo, em repouso. Depois de colidir com uma partícula-alvo, o nêutron pode colidir com a seguinte. Determine o número $k$ de colisões do nêutron com partículas-alvo necessário para que um nêutron incidente de energia $E_1 = 1\\ \\mathrm{MeV}$ seja desacelerado e, após $k$ colisões, sua energia seja de apenas $E_k = 0.05\\ \\mathrm{eV}$, nos seguintes casos:\n+ A partícula-alvo é um núcleo de hidrogênio, com $A = 1$.\n+ A partícula-alvo é um núcleo de boro, com $A = 10$.\n+ A partícula-alvo é um núcleo de ferro, com $A = 56$.\n\nComente qual tipo de partícula-alvo desacelera melhor os nêutrons."
+ ]
+}

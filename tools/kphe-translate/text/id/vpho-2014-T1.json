@@ -1,0 +1,39 @@
+{
+ "I": [
+  "Diberikan sebuah sistem mekanik yang terdiri atas sebuah benda tegar M dan dua penyangga identik. Benda M bermassa $m$ berbentuk kerucut ganda yang dibentuk oleh dua kerucut pejal homogen identik, dengan alas bersama berupa lingkaran berjari-jari $R$ dan jarak antara kedua puncak $AB = 2l$. Setiap penyangga berbentuk balok dengan tinggi $H$ dan massa $m$. Abaikan semua gesekan.\n{{fig:fig1a}}\n{{fig:fig1b}}\n{{fig:fig1c}}",
+  "Kedua penyangga diletakkan sangat berdekatan di atas bidang mendatar licin sehingga rusuk PP' dan QQ' keduanya sejajar satu sama lain. Benda M dilepaskan perlahan di atas kedua penyangga dengan dua cara. Asumsikan bahwa selama gerak benda-benda tidak berputar dan sumbu AB benda M selalu sejajar dengan bidang mendatar.",
+  "Sumbu AB tegak lurus terhadap rusuk PP' dan QQ' kedua penyangga seperti pada Gambar 1a. Tentukan besar kecepatan benda M pada saat benda itu mulai meninggalkan kedua penyangga.",
+  "Sumbu AB sejajar dengan rusuk PP' dan QQ' kedua penyangga seperti pada Gambar 1b. Tentukan besar kecepatan benda M tepat sebelum benda itu menumbuk bidang mendatar.",
+  "Kedua penyangga diletakkan sehingga P', Q' berimpit di O dan rusuk OP, OQ keduanya membentuk sudut $POQ = 2\\beta$. Ujung P dan Q kedua penyangga diangkat sama tinggi hingga bidang (POQ) membentuk sudut $\\gamma$ dengan bidang mendatar, lalu ditahan tetap (Gambar 1c). Teramati bahwa benda M bergerak lurus beraturan dan bahwa selama gerak alas bersama kedua kerucut selalu berada pada bidang vertikal yang memuat garis bagi sudut POQ. Tentukan hubungan antara sudut $\\beta$ dan $\\gamma$."
+ ],
+ "II": [
+  "Sejumlah gas nyata diatomik yang memenuhi persamaan keadaan $P = \\frac{nRT}{V} - \\frac{n^2a}{V^2}$ mengalami proses ekspansi dari keadaan 1 ($P_0$, $V_0$) ke keadaan 2 ($P_0/2$, $2V_0$) yang digambarkan pada diagram PV seperti pada Gambar 2. Diketahui bahwa dalam proses adiabatik reversibel gas memenuhi persamaan $TV^{R/C_V} = \\mathrm{const}$; asumsikan bahwa kapasitas kalor molar isokorik $C_V = \\frac{5}{2}R$. Diberikan $P_0 = 0.2\\ \\mathrm{MPa}$, $V_0 = 25\\ \\mathrm{L}$, $R = 8.31\\ \\mathrm{J/(mol\\,K)}$, $a = 1\\ \\mathrm{J\\,m^3/mol^2}$, $n = 1\\ \\mathrm{mol}$.\n{{fig:fig2}}",
+  "Tentukan temperatur maksimum gas dalam proses 1–2.",
+  "Energi dalam gas tersebut secara aproksimasi memenuhi persamaan $U = nC_VT - \\frac{n^2\\alpha}{V}$ dengan $\\alpha$ adalah konstanta. Dengan menerapkan hukum pertama pada proses adiabatik reversibel yang infinitesimal, tentukan $\\alpha$.",
+  "Dari keadaan 2 ($P_0/2$, $2V_0$) dilakukan proses pemampatan isobarik ke keadaan 3 ($P_0/2$, $V_0$), kemudian dilakukan proses kenaikan tekanan isokorik untuk kembali ke keadaan 1 ($P_0$, $V_0$). Hitunglah efisiensi siklus tersebut.",
+  "Jika gas yang ditinjau adalah gas ideal diatomik ($a = 0$), berapakah efisiensi siklus yang ditinjau?"
+ ],
+ "III": [
+  "Dua daerah ruang I dan II dipisahkan oleh bidang P (dengan koordinat $x = 0$); di dalamnya terdapat medan magnet seragam $\\vec B_1$ dan $\\vec B_2$ dengan arah seperti pada Gambar 3 dan besar induksi magnetik berturut-turut $B_1$ dan $B_2 = kB_1$ ($k > 2$).\n\nPada suatu saat, sebuah benda kecil bermassa $M$ dan bermuatan positif $q$ ditembakkan dari titik asal koordinat 0 dengan kecepatan awal $\\vec v_0$ dalam arah positif sumbu 0x. Abaikan pengaruh gravitasi.\n{{fig:fig3}}",
+  "Gambarlah lintasan benda di daerah ruang ini. Tentukan besar kecepatan rata-rata benda $\\left(\\vec v_{TB} = \\frac{\\Delta \\vec r}{\\Delta t}\\right)$ dalam selang waktu yang cukup lama dinyatakan dalam $v_0$ dan $k$.",
+  "Setelah waktu yang cukup lama, dari titik asal koordinat 0 ditembakkan lagi sebuah benda kecil lain bermassa $m$ dan bermuatan $q' = -q$ dengan momentum awal $\\vec{p}' = -M\\vec v_0$. Lintasan kedua benda berpotongan di A. Diketahui waktu yang diperlukan kedua benda untuk bergerak dari 0 ke A sama. Tentukan rasio $\\frac{m}{M}$ dinyatakan dalam $k$."
+ ],
+ "IV": [
+  "Teori atom Hidrogen dan ion-ion mirip Hidrogen ($\\mathrm{He^+}$, $\\mathrm{Li^{++}}$,...) dibangun oleh Bohr berdasarkan postulat-postulat berikut:\n\n– Elektron bermuatan $-e$ ($e = 1.602\\times 10^{-19}\\ \\mathrm{C}$) dan bermassa $m_e$ ($m_e = 9.1094\\times 10^{-31}\\ \\mathrm{kg}$) bergerak dalam atom pada orbit-orbit lingkaran berjari-jari $r$ mengelilingi inti bermuatan $+Ze$ di bawah pengaruh gaya tarik Coulomb\n$$F = k\\frac{Ze^2}{r^2}$$\n($k = 8.987552\\times 10^{9}\\ \\mathrm{Nm^2/C^2}$, $Z = 1$ untuk atom Hidrogen, $Z \\ge 2$ untuk ion-ion lain). Orbit lingkaran yang mungkin bagi elektron haruslah orbit stasioner dan memenuhi syarat kuantisasi\n$$L_n = m_e v_n r_n = n\\frac{h}{2\\pi};\\ n = 1, 2, 3, \\ldots$$\n($h = 6.62607\\times 10^{-34}\\ \\mathrm{Js}$ adalah konstanta Planck).\n\n– Ketika elektron bergerak pada orbit stasioner ke-$n$, atom tidak menyerap atau memancarkan gelombang elektromagnetik dan memiliki energi $E_n$ yang tertentu. Atom hanya menyerap atau memancarkan gelombang elektromagnetik ketika berpindah dari satu keadaan stasioner ke keadaan stasioner lain. Frekuensi radiasi ketika atom berpindah dari keadaan stasioner berenergi $E_n$ ke keadaan stasioner berenergi $E_m$ yang lebih rendah dihitung dengan rumus\n$$f_{nm} = \\frac{E_n - E_m}{h} = \\frac{c}{\\lambda_{nm}};\\ n > m \\ge 1$$\n($\\lambda_{nm}$ adalah panjang gelombang radiasi, $c = 299792458\\ \\mathrm{m/s}$ adalah kelajuan cahaya dalam vakum).",
+  "Hitunglah jari-jari orbit $r_n$ dan energi $E_n$ elektron.",
+  "Diketahui waktu hidup keadaan tereksitasi pertama adalah $10^{-8}\\ \\mathrm{s}$, hitunglah jumlah putaran yang ditempuh elektron mengelilingi inti atom Hidrogen dalam keadaan ini.",
+  "Ketika atom berpindah dari keadaan stasioner berenergi $E_n$ ke keadaan stasioner berenergi $E_m$ yang lebih rendah, atom memancarkan foton dengan panjang gelombang $\\lambda_{nm}$ yang memenuhi rumus\n$$\\frac{1}{\\lambda_{nm}} = RZ^2\\left(\\frac{1}{m^2} - \\frac{1}{n^2}\\right),$$\ndengan $R$ disebut konstanta Rydberg teoretis. Tentukan persamaan untuk $R$ dan hitunglah nilainya.",
+  "Dalam perhitungan teoretis di atas, inti dianggap cukup berat dibandingkan elektron sehingga massa inti dipandang tak hingga besarnya. Dalam kenyataannya, massa inti atom Hidrogen dan inti atom Helium berturut-turut adalah $m_H \\approx 1836m_e$ dan $m_{He} \\approx 7298.33m_e$.",
+  "Tentukan persamaan eksak dan hitunglah nilai konstanta Rydberg $R_H$ atom Hidrogen.",
+  "Hitunglah konstanta Rydberg $R_{He}$ untuk ion $\\mathrm{He^+}$.",
+  "Hitunglah selisih antara panjang gelombang garis spektrum yang bersesuaian dengan transisi $3 \\to 2$ Hidrogen dan panjang gelombang garis spektrum yang bersesuaian dengan transisi $6 \\to 4$ ion $\\mathrm{He^+}$."
+ ],
+ "V": [
+  "Sebuah tabung sinar-X yang bekerja pada tegangan $U$ memancarkan foton dengan panjang gelombang terpendek $\\lambda_0 = 0.1250\\ \\mathrm{nm}$.",
+  "Tentukan tegangan kerja tabung. Abaikan energi kinetik elektron ketika terlepas dari katode.",
+  "Foton dengan panjang gelombang $\\lambda_0$ terhambur oleh sebuah elektron bebas yang sedang bergerak dengan kecepatan konstan. Setelah tumbukan diperoleh sistem yang terdiri atas sebuah elektron diam dan sebuah foton terhambur. Diketahui sudut hamburan $\\theta = 60^\\circ$. Hitunglah:",
+  "Panjang gelombang foton terhambur.",
+  "Panjang gelombang de Broglie elektron sebelum tumbukan.",
+  "Diketahui massa diam elektron $m_e = 9.1\\times 10^{-31}\\ \\mathrm{kg}$, konstanta Planck $h = 6.626\\times 10^{-34}\\ \\mathrm{Js}$, kelajuan cahaya $c \\approx 3\\times 10^{8}\\ \\mathrm{m/s}$."
+ ]
+}

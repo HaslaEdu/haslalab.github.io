@@ -1,0 +1,43 @@
+{
+ "I": [
+  "Un ressort a une raideur $k$, une longueur à vide $L_0$ et une masse $M$ répartie uniformément sur sa longueur lorsqu'il n'est pas déformé. Une extrémité du ressort est fixée en $O$ ; à l'autre extrémité est attachée une petite boule $A$ de masse $m$. La boule peut se déplacer sans frottement le long d'un axe horizontal $Ox$ (figure 1). On fait tourner l'axe $Ox$ à la vitesse angulaire constante $\\omega$ autour d'un axe vertical passant par l'extrémité $O$ du ressort. On note $L$ la longueur du ressort lorsque le système est en équilibre.\n{{fig:fig1}}",
+  "Trouver $L$ dans les deux cas suivants :",
+  "La masse $m$ est négligeable devant $M$ ($m \\ll M$).",
+  "La masse $m$ n'est pas négligeable devant $M$.",
+  "Trouver l'énergie cinétique du système formé de la boule et du ressort lorsque le système est en équilibre.",
+  "On donne : $\\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}} = \\arcsin x$ ; $\\int \\frac{x^2\\,\\mathrm{d}x}{\\sqrt{a^2 - x^2}} = \\frac{a^2}{2}\\left(\\arcsin\\frac{x}{a} - \\frac{x}{a}\\sqrt{1 - \\frac{x^2}{a^2}}\\right)$."
+ ],
+ "II": [
+  "L'une des méthodes modernes de refroidissement permettant d'atteindre de très basses températures est la désaimantation adiabatique. Pour comprendre cette méthode, considérons un modèle simple : un système de $N$ particules identiques, chacune possédant un moment magnétique de norme constante $\\mu$. Lorsque ce système de $N$ particules est placé dans un champ magnétique uniforme d'induction $\\vec{B}$, on suppose que les moments magnétiques des particules ne peuvent s'orienter que parallèlement au champ et que la variation d'énergie du système est due principalement à l'interaction des moments magnétiques avec le champ. Lorsque le système est à la température $T$, la probabilité pour qu'un moment magnétique soit orienté dans le sens du champ est $P_+ = A e^{-\\frac{E_+}{kT}}$ et la probabilité pour qu'il soit orienté dans le sens opposé au champ est $P_- = A e^{-\\frac{E_-}{kT}}$. Ici, $A$ est un coefficient de normalisation, $E_+ = -\\mu B$ et $E_- = \\mu B$ sont les énergies d'une particule lorsque son moment magnétique est respectivement de même sens que le champ ou de sens opposé, $k$ est la constante de Boltzmann et $T$ est la température absolue. On néglige l'interaction entre les particules du système.",
+  "Calculer le coefficient de normalisation $A$ et l'énergie moyenne du système.",
+  "Calculer l'entropie $S$ du système en fonction de l'induction magnétique $B$ et de la température $T$. On sait que $\\lim_{T\\to 0} S = 0$.",
+  "La température initiale du système est $100\\ \\mathrm{K}$ lorsqu'il est placé dans un champ magnétique d'induction $B = 1\\ \\mathrm{Tesla}$. On maintient le système isolé thermiquement et on réduit lentement le champ extérieur jusqu'à $10^{-3}\\ \\mathrm{Tesla}$. Calculer la température du système à ce moment-là.",
+  "L'énergie potentielle des molécules d'un gaz dans un certain champ central dépend de la distance au centre du champ selon la formule $U(r) = \\alpha r^2$, où $\\alpha$ est une constante positive. Lorsque la température du gaz est $T$, la densité du gaz au centre du champ est $n_0$.",
+  "Démontrer que la densité du gaz en un point situé à la distance $r$ du centre suit la distribution de Boltzmann $n(r) = n_0 e^{-\\frac{U(r)}{kT}} = n_0 e^{-\\frac{\\alpha r^2}{kT}}$, où $k$ est la constante de Boltzmann.",
+  "Trouver le rapport du nombre de molécules du gaz dont l'énergie potentielle est comprise entre $U$ et $U + \\mathrm{d}U$ au nombre total de molécules du gaz dans le champ.",
+  "Pour que la densité des molécules du gaz au centre du champ devienne huit fois plus grande, faut-il augmenter ou diminuer la température du gaz, et par quel facteur ?",
+  "On donne : $\\int_0^{\\infty} e^{-ax^2}\\,\\mathrm{d}x = \\frac{1}{2}\\sqrt{\\frac{\\pi}{a}}$."
+ ],
+ "III": [
+  "On considère le circuit représenté sur la figure 2. Les deux bobines $L_1$ et $L_2$ sont purement inductives et ont toutes deux l'inductance $L$ ; les résistances $R_1$ et $R_2$ sont toutes deux égales à $R$ ; la source a une force électromotrice $E$ et une résistance interne négligeable. Au départ, l'interrupteur $K$ est ouvert. On prend pour origine des temps $t = 0$ l'instant où l'on ferme l'interrupteur $K$.\n{{fig:fig2}}",
+  "On ferme l'interrupteur $K$. Déterminer les intensités des courants dans les bobines en fonction du temps $t$ et tracer l'allure des graphes de ces courants en fonction de $t$.",
+  "Calculer la charge totale qui traverse $R_2$ après la fermeture de $K$.",
+  "On remplace la bobine $L_1$ par un condensateur de capacité $C$ (initialement non chargé). On ferme l'interrupteur $K$ ; calculer l'intensité du courant dans le condensateur en fonction du temps $t$."
+ ],
+ "IV": [
+  "Un bloc de verre transparent en forme de prisme droit, dont la base est une partie de disque (figure 3) et dont la hauteur est $H$, est placé dans l'air. Le rayon de courbure de la base est $R$ et la largeur est $L = R$. On choisit le système de coordonnées $0xyz$ de sorte que le plan $y0z$ coïncide avec la face latérale plane du prisme, que l'origine $0$ soit au centre de cette face et que le plan $x0y$ soit parallèle à la base du prisme. Le matériau du prisme a un indice de réfraction qui dépend de la coordonnée $x$ selon la formule $n(x) = \\sqrt{3} + \\frac{2x}{R}$. On envoie un large faisceau laser, parallèle à l'axe $0x$, perpendiculairement au plan $y0z$ du prisme. L'intensité lumineuse du faisceau est uniforme sur la largeur du faisceau suivant l'axe $z$, mais varie suivant l'axe $y$ selon $I(y) = I_0\\left(1 - \\frac{|y|}{R}\\right)$, où $I_0$ est l'intensité en $y = 0$. On suppose que les rayons laser ne sont pas réfléchis sur les surfaces du prisme.\n{{fig:fig3}}",
+  "Dans quelle région les rayons émergeant du prisme coupent-ils le plan $x0z$ ?",
+  "Trouver la force exercée par le faisceau laser sur le prisme.",
+  "On déplace le prisme suivant la direction $0y$ d'une distance $a\\ \\left(a < \\frac{R}{2}\\right)$. On suppose que le prisme ne tourne pas. Trouver les composantes $F_x$, $F_y$ de la force exercée par le faisceau lumineux sur le prisme."
+ ],
+ "V": [
+  "La Terre est assimilée à une sphère de masse $M$, de centre $O$ et de rayon $R$. Le référentiel lié à la Terre est considéré comme galiléen. Depuis le sol, on lance un satellite artificiel sur une orbite circulaire autour de la Terre, à l'altitude $h$ au-dessus du sol (figure 4). Lorsque le satellite est en mouvement stable à l'altitude $h$, il déploie automatiquement ses panneaux solaires de part et d'autre. On peut alors assimiler approximativement le satellite à un système de deux points matériels $A$, $B$ de même masse $m$, reliés par une tige rigide légère de longueur $2\\ell$, dont le centre de masse $C$ est à l'altitude $h$. La tige est située dans le plan de l'orbite et fait avec la direction $OC$ un angle $\\alpha$. $AB$ ne peut tourner qu'autour de l'axe perpendiculaire au plan de l'orbite et passant par $C$.\n{{fig:fig4}}",
+  "Trouver les valeurs de $\\alpha$ correspondant aux positions d'équilibre du satellite.",
+  "Pendant le mouvement du satellite, le panneau solaire effectue de petites oscillations autour de la position d'équilibre stable. Calculer la période de ces oscillations."
+ ],
+ "VI": [
+  "Pour déterminer la résistance et l'inductance d'une bobine donnée, on utilise un circuit en pont et un galvanomètre $G$ pour détecter l'état d'équilibre du pont.\n\nOn dispose des appareils et composants suivants :\n- 01 bobine dont on doit déterminer l'inductance $L$ et la résistance $r$ ;\n- 02 boîtes de résistances permettant de régler différentes valeurs de résistance ;\n- 01 résistance de valeur connue ;\n- 01 condensateur de capacité connue $C$ ;\n- 01 source de courant continu de tension inconnue ;\n- 01 source de courant alternatif dont la fréquence peut varier dans un large domaine, mais dont la tension et la fréquence sont inconnues ;\n- 01 galvanomètre $G$ dont les modes permettent de détecter l'état où le courant continu ou alternatif qui le traverse est nul ;\n- Fils de connexion et interrupteurs $K$ nécessaires.\n\nTravail demandé :",
+  "Dessiner le schéma du montage et décrire les étapes à suivre pour déterminer la résistance $r$ de la bobine.",
+  "Présenter deux méthodes expérimentales différentes pour déterminer l'inductance $L$ de la bobine. Pour chaque méthode : dessiner le schéma du montage et décrire les étapes à suivre pour déterminer $L$."
+ ]
+}

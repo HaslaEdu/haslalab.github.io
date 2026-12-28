@@ -1,0 +1,43 @@
+{
+ "I": [
+  "Un resorte tiene constante elástica $k$, longitud natural $L_0$ y masa $M$ distribuida uniformemente a lo largo de su longitud cuando no está deformado. Un extremo del resorte está fijo en $O$; el otro está unido a una esfera pequeña $A$ de masa $m$. La esfera puede desplazarse sin rozamiento a lo largo de un eje horizontal $Ox$ (Figura 1). Se hace girar el eje $Ox$ con velocidad angular constante $\\omega$ alrededor de un eje vertical que pasa por el extremo $O$ del resorte. Sea $L$ la longitud del resorte cuando el sistema está en equilibrio.\n{{fig:fig1}}",
+  "Halle $L$ en los dos casos siguientes:",
+  "La masa $m$ es despreciable frente a $M$ ($m \\ll M$).",
+  "La masa $m$ no es despreciable frente a $M$.",
+  "Halle la energía cinética del sistema formado por la esfera y el resorte cuando el sistema está en equilibrio.",
+  "Datos: $\\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}} = \\arcsin x$; $\\int \\frac{x^2\\,\\mathrm{d}x}{\\sqrt{a^2 - x^2}} = \\frac{a^2}{2}\\left(\\arcsin\\frac{x}{a} - \\frac{x}{a}\\sqrt{1 - \\frac{x^2}{a^2}}\\right)$."
+ ],
+ "II": [
+  "Uno de los métodos modernos de enfriamiento que permite alcanzar temperaturas muy bajas es la desmagnetización adiabática. Para comprender este método, consideremos un modelo sencillo: un sistema de $N$ partículas idénticas, cada una con un momento magnético de módulo constante $\\mu$. Cuando el sistema de $N$ partículas se coloca en un campo magnético uniforme de inducción $\\vec{B}$, suponga que los momentos magnéticos de las partículas solo pueden orientarse en la dirección paralela al campo y que la variación de la energía del sistema se debe principalmente a la interacción de los momentos magnéticos con el campo. Cuando el sistema se encuentra a la temperatura $T$, la probabilidad de que un momento magnético esté orientado en el mismo sentido que el campo es $P_+ = A e^{-\\frac{E_+}{kT}}$ y la de que esté orientado en sentido opuesto al campo es $P_- = A e^{-\\frac{E_-}{kT}}$. Aquí $A$ es un coeficiente de normalización, $E_+ = -\\mu B$ y $E_- = \\mu B$ son las energías de una partícula cuando su momento magnético tiene el mismo sentido que el campo o el sentido opuesto, $k$ es la constante de Boltzmann y $T$ es la temperatura absoluta. Desprecie la interacción entre las partículas del sistema.",
+  "Calcule el coeficiente de normalización $A$ y la energía media del sistema.",
+  "Calcule la entropía $S$ del sistema en función de la inducción magnética $B$ y de la temperatura $T$. Se sabe que $\\lim_{T\\to 0} S = 0$.",
+  "La temperatura inicial del sistema es $100\\ \\mathrm{K}$ cuando está colocado en un campo magnético de inducción $B = 1\\ \\mathrm{Tesla}$. Se mantiene el sistema aislado térmicamente y se reduce lentamente el campo magnético externo hasta $10^{-3}\\ \\mathrm{Tesla}$. Calcule la temperatura del sistema en ese momento.",
+  "La energía potencial de las moléculas de un gas en cierto campo central depende de la distancia al centro del campo según la fórmula $U(r) = \\alpha r^2$, donde $\\alpha$ es una constante positiva. Cuando la temperatura del gas es $T$, la densidad del gas en el centro del campo es $n_0$.",
+  "Demuestre que la densidad del gas en un punto situado a una distancia $r$ del centro obedece la distribución de Boltzmann $n(r) = n_0 e^{-\\frac{U(r)}{kT}} = n_0 e^{-\\frac{\\alpha r^2}{kT}}$, donde $k$ es la constante de Boltzmann.",
+  "Halle el cociente entre el número de moléculas de gas cuya energía potencial está comprendida entre $U$ y $U + \\mathrm{d}U$ y el número total de moléculas de gas en el campo.",
+  "Para que la densidad de moléculas de gas en el centro del campo aumente a ocho veces su valor, ¿hay que aumentar o disminuir la temperatura del gas, y en qué factor?",
+  "Dato: $\\int_0^{\\infty} e^{-ax^2}\\,\\mathrm{d}x = \\frac{1}{2}\\sqrt{\\frac{\\pi}{a}}$."
+ ],
+ "III": [
+  "Considere el circuito de la figura 2. Las dos bobinas $L_1$ y $L_2$ son inductancias puras y ambas tienen inductancia $L$; las resistencias $R_1$ y $R_2$ son ambas iguales a $R$; la fuente tiene fuerza electromotriz $E$ y resistencia interna despreciable. Inicialmente el interruptor $K$ está abierto. Tome como origen de tiempos $t = 0$ el instante en que se cierra el interruptor $K$.\n{{fig:fig2}}",
+  "Se cierra el interruptor $K$. Determine las intensidades de corriente en las bobinas en función del tiempo $t$ y esboce las gráficas de estas corrientes en función de $t$.",
+  "Calcule la carga total que pasa por $R_2$ después de cerrar $K$.",
+  "Se sustituye la bobina $L_1$ por un condensador de capacidad $C$ (inicialmente descargado). Se cierra el interruptor $K$; calcule la intensidad de la corriente que pasa por el condensador en función del tiempo $t$."
+ ],
+ "IV": [
+  "En el aire se coloca un bloque de vidrio transparente con forma de prisma recto, cuya base es una parte de un círculo (Figura 3) y cuya altura es $H$. El radio de curvatura de la base es $R$ y la anchura es $L = R$. Se elige el sistema de coordenadas $0xyz$ de modo que el plano $y0z$ coincida con la cara lateral plana del prisma, el origen $0$ esté en el centro de esa cara y el plano $x0y$ sea paralelo a la base del prisma. El material del prisma tiene un índice de refracción que depende de la coordenada $x$ según la fórmula $n(x) = \\sqrt{3} + \\frac{2x}{R}$. Un haz láser ancho, paralelo al eje $0x$, incide perpendicularmente sobre el plano $y0z$ del prisma. La intensidad del haz es uniforme en todo su ancho según el eje $z$, pero varía según el eje $y$ como $I(y) = I_0\\left(1 - \\frac{|y|}{R}\\right)$, donde $I_0$ es la intensidad en $y = 0$. Suponga que los rayos láser no se reflejan en las superficies del prisma.\n{{fig:fig3}}",
+  "¿En qué región cortan el plano $x0z$ los rayos que emergen del prisma?",
+  "Halle la fuerza que el haz láser ejerce sobre el prisma.",
+  "Se desplaza el prisma en la dirección $0y$ una distancia $a\\ \\left(a < \\frac{R}{2}\\right)$. Suponga que el prisma no gira. Halle las componentes $F_x$, $F_y$ de la fuerza que el haz de luz ejerce sobre el prisma."
+ ],
+ "V": [
+  "Se considera la Tierra como una esfera de masa $M$, centro $O$ y radio $R$. El sistema de referencia ligado a la Tierra se considera inercial. Desde la superficie terrestre se lanza un satélite artificial a una órbita circular alrededor de la Tierra a una altura $h$ sobre la superficie (Figura 4). Cuando el satélite se mueve de forma estable a la altura $h$, despliega automáticamente sus paneles solares hacia ambos lados. El satélite puede entonces aproximarse por un sistema de dos masas puntuales $A$, $B$ de igual masa $m$, unidas por una varilla rígida ligera de longitud $2\\ell$, con su centro de masas $C$ a la altura $h$. La varilla está en el plano de la órbita y forma con la dirección $OC$ un ángulo $\\alpha$. $AB$ solo puede girar alrededor del eje perpendicular al plano de la órbita que pasa por $C$.\n{{fig:fig4}}",
+  "Halle los valores de $\\alpha$ correspondientes a las posiciones de equilibrio del satélite.",
+  "Mientras el satélite se mueve, los paneles solares realizan pequeñas oscilaciones alrededor de la posición de equilibrio estable. Calcule el período de estas oscilaciones."
+ ],
+ "VI": [
+  "Para determinar la resistencia óhmica y la inductancia de una bobina dada se utiliza un circuito puente, con un galvanómetro $G$ para detectar el estado en que el puente está equilibrado.\n\nSe dispone de los siguientes instrumentos y componentes:\n- 01 bobina cuya inductancia $L$ y resistencia óhmica $r$ se quieren determinar;\n- 02 cajas de resistencias en las que se pueden fijar distintos valores de resistencia;\n- 01 resistencia de valor conocido;\n- 01 condensador de capacidad conocida $C$;\n- 01 fuente de corriente continua de tensión desconocida;\n- 01 fuente de corriente alterna cuya frecuencia puede variarse en un amplio intervalo, pero cuyas tensión y frecuencia se desconocen;\n- 01 galvanómetro $G$ con modos que permiten detectar el estado en que la corriente continua o la corriente alterna que lo atraviesa es nula;\n- Cables de conexión e interruptores $K$ necesarios.\n\nSe pide:",
+  "Dibuje el esquema del experimento y describa los pasos para determinar la resistencia óhmica $r$ de la bobina.",
+  "Presente dos métodos experimentales diferentes para determinar la inductancia $L$ de la bobina. Para cada método: dibuje el esquema del experimento y describa los pasos para determinar $L$."
+ ]
+}

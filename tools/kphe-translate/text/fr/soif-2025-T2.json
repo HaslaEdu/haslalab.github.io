@@ -33,7 +33,7 @@
   "Trouvez une équation différentielle (non linéaire) pour la différence de phase $\\phi(t)$ de la jonction du circuit de la figure 1c. Donnez votre réponse en fonction de $R$, $L$, $I_C$, $I_0$ et $\\phi$.",
   "Analysons maintenant la dynamique du circuit. Curieusement, nous verrons que sa dynamique dépend fortement du signe de $I_0 - I_C$. Dans la suite de ce problème, considérez que l'on observe le système après un temps $t$ suffisamment long, de sorte qu'il n'y a plus d'effets transitoires dans le système.",
   "En supposant que $I_C \\geq I_0$, trouvez une solution pour $\\phi(t)$.",
-  "En supposant que $I_C < I_0$, trouvez $\\phi(t)$ en fonction de $I_C$, $I_0$, $L$, $R$. Vous pourrez utiliser l'intégrale impropre :\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "En supposant que $I_C < I_0$, trouvez $\\phi(t)$ en fonction de $I_C$, $I_0$, $L$, $R$. Vous pourrez utiliser l'intégrale impropre :\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\noù $\\alpha < 1$.",
   "À l'aide de vos réponses aux parties **b**, **c**, calculez la valeur moyenne de la tension $\\langle V_{AB}\\rangle$ (définie ci-dessous), en fonction de $R$, $I_0$, $I_C$. Esquissez $\\langle V_{AB}\\rangle$ lorsque $I_0$ varie.\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [

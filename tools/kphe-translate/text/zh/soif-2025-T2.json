@@ -33,7 +33,7 @@
   "求图 1c 电路中结的相位差 $\\phi(t)$ 所满足的（非线性）微分方程。用 $R$、$L$、$I_C$、$I_0$ 和 $\\phi$ 表示你的答案。",
   "现在我们来分析电路的动力学。有趣的是，我们将看到其动力学行为强烈依赖于 $I_0 - I_C$ 的符号。在本题的其余部分，假设我们是在足够长的时间 $t$ 之后观察系统，因此系统中不再有暂态效应。",
   "假设 $I_C \\geq I_0$，求 $\\phi(t)$ 的一个解。",
-  "假设 $I_C < I_0$，求 $\\phi(t)$，用 $I_C$、$I_0$、$L$、$R$ 表示。你可能会用到下面的反常积分：\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "假设 $I_C < I_0$，求 $\\phi(t)$，用 $I_C$、$I_0$、$L$、$R$ 表示。你可能会用到下面的反常积分：\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\n其中 $\\alpha < 1$。",
   "利用你在 **b**、**c** 部分的答案，计算电压的平均值 $\\langle V_{AB}\\rangle$（定义见下），用 $R$、$I_0$、$I_C$ 表示。画出 $\\langle V_{AB}\\rangle$ 随 $I_0$ 变化的草图。\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Sebuah bandul fisis bermassa $M$, dengan pusat massa di $G$, dapat berputar terhadap sumbu mendatar yang melalui titik $O$ pada bandul. Momen inersia bandul terhadap sumbu putar adalah $I$. Diketahui jarak $OG = d$. Bandul dilepaskan dari posisi ketika $OG$ membentuk sudut $\\alpha_0 = 60^{\\circ}$ dengan arah vertikal ($G$ di bawah $O$). Abaikan gesekan pada sumbu putar dan hambatan medium.",
+  "Hitunglah besar gaya reaksi sumbu putar pada bandul ketika $OG$ membentuk sudut $\\alpha$ dengan arah vertikal.",
+  "Hitunglah percepatan total terbesar pusat massa bandul selama osilasi.",
+  "Ketika bandul berada di posisi kesetimbangan, bandul menerima impuls $\\vec X$ dari gaya $\\vec F$ yang bekerja dalam waktu sangat singkat $\\Delta t$ sepanjang garis yang melalui titik $A$ pada garis $OG$ (gaya $\\vec F$ membentuk sudut $\\beta$ dengan $OG$, lihat Gambar 1).\n{{fig:fig1}}",
+  "Tentukan impuls gaya yang dikerjakan sumbu putar pada bandul selama waktu $\\Delta t$.",
+  "Tentukan sudut $\\beta$ dan posisi titik $A$ agar impuls gaya yang bekerja pada sumbu putar sama dengan nol."
+ ],
+ "2": [
+  "Diberikan rangkaian listrik seperti pada Gambar 2. Kumparan memiliki induktansi $L$, kapasitor memiliki kapasitansi $C$, dan resistor memiliki hambatan $R$. Diketahui tegangan antara $M$ dan $N$ adalah $u_{MN} = U_0\\cos^2\\omega t$, dengan $\\omega$ dapat diubah-ubah tetapi $U_0$ konstan. $A$ adalah amperemeter termal; elemen-elemen dalam rangkaian dianggap ideal.\n{{fig:fig2}}",
+  "Tentukan nilai $\\omega$ agar komponen bolak-balik dari arus yang melalui amperemeter memiliki amplitudo yang tidak bergantung pada hambatan $R$. Tentukan pembacaan amperemeter dalam kasus ini.",
+  "Tentukan nilai $\\omega$ agar pembacaan amperemeter minimum. Diketahui bahwa $\\dfrac{L}{C} > R^2$."
+ ],
+ "3": [
+  "Diberikan sebuah sistem optik yang terdiri atas dua lensa tipis identik $L_1$ dan $L_2$ dengan jarak fokus sama $f$ yang disusun sesumbu. Pada Gambar 3, $O_1$ dan $O_2$ adalah pusat optik kedua lensa, dan $F_2'$ adalah titik fokus bayangan lensa $L_2$. Sebuah titik cahaya $S$ diletakkan di titik fokus lensa $L_1$.\n{{fig:fig3}}",
+  "Tentukan jarak antara kedua lensa agar ketika sebuah keping plan-paralel homogen dengan indeks bias $n$ diletakkan tegak lurus terhadap sumbu optik di daerah antara $S$ dan $O_1$ atau di antara $O_2$ dan $F_2'$, bayangan $S$ yang dibentuk sistem berada di posisi yang sama dalam kedua kasus.",
+  "Di antara kedua lensa $L_1$ dan $L_2$ diletakkan sebuah keping plan-paralel tegak lurus terhadap sumbu optik sehingga terbentuk sistem optik baru (Gambar 4). Keping plan-paralel ini memiliki ketebalan $h$ dan indeks bias $n$ yang berubah menurut $n = n_0 + k.y$ ($n_0$ dan $k$ adalah konstanta, $k > 0$), dengan sumbu $Oy$ tegak lurus terhadap sumbu optik dan memotong sumbu optik sistem lensa. Abaikan perubahan indeks bias sepanjang lintasan sinar di dalam keping plan-paralel.\n{{fig:fig4}}",
+  "Tentukan posisi bayangan $S$ yang dibentuk sistem optik.",
+  "Dari posisi sesumbu, lensa $L_2$ diputar sebesar sudut kecil $\\varphi$ sehingga sumbu utama $L_2$ tetap berada pada bidang yang memuat $Oy$ dan $O_2$ (Gambar 4). Tentukan posisi baru bayangan."
+ ],
+ "4": [
+  "**Pengolahan data**\n\nSuatu campuran dua gas, argon ($\\mathrm{Ar}$) dan hidrogen ($\\mathrm{H_2}$), bermassa $8.5$ gram, berada dalam volume $V_0 = 10\\ \\mathrm{dm^3}$ pada tekanan $p_0 = 10^5\\ \\mathrm{N/m^2}$. Ketika gas tersebut dimampatkan secara adiabatik, diperoleh pasangan nilai volume $V$ dan tekanan $p$ yang bersesuaian menurut tabel data berikut:\n\n| $V\\ (\\mathrm{dm^3})$ | $9.00$ | $8.20$ | $7.40$ | $6.70$ | $6.10$ |\n|---|---|---|---|---|---|\n| $p\\ (10^5\\ \\mathrm{N/m^2})$ | $1.17$ | $1.35$ | $1.57$ | $1.83$ | $2.11$ |\n\nDiketahui massa atom argon adalah $40\\ \\mathrm{g/mol}$ dan hidrogen adalah $1\\ \\mathrm{g/mol}$. Asumsikan bahwa selama pemampatan adiabatik, gas tidak terdisosiasi. Tentukan massa gas $\\mathrm{Ar}$ dan $\\mathrm{H_2}$ dalam campuran.",
+  "**Menyelidiki karakteristik sel fotovoltaik**\n\nSel fotovoltaik terdiri atas sambungan p - n dan dua elektrode (Gambar 5). Salah satu dari kedua elektrode terbuat dari bahan yang menghantarkan listrik dengan baik dan dapat ditembus cahaya. Ketika sambungan p - n disinari dengan cahaya yang sesuai, muncul tegangan searah pada kedua elektrode sel.\n{{fig:fig5}}\n\nTinjau sel fotovoltaik sebagai sebuah komponen elektronik. Jika antara kedua elektrode $A$ dan $B$ sel terdapat tegangan $U_{AB}$, arus yang melalui sel berbentuk $I_{AB} = I_d\\left(e^{\\alpha U_{AB}} - 1\\right) + I_g$, dengan $I_g$ mencirikan komponen arus yang ditimbulkan oleh penyinaran sambungan ($I_g = 0$ jika tidak disinari), sedangkan $\\alpha$ dan $I_d$ adalah koefisien yang mencirikan sel ($I_d > 0$, $\\alpha > 0$). Asumsikan $\\alpha$ dan $I_d$ selalu konstan. Ketika sel disinari secara stabil, $I_g$ konstan, dan pada penyinaran kuat $|I_g| \\gg I_d$.\n\nTugas:",
+  "Untuk sel fotovoltaik yang disinari secara sesuai dan stabil:",
+  "Hitunglah tegangan rangkaian terbuka $U_0$ sel dinyatakan dalam $I_g$, $I_d$ dan $\\alpha$.",
+  "Sel dihubungkan langsung dengan sebuah reostat. Daya yang terdisipasi pada reostat mencapai nilai maksimum $P_m$ ketika reostat memiliki hambatan $R_m$ dan tegangan antara kedua ujung reostat adalah $U_m$.\n- Tuliskan persamaan yang menentukan $U_m$ dinyatakan dalam $I_g$, $I_d$ dan $\\alpha$.\n- Tentukan $P_m$ dinyatakan dalam $R_m$, $I_g$, $I_d$ dan $\\alpha$.",
+  "Disediakan alat-alat berikut:\n- 01 sel fotovoltaik;\n- 01 amperemeter dan 01 voltmeter, keduanya DC dan memiliki beberapa skala ukur, 01 reostat;\n- 01 sumber listrik DC yang stabil;\n- 01 sumber cahaya yang intensitasnya dapat diubah dalam rentang nilai yang lebar;\n- Penyangga, kabel penghubung, sakelar K, dan perlengkapan penghalang cahaya yang diperlukan.",
+  "Gambarlah skema percobaan untuk menyelidiki kurva karakteristik arus-tegangan sel. Buatlah sketsa bentuk kurva karakteristik arus-tegangan sel ketika sel disinari secara stabil dan tunjukkan nilai arus $I_g$ dan tegangan $U_0$ pada grafik.",
+  "Uraikan rancangan percobaan untuk menentukan besaran-besaran karakteristik $I_d$ dan $\\alpha$ sel."
+ ]
+}

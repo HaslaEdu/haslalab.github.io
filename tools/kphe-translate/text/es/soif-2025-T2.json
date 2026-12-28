@@ -33,7 +33,7 @@
   "Halle una ecuación diferencial (no lineal) para la diferencia de fase $\\phi(t)$ de la unión del circuito de la Figura 1c. Dé su respuesta en función de $R$, $L$, $I_C$, $I_0$ y $\\phi$.",
   "Ahora analizaremos la dinámica del circuito. Curiosamente, veremos que su dinámica depende mucho del signo de $I_0 - I_C$. En el resto de este problema, considere que observamos el sistema después de un tiempo suficientemente largo $t$, de modo que ya no hay efectos transitorios en el sistema.",
   "Suponiendo que $I_C \\geq I_0$, halle una solución para $\\phi(t)$.",
-  "Suponiendo que $I_C < I_0$, halle $\\phi(t)$ en función de $I_C$, $I_0$, $L$, $R$. Puede que quiera usar la integral impropia:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right), \\text{ onde } \\alpha < 1. \\qquad (2)$$",
+  "Suponiendo que $I_C < I_0$, halle $\\phi(t)$ en función de $I_C$, $I_0$, $L$, $R$. Puede que quiera usar la integral impropia:\n$$\\int\\frac{dx}{1 - \\alpha\\sin(x)} = \\frac{2}{\\sqrt{1 - \\alpha^2}}\\arctan\\left(\\frac{\\tan(x/2) - \\alpha}{\\sqrt{1 - \\alpha^2}}\\right) \\qquad (2)$$\ndonde $\\alpha < 1$.",
   "Usando sus respuestas de las partes **b**, **c**, calcule el valor medio del voltaje $\\langle V_{AB}\\rangle$ (definido a continuación), en función de $R$, $I_0$, $I_C$. Haga un esbozo de $\\langle V_{AB}\\rangle$ a medida que varía $I_0$.\n$$\\langle V_{AB}\\rangle = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T dt\\cdot V_{AB}(t) \\qquad (3)$$"
  ],
  "5": [
