@@ -1,0 +1,8 @@
+{
+ "4": [
+  "Se dejan caer $n + 1$ bolas elásticas de modo que están exactamente una encima de otra, con una separación muy pequeña entre cada una. La bola inferior tiene masa $m_0$, la que está encima tiene masa $f m_0$, la siguiente $f^2 m_0$, y así sucesivamente, hasta la bola superior, de masa $f^n m_0$, donde $f < 1$. En el momento en que la bola inferior toca el suelo, todas las bolas se mueven con la rapidez $v$.",
+  "Tras el choque entre las dos bolas inferiores, ¿cuál es la rapidez $v_1$ de la segunda bola contando desde abajo?",
+  "¿Cuál es la rapidez de la bola superior $v_n$ después de todos los choques?",
+  "¿Cuántas veces más alto llegaría esa bola en comparación con la altura inicial de caída $h$? Tome $f = 0.5$ y $n = 10$.\n\nPuede ser útil saber que la sucesión $a_0 = 1$, $a_{k+1} = a_k\\alpha + \\beta$ tiene el término general $a_n = \\alpha^n + \\beta\\frac{\\alpha^n - 1}{\\alpha - 1}$, donde $\\alpha$ y $\\beta$ son constantes."
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "1": [
+  "**Mécanique**\n\nLors d’une averse, les gouttes de pluie tombent du ciel avec une vitesse constante $v_p$. À la hauteur $h$, un marcheur tient un parapluie de rayon $R$. Il se déplace dans la direction $x$ avec une vitesse $v_x$.\n{{fig:fig1}}\n\nÀ quelle distance $D$ devant lui doit-il tenir le parapluie pour ne pas se mouiller ?",
+  "Dans le cas où il n’y a pas de vent, c’est-à-dire que la pluie tombe verticalement avec une vitesse $v_p = -3.0\\ \\mathrm{m/s}$ ; de plus\n$v_x = -1.0\\ \\mathrm{m/s}$\n$h = 2.2\\ \\mathrm{m}$\n$R = 70\\ \\mathrm{cm}$.",
+  "Il y a en plus un vent de vitesse $v_v = 0.50\\ \\mathrm{m/s}$ dans la direction $x$."
+ ],
+ "2": [
+  "**Gravitation**\n\nLe Petit Prince de Saint-Exupéry habite sur une planète de rayon $R$ et de masse $M$.\n\nQuelle énergie doit-il fournir à une caisse de moutons de masse $m$, initialement au repos à la surface de sa planète, afin de :",
+  "lui faire atteindre une distance $r$ du centre de sa planète ? (avec $r > R$)",
+  "la mettre en orbite circulaire à une distance $r$ du centre de sa planète ?",
+  "l’empêcher de retomber sur la planète ? (énergie de libération)"
+ ],
+ "3": [
+  "**Hydrostatique**\n\nUne balance à deux bras est maintenue en équilibre par une sphère de plomb d’un côté et une sphère d’or de l’autre. Les deux bras ont la même longueur.",
+  "On immerge les deux sphères dans deux récipients pleins d’eau. De quel côté la balance va-t-elle pencher ? Justifiez votre réponse.",
+  "Quelle masse volumique devrait avoir le liquide contenu dans le récipient du côté vers lequel penche la balance pour la maintenir en équilibre ?",
+  "Indication :\nles masses volumiques de l’or et du plomb valent respectivement $\\rho_{Au} = 19.3\\ \\mathrm{t/m^3}$ et $\\rho_{Pb} = 13.4\\ \\mathrm{t/m^3}$."
+ ],
+ "4": [
+  "**Thermodynamique**\n\nUn randonneur ferme sa bouteille en PET vide de $1.5$ litre à une température de $20\\,{}^\\circ\\mathrm{C}$ et à une pression de $1015\\ \\mathrm{mbar}$.\nIl monte ensuite sur une montagne, où il ouvre la bouteille après que la température de son contenu est descendue à la température extérieure de $-10\\,{}^\\circ\\mathrm{C}$. La pression extérieure sur la montagne vaut $960\\ \\mathrm{mbar}$.",
+  "Lorsqu’il ouvre la bouteille, l’air sort-il ou entre-t-il ? Justifiez votre réponse.",
+  "Quel est le volume de l’air qui sort ou qui entre ?"
+ ],
+ "5": [
+  "**Magnétisme**\n\nOn dispose d’un électroaimant produisant un champ magnétique $H$ variable et d’une sonde à effet Hall.",
+  "Expliquez l’effet Hall à l’aide d’un schéma et trouvez la relation donnant l’intensité du champ mesuré $B$ en fonction du courant qui traverse la sonde et de la tension qui y est induite. On suppose connues les dimensions de la sonde, qui a la forme d’un parallélépipède rectangle.",
+  "On vous donne un échantillon d’un matériau magnétique dont on vous demande de déterminer l’aimantation rémanente. Proposez une méthode pour y parvenir."
+ ],
+ "6": [
+  "**Électrodynamique**\n\nUn électron est placé entre deux plaques distantes de $20\\ \\mathrm{cm}$, entre lesquelles règne une différence de potentiel de $100\\ \\mathrm{V}$.",
+  "Faites un croquis représentant le sens du champ électrique $E$ et la position de l’électron.",
+  "Calculez le champ électrique.",
+  "Calculez la longueur d’onde émise par l’électron après qu’il a traversé toute la différence de potentiel.",
+  "On suppose que la vitesse n’est pas relativiste.\n\n$h = 6.6262\\cdot 10^{-34}\\ \\mathrm{Js}$\n$m_e = 9.109\\cdot 10^{-31}\\ \\mathrm{kg}$"
+ ],
+ "7": [
+  "**Mécanique**\n\nLes trois premières questions servent à établir la formule de la variation de la fréquence entendue lorsque la source sonore est en mouvement (a), lorsque le récepteur est en mouvement (b) et lorsque les deux sont en mouvement (c).\nLa vitesse du son vaut $c = 343\\ \\mathrm{m/s}$. On suppose que l’émetteur et le récepteur se déplacent toujours à une vitesse inférieure à celle du son.",
+  "La source sonore S (qui, au repos, émet des ondes sphériques de fréquence $f$) s’éloigne du récepteur E avec une vitesse radiale¹ $v$ (ou s’en approche si $v<0$, voir dessin). Le récepteur est au repos dans le milieu où se propagent les ondes sonores, c’est-à-dire l’air. Quelle fréquence $f'$ le récepteur perçoit-il ?\n{{fig:fig7a}}",
+  "Même question dans le cas où la source S est au repos et où le récepteur E se déplace vers elle avec une vitesse radiale $v$ (ou s’en éloigne si $v<0$).",
+  "Quelle fréquence le récepteur perçoit-il si la source se déplace par rapport à l’air avec une vitesse $v_s$ et le récepteur avec une vitesse $v_e$ par rapport à l’air ?\nMontrez que pour de petites vitesses, c’est-à-dire $v_s \\ll c$ et $v_e \\ll c$, la variation de fréquence $\\Delta f = f' - f$ est proportionnelle à $v_r \\equiv v_e - v_s$\n(utilisez $\\frac{1}{1+x} \\approx 1 - x$ pour $x \\ll 1$).",
+  "Les deux questions suivantes sont des applications des formules établies ci-dessus.",
+  "Une personne E se trouve à une distance $d$ d’une piste² où passe une voiture de Formule 1 à vitesse constante $v$. On suppose, de manière idéalisée, que la voiture de F1 émet, pour une vitesse donnée, des ondes sonores d’une seule fréquence $f$. À l’instant $t=0$, la voiture se trouve à la position $x=0$ (voir dessin). Donnez l’expression analytique de la fréquence perçue par le récepteur en fonction du temps $t$.\n{{fig:fig7b}}",
+  "Deux sources sonores A et B (par exemple les sons produits par deux avions) émettent des sons de fréquence au repos $f$ tout en se déplaçant à vitesse constante le long d’une droite $x$. Soit $x_A < x_B$. La vitesse relative entre A et B est $v_r = v_B - v_A = 25\\ \\mathrm{m/s}$, où $v_A$ et $v_B$ sont les vitesses des émetteurs A et B dans le référentiel de l’air immobile³. Les deux sources sont équipées de fréquencemètres et peuvent mesurer la fréquence perçue provenant de l’autre source : B reçoit $f_B$, A mesure $f_A$. A et B se communiquent le résultat de leur mesure et concluent que $\\frac{f_B}{f_A} = 1.1$.\nDéterminez $v_A$ et $v_B$.\n{{fig:fig7c}}",
+  "Question bonus :\nExpliquez pourquoi les formules établies pour l’effet Doppler ne sont pas valables pour les ondes électromagnétiques dans la situation analogue à celle de la question c).",
+  "Remarques :\n¹ Projection de la vitesse sur la droite reliant l’émetteur et le récepteur.\n² Pour simplifier, une ligne droite infiniment longue.\n³ Celles-ci peuvent être positives ou négatives. Sur le dessin, par exemple, $v_A > 0$ et $v_B < 0$."
+ ],
+ "8": [
+  "**Mécanique**",
+  "Définissez les grandeurs physiques vitesse moyenne, vitesse instantanée et accélération. Comparez la vitesse moyenne à la vitesse instantanée dans le cas du mouvement rectiligne uniforme et du mouvement rectiligne uniformément accéléré.",
+  "Pour déterminer la vitesse instantanée du chariot le long d’un rail à coussin d’air, on utilise une cellule photoélectrique placée aux différents points de mesure. Le chariot est muni d’un écran qui interrompt le faisceau lumineux lorsqu’il passe devant la cellule. Un chronomètre électronique enregistre l’intervalle d’obscurcissement $\\Delta t$ correspondant.\n{{fig:fig8}}\n\nExpliquez comment cette méthode permet de déterminer approximativement la vitesse instantanée aux différents points de mesure, et expliquez quelle est l’influence de la largeur $\\Delta s$ de l’écran utilisé.",
+  "Sur le rail à coussin d’air, dont on a vérifié l’horizontalité, on analyse un mouvement non uniforme. Le chariot de masse $m_1 = 200\\ \\mathrm{g}$ est relié, par un fil passant sur une poulie, à un petit poids de masse $m_2 = 5.00\\ \\mathrm{g}$, comme le montre la figure. Le chariot part du repos. La largeur de l’écran vaut $\\Delta s = 20.0\\ \\mathrm{mm}$. On peut négliger les effets du frottement, du mouvement de la poulie et de la masse du fil.\nValeurs mesurées\n\n| Point de mesure | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Distance $s$ en $\\mathrm{m}$ | $0.20$ | $0.40$ | $0.80$ | $1.20$ | $1.60$ |\n| Intervalle d’obscurcissement $\\Delta t$ en $10^{-3}\\ \\mathrm{s}$ | $64.5$ | $45.7$ | $32.3$ | $26.4$ | $23.0$ |",
+  "Compte tenu des forces qui agissent sur lui, quel type de mouvement le chariot effectue-t-il ? Montrez qu’il en résulte une accélération de $a = 0.239\\ \\mathrm{m/s^2}$.",
+  "À partir des valeurs mesurées, calculez la vitesse instantanée $v$ aux différents points de mesure et tracez le diagramme $v(s)$ (choisissez une échelle appropriée !).",
+  "Montrez que, pour ce mouvement, la vitesse instantanée peut être calculée avec l’équation $v = \\sqrt{2\\cdot a\\cdot s}$. Calculez l’accélération du chariot à partir des valeurs mesurées et comparez la valeur trouvée à la valeur donnée au point I.",
+  "Tracez le diagramme $v(t)$ (choisissez une échelle appropriée !). Calculez les temps nécessaires.",
+  "On modifie le dispositif expérimental en ajoutant à l’extrémité du rail à coussin d’air, avant la poulie, un ressort hélicoïdal de longueur $4.0\\ \\mathrm{cm}$ qui renvoie le chariot après le choc. Le ressort est comprimé jusqu’à la moitié de sa longueur. Calculez la constante de raideur du ressort.",
+  "Avec le dispositif à cellule photoélectrique, on mesure la vitesse du chariot renvoyé, à l’instant où il quitte le ressort : $v = 0.830\\ \\mathrm{m/s}$. À quelle distance du ressort le chariot s’arrêtera-t-il après avoir été repoussé ?"
+ ],
+ "9": [
+  "**Optique**",
+  "La figure 1 représente un rayon lumineux dans un milieu transparent d’indice de réfraction $n_1$. Le rayon est dévié lorsqu’il pénètre dans une sphère transparente d’indice de réfraction $n_2 > n_1$, est réfléchi au fond de la sphère et ressort dans le premier milieu. Trouvez la relation donnant l’angle d’émergence $\\beta$ en fonction de l’angle d’incidence $\\alpha$.\n{{fig:fig9a}}",
+  "S’agit-il d’une réflexion totale ou partielle ?",
+  "Trouvez l’angle de déviation $\\delta$ en fonction de $\\alpha$.",
+  "Pour quelle valeur de $\\alpha$ l’angle $\\delta$ est-il maximal ? Trouvez la valeur maximale de $\\delta$ lorsque le milieu 1 est l’air ($n_1 = 1.00$) et le milieu 2 est l’eau ($n_2 = 1.33$).\n**Note :** La dérivée de l’arc sinus en radians est $(1-x^2)^{-1/2}$.",
+  "Expliquez pourquoi c’est sous cet angle qu’un observateur voit un arc-en-ciel produit par le soleil.",
+  "La couleur extérieure d’un arc-en-ciel est le rouge, la plus intérieure est le violet. Comment l’indice de réfraction de l’eau varie-t-il lorsque la longueur d’onde augmente ?",
+  "On observe souvent, à l’extérieur de l’arc-en-ciel principal, un arc secondaire plus faible. Il se forme parce que la lumière est réfléchie deux fois à l’intérieur de la goutte de pluie (voir figure 2). Comment l’angle de déviation $\\varepsilon$ dépend-il de l’angle d’incidence $\\gamma$ ?\n{{fig:fig9b}}",
+  "Quel angle l’arc-en-ciel forme-t-il par rapport au soleil et à l’observateur ?",
+  "Pourquoi le ciel entre les deux arcs-en-ciel paraît-il souvent plus sombre que le ciel qui les entoure ?"
+ ],
+ "10": [
+  "**Électromagnétisme**\n\nDans un canon électromagnétique (railgun), un projectile est accéléré au moyen d’un champ magnétique. Dans ce problème, on peut négliger la gravité et les frottements mécaniques. En outre, il faut tenir compte de l’action du champ magnétique.\n{{fig:fig10a}}\n[Figure : résistance $R_0 = 10\\ \\Omega$ ; tension $U_{sorg} = 10000\\ \\mathrm{V}$ ; chariot ; projectile $m_{proi} = 100\\ \\mathrm{g}$ ; champ magnétique $B = 10\\ \\mathrm{T}$ ; $d = 10\\ \\mathrm{cm}$, $l = 200\\ \\mathrm{cm}$, $b = 40\\ \\mathrm{cm}$.]",
+  "Calculez la vitesse de sortie maximale.\nPour cette question, on admet que :\n- $R$ est constante et vaut $R_0$\n- $l$ est aussi longue que souhaité",
+  "{{fig:fig10b}}\nCalculez la fonction $U_{sorg}(s)$ pour laquelle la force exercée sur le projectile est constante.\nN’introduisez les valeurs numériques connues qu’à la fin.\nHypothèses pour cette question :\n- aucune (hormis celles qui valent pour l’ensemble du problème)",
+  "Calculez la vitesse de sortie effective.\nPour cette question, on admet que :\n- $U_{sorg}$ se comporte comme calculé à la question **b)** ➔ force constante",
+  "Après le tir du projectile, on applique les deux champs combinés suivants :\n{{fig:fig10c}}\n[Figure : champ B : $B = 20\\ \\mathrm{mT}$ ; champ E : $E = 8.0\\ \\mathrm{V/m}$ ; $l = 6.0\\ \\mathrm{m}$ ; les deux champs n’agissent que sur ce tronçon.]\n\nExprimez la fonction $d(q)$, où $q$ est la charge positive du projectile.\n(au cas où la question **c)** n’aurait pas été [le texte s’interrompt ici]"
+ ]
+}

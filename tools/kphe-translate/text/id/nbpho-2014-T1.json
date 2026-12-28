@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Untuk memperoleh sumber tegangan tinggi dengan menggunakan baterai, digunakan rangkaian berikut.\n{{fig:fig1}}\n\nSakelar elektromagnetik $K_1$ menghubungkan baterai dengan gaya gerak listrik $\\mathcal{E}$ ke induktor dengan induktansi $L$: sakelar itu tertutup jika tidak ada arus di induktor (sebuah pegas menjaganya tetap tertutup), tetapi jika arus induktor mencapai nilai kritis $I_0$, medan magnet yang ditimbulkan induktor menariknya hingga terbuka. Karena inersia, begitu sakelar terbuka, diperlukan waktu tertentu $\\tau_K$ untuk menutup kembali meskipun arus turun menjadi nol.\n\nUntuk dioda $D$, Anda boleh menganggap bahwa arusnya nol untuk sembarang tegangan balik ($V_D < 0$), dan juga untuk sembarang tegangan maju yang lebih kecil daripada tegangan buka $V_0$ (yaitu untuk $0 < V_D < V_0$). Untuk sembarang arus maju yang tidak nol, tegangan dioda $V_D$ tetap sama dengan $V_0$.\n\nAnda dapat menyatakan jawaban Anda dalam $L$, $\\mathcal{E}$, $I_0$, $V_0$, dan kapasitansi $C$ (lihat gambar).",
+  "Mula-mula, misalkan sakelar $K_2$ terbuka. Jika arus awal induktor adalah nol, berapa lama waktu $\\tau_L$ yang diperlukan sampai sakelar $K_1$ terbuka?",
+  "Dengan menganggap (di sini dan selanjutnya) bahwa $L/R \\ll \\tau_K \\ll \\tau_L$, gambarkan grafik arus induktor sebagai fungsi waktu $t$ (untuk $0 \\le t < 3\\tau_L$).",
+  "Berapakah tegangan maksimum $V_{\\max}$ pada resistor $R$?",
+  "Dengan menganggap $V_{\\max} \\gg V_0$, berapakah disipasi daya rata-rata pada dioda?",
+  "Sekarang, misalkan sakelar $K_2$ tertutup, dan untuk penyederhanaan mari kita anggap $V_0 = 0$; juga, $RC \\gg \\tau_L$ dan $\\tau_K > \\pi\\sqrt{LC}$. Misalkan rangkaian telah bekerja untuk waktu yang sangat lama. Tentukan tegangan rata-rata pada resistor.",
+  "Tentukan amplitudo variasi tegangan pada resistor."
+ ]
+}

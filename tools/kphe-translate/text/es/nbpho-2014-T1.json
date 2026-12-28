@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Para obtener una fuente de alta tensión a partir de una batería se usa el siguiente circuito.\n{{fig:fig1}}\n\nUn interruptor electromagnético $K_1$ conecta una batería de fuerza electromotriz $\\mathcal{E}$ a un inductor de inductancia $L$: está cerrado si no hay corriente en el inductor (un resorte lo mantiene cerrado), pero si la corriente del inductor alcanza un valor crítico $I_0$, el campo magnético creado por el inductor lo abre. Debido a la inercia, una vez abierto el interruptor, tarda cierto tiempo $\\tau_K$ en volver a cerrarse aunque la corriente caiga a cero.\n\nPara el diodo $D$ puede suponer que su corriente es cero para cualquier tensión inversa ($V_D < 0$), y también para cualquier tensión directa menor que la tensión de apertura $V_0$ (es decir, para $0 < V_D < V_0$). Para cualquier corriente directa no nula, la tensión del diodo $V_D$ permanece igual a $V_0$.\n\nPuede expresar sus respuestas en función de $L$, $\\mathcal{E}$, $I_0$, $V_0$ y la capacitancia $C$ (véase la figura).",
+  "Al principio, esté abierto el interruptor $K_2$. Si la corriente inicial del inductor es cero, ¿cuánto tiempo $\\tau_L$ tardará en abrirse el interruptor $K_1$?",
+  "Suponiendo (aquí y en lo que sigue) que $L/R \\ll \\tau_K \\ll \\tau_L$, represente la corriente del inductor en función del tiempo $t$ (para $0 \\le t < 3\\tau_L$).",
+  "¿Cuál es la tensión máxima $V_{\\max}$ en la resistencia $R$?",
+  "Suponiendo que $V_{\\max} \\gg V_0$, ¿cuál es la potencia media disipada en el diodo?",
+  "Esté ahora cerrado el interruptor $K_2$ y supongamos, para simplificar, que $V_0 = 0$; además, $RC \\gg \\tau_L$ y $\\tau_K > \\pi\\sqrt{LC}$. Suponga que el circuito ha estado funcionando durante mucho tiempo. Halle la tensión media en la resistencia.",
+  "Halle la amplitud de las variaciones de tensión en la resistencia."
+ ]
+}

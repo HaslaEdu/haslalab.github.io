@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Pour obtenir une alimentation haute tension à partir d'une pile, on utilise le circuit suivant.\n{{fig:fig1}}\n\nUn interrupteur électromagnétique $K_1$ relie une pile de force électromotrice $\\mathcal{E}$ à une bobine d'inductance $L$ : il est fermé s'il n'y a pas de courant dans la bobine (un ressort le maintient fermé), mais si le courant de la bobine atteint une valeur critique $I_0$, le champ magnétique créé par la bobine l'ouvre. En raison de l'inertie, une fois l'interrupteur ouvert, il lui faut un certain temps $\\tau_K$ pour se refermer, même si le courant tombe à zéro.\n\nPour la diode $D$, on peut supposer que son courant est nul pour toute tension inverse ($V_D < 0$), et aussi pour toute tension directe inférieure à la tension d'ouverture $V_0$ (c'est-à-dire pour $0 < V_D < V_0$). Pour tout courant direct non nul, la tension de la diode $V_D$ reste égale à $V_0$.\n\nOn peut exprimer les réponses en fonction de $L$, $\\mathcal{E}$, $I_0$, $V_0$ et de la capacité $C$ (voir la figure).",
+  "Dans un premier temps, l'interrupteur $K_2$ est ouvert. Si le courant initial dans la bobine est nul, combien de temps $\\tau_L$ faudra-t-il pour que l'interrupteur $K_1$ s'ouvre ?",
+  "En supposant (ici et dans la suite) que $L/R \\ll \\tau_K \\ll \\tau_L$, tracer le courant de la bobine en fonction du temps $t$ (pour $0 \\le t < 3\\tau_L$).",
+  "Quelle est la tension maximale $V_{\\max}$ aux bornes de la résistance $R$ ?",
+  "En supposant que $V_{\\max} \\gg V_0$, quelle est la puissance moyenne dissipée dans la diode ?",
+  "L'interrupteur $K_2$ est maintenant fermé, et l'on suppose pour simplifier que $V_0 = 0$ ; de plus, $RC \\gg \\tau_L$ et $\\tau_K > \\pi\\sqrt{LC}$. On suppose que le circuit fonctionne depuis très longtemps. Trouver la tension moyenne aux bornes de la résistance.",
+  "Trouver l'amplitude des variations de tension aux bornes de la résistance."
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "1": [
+  "**Mechanik**\n\nBei einem Wolkenbruch fallen die Regentropfen mit konstanter Geschwindigkeit $v_p$ vom Himmel. Ein Wanderer hält in der Höhe $h$ einen Regenschirm mit Radius $R$. Er bewegt sich in $x$-Richtung mit der Geschwindigkeit $v_x$.\n{{fig:fig1}}\n\nIn welchem Abstand $D$ vor sich muss er den Regenschirm halten, damit er nicht nass wird?",
+  "Im Fall ohne Wind, das heißt, der Regen fällt senkrecht mit der Geschwindigkeit $v_p = -3.0\\ \\mathrm{m/s}$; außerdem ist\n$v_x = -1.0\\ \\mathrm{m/s}$\n$h = 2.2\\ \\mathrm{m}$\n$R = 70\\ \\mathrm{cm}$.",
+  "Es weht zusätzlich ein Wind mit der Geschwindigkeit $v_v = 0.50\\ \\mathrm{m/s}$ in $x$-Richtung."
+ ],
+ "2": [
+  "**Gravitation**\n\nDer kleine Prinz von Saint-Exupéry wohnt auf einem Planeten mit Radius $R$ und Masse $M$.\n\nWie viel Energie muss er einer Kiste mit Schafen der Masse $m$, die sich anfangs in Ruhe auf der Oberfläche seines Planeten befindet, zuführen, um:",
+  "sie bis in den Abstand $r$ vom Zentrum seines Planeten zu bringen? (mit $r > R$)",
+  "sie auf eine Kreisbahn im Abstand $r$ vom Zentrum seines Planeten zu bringen?",
+  "zu verhindern, dass sie wieder auf den Planeten zurückfällt? (Fluchtenergie)"
+ ],
+ "3": [
+  "**Hydrostatik**\n\nEine Balkenwaage wird auf der einen Seite durch eine Bleikugel und auf der anderen durch eine Goldkugel im Gleichgewicht gehalten. Die beiden Arme sind gleich lang.",
+  "Die beiden Kugeln werden in zwei mit Wasser gefüllte Gefäße eingetaucht. Auf welche Seite neigt sich die Waage? Begründe deine Antwort.",
+  "Welche Dichte müsste die Flüssigkeit in dem Gefäß auf der Seite, zu der sich die Waage neigt, haben, damit die Waage im Gleichgewicht bleibt?",
+  "Hinweis:\nDie Dichten von Gold und Blei betragen $\\rho_{Au} = 19.3\\ \\mathrm{t/m^3}$ bzw. $\\rho_{Pb} = 13.4\\ \\mathrm{t/m^3}$."
+ ],
+ "4": [
+  "**Thermodynamik**\n\nEin Wanderer verschließt seine leere PET-Flasche mit $1.5$ Litern Inhalt bei einer Temperatur von $20\\,{}^\\circ\\mathrm{C}$ und einem Druck von $1015\\ \\mathrm{mbar}$.\nSpäter steigt er auf einen Berg, wo er die Flasche öffnet, nachdem die Temperatur des Inhalts auf die Außentemperatur von $-10\\,{}^\\circ\\mathrm{C}$ gesunken ist. Der Außendruck auf dem Berg beträgt $960\\ \\mathrm{mbar}$.",
+  "Strömt beim Öffnen der Flasche Luft aus oder ein? Begründe deine Antwort.",
+  "Wie groß ist das Volumen der aus- oder einströmenden Luft?"
+ ],
+ "5": [
+  "**Magnetismus**\n\nZur Verfügung stehen ein Elektromagnet, der ein veränderliches Magnetfeld $H$ erzeugt, und eine Hall-Sonde.",
+  "Erkläre den Hall-Effekt anhand einer Skizze und finde die Beziehung, die die Stärke des gemessenen Feldes $B$ in Abhängigkeit vom Strom durch die Sonde und von der an ihr induzierten Spannung angibt. Die Abmessungen der quaderförmigen Sonde seien bekannt.",
+  "Du erhältst eine Probe eines magnetischen Materials, dessen Restmagnetisierung (Remanenz) du bestimmen sollst. Schlage eine Methode dafür vor."
+ ],
+ "6": [
+  "**Elektrodynamik**\n\nEin Elektron befindet sich zwischen zwei Platten mit einem Abstand von $20\\ \\mathrm{cm}$, zwischen denen eine Potentialdifferenz von $100\\ \\mathrm{V}$ besteht.",
+  "Fertige eine Skizze an, in der die Richtung des elektrischen Feldes $E$ und die Position des Elektrons dargestellt sind.",
+  "Berechne das elektrische Feld.",
+  "Berechne die Wellenlänge, die das Elektron aussendet, nachdem es das gesamte Potential durchlaufen hat.",
+  "Nimm an, dass die Geschwindigkeit nicht relativistisch ist.\n\n$h = 6.6262\\cdot 10^{-34}\\ \\mathrm{Js}$\n$m_e = 9.109\\cdot 10^{-31}\\ \\mathrm{kg}$"
+ ],
+ "7": [
+  "**Mechanik**\n\nDie ersten drei Fragen dienen dazu, die Formel für die Änderung der gehörten Frequenz herzuleiten, wenn sich die Schallquelle bewegt (a), wenn sich der Empfänger bewegt (b) und wenn sich beide bewegen (c).\nDie Schallgeschwindigkeit beträgt $c = 343\\ \\mathrm{m/s}$. Es wird angenommen, dass sich Sender und Empfänger stets mit Geschwindigkeiten unterhalb der Schallgeschwindigkeit bewegen.",
+  "Die Schallquelle S (die in Ruhe Kugelwellen der Frequenz $f$ aussendet) entfernt sich mit der Radialgeschwindigkeit¹ $v$ vom Empfänger E (oder nähert sich ihm, falls $v<0$, siehe Zeichnung). Der Empfänger ruht in dem Medium, in dem sich die Schallwellen ausbreiten, also in der Luft. Welche Frequenz $f'$ nimmt der Empfänger wahr?\n{{fig:fig7a}}",
+  "Dieselbe Frage für den Fall, dass die Quelle S ruht und sich der Empfänger E mit der Radialgeschwindigkeit $v$ auf sie zubewegt (oder sich von ihr entfernt, falls $v<0$).",
+  "Welche Frequenz nimmt der Empfänger wahr, wenn sich die Quelle relativ zur Luft mit der Geschwindigkeit $v_s$ und der Empfänger relativ zur Luft mit der Geschwindigkeit $v_e$ bewegt?\nZeige, dass für kleine Geschwindigkeiten, d. h. $v_s \\ll c$ und $v_e \\ll c$, die Frequenzänderung $\\Delta f = f' - f$ proportional zu $v_r \\equiv v_e - v_s$ ist\n(verwende $\\frac{1}{1+x} \\approx 1 - x$ für $x \\ll 1$).",
+  "Die folgenden beiden Fragen sind Anwendungen der oben hergeleiteten Formeln.",
+  "Eine Person E befindet sich im Abstand $d$ von einer Rennstrecke², auf der ein Formel-1-Wagen mit konstanter Geschwindigkeit $v$ vorbeifährt. Idealisiert wird angenommen, dass der F1-Wagen bei einer bestimmten Geschwindigkeit Schallwellen einer einzigen Frequenz $f$ aussendet. Zum Zeitpunkt $t=0$ befindet sich der Wagen an der Position $x=0$ (siehe Zeichnung). Gib den analytischen Ausdruck für die vom Empfänger wahrgenommene Frequenz in Abhängigkeit von der Zeit $t$ an.\n{{fig:fig7b}}",
+  "Zwei Schallquellen A und B (zum Beispiel die von zwei Flugzeugen erzeugten Geräusche) senden Schall der Ruhefrequenz $f$ aus, während sie sich mit konstanter Geschwindigkeit entlang einer Geraden $x$ bewegen. Es sei $x_A < x_B$. Die Relativgeschwindigkeit zwischen A und B sei $v_r = v_B - v_A = 25\\ \\mathrm{m/s}$, wobei $v_A$ und $v_B$ die Geschwindigkeiten der Sender A und B im Bezugssystem der ruhenden Luft³ sind. Beide sind mit Frequenzmessgeräten ausgestattet und können die von der anderen Quelle wahrgenommene Frequenz messen: B empfängt $f_B$, A misst $f_A$. A und B teilen einander das Messergebnis mit und stellen fest, dass $\\frac{f_B}{f_A} = 1.1$.\nBestimme $v_A$ und $v_B$.\n{{fig:fig7c}}",
+  "Bonusfrage:\nErkläre, warum die für den Doppler-Effekt hergeleiteten Formeln für elektromagnetische Wellen in der zu Frage c) analogen Situation nicht gültig sind.",
+  "Anmerkungen:\n¹ Projektion der Geschwindigkeit auf die Verbindungslinie zwischen Sender und Empfänger.\n² Der Einfachheit halber eine unendlich lange Gerade.\n³ Diese können positiv oder negativ sein. In der Zeichnung ist zum Beispiel $v_A > 0$ und $v_B < 0$."
+ ],
+ "8": [
+  "**Mechanik**",
+  "Definiere die physikalischen Größen Durchschnittsgeschwindigkeit, Momentangeschwindigkeit und Beschleunigung. Vergleiche die Durchschnittsgeschwindigkeit mit der Momentangeschwindigkeit bei der gleichförmigen geradlinigen Bewegung und bei der gleichmäßig beschleunigten geradlinigen Bewegung.",
+  "Um die Momentangeschwindigkeit des Gleiters auf einer Luftkissenbahn zu bestimmen, wird eine Lichtschranke verwendet, die an den verschiedenen Messpunkten aufgestellt wird. Der Gleiter trägt eine Blende, die den Lichtstrahl unterbricht, wenn sie die Lichtschranke passiert. Ein elektronischer Zeitmesser registriert die zugehörige Verdunkelungszeit $\\Delta t$.\n{{fig:fig8}}\n\nErkläre, wie sich mit dieser Methode die Momentangeschwindigkeit an den verschiedenen Messpunkten näherungsweise bestimmen lässt, und erkläre, welchen Einfluss die Breite $\\Delta s$ der verwendeten Blende hat.",
+  "Auf der Luftkissenbahn, deren horizontale Lage überprüft wurde, wird eine nicht gleichförmige Bewegung untersucht. Der Gleiter der Masse $m_1 = 200\\ \\mathrm{g}$ ist über einen Faden und eine Umlenkrolle mit einem kleinen Gewicht der Masse $m_2 = 5.00\\ \\mathrm{g}$ verbunden, wie in der Abbildung gezeigt. Der Gleiter startet aus der Ruhe. Die Breite der Blende beträgt $\\Delta s = 20.0\\ \\mathrm{mm}$. Die Einflüsse der Reibung, der Bewegung der Rolle und der Masse des Fadens können vernachlässigt werden.\nMesswerte\n\n| Messpunkt | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Strecke $s$ in $\\mathrm{m}$ | $0.20$ | $0.40$ | $0.80$ | $1.20$ | $1.60$ |\n| Verdunkelungszeit $\\Delta t$ in $10^{-3}\\ \\mathrm{s}$ | $64.5$ | $45.7$ | $32.3$ | $26.4$ | $23.0$ |",
+  "Welche Art von Bewegung führt der Gleiter unter Berücksichtigung der auf ihn wirkenden Kräfte aus? Zeige, dass sich daraus eine Beschleunigung von $a = 0.239\\ \\mathrm{m/s^2}$ ergibt.",
+  "Berechne aus den Messwerten die Momentangeschwindigkeit $v$ an den verschiedenen Messpunkten und zeichne das $v(s)$-Diagramm (wähle einen geeigneten Maßstab!).",
+  "Zeige, dass sich die Momentangeschwindigkeit bei dieser Bewegung mit der Gleichung $v = \\sqrt{2\\cdot a\\cdot s}$ berechnen lässt. Berechne die Beschleunigung des Gleiters aus den Messwerten und vergleiche den gefundenen Wert mit dem in Punkt I angegebenen Wert.",
+  "Zeichne das $v(t)$-Diagramm (wähle einen geeigneten Maßstab!). Berechne die dafür benötigten Zeiten.",
+  "Der Versuchsaufbau wird verändert, indem am Ende der Luftkissenbahn, vor der Umlenkrolle, eine Schraubenfeder der Länge $4.0\\ \\mathrm{cm}$ angebracht wird, die den Gleiter nach dem Stoß zurückschickt. Die Feder wird auf die Hälfte ihrer Länge zusammengedrückt. Berechne die Federkonstante.",
+  "Mit der Lichtschranke wird die Geschwindigkeit des zurückgeschickten Gleiters in dem Augenblick gemessen, in dem er sich von der Feder löst: $v = 0.830\\ \\mathrm{m/s}$. In welchem Abstand von der Feder kommt der Gleiter nach dem Zurückstoßen zum Stillstand?"
+ ],
+ "9": [
+  "**Optik**",
+  "Abbildung 1 zeigt einen Lichtstrahl in einem durchsichtigen Medium mit Brechungsindex $n_1$. Der Strahl wird beim Eintritt in eine durchsichtige Kugel mit Brechungsindex $n_2 > n_1$ abgelenkt, an der Rückseite der Kugel reflektiert und tritt wieder in das erste Medium aus. Finde die Beziehung, die den Austrittswinkel $\\beta$ in Abhängigkeit vom Einfallswinkel $\\alpha$ angibt.\n{{fig:fig9a}}",
+  "Handelt es sich um eine Totalreflexion oder um eine Teilreflexion?",
+  "Finde den Ablenkwinkel $\\delta$ in Abhängigkeit von $\\alpha$.",
+  "Für welchen Wert von $\\alpha$ ist $\\delta$ maximal? Finde den Maximalwert von $\\delta$, wenn Medium 1 Luft ($n_1 = 1.00$) und Medium 2 Wasser ($n_2 = 1.33$) ist.\n**Hinweis:** Die Ableitung des Arkussinus im Bogenmaß ist $(1-x^2)^{-1/2}$.",
+  "Erkläre, warum dies der Winkel ist, unter dem die Sonne für einen Beobachter einen Regenbogen erzeugt.",
+  "Die äußere Farbe eines Regenbogens ist Rot, die innerste ist Violett. Wie ändert sich der Brechungsindex von Wasser mit zunehmender Wellenlänge?",
+  "Außerhalb des Hauptregenbogens beobachtet man oft einen schwächeren Nebenregenbogen. Er entsteht, weil das Licht im Inneren des Regentropfens zweimal reflektiert wird (siehe Abbildung 2). Wie hängt der Ablenkwinkel $\\varepsilon$ vom Einfallswinkel $\\gamma$ ab?\n{{fig:fig9b}}",
+  "Welchen Winkel bildet der Regenbogen in Bezug auf die Sonne und den Beobachter?",
+  "Warum erscheint der Himmel zwischen den beiden Regenbögen oft dunkler als der Himmel um sie herum?"
+ ],
+ "10": [
+  "**Elektromagnetismus**\n\nIn einer elektromagnetischen Kanone (Railgun) wird ein Projektil mithilfe eines Magnetfeldes beschleunigt. In dieser Aufgabe können die Gravitation und die mechanische Reibung vernachlässigt werden. Außerdem ist die Wirkung des Magnetfeldes zu berücksichtigen.\n{{fig:fig10a}}\n[Abbildung: Widerstand $R_0 = 10\\ \\Omega$; Spannung $U_{sorg} = 10000\\ \\mathrm{V}$; Schlitten; Projektil $m_{proi} = 100\\ \\mathrm{g}$; Magnetfeld $B = 10\\ \\mathrm{T}$; $d = 10\\ \\mathrm{cm}$, $l = 200\\ \\mathrm{cm}$, $b = 40\\ \\mathrm{cm}$.]",
+  "Berechne die maximale Austrittsgeschwindigkeit.\nFür diese Frage gelte:\n- $R$ ist konstant und gleich $R_0$\n- $l$ ist beliebig lang",
+  "{{fig:fig10b}}\nBerechne die Funktion $U_{sorg}(s)$, für die die Kraft auf das Projektil konstant ist.\nSetze die bekannten Zahlenwerte erst am Schluss ein.\nFür diese Frage gelte:\n- keine Annahmen (außer denen, die für die gesamte Aufgabe gelten)",
+  "Berechne die tatsächliche Austrittsgeschwindigkeit.\nFür diese Frage gelte:\n- $U_{sorg}$ verhält sich wie in Frage **b)** berechnet ➔ konstante Kraft",
+  "Nach dem Abschuss des Projektils werden die folgenden beiden kombinierten Felder angelegt:\n{{fig:fig10c}}\n[Abbildung: B-Feld: $B = 20\\ \\mathrm{mT}$; E-Feld: $E = 8.0\\ \\mathrm{V/m}$; $l = 6.0\\ \\mathrm{m}$; beide Felder wirken nur auf diesem Abschnitt.]\n\nGib die Funktion $d(q)$ an, wobei $q$ die positive Ladung des Projektils ist.\n(falls Frage **c)** nicht [Text bricht ab]"
+ ]
+}

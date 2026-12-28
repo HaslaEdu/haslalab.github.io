@@ -1,0 +1,10 @@
+{
+ "5": [
+  "Xét hai điểm $A$ và $B$ cách nhau độ cao $H$ theo phương thẳng đứng và khoảng cách $L$ theo phương ngang, đặt trong trường trọng lực $g$ như hình vẽ dưới đây. Một chất điểm có thể trượt không ma sát dọc theo một đường ray có hình dạng cố định (kể cả khi rẽ góc $90^{\\circ}$) từ $A$ đến $B$. Đường cong brachistochrone là đường cong làm cho tổng thời gian chuyển động nhỏ nhất.\n{{fig:fig5a}}",
+  "Tính tổng thời gian chuyển động đối với các quỹ đạo “tốc độ lớn nhất” và “đường đi ngắn nhất”. Tìm tỉ số $\\frac{L}{H}$ để hai thời gian này bằng nhau.",
+  "Theo nguyên lí Fermat, tia sáng truyền từ điểm này đến điểm khác dọc theo đường đi có thời gian truyền ngắn nhất. Giả sử trong một môi trường nào đó, một tia sáng có thể truyền từ $A$ đến $B$ dọc theo đường cong brachistochrone cho trên hình ở trên. Tìm chiết suất $n = n(x,y)$ theo các tọa độ $x$ và $y$ của môi trường này nếu $n(L,H) = 1$.",
+  "Chứng minh rằng đường đi của một tia sáng truyền trong môi trường có chiết suất thay đổi $n(x,y) \\equiv n(y)$ thỏa mãn phương trình vi phân $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\sqrt{C\\cdot n(y)^2 - 1}$, trong đó $C$ là hằng số được xác định bởi các điều kiện biên.",
+  "Phương trình thu được có thể giải thích hiện tượng ảo ảnh, xảy ra khi chiết suất tăng theo độ cao. Xét một tia sáng đến từ bầu trời, đi sát bề mặt Trái Đất ($y = 0$) và đến mắt người quan sát ở độ cao $h$ (trong câu này chọn trục $y$ theo chiều ngược lại - từ cuối trang lên đầu trang). Nếu chiết suất thay đổi theo $n(y) = n_0(1+\\alpha y)$ với $n_0$ và $\\alpha$ không đổi, hãy tìm biểu thức của khoảng cách biểu kiến $d$ mà tia sáng dường như phát ra từ đó.\n{{fig:fig5b}}",
+  "Giải các phương trình dẫn ra ở các phần ii) và iii), có thể chứng minh rằng đường cong brachistochrone thực ra là một đoạn của đường cycloid. Cycloid là đường cong do một điểm cố định trên vành của một bánh xe tròn vạch ra khi nó lăn không trượt dọc theo một đường thẳng. Đối với trường hợp đặc biệt $\\frac{L}{H} = \\frac{\\pi}{2}$, hãy tìm thời gian chuyển động nhỏ nhất $t_{\\min}$ giữa $A$ và $B$."
+ ]
+}

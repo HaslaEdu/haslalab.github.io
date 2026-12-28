@@ -28,6 +28,7 @@ const KATEX = path.join(ROOT, 'vendor/katex');
 const url = p => 'file://' + p;
 
 const LANGS = require('./langs.cjs');
+const { sourceNote } = require('./source-notes.cjs');
 
 /* which contest: kphe (default) or any contest transcribed in tools/archive-text (--contest usapho, or CONTEST=…) */
 const contestArg = () => { const a = process.argv.indexOf('--contest'); return a >= 0 ? process.argv[a + 1] : process.env.CONTEST || 'kphe'; };
@@ -246,7 +247,7 @@ figure img{max-width:100%;max-height:105mm;object-fit:contain}
 <script src="${url(KATEX + '/katex.min.js')}"></script><script src="${url(KATEX + '/contrib/auto-render.min.js')}"></script>
 </head><body>
 <div class="cover"><div class="c">${esc(T.comp)} · ${T.year}</div><h1>${esc(T.line || T.comp)}</h1><div class="l">${esc(L.name)} · ${esc(L.unofficial)}</div>
-<div class="note">${esc(rec.contest === 'kphe' ? L.note : L.noteEn)}${hasPanels && rec.contest === 'kphe' ? ' ' + esc(L.panels) : ''}</div></div>
+<div class="note">${esc(rec.contest === 'kphe' ? L.note : sourceNote(rec.source_language, lang))}${hasPanels && rec.contest === 'kphe' ? ' ' + esc(L.panels) : ''}</div></div>
 ${probs}
 <script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#c00'});</script>
 </body></html>`;

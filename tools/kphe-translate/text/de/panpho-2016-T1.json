@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Betrachten Sie ein regelmäßiges Polygon mit $2017$ Seiten. Es gibt $2016$ Punktladungen, jede mit der Ladung $q$ und an einem Eckpunkt des Polygons. Eine weitere Punktladung $Q$ befindet sich im Mittelpunkt des Polygons. Der Abstand vom Mittelpunkt des regelmäßigen Polygons zu seinen Eckpunkten ist $a$. Bestimmen Sie die Kraft, die $Q$ erfährt."
+ ],
+ "2": [
+  "(a-c) Betrachten Sie zwei Gruppen elektrischer Ladungen. Gruppe A besteht aus $N$ Ladungen $q_1, q_2, \\ldots, q_N$ an den Orten $\\vec r_1, \\vec r_2, \\ldots, \\vec r_N$. Gruppe B besteht aus $M$ Ladungen $q'_1, q'_2, \\ldots, q'_M$ an den Orten $\\vec r'_1, \\vec r'_2, \\ldots, \\vec r'_M$.",
+  "Geben Sie das elektrische Potential $\\phi_A(\\vec r)$ am Ort $\\vec r$ an, das von den Ladungen der Gruppe A herrührt.",
+  "Geben Sie die elektrische potentielle Energie $E_{B|A}$ der Gruppe B aufgrund des elektrischen Potentials $\\phi_A$ an.",
+  "Welche Beziehung besteht zwischen $E_{B|A}$ und $E_{A|B}$?",
+  "Betrachten Sie zwei große leitende Platten, wie in Abb. 1a gezeigt. Die obere Platte trägt eine gleichmäßige Flächenladungsdichte $\\sigma'$, und die untere Platte ist geerdet. Bestimmen Sie die Flächenladungsdichte der unteren Platte und das Potential $\\phi'(z)$, wobei $z$ die Höhe eines beliebigen Ortes über der unteren Platte ist.\n{{fig:fig1a}}",
+  "Eine Punktladung $q$ befindet sich zwischen zwei sehr großen geerdeten parallelen leitenden Platten. Der Abstand zwischen $q$ und der unteren Platte sei $z_0$. Bestimmen Sie die gesamte auf der oberen Platte induzierte Ladung in Abhängigkeit von $q$, $z_0$ und $l$, wobei $l$ der Abstand zwischen den Platten ist, wie in Abb. 1b gezeigt.\n{{fig:fig1b}}"
+ ],
+ "3": [
+  "Sicherheitseinhüllende: Eine Kanone am Boden kann eine Kanonenkugel mit fester Geschwindigkeit $u$ in jede Richtung abfeuern. Die Sicherheitseinhüllende ist die Kurve, innerhalb derer ein Ziel von der Kanonenkugel getroffen werden kann und außerhalb derer es unmöglich ist, dass ein Ziel von der Kanonenkugel getroffen wird. Bestimmen Sie die Gleichung der Sicherheitseinhüllenden im Raum.",
+  "Eine Bombe explodiert in der Höhe $H$ in viele kleine Splitter. Nach der Explosion haben die Splitter dieselbe Geschwindigkeit $u$ und eine gleichmäßige Winkelverteilung in alle Richtungen. Nach einiger Zeit treffen alle Splitter auf den Boden, und die Stöße mit dem Boden sind vollkommen unelastisch. Bestimmen Sie den Radius $R$ der Trümmerverteilung.",
+  "Eine Bombe explodiert am Boden. Ihre Splitter werden mit derselben Geschwindigkeit $u$ fortgeschleudert, und die Winkelverteilung ist innerhalb eines engen Winkels $\\alpha$ zur senkrecht nach oben weisenden Richtung gleichmäßig. Nach einiger Zeit treffen alle Splitter auf den Boden. Die Masse der Bombe sei $M$. Bestimmen Sie den Radius $R$ der Trümmerverteilung bis zur Ordnung $\\alpha$. Berechnen Sie die radiale Dichteverteilung $\\rho(r)$ innerhalb des Radius $R$ bis zur Ordnung $r^2$, wobei $\\rho(r)2\\pi r\\,dr$ die Masse der Trümmer ist, die sich in einem Abstand von $r$ bis $r + dr$ vom Zentrum der Verteilung befinden.\n\n[Bemerkung: $\\tan\\varepsilon \\approx \\varepsilon\\left(1 + \\frac{\\varepsilon^2}{3}\\right)$ und $\\sin\\varepsilon \\approx \\varepsilon\\left(1 - \\frac{\\varepsilon^2}{6}\\right)$ für $\\varepsilon \\ll 1$.]"
+ ],
+ "4": [
+  "Ein dünner Stab mit der Länge $L$, der Masse $m$ und gleichmäßiger Dichte liegt auf der $y$-Achse, wobei sein Mittelpunkt im Ursprung liegt. Ein punktförmiger Körper A der Masse $m$, der sich mit der Geschwindigkeit $u$ in positiver $x$-Richtung bewegt, trifft den Stab mit dem Stoßparameter $h$, wobei $-L/2 \\le h < L/2$, wie in Abb. 2a gezeigt. Der Stoß ist vollkommen unelastisch.\n{{fig:fig2a}}",
+  "Bestimmen Sie die gesamte kinetische Energie unmittelbar nach dem Stoß zwischen A und dem Stab.",
+  "Bestimmen Sie die Geschwindigkeit $v$ des Punktes C am oberen Ende des Stabes als Funktion von $h$.",
+  "Bestimmen Sie $H$ so, dass $v(H) = 0$.",
+  "Angenommen, ein weiterer punktförmiger Körper B der Masse $m$ befindet sich sehr nahe am Punkt C auf der linken Seite, wie in Abb. 2b gezeigt. Nehmen Sie weiter an, dass der punktförmige Körper A den Stab am unteren Ende trifft. Bestimmen Sie die Geschwindigkeit des punktförmigen Körpers B unmittelbar nachdem der Stab elastisch mit ihm zusammengestoßen ist.\n{{fig:fig2b}}"
+ ],
+ "5": [
+  "Betrachten Sie den thermodynamischen Kreisprozess eines einatomigen idealen Gases, der im $pV$-Diagramm in Abb. 3 gezeigt ist. Der Kreisprozess besteht aus vier Prozessen:\nA → B: Isobare Expansion beim Druck $rp$, wobei $r > 1$\nB → C: Isotherme Expansion bei der Temperatur $T_2$\nC → D: Isobare Kompression beim Druck $p$\nD → A: Isotherme Kompression bei der Temperatur $T_1$\n{{fig:fig3}}",
+  "Geben Sie die höchste Temperatur $T_H$ und die niedrigste Temperatur $T_C$ im Kreisprozess an. Ein Beweis ist nicht erforderlich.",
+  "Geben Sie den Wirkungsgrad $e_C$ einer Carnot-Maschine an, die mit einem heißen Reservoir der Temperatur $T_H$ und einem kalten Reservoir der Temperatur $T_C$ arbeitet.",
+  "Das Gas steht in thermischem Kontakt mit einem heißen Reservoir der Temperatur $T_H$, wann immer dem Gas Wärme zugeführt wird, und in thermischem Kontakt mit einem kalten Reservoir der Temperatur $T_C$, wann immer dem Gas Wärme entzogen wird. Bestimmen Sie den Wirkungsgrad $e$ einer Maschine, die den Kreisprozess im $pV$-Diagramm durchläuft. Drücken Sie Ihre Antwort durch $T_C$, $T_H$, $p$ und $r$ aus.",
+  "Bestimmen Sie das Verhältnis $\\frac{e}{e_C}$. Schlagen Sie daraufhin einen Parameterbereich vor, in dem sich der Wirkungsgrad dem der idealen Maschine annähert."
+ ]
+}

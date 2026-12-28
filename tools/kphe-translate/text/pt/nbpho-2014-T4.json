@@ -1,0 +1,8 @@
+{
+ "4": [
+  "$n + 1$ bolas elásticas são soltas de modo que estejam exatamente umas acima das outras, com um espaço muito pequeno entre cada uma. A bola de baixo tem massa $m_0$, a que está acima dela tem massa $f m_0$, a seguinte $f^2 m_0$ e assim por diante, até a bola do topo, com massa $f^n m_0$, em que $f < 1$. No momento em que a bola de baixo toca o chão, todas as bolas estão se movendo com velocidade $v$.",
+  "Depois da colisão entre as duas bolas mais baixas, qual é a velocidade $v_1$ da segunda bola de baixo para cima?",
+  "Qual é a velocidade $v_n$ da bola do topo depois de todas as colisões?",
+  "Quantas vezes mais alto que a altura inicial de queda $h$ essa bola subiria? Tome $f = 0.5$ e $n = 10$.\n\nPode ser útil saber que a sequência $a_0 = 1$, $a_{k+1} = a_k\\alpha + \\beta$ tem termo geral $a_n = \\alpha^n + \\beta\\frac{\\alpha^n - 1}{\\alpha - 1}$, em que $\\alpha$ e $\\beta$ são constantes."
+ ]
+}

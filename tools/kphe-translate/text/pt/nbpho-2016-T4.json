@@ -1,0 +1,9 @@
+{
+ "4": [
+  "Um dimmer para controlar o brilho da iluminação consiste em um reostato, um capacitor, um diac e um triac, ligados como no esquema.\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nUm diac é um componente cujo comportamento é determinado pelo diagrama tensão-corrente mostrado acima. Já um triac pode ser imaginado como uma chave controlada por corrente — veja o esquema equivalente a seguir.\n{{fig:fig4c}}\n\nA chave $K_t$ está aberta enquanto a corrente que passa pela porta (gate) do triac fica abaixo da corrente de limiar $I_t$; ela se fecha quando a corrente de limiar é aplicada (em qualquer sentido) e permanece fechada enquanto passa corrente pela chave $K_t$ (a corrente da porta é irrelevante até que a chave se abra novamente).",
+  "Suponha que a resistência $R_t$ é suficientemente grande para que a carga que passa pelo diac possa ser desprezada. Sejam $U$ o valor máximo e $f$ a frequência da tensão senoidal de alimentação; seja $R$ a resistência em que o reostato está ajustado e $C$ a capacitância do capacitor. Encontre o valor máximo da tensão $U_C$ no capacitor e sua defasagem $\\varphi$ em relação à tensão de alimentação.",
+  "Que desigualdade deve ser satisfeita pelas tensões características $U_b$ e $U_d$ do diac, pela corrente de limiar $I_t$ do triac e pela resistência da porta $R_t$ para garantir que, quando o diac começa a conduzir (enquanto a tensão no capacitor aumenta), o triac também comece imediatamente a conduzir? Você pode supor que $I_b < I_t$ e que a tensão do diac à corrente $I_t$ é $U_d$.",
+  "{{fig:fig4d}}\nA tensão $U_l$ na lâmpada segue o gráfico acima. Vamos supor que valem a hipótese da parte i) e a desigualdade da parte ii). Encontre o tempo $t_0$ durante o qual a tensão na lâmpada é zero.",
+  "Expresse, por meio de $t_0$ e $f$, quantas vezes a potência média da lâmpada é menor que a de uma lâmpada sem dimmer, supondo que a resistência da lâmpada não se altera."
+ ]
+}

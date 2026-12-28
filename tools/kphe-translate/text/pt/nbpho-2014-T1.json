@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Para obter uma fonte de alta tensão usando uma bateria, utiliza-se o seguinte circuito.\n{{fig:fig1}}\n\nUma chave eletromagnética $K_1$ liga uma bateria de força eletromotriz $\\mathcal{E}$ a um indutor de indutância $L$: ela fica fechada se não há corrente no indutor (uma mola a mantém fechada), mas, se a corrente no indutor atinge um valor crítico $I_0$, o campo magnético criado pelo indutor a puxa e a abre. Devido à inércia, uma vez aberta, a chave leva um certo tempo $\\tau_K$ para se fechar novamente, mesmo que a corrente caia a zero.\n\nQuanto ao diodo $D$, você pode supor que sua corrente é nula para qualquer tensão reversa ($V_D < 0$) e também para qualquer tensão direta menor que a tensão de abertura $V_0$ (isto é, para $0 < V_D < V_0$). Para qualquer corrente direta não nula, a tensão no diodo $V_D$ permanece igual a $V_0$.\n\nVocê pode expressar suas respostas em termos de $L$, $\\mathcal{E}$, $I_0$, $V_0$ e da capacitância $C$ (veja a figura).",
+  "Primeiro, considere a chave $K_2$ aberta. Se a corrente inicial no indutor é zero, quanto tempo $\\tau_L$ levará para a chave $K_1$ se abrir?",
+  "Supondo (aqui e no que segue) que $L/R \\ll \\tau_K \\ll \\tau_L$, trace o gráfico da corrente no indutor em função do tempo $t$ (para $0 \\le t < 3\\tau_L$).",
+  "Qual é a tensão máxima $V_{\\max}$ no resistor $R$?",
+  "Supondo que $V_{\\max} \\gg V_0$, qual é a potência média dissipada no diodo?",
+  "Agora, considere a chave $K_2$ fechada e vamos supor, para simplificar, que $V_0 = 0$; além disso, $RC \\gg \\tau_L$ e $\\tau_K > \\pi\\sqrt{LC}$. Suponha que o circuito está funcionando há muito tempo. Encontre a tensão média no resistor.",
+  "Encontre a amplitude das variações de tensão no resistor."
+ ]
+}

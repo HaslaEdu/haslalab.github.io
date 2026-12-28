@@ -1,0 +1,8 @@
+{
+ "5": [
+  "Un capteur de force est constitué d'une poutre flexible de longueur utile $L$ et de hauteur $h$ à laquelle sont fixés quatre fils électriques résistifs identiques de longueur $l \\ll L$, comme le montre la figure ci-dessous. Si une force $F$ est appliquée à l'extrémité de la poutre, elle fléchit la poutre, étire les fils supérieurs et comprime les fils inférieurs, ce qui modifie la résistance électrique. Par la méthode du pont de Wheatstone, ces variations peuvent être converties en une indication de voltmètre, ce qui permet de mesurer la force appliquée $F$.\n{{fig:fig5a}}\n\nDans la suite, on suppose que la flexion de la poutre est très petite.",
+  "Le moment fléchissant $M(x)$ (c'est-à-dire le moment de force qu'une moitié fictive de la poutre exerce sur l'autre) est inversement proportionnel au rayon de courbure $r(x)$ de la ligne médiane de la poutre : $M = EI/r$, où $E$ est le module d'Young et $I$ est une constante dépendant de la géométrie de la section de la poutre (tous deux sont connus). Trouver l'allongement $\\Delta l$ du fil supérieur lorsqu'une force $F$ est appliquée au capteur. Supposer que les fils sont placés au milieu de la poutre.",
+  "Trouver les résistances $R_1$ et $R_2$ lorsque $\\Delta l$ de la partie précédente est connu et que la résistance initiale des fils est $R_0$. Supposer que le volume du fil reste constant pendant la déformation.",
+  "Les résistances sont disposées en pont de Wheatstone comme le montre la figure ci-dessous, où $U$ est la tension connue de la pile. Trouver la relation entre la tension mesurée $V$ et la force $F$.\n{{fig:fig5b}}"
+ ]
+}

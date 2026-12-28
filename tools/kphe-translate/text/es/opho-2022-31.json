@@ -1,0 +1,6 @@
+{
+ "31": [
+  "En mecánica cuántica, al calcular la interacción entre el electrón y el protón en un átomo de hidrógeno, es necesario evaluar la siguiente integral de volumen (sobre todo el espacio):\n$$\\mathbf{I} = \\int \\mathbf{B}(\\mathbf{r})|\\Psi(\\mathbf{r})|^2\\,dV$$\ndonde $\\Psi(\\mathbf{r})$ es la función de onda espacial del electrón en función de la posición $\\mathbf{r}$, y $\\mathbf{B}(\\mathbf{r})$ es (la negrita denota vectores) el campo magnético producido por el protón en la posición $\\mathbf{r}$. Suponga que el protón está en el origen y se comporta como un dipolo magnético con momento dipolar $\\mu_p = 1.41\\times 10^{-26}\\ \\mathrm{J/T}$ y de tamaño finito (pero mucho menor que $a_0$). Si el átomo de hidrógeno está en su estado fundamental, $\\Psi(\\mathbf{r}) = \\frac{e^{-r/a_0}}{\\sqrt{\\pi a_0^3}}$, donde $a_0 = 5.29\\times 10^{-11}\\ \\mathrm{m}$ es el radio de Bohr. Calcule la magnitud de la integral, $|\\mathbf{I}|$ (en unidades del SI).",
+  "**Constantes** (tomadas de las instrucciones generales y de la hoja de constantes de la prueba, cuando el problema no las da)\n- permeabilidad del vacío $\\mu_0 = 4\\pi\\cdot 10^{-7}\\ \\mathrm{T\\cdot m/A}$"
+ ]
+}

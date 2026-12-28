@@ -1,0 +1,9 @@
+{
+ "4": [
+  "Sebuah dimmer untuk mengatur kecerahan lampu terdiri atas reostat, kapasitor, diac, dan triac, yang dihubungkan seperti pada skema.\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nDiac adalah komponen yang perilakunya ditentukan oleh diagram tegangan-arus yang ditunjukkan di atas. Triac, sebaliknya, dapat dipandang sebagai sakelar yang dikendalikan oleh arus — lihat skema ekuivalen berikut.\n{{fig:fig4c}}\n\nSakelar $K_t$ terbuka selama arus yang melalui gerbang triac tetap di bawah arus ambang $I_t$; menutup ketika arus ambang diberikan (dalam arah mana pun) dan tetap tertutup selama ada arus yang mengalir melalui sakelar $K_t$ (arus gerbang tidak relevan sampai sakelar terbuka kembali).",
+  "Anggaplah hambatan $R_t$ cukup besar sehingga muatan yang bergerak melalui diac dapat diabaikan. Misalkan tegangan sumber sinusoidal memiliki nilai maksimum $U$ dan frekuensi $f$; reostat diatur pada hambatan $R$ dan kapasitansi kapasitor adalah $C$. Tentukan nilai maksimum tegangan $U_C$ pada kapasitor, dan pergeseran fasenya $\\varphi$ terhadap tegangan sumber.",
+  "Pertidaksamaan apakah yang harus dipenuhi oleh tegangan karakteristik diac $U_b$ dan $U_d$, arus ambang triac $I_t$, dan hambatan gerbang $R_t$ untuk memastikan bahwa ketika diac mulai menghantar (sementara tegangan pada kapasitor naik), triac juga akan segera mulai menghantar? Anda boleh menganggap $I_b < I_t$ dan bahwa tegangan diac pada arus $I_t$ adalah $U_d$.",
+  "{{fig:fig4d}}\nTegangan $U_l$ pada lampu mengikuti grafik di atas. Mari kita anggap asumsi bagian i) dan pertidaksamaan bagian ii) berlaku. Tentukan waktu $t_0$ selama tegangan pada lampu adalah nol.",
+  "Nyatakan melalui $t_0$ dan $f$, berapa kali daya rata-rata lampu lebih rendah daripada daya rata-rata lampu tanpa dimmer, dengan menganggap hambatan lampu tidak berubah."
+ ]
+}

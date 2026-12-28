@@ -1,0 +1,113 @@
+{
+ "1.1": [
+  "En este problema consideraremos un modelo de colisión inelástica. El sistema (mostrado en la figura 1.1.1) consta de tres cuerpos A (de masa $M$), B y C (ambos de masa $m$), donde B y C están unidos por un muelle de constante elástica $k$. El cuerpo A se mueve inicialmente con velocidad $V$ y acabará chocando con el sistema B+C, inicialmente en reposo.\n{{fig:fig1-1-1}}\n\nFigura 1.1.1: Configuración del problema.",
+  "**Parte A. Primer contacto (5 puntos)**\n\nPrimero examinamos la colisión *elástica* entre los cuerpos A y B.",
+  "¿Qué magnitudes conservadas son relevantes para una colisión de este tipo?",
+  "¿Cuál es la velocidad instantánea $V'$ del cuerpo A justo después de la colisión?",
+  "¿Cuál es la velocidad instantánea $v_1$ del cuerpo B justo después de la colisión?",
+  "**Parte B. En el sistema de referencia del centro de masas (5 puntos)**\n\nA partir de aquí puede suponer que el cuerpo A ya no interacciona más con los cuerpos B y C. Ahora analizaremos el movimiento del sistema B+C. Este sistema realizará tanto un movimiento de traslación como un movimiento oscilatorio. Por eso, lo más fácil es examinar el sistema B+C en su sistema de referencia del centro de masas.",
+  "Halle la velocidad $v_{\\mathrm{CM}}$ del centro de masas del sistema B+C justo después de que A y B hayan entrado en contacto. Esta velocidad del centro de masas no cambiará en el movimiento posterior. Exprese su respuesta en función de $v_1$ y $m$.",
+  "¿Cuáles son las velocidades instantáneas $v_B^{\\mathrm{CM}}$ y $v_C^{\\mathrm{CM}}$ de los cuerpos B y C en el sistema de referencia del centro de masas en el momento en que A y B entran en contacto? Exprese su respuesta en función de $v_1$ y $m$.",
+  "En el momento del contacto entre A y B, el muelle está en su posición de equilibrio. ¿Cuáles son la energía $E^{\\mathrm{CM}}$ y la amplitud $A$ (véase la figura 1.1.2) de las oscilaciones resultantes en el sistema del centro de masas? Exprese su respuesta en función de $v_1$, $m$ y $k$.\n{{fig:fig1-1-2}}\n\nFigura 1.1.2: Definición de la amplitud de las oscilaciones.",
+  "**Parte C. Energía perdida (6 puntos)**\n\nVolviendo al sistema de referencia fijo al suelo, examinamos la colisión entre el cuerpo A y el sistema compuesto B+C, de masa $2m$ y velocidad $v_{\\mathrm{CM}}$. La energía cinética total es la suma de la energía cinética del cuerpo A y la energía cinética del sistema compuesto.",
+  "¿Cuál es la diferencia $Q$ entre la energía cinética total antes y después de la colisión? Exprese su respuesta en función de $V$, $m$ y $M$.",
+  "Demuestre que la energía «perdida» $Q$ es igual a la energía del movimiento interno del sistema B+C en el sistema de referencia del centro de masas de B+C.",
+  "Definimos $q$ como el cociente entre la energía «perdida» $Q$ y la energía cinética inicial de A. Exprese $q$ en función del cociente $\\alpha = \\frac{M}{m}$.",
+  "¿Para qué valor de $\\alpha$ es máxima la fracción $q$?"
+ ],
+ "1.2": [
+  "Consideramos dos recipientes de $17.5\\ \\mathrm{L}$ llenos con $n_0 = 1\\ \\mathrm{mol}$ de vapor de agua a una presión de $2\\ \\mathrm{bar}$. Queremos averiguar cómo podemos condensar el vapor de agua en agua líquida enfriándolo. Para realizar los cálculos, suponemos en lo que sigue que el vapor de agua puede describirse como un gas ideal con tres grados de libertad. Además, se dan los siguientes datos del agua\n\n• Masa molar del agua: $18\\ \\mathrm{g\\cdot mol^{-1}}$\n• Densidad del agua: $1000\\ \\mathrm{kg\\cdot m^{-3}}$\n\nPor simplicidad, suponga que la densidad del agua es independiente de la presión y de la temperatura en el intervalo relevante para este ejercicio. También se le entrega un documento aparte en el que está representada una sección del diagrama de fases $p$-$T$ del agua.",
+  "**Parte A. Enfriamiento (8 puntos)**",
+  "¿Cuál es la temperatura del vapor de agua en los recipientes? Dibuje este estado inicial en el diagrama $p$-$T$ adjunto.",
+  "Ahora queremos hacer que el vapor de agua de los dos recipientes se condense. Para ello, enfriamos un recipiente de forma isocora y el otro de forma isobárica hasta que justo empiecen a condensar.",
+  "Dibuje estos dos procesos en el diagrama $p$-$T$ adjunto.",
+  "¿A qué presión y temperatura empieza a condensarse el vapor de agua en los recipientes?",
+  "Calcule cuánto calor se extrajo del vapor de agua en ambos procesos. ¿En qué proceso se extrajo menos calor?",
+  "**Parte B. Transición de fase (6 puntos)**\n\nEn lo que sigue, consideraremos solo el recipiente que hasta ahora hemos enfriado isobáricamente. Seguimos enfriando este recipiente isobáricamente para que el vapor de agua se condense. Esto significa que la presión $p_t$ permanece constante y, por tanto, también la temperatura $T_t$ queda fijada por la curva de presión de vapor durante la transición de fase. Durante la transición de fase coexisten las fases líquida y gaseosa. Denotamos los volúmenes respectivos por $V_{\\mathrm{li}}$ y $V_{\\mathrm{gas}}$. Decimos que la transición de fase está completa cuando todo el vapor se ha condensado en agua.",
+  "Sea $n_0$ el número de moléculas de gas antes de que empiece la transición de fase y $n_{\\mathrm{gas}}$ el número de moléculas de gas durante la transición de fase. ¿Cuál es el número de moléculas en la fase líquida?",
+  "¿Cuáles son los volúmenes $V_{\\mathrm{li}}$ y $V_{\\mathrm{gas}}$ al principio de la transición de fase?",
+  "¿Cuáles son los volúmenes $V_{\\mathrm{li}}$ y $V_{\\mathrm{gas}}$ después de completarse la transición de fase?",
+  "Calcule el trabajo mecánico ejercido sobre el gas durante la transición de fase.",
+  "Ahora queremos averiguar con más detalle qué ocurre durante la transición de fase.",
+  "Halle una fórmula para el volumen del sistema durante la transición de fase en función del número instantáneo de partículas de vapor de agua $n_{\\mathrm{gas}} < n_0$, del número de partículas de vapor de agua $n_0$ al principio de la transición de fase, de la presión $p_t$ y de la temperatura $T_t$.",
+  "**Parte C. Transición de fase isocora (2 puntos)**",
+  "Describa cualitativamente qué ocurre si durante la transición de fase enfriamos de forma isocora en lugar de isobárica.",
+  "Dibuje este proceso de transición de fase en el diagrama $p$-$T$.",
+  "**Constantes naturales**\n\n| Magnitud | Símbolo | Valor |\n| --- | --- | --- |\n| Frecuencia hiperfina del cesio | $\\Delta\\nu_{\\mathrm{Cs}}$ | $9.192\\,631\\,770\\times 10^{9}\\ \\mathrm{s^{-1}}$ |\n| Velocidad de la luz en el vacío | $c$ | $2.997\\,924\\,58\\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ |\n| Constante de Planck | $h$ | $6.626\\,070\\,15\\times 10^{-34}\\ \\mathrm{kg\\cdot m^{2}\\cdot s^{-1}}$ |\n| Carga elemental | $e$ | $1.602\\,176\\,634\\times 10^{-19}\\ \\mathrm{A\\cdot s}$ |\n| Constante de Boltzmann | $k_B$ | $1.380\\,649\\times 10^{-23}\\ \\mathrm{K^{-1}\\cdot kg\\cdot m^{2}\\cdot s^{-2}}$ |\n| Constante de Avogadro | $N_A$ | $6.022\\,140\\,76\\times 10^{23}\\ \\mathrm{mol^{-1}}$ |\n| Eficacia luminosa de la radiación | $K_{\\mathrm{cd}}$ | $6.83\\times 10^{2}\\ \\mathrm{cd\\cdot kg^{-1}\\cdot m^{-2}\\cdot s^{3}\\cdot sr}$ |\n| Constante magnética | $\\mu_0$ | $1.256\\,637\\,062\\,12(19)\\times 10^{-7}\\ \\mathrm{A^{-2}\\cdot kg\\cdot m\\cdot s^{-2}}$ |\n| Constante eléctrica | $\\varepsilon_0$ | $8.854\\,187\\,812\\,8(13)\\times 10^{-12}\\ \\mathrm{A^{2}\\cdot kg^{-1}\\cdot m^{-3}\\cdot s^{4}}$ |\n| Constante de los gases | $R$ | $8.314\\,462\\,618\\ldots\\ \\mathrm{K^{-1}\\cdot kg\\cdot m^{2}\\cdot mol^{-1}\\cdot s^{-2}}$ |\n| Constante de Stefan-Boltzmann | $\\sigma$ | $5.670\\,374\\,419\\ldots\\times 10^{-8}\\ \\mathrm{K^{-4}\\cdot kg\\cdot s^{-3}}$ |\n| Constante de gravitación | $G$ | $6.674\\,30(15)\\times 10^{-11}\\ \\mathrm{kg^{-1}\\cdot m^{3}\\cdot s^{-2}}$ |\n| Masa del electrón | $m_e$ | $9.109\\,383\\,701\\,5(28)\\times 10^{-31}\\ \\mathrm{kg}$ |\n| Masa del neutrón | $m_n$ | $1.674\\,927\\,498\\,04(95)\\times 10^{-27}\\ \\mathrm{kg}$ |\n| Masa del protón | $m_p$ | $1.672\\,621\\,923\\,69(51)\\times 10^{-27}\\ \\mathrm{kg}$ |\n| Aceleración estándar de la gravedad | $g_n$ | $9.806\\,65\\ \\mathrm{m\\cdot s^{-2}}$ |"
+ ],
+ "1.3": [
+  "En muchos circuitos eléctricos hay que amplificar señales, ya sea la señal débil de una antena o para subir el volumen de la música. En este ejercicio queremos ver cómo se puede ajustar la ganancia de ciertos amplificadores eléctricos a un valor dado.",
+  "**Parte A. Problema de calentamiento (2 puntos)**\n\nPara prepararnos para los ejercicios siguientes, repasemos brevemente las dos reglas de Kirchhoff. Para ello analizamos el siguiente circuito con tres contactos A, B y C:\n{{fig:fig1-3a}}\n\nGracias a mediciones, sabemos que por el contacto A entra en el circuito una corriente de $1\\ \\mathrm{A}$, que por el contacto B sale una corriente de $1\\ \\mathrm{A}$ y que la tensión en la resistencia $R_1$ es de $30\\ \\mathrm{V}$.",
+  "Si la resistencia $R_3$ es el doble de $R_2$, ¿cuál es la tensión en $R_2$?",
+  "**Parte B. Ajustar la ganancia (8 puntos)**\n\nEn este ejercicio consideramos un amplificador inversor (véase la Fig. 1.3.1) y hacemos las siguientes suposiciones:\n\n• La tensión de entrada y la tensión de salida tienen signos diferentes (de ahí el nombre «amplificador inversor»).\n• La tensión de entrada $U_{\\mathrm{in}}$ se amplifica por un factor $k_0 = -10^{6}$.\n• El amplificador está conectado a una fuente de alimentación de $12\\ \\mathrm{V}$ y $-12\\ \\mathrm{V}$ (no dibujada) y puede producir tensiones de salida solo en este rango.\n• La resistencia de entrada (resistencia interna entre la entrada y tierra) del amplificador es muy grande, con $R_i = 10\\ \\mathrm{M\\Omega}$.",
+  "¿Cuál es el rango máximo de tensión $\\Delta U$ que se puede aplicar a la entrada para que el amplificador siga funcionando correctamente?\n{{fig:fig1-3-1}}\n\nFigura 1.3.1: El rectángulo simboliza el amplificador; la tensión de salida $U_{\\mathrm{out}}$ es la tensión de entrada $U_{\\mathrm{in}}$ amplificada por $k_0$.",
+  "Si se aplica a la entrada una tensión de $U_{\\mathrm{in}} = 1\\ \\mathrm{\\mu V}$, ¿cuánta corriente pasa por la entrada (in)?",
+  "Añadiendo dos resistencias $R_1, R_2 \\ll R_i$, la amplificación puede ajustarse a cualquier valor $k < k_0$, véase la Fig. 1.3.2. ¿Cuál es la relación (en buena aproximación) entre las corrientes $I_1$ e $I_2$?\n{{fig:fig1-3-2}}\n\nFigura 1.3.2: El amplificador con las dos resistencias adicionales $R_1$ y $R_2$. Además, están dibujadas la tensión aplicada $U_1$ y la corriente $I_1$ que pasa por $R_1$, así como, de forma análoga, la tensión $U_2$ y la corriente $I_2$.",
+  "Suponga que queremos conseguir una ganancia $k \\ll k_0$. ¿Cuál es la relación entre $U_1$ y $U_2$, y cuál es la ganancia resultante en función de $R_1$ y $R_2$?",
+  "¿Qué tensión $U_{\\mathrm{in}}$ se aplica al amplificador?",
+  "Suponga que quiere amplificar una señal débil con una tensión de entrada $U_1 = 20\\ \\mathrm{mV}$ por un factor $k = 100$, de modo que la señal tenga una corriente máxima de $10\\ \\mathrm{\\mu A}$. ¿Qué valores de $R_1$ y $R_2$ elige? ¿Sigue siendo válida la aproximación $R_1, R_2 \\ll R_i$?",
+  "**Parte C. Velocidad de subida (slew rate) (6 puntos)**\n\nVolvemos al amplificador sin resistencias adicionales, véase la Fig. 1.3.1. Normalmente, los amplificadores no pueden aumentar la tensión de entrada con una rapidez arbitraria, sino que necesitan un cierto tiempo para reaccionar. La velocidad de subida (slew rate) indica la rapidez máxima con la que puede subir la tensión a la salida (out) del amplificador.",
+  "Suponga que la velocidad de subida es de $10\\ \\mathrm{V\\cdot\\mu s^{-1}}$. ¿Cuál es aproximadamente la frecuencia máxima que todavía se puede amplificar? Nota: Suponga que la amplitud de la señal de salida es de aproximadamente $1\\ \\mathrm{V}$ y que la señal de entrada es sinusoidal.",
+  "Suponga que en $t = 0$ cambiamos de forma inmediata la tensión en la entrada (in) de $0\\ \\mathrm{V}$ a $10\\ \\mathrm{\\mu V}$. ¿Qué forma tiene la tensión de salida (use los valores numéricos dados en este ejercicio)? Haga una gráfica."
+ ],
+ "2.1": [
+  "¿Cuántos huevos consume anualmente la humanidad?\n\nA) $7.67\\times 10^{7}\\ \\mathrm{t}$\nB) $7.67\\times 10^{8}\\ \\mathrm{t}$\nC) $7.67\\times 10^{9}\\ \\mathrm{t}$\nD) $7.67\\times 10^{10}\\ \\mathrm{t}$"
+ ],
+ "2.2": [
+  "¿Cuál es la potencia máxima media que desarrolla un ciclista (durante un tiempo corto)?\n\nA) $10\\ \\mathrm{W}$\nB) $100\\ \\mathrm{W}$\nC) $1000\\ \\mathrm{W}$\nD) $10\\,000\\ \\mathrm{W}$\nE) $100\\,000\\ \\mathrm{W}$"
+ ],
+ "2.3": [
+  "La temperatura $T$ de un agujero negro (la llamada temperatura de la radiación de Hawking) puede escribirse esencialmente en función de su masa $M$ y de las constantes fundamentales $h$ (constante de Planck), $c$ (velocidad de la luz), $k_{\\mathrm{B}}$ (constante de Boltzmann) y $G$ (constante de gravitación). Si nos olvidamos de las constantes numéricas, $T$ es, por tanto, proporcional a:\n\nA) $\\frac{hcG}{k_{\\mathrm{B}}M}$\nB) $\\frac{hc^6}{G^2M^2}$\nC) $\\frac{hc^7}{G^2k_{\\mathrm{B}}}$\nD) $\\frac{k_{\\mathrm{B}}c^2}{GMh}$\nE) $\\frac{hc^3}{Gk_{\\mathrm{B}}M}$"
+ ],
+ "2.4": [
+  "A Sabrine no le gusta nada planchar la ropa. Por eso consigue que Maurice la ayude. Sabiendo que, para planchar la ropa cada uno por su cuenta, ella tarda 1h30 y Maurice 3h, ¿cuánto tiempo necesitan juntos para hacer la tarea?\n\nA) $50\\ \\mathrm{min}$\nB) $60\\ \\mathrm{min}$\nC) $70\\ \\mathrm{min}$\nD) $80\\ \\mathrm{min}$"
+ ],
+ "2.5": [
+  "Un témpano de hielo (densidad $920\\ \\mathrm{kg\\cdot m^{-3}}$) que flota en el agua (densidad $1000\\ \\mathrm{kg\\cdot m^{-3}}$) tiene la forma de un cilindro vertical. En un día se derrite tanto que la parte que sobresale del agua es $10\\ \\mathrm{cm}$ más corta (pero sigue teniendo la forma de un cilindro). ¿Cuánto se ha derretido por debajo de la superficie del agua?\n\nA) $10\\ \\mathrm{cm}$\nB) $85\\ \\mathrm{cm}$\nC) $115\\ \\mathrm{cm}$\nD) $230\\ \\mathrm{cm}$"
+ ],
+ "2.6": [
+  "¿De qué magnitudes depende la aceleración de la gravedad ($g$)?\n\nA) De ninguna, es una constante fundamental.\nB) De la distancia entre el Sol y la Tierra.\nC) De la masa del Sol.\nD) De la altitud.\nE) De la presión atmosférica."
+ ],
+ "2.7": [
+  "Se va a construir una presa para proteger contra una inundación del lago de Biel (superficie $39\\ \\mathrm{km^2}$, perímetro $45\\ \\mathrm{km}$). ¿Qué presión debe soportar la presa para contener una crecida de $10\\ \\mathrm{cm}$?\n\nA) $9.8\\ \\mathrm{hPa}$\nB) $8.5\\ \\mathrm{MPa}$\nC) $61\\ \\mathrm{MPa}$\nD) $440\\ \\mathrm{MPa}$\nE) $3.8\\ \\mathrm{TPa}$"
+ ],
+ "2.8": [
+  "Durante un almuerzo tranquilo oye en la mesa de enfrente que una ballena azul puede llegar a medir $33\\ \\mathrm{m}$ de largo y pesar $200\\ \\mathrm{t}$. ¿Cuál es el diámetro de la ballena? Para simplificar, suponga que la ballena está hecha de agua y tiene forma de cilindro.\n\nA) $0.75\\ \\mathrm{m}$\nB) $1.5\\ \\mathrm{m}$\nC) $3\\ \\mathrm{m}$\nD) $5\\ \\mathrm{m}$\nE) $10\\ \\mathrm{m}$"
+ ],
+ "2.9": [
+  "El corazón de nuestra ballena azul bombea hasta $5000\\ \\mathrm{L}$ de sangre por minuto con solo unos 5 latidos. La aorta tiene un diámetro de $20\\ \\mathrm{cm}$. ¿Cuál debe ser para ello la velocidad de flujo de la sangre (suponga una velocidad de flujo constante en toda la sección transversal)?\n\nA) $50\\ \\mathrm{km\\cdot h^{-1}}$\nB) $10\\ \\mathrm{km\\cdot h^{-1}}$\nC) $5\\ \\mathrm{km\\cdot h^{-1}}$\nD) $1\\ \\mathrm{km\\cdot h^{-1}}$\nE) $0.5\\ \\mathrm{km\\cdot h^{-1}}$"
+ ],
+ "2.10": [
+  "Como seguramente ya habrá observado, las flores crecen normalmente en vertical hacia arriba, independientemente de si crecen en un terreno llano o en una pendiente. Físicamente, esto puede formularse diciendo que siempre crecen en sentido opuesto a la fuerza neta, promediada en el tiempo, que actúa sobre ellas. Ahora colocamos una maceta sobre un plato giratorio. ¿Qué forma de crecimiento tendrán las nuevas flores (todavía eran muy pequeñas cuando se colocaron sobre el plato giratorio)?\n{{fig:fig2-10}}\n\nA) I\nB) II\nC) III\nD) IV"
+ ],
+ "2.11": [
+  "Barbara tiene una lente con una distancia focal de $30\\ \\mathrm{cm}$. Quiere encender un fuego. ¿A qué distancia de la madera debe sostener la lente?\n\nA) Lo más cerca posible.\nB) $15\\ \\mathrm{cm}$\nC) $30\\ \\mathrm{cm}$\nD) $60\\ \\mathrm{cm}$\nE) Lo más lejos posible."
+ ],
+ "2.12": [
+  "El astronauta Gabriel se llevó una Rivella a la Luna para refrescarse. Sin embargo, durante el viaje la Rivella se agitó mucho. A Gabriel le dijeron que en la Tierra las botellas tienen una presión de rotura de unos $5\\ \\mathrm{bar}$. El ácido carbónico liberado por la agitación aumenta la presión parcial del $\\mathrm{CO_2}$ en la botella en $3.5\\ \\mathrm{bar}$. ¿Puede Gabriel sacar la Rivella de la nave espacial por la esclusa y hacerse un selfi con ella sin que se le ensucie el traje espacial (por fuera)?\n\nA) No, la botella reventará.\nB) Sí, sin problema.\nC) No, la botella implosionará."
+ ],
+ "2.13": [
+  "Un físico distraído ha encargado $2\\ \\mathrm{dm^3}$ de pan en la panadería. El panadero sabe que usted conoce la termodinámica y le pide que le ayude a hornear el pan.\nRecuerda que su masa ha duplicado su volumen al fermentar y que tenía un volumen inicial de $0.8\\ \\mathrm{L}$. ¿A qué temperatura hay que hornear el pan para que alcance lo más aproximadamente posible el volumen deseado? Suponga que el pan alcanza inmediatamente la temperatura del horno y que la presión en el pan es siempre de $1\\ \\mathrm{bar}$. Suponga que todo el gas original permanece en el pan. Ignore la dilatación térmica de los sólidos.\n\nA) $125\\ ^{\\circ}\\mathrm{C}$\nB) $175\\ ^{\\circ}\\mathrm{C}$\nC) $225\\ ^{\\circ}\\mathrm{C}$\nD) $275\\ ^{\\circ}\\mathrm{C}$\nE) $325\\ ^{\\circ}\\mathrm{C}$"
+ ],
+ "2.14": [
+  "Hay $1\\ \\mathrm{kg}$ de agua hirviendo en un recipiente abierto. Añadimos al agua un trozo de plomo con una masa de $0.5\\ \\mathrm{kg}$ y una temperatura inicial de $250\\ ^{\\circ}\\mathrm{C}$. ¿Qué podemos decir de la temperatura $T_{\\mathrm{w}}$ del agua y $T_{\\mathrm{l}}$ del plomo justo después de añadir el trozo de plomo?\n\nA) $T_{\\mathrm{w}}$ disminuye y $T_{\\mathrm{l}}$ permanece constante.\nB) $T_{\\mathrm{w}}$ aumenta y $T_{\\mathrm{l}}$ permanece constante.\nC) $T_{\\mathrm{w}}$ aumenta y $T_{\\mathrm{l}}$ disminuye.\nD) $T_{\\mathrm{w}}$ permanece constante y $T_{\\mathrm{l}}$ disminuye.\nE) $T_{\\mathrm{w}}$ permanece constante y $T_{\\mathrm{l}}$ aumenta."
+ ],
+ "2.15": [
+  "¿Qué gráfica describe mejor la relación entre la energía cinética media $E_{\\mathrm{k}}$ de una molécula de un gas ideal y su temperatura absoluta $T$?\n{{fig:fig2-15}}\n\nA) a\nB) b\nC) c\nD) d\nE) e"
+ ],
+ "2.16": [
+  "Mathilde está construyendo un pequeño circuito eléctrico para amplificar una señal. Necesita una resistencia de exactamente $72\\ \\mathrm{m\\Omega}$. Como no encontró ninguna, decidió fabricarla ella misma con hilo de cobre de diámetro $0.5\\ \\mathrm{mm}$. Sabiendo que la conductancia del cobre es $\\sigma = 5.95\\times 10^{7}\\ \\mathrm{\\Omega^{-1}\\cdot m^{-1}}$, ¿qué longitud de hilo necesita?\n\nA) $5.90\\times 10^{-1}\\ \\mathrm{m}$\nB) $8.40\\times 10^{-1}\\ \\mathrm{m}$\nC) $1.19\\ \\mathrm{m}$\nD) $1.69\\ \\mathrm{m}$"
+ ],
+ "2.17": [
+  "Tiene una resistencia con forma de muñeco de nieve.\n{{fig:fig2-17a}}\n\n¿Qué aspecto tendrá la caída de tensión en función de la distancia?\n{{fig:fig2-17b}}\n\nA) I\nB) II\nC) III\nD) IV"
+ ],
+ "2.18": [
+  "Un electroscopio de láminas es un dispositivo que se usa para detectar la presencia de cargas eléctricas. Consta de una esfera metálica y de dos pequeñas láminas metálicas dentro de una cámara de vacío (en rojo), unidas a la esfera por una varilla metálica. Las láminas pueden moverse libremente. La imagen muestra un electroscopio cargado *positivamente*. Supongamos ahora que acercamos una varilla de vidrio cargada *positivamente* a la esfera de este electroscopio, pero sin tocarla. ¿Qué podemos decir de la carga de la esfera y de la distancia entre las láminas?\n{{fig:fig2-18}}\n\nA) La carga de la esfera disminuye y la distancia entre las láminas disminuye.\nB) La carga de la esfera disminuye pero la distancia entre las láminas aumenta.\nC) La carga de la esfera aumenta y la distancia entre las láminas aumenta.\nD) La carga de la esfera aumenta pero la distancia entre las láminas disminuye.\nE) No cambia nada."
+ ],
+ "2.19": [
+  "En el siguiente circuito, sabemos que por la resistencia de $2\\ \\Omega$ pasa una corriente de $3\\ \\mathrm{A}$. ¿Cuál es la tensión que suministra la fuente de tensión?\n{{fig:fig2-19}}\n\nA) $U = 12\\ \\mathrm{V}$\nB) $U = 21\\ \\mathrm{V}$\nC) $U = 24\\ \\mathrm{V}$\nD) $U = 30\\ \\mathrm{V}$\nE) $U = 42\\ \\mathrm{V}$\nF) $U = 51\\ \\mathrm{V}$"
+ ],
+ "2.20": [
+  "Un pulso de forma triangular de longitud $L$ se refleja completamente en el extremo fijo de la cuerda por la que se propaga. ¿Cuál será la forma del pulso después de que se haya reflejado una longitud $\\frac{3L}{4}$ del pulso?\n{{fig:fig2-20a}}\n{{fig:fig2-20b}}"
+ ]
+}

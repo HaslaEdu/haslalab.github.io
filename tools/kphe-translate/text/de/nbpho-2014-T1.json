@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Um mithilfe einer Batterie eine Hochspannungsversorgung zu erhalten, wird die folgende Schaltung verwendet.\n{{fig:fig1}}\n\nEin elektromagnetischer Schalter $K_1$ verbindet eine Batterie der elektromotorischen Kraft $\\mathcal{E}$ mit einer Spule der Induktivität $L$: Er ist geschlossen, wenn in der Spule kein Strom fließt (eine Feder hält ihn geschlossen); erreicht der Spulenstrom jedoch einen kritischen Wert $I_0$, so zieht das von der Spule erzeugte Magnetfeld ihn auf. Aufgrund der Trägheit dauert es, sobald der Schalter offen ist, eine bestimmte Zeit $\\tau_K$, bis er wieder schließt, selbst wenn der Strom auf null fällt.\n\nFür die Diode $D$ dürfen Sie annehmen, dass ihr Strom für jede Sperrspannung ($V_D < 0$) und auch für jede Durchlassspannung, die kleiner als die Schleusenspannung $V_0$ ist (d. h. für $0 < V_D < V_0$), null ist. Für jeden von null verschiedenen Durchlassstrom bleibt die Diodenspannung $V_D$ gleich $V_0$.\n\nSie dürfen Ihre Antworten durch $L$, $\\mathcal{E}$, $I_0$, $V_0$ und die Kapazität $C$ ausdrücken (siehe Abbildung).",
+  "Zunächst sei der Schalter $K_2$ offen. Wie lange, $\\tau_L$, dauert es, bis der Schalter $K_1$ öffnet, wenn der Anfangsstrom in der Spule null ist?",
+  "Zeichnen Sie unter der Annahme (hier und im Folgenden) $L/R \\ll \\tau_K \\ll \\tau_L$ den Spulenstrom als Funktion der Zeit $t$ (für $0 \\le t < 3\\tau_L$).",
+  "Wie groß ist die maximale Spannung $V_{\\max}$ am Widerstand $R$?",
+  "Wie groß ist unter der Annahme $V_{\\max} \\gg V_0$ die mittlere Verlustleistung an der Diode?",
+  "Nun sei der Schalter $K_2$ geschlossen, und wir nehmen vereinfachend $V_0 = 0$ an; außerdem gelte $RC \\gg \\tau_L$ und $\\tau_K > \\pi\\sqrt{LC}$. Nehmen Sie an, dass die Schaltung schon sehr lange in Betrieb ist. Bestimmen Sie die mittlere Spannung am Widerstand.",
+  "Bestimmen Sie die Amplitude der Spannungsschwankungen am Widerstand."
+ ]
+}

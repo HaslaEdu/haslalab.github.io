@@ -1,0 +1,8 @@
+{
+ "1": [
+  "En este problema examinaremos el diagrama de fases del agua (véanse las gráficas en una página aparte). La primera figura muestra el diagrama de fases en una región próxima al punto triple [(s) – sólido, (l) – líquido, (g) – gas], mientras que la segunda figura muestra la curva de fusión. Cuando dos fases $\\alpha$ y $\\beta$ están en equilibrio, la curva de transición de fase sigue la ley de Clausius–Clapeyron:\n$$\\frac{\\mathrm{d}p}{\\mathrm{d}T} = \\frac{1}{T}\\,\\frac{H_\\beta - H_\\alpha}{V_\\beta - V_\\alpha},$$\ndonde $H_\\alpha$ es la entalpía específica (entalpía por unidad de masa) de la fase $\\alpha$, y $V_\\alpha$ es el volumen específico (volumen por unidad de masa).\n{{fig:fig1}}\n{{fig:fig2}}",
+  "Usando que $V_g \\gg V_l$, halle una expresión para la curva de transición líquido-gas $p(T)$ en función del calor latente de evaporación $\\Delta H_{lg} \\equiv H_l - H_g$, la presión $p_0$ en cualquier punto de referencia de la curva, la constante de los gases $R$ y la masa molar $\\mu$.",
+  "Aproxime la Tierra como un sistema formado por una atmósfera homogénea, compuesta de aire y vapor de agua, en equilibrio con un mar de agua líquida. Si la temperatura de la atmósfera sube $3\\ {}^{\\circ}\\mathrm{C}$, ¿en qué porcentaje sube la presión del vapor de agua? (La temperatura actual de la Tierra es $15\\ {}^{\\circ}\\mathrm{C}$.) Puede necesitar los valores $R = 8.314\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$ y $\\mu = 18.015\\ \\mathrm{g\\,mol^{-1}}$.",
+  "Use aproximaciones razonables y calcule $V_l - V_s$, la diferencia de volumen específico entre el agua líquida y el hielo, a presión atmosférica."
+ ]
+}

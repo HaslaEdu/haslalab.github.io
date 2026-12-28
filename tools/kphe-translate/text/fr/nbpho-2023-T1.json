@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Au curling, les participants font glisser à tour de rôle des pierres presque cylindriques sur une piste de glace vers une cible, en essayant d'amener leurs pierres aussi près que possible de la cible après avoir utilisé un jeu de pierres. Une coupe verticale d'une pierre est représentée ci-dessous ; elle montre que la pierre est en contact avec la glace sur un anneau mince de rayon $r$. Le rayon total de la pierre est $R$, la masse de la pierre est $m$ et le coefficient de frottement avec la glace est $\\mu$.\n{{fig:fig1}}\n\nOn considère le cas où la pierre est lâchée à une vitesse $v_0$ dans le but d'éliminer une pierre adverse située à une distance $s$.",
+  "Donner une expression de la vitesse de glissement $v_s$ en fonction du temps $t$ écoulé depuis le lâcher de la pierre, jusqu'à ce que la pierre heurte la pierre adverse.",
+  "Quelle est la vitesse de glissement $v_{\\mathrm{hit}}$ juste avant que la pierre ne heurte la pierre adverse ?",
+  "On donne maintenant à la pierre une petite rotation de vitesse angulaire initiale $\\omega_0$ (cela peut servir à modifier l'angle de déviation de la pierre lorsqu'elle heurte la pierre adverse). On suppose que la vitesse de rotation $\\omega$ reste petite pendant tout le glissement : $\\omega r \\ll v_s$. Ne garder dans les calculs que les principaux termes non nuls, c'est-à-dire, parmi les termes comportant un facteur $(\\omega r / v_s)^n$, ne garder que le terme de plus petit $n$. Selon l'approche choisie, on peut utiliser les approximations suivantes pour $x \\ll 1$ : $(1+x)^\\alpha \\approx 1 + \\alpha x + \\frac{1}{2}\\alpha(\\alpha - 1)x^2$, $\\sin(\\alpha + x) \\approx \\sin\\alpha + x\\cos\\alpha$, $\\cos x \\approx 1 - x^2/2$. On peut aussi avoir besoin de l'intégrale $\\int (at+b)^{-1}\\,dt = a^{-1}\\ln|at+b| + C$.",
+  "De combien la force de frottement sur la pierre change-t-elle en raison de sa rotation ? Exprimer la réponse en fonction de la vitesse angulaire instantanée $\\omega$ et de la vitesse de glissement $v_s$.",
+  "Donner une expression du moment de force $T$ exercé sur la pierre.",
+  "Quelle est la vitesse angulaire de la pierre juste avant qu'elle ne heurte la pierre adverse ?"
+ ]
+}

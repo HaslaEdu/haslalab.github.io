@@ -1,0 +1,78 @@
+{
+ "1": [
+  "**Mecánica**\n\nDurante un chaparrón, las gotas de lluvia caen del cielo con una velocidad constante $v_p$. Un caminante sostiene a la altura $h$ un paraguas de radio $R$. Se mueve en la dirección $x$ con velocidad $v_x$.\n{{fig:fig1}}\n\n¿A qué distancia $D$ delante de sí deberá sostener el paraguas para no mojarse?",
+  "En el caso sin viento, es decir, la lluvia cae verticalmente con velocidad $v_p = -3.0\\ \\mathrm{m/s}$; además\n$v_x = -1.0\\ \\mathrm{m/s}$\n$h = 2.2\\ \\mathrm{m}$\n$R = 70\\ \\mathrm{cm}$.",
+  "Hay un viento adicional con velocidad $v_v = 0.50\\ \\mathrm{m/s}$ en la dirección $x$."
+ ],
+ "2": [
+  "**Gravitación**\n\nEl principito de Saint-Exupéry vive en un planeta de radio $R$ y masa $M$.\n\n¿Cuánta energía deberá suministrar a una caja de ovejas de masa $m$, inicialmente en reposo sobre la superficie de su planeta, para:",
+  "hacer que alcance una distancia $r$ del centro de su planeta? (con $r > R$)",
+  "ponerla en órbita circular a una distancia $r$ del centro de su planeta?",
+  "impedir que vuelva a caer sobre el planeta? (energía de escape)"
+ ],
+ "3": [
+  "**Hidrostática**\n\nUna balanza de dos brazos se mantiene en equilibrio con una esfera de plomo en un lado y una de oro en el otro. Los dos brazos tienen la misma longitud.",
+  "Se sumergen las dos esferas en dos recipientes llenos de agua. ¿Hacia qué lado se inclinará la balanza? Justifique la respuesta.",
+  "¿Qué densidad debería tener el líquido contenido en el recipiente del lado hacia el cual se inclina la balanza para mantenerla en equilibrio?",
+  "Indicación:\nlas densidades del oro y del plomo valen respectivamente $\\rho_{Au} = 19.3\\ \\mathrm{t/m^3}$ y $\\rho_{Pb} = 13.4\\ \\mathrm{t/m^3}$."
+ ],
+ "4": [
+  "**Termodinámica**\n\nUn excursionista cierra su botella vacía de PET de $1.5$ litros a una temperatura de $20\\,{}^\\circ\\mathrm{C}$ y a una presión de $1015\\ \\mathrm{mbar}$.\nMás tarde sube a una montaña, donde abre la botella después de que la temperatura del contenido haya bajado hasta la temperatura exterior de $-10\\,{}^\\circ\\mathrm{C}$. La presión exterior en la montaña es de $960\\ \\mathrm{mbar}$.",
+  "Cuando abre la botella, ¿el aire sale o entra? Justifique la respuesta.",
+  "¿Cuánto vale el volumen del aire que sale o entra?"
+ ],
+ "5": [
+  "**Magnetismo**\n\nSe dispone de un electroimán que produce un campo magnético $H$ variable y de una sonda de efecto Hall.",
+  "Explique el efecto Hall mediante un esquema y halle la relación que da la intensidad del campo medido $B$ en función de la corriente que pasa por la sonda y de la tensión inducida en ella. Suponga conocidas las dimensiones de la sonda, que tiene forma de paralelepípedo.",
+  "Se le da una muestra de un material magnético cuya magnetización remanente se le pide determinar. Proponga un método para lograrlo."
+ ],
+ "6": [
+  "**Electrodinámica**\n\nUn electrón se coloca entre dos placas separadas $20\\ \\mathrm{cm}$, entre las cuales hay una diferencia de potencial de $100\\ \\mathrm{V}$.",
+  "Haga un esquema en el que se representen el sentido del campo eléctrico $E$ y la posición del electrón.",
+  "Calcule el campo eléctrico.",
+  "Calcule la longitud de onda emitida por el electrón después de haber atravesado todo el potencial.",
+  "Se supone que la velocidad no es relativista.\n\n$h = 6.6262\\cdot 10^{-34}\\ \\mathrm{Js}$\n$m_e = 9.109\\cdot 10^{-31}\\ \\mathrm{kg}$"
+ ],
+ "7": [
+  "**Mecánica**\n\nLas tres primeras preguntas sirven para deducir la fórmula de la variación de la frecuencia oída cuando la fuente sonora está en movimiento (a), cuando el receptor está en movimiento (b) y cuando ambos están en movimiento (c).\nLa velocidad del sonido es $c = 343\\ \\mathrm{m/s}$. Se supone que el emisor y el receptor se mueven siempre a velocidades inferiores a la del sonido.",
+  "La fuente sonora S (que en reposo emite ondas esféricas de frecuencia $f$) se aleja con velocidad radial¹ $v$ del receptor E (o se acerca a él si $v<0$, véase el dibujo). El receptor se encuentra en reposo en el medio en el que se propagan las ondas sonoras, es decir, el aire. ¿Qué frecuencia $f'$ percibe el receptor?\n{{fig:fig7a}}",
+  "La misma pregunta para el caso en que la fuente S está en reposo y el receptor E se mueve hacia ella con velocidad radial $v$ (o se aleja de ella si $v<0$).",
+  "¿Qué frecuencia percibe el receptor si la fuente se mueve respecto al aire con velocidad $v_s$ y el receptor con velocidad $v_e$ respecto al aire?\nDemuestre que para velocidades pequeñas, es decir, $v_s \\ll c$ y $v_e \\ll c$, la variación de frecuencia $\\Delta f = f' - f$ es proporcional a $v_r \\equiv v_e - v_s$\n(utilice $\\frac{1}{1+x} \\approx 1 - x$ para $x \\ll 1$).",
+  "Las dos preguntas siguientes son aplicaciones de las fórmulas deducidas anteriormente.",
+  "Una persona E se encuentra a una distancia $d$ de una pista² por la que pasa un coche de Fórmula 1 con velocidad constante $v$. De manera idealizada, se supone que el coche de F1 emite, para una velocidad determinada, ondas sonoras de una única frecuencia $f$. En el instante $t=0$ el coche se encuentra en la posición $x=0$ (véase el dibujo). Dé la expresión analítica de la frecuencia percibida por el receptor en función del tiempo $t$.\n{{fig:fig7b}}",
+  "Dos fuentes sonoras A y B (por ejemplo, los sonidos producidos por dos aviones) emiten sonidos de frecuencia en reposo $f$ mientras se mueven con velocidad constante a lo largo de una línea recta $x$. Sea $x_A < x_B$. Sea la velocidad relativa entre A y B $v_r = v_B - v_A = 25\\ \\mathrm{m/s}$, donde $v_A$ y $v_B$ son las velocidades de los emisores A y B en el sistema de referencia del aire en reposo³. Ambas fuentes están dotadas de frecuencímetros y pueden medir la frecuencia percibida de la otra fuente: B recibe $f_B$, A mide $f_A$. A y B se comunican el resultado de la medición y concluyen que $\\frac{f_B}{f_A} = 1.1$.\nDetermine $v_A$ y $v_B$.\n{{fig:fig7c}}",
+  "Pregunta adicional (bonus):\nExplique por qué las fórmulas deducidas para el efecto Doppler no son válidas para las ondas electromagnéticas en la situación análoga a la de la pregunta c).",
+  "Observaciones:\n¹ Proyección de la velocidad sobre la línea que une el emisor y el receptor.\n² Por simplicidad, una recta infinitamente larga.\n³ Estas pueden ser positivas o negativas. En el dibujo, por ejemplo, $v_A > 0$ y $v_B < 0$."
+ ],
+ "8": [
+  "**Mecánica**",
+  "Defina las magnitudes físicas velocidad media, velocidad instantánea y aceleración. Compare la velocidad media con la velocidad instantánea en el caso del movimiento rectilíneo uniforme y del movimiento rectilíneo uniformemente acelerado.",
+  "Para determinar la velocidad instantánea del deslizador a lo largo de un carril de aire se emplea una fotocélula colocada en los distintos puntos de medición. El deslizador lleva una pantalla que, al pasar por delante de la fotocélula, interrumpe el haz de luz. Un cronómetro electrónico registra el correspondiente intervalo de oscurecimiento $\\Delta t$.\n{{fig:fig8}}\n\nExplique cómo se puede determinar aproximadamente con este método la velocidad instantánea en los distintos puntos de medición y explique cómo influye la anchura $\\Delta s$ de la pantalla utilizada.",
+  "En el carril de aire, cuya horizontalidad se ha comprobado, se analiza un movimiento no uniforme. El deslizador de masa $m_1 = 200\\ \\mathrm{g}$ se conecta, por medio de un hilo y una polea, con una pequeña pesa de masa $m_2 = 5.00\\ \\mathrm{g}$, como se muestra en la figura. El deslizador parte del reposo. La anchura de la pantalla es $\\Delta s = 20.0\\ \\mathrm{mm}$. Se pueden despreciar los efectos del rozamiento, del movimiento de la polea y de la masa del hilo.\nValores medidos\n\n| Punto de medición | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Distancia $s$ en $\\mathrm{m}$ | $0.20$ | $0.40$ | $0.80$ | $1.20$ | $1.60$ |\n| Intervalo de oscurecimiento $\\Delta t$ en $10^{-3}\\ \\mathrm{s}$ | $64.5$ | $45.7$ | $32.3$ | $26.4$ | $23.0$ |",
+  "Teniendo en cuenta las fuerzas que actúan sobre él, ¿qué tipo de movimiento realiza el deslizador? Demuestre que resulta una aceleración de $a = 0.239\\ \\mathrm{m/s^2}$.",
+  "Calcule a partir de los valores medidos la velocidad instantánea $v$ en los distintos puntos de medición y dibuje el diagrama $v(s)$ (¡elija una escala adecuada!).",
+  "Demuestre que para este movimiento la velocidad instantánea puede calcularse con la ecuación $v = \\sqrt{2\\cdot a\\cdot s}$. Calcule la aceleración del deslizador a partir de los valores medidos y compare el valor hallado con el valor dado en el punto I.",
+  "Dibuje el diagrama $v(t)$ (¡elija una escala adecuada!). Calcule los tiempos necesarios.",
+  "El dispositivo experimental se modifica añadiendo al final del carril de aire, antes de la polea, un muelle helicoidal de longitud $4.0\\ \\mathrm{cm}$ que, después del choque, envía de vuelta al deslizador. El muelle se comprime hasta la mitad de su longitud. Calcule la constante del muelle.",
+  "Con el montaje de la fotocélula se mide la velocidad del deslizador al ser enviado de vuelta, en el instante en que se separa del muelle: $v = 0.830\\ \\mathrm{m/s}$. ¿A qué distancia del muelle se detendrá el deslizador después de haber sido repelido?"
+ ],
+ "9": [
+  "**Óptica**",
+  "En la figura 1 se representa un rayo de luz en un medio transparente con índice de refracción $n_1$. El rayo se desvía al penetrar en una esfera transparente de índice de refracción $n_2 > n_1$, se refleja en el fondo de la esfera y vuelve a salir al primer medio. Halle la relación que da el ángulo emergente $\\beta$ en función del ángulo incidente $\\alpha$.\n{{fig:fig9a}}",
+  "¿Se trata de una reflexión total o parcial?",
+  "Halle el ángulo de desviación $\\delta$ en función de $\\alpha$.",
+  "¿Para qué valor de $\\alpha$ se obtiene $\\delta$ máximo? Halle el valor máximo de $\\delta$ cuando el medio 1 es el aire ($n_1 = 1.00$) y el 2 es el agua ($n_2 = 1.33$).\n**Nota:** La derivada del arcoseno en radianes es $(1-x^2)^{-1/2}$.",
+  "Explique por qué este es el ángulo que, a los ojos de un observador, produce un arcoíris debido al sol.",
+  "El color exterior de un arcoíris es rojo y el más interior es violeta. ¿Cómo cambia el índice de refracción del agua al aumentar la longitud de onda?",
+  "A menudo se observa en el exterior del arcoíris principal uno secundario más débil. Este se forma porque la luz se refleja dos veces en el interior de la gota de lluvia (véase la figura 2). ¿Cómo depende el ángulo de desviación $\\varepsilon$ del ángulo de incidencia $\\gamma$?\n{{fig:fig9b}}",
+  "¿Qué ángulo forma el arcoíris respecto al sol y al observador?",
+  "¿Por qué el cielo entre los dos arcoíris parece a menudo más oscuro que el cielo alrededor de ellos?"
+ ],
+ "10": [
+  "**Electromagnetismo**\n\nEn un cañón electromagnético (railgun) se acelera un proyectil por medio de un campo magnético. En este problema se pueden despreciar la gravedad y los rozamientos mecánicos. Además, se debe considerar la acción del campo magnético.\n{{fig:fig10a}}\n[Figura: resistencia $R_0 = 10\\ \\Omega$; tensión $U_{sorg} = 10000\\ \\mathrm{V}$; patín; proyectil $m_{proi} = 100\\ \\mathrm{g}$; campo magnético $B = 10\\ \\mathrm{T}$; $d = 10\\ \\mathrm{cm}$, $l = 200\\ \\mathrm{cm}$, $b = 40\\ \\mathrm{cm}$.]",
+  "Calcule la máxima velocidad de salida.\nPara esta pregunta, admita que:\n- $R$ es constante y vale $R_0$\n- $l$ es tan largo como se quiera",
+  "{{fig:fig10b}}\nCalcule la función $U_{sorg}(s)$ para la cual la fuerza sobre el proyectil es constante.\nIntroduzca los valores numéricos conocidos solo al final.\nPara esta pregunta, admita:\n- nada (salvo lo que vale para todo el problema)",
+  "Calcule la velocidad de salida efectiva.\nPara esta pregunta, admita que:\n- $U_{sorg}$ se comporta como se calculó en la pregunta **b)** ➔ fuerza constante",
+  "Después de que el proyectil ha sido disparado, se aplican los dos campos combinados siguientes:\n{{fig:fig10c}}\n[Figura: campo B: $B = 20\\ \\mathrm{mT}$; campo E: $E = 8.0\\ \\mathrm{V/m}$; $l = 6.0\\ \\mathrm{m}$; ambos campos actúan solamente en este tramo.]\n\nExprese la función $d(q)$, donde $q$ es la carga positiva del proyectil.\n(en caso de que la pregunta **c)** no haya sido [el texto se interrumpe]"
+ ]
+}

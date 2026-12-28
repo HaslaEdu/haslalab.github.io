@@ -1,0 +1,10 @@
+{
+ "1": [
+  "En este problema estudiaremos la dinámica de una mancuerna formada por dos bolas de acero, cada una de radio $r = 1\\ \\mathrm{cm}$, unidas por una varilla de acero de diámetro $d = 1\\ \\mathrm{mm}$ y longitud $l = 10\\ \\mathrm{cm}$, en ausencia de gravedad. Salvo que se indique lo contrario, suponga que el acero es perfectamente elástico. Puede simplificar sus cálculos suponiendo $l \\gg r$.",
+  "Dado que el módulo de Young del acero es $Y = 2\\times 10^{11}\\ \\mathrm{Pa}$ y la densidad del acero es $\\rho = 7800\\ \\mathrm{kg\\,m^{-3}}$, determine el período $T$ de las oscilaciones longitudinales libres de la mancuerna. (No considere oscilaciones con ondas estacionarias en la varilla en las que las bolas permanecen casi en reposo.) El módulo de Young es el cociente entre el esfuerzo de un material (fuerza por unidad de área) y su deformación unitaria (deformación relativa).",
+  "Estime el tiempo de impacto $\\tau$ cuando una bola de acero rebota en una pared de acero.",
+  "La mancuerna se mueve hacia una pared de acero con velocidad $\\vec{v} = -v\\hat{x}$, con su eje perpendicular a la pared, y rebota. Aquí $\\hat{x}$ denota un vector unitario a lo largo del eje perpendicular a la pared. Dibuje cómo depende del tiempo la componente $x$, $v_x$, de la velocidad de la bola delantera (la bola que choca con la pared).",
+  "Ahora la mancuerna se mueve hacia una pared de acero con velocidad $\\vec{v} = -v\\hat{x}$ como antes, pero su eje forma un ángulo $\\alpha$ con el eje $x$. La interacción de la bola delantera con la pared depende cualitativamente del ángulo $\\alpha$, y la transición de un tipo de interacción a otro se produce en $\\alpha = \\alpha_0$. Determine el valor de $\\alpha_0$. Indicación: $\\min\\left(\\frac{\\sin x}{x}\\right) \\approx -0.217$.",
+  "Bajo los supuestos de la tarea anterior, sea $\\alpha > \\alpha_0$. Además, suponga que, aunque el acero es muy elástico, no lo es infinitamente: cualquier oscilación excitada en la varilla se habrá amortiguado cuando la bola trasera choque con la pared. Determine la rapidez con la que el centro de masas de la mancuerna se aleja de la pared."
+ ]
+}

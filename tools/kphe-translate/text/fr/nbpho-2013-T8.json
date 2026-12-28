@@ -1,0 +1,10 @@
+{
+ "8": [
+  "Une inductance $L$ et un condensateur $C$ sont branchés en série avec un interrupteur. Initialement, l'interrupteur est ouvert et l'on donne au condensateur une charge $q_0$. On ferme alors l'interrupteur.",
+  "Quels sont la charge $q$ du condensateur et le courant $I$ dans le circuit en fonction du temps ? Dessiner le diagramme de phase du système — l'évolution du système sur un graphe $I - q$ — et noter les paramètres de la courbe. Indiquer par une ou plusieurs flèches le sens de l'évolution du système.",
+  "Une diode Zener est un composant non linéaire qui se comporte comme une diode bidirectionnelle : elle laisse passer le courant dans le sens positif lorsque la tension directe à ses bornes dépasse une certaine valeur seuil, mais elle laisse aussi passer un courant dans le sens opposé lorsqu'elle est soumise à une tension négative suffisamment grande. Normalement, les deux échelles de tension sont très différentes, mais, pour ce problème, on prendra une diode Zener ayant la caractéristique courant-tension suivante : pour les courants directs, la tension aux bornes de la diode est $V_d$, pour les courants inverses, la tension aux bornes de la diode est $-V_d$, pour un courant nul, la tension aux bornes de la diode est $-V_d < V < V_d$.\n\nOn branche maintenant l'inductance $L$ et le condensateur $C$ en série avec un interrupteur et une diode Zener. L'interrupteur est initialement ouvert. On donne de nouveau au condensateur la charge $q_0 > CV_d$, puis on ferme l'interrupteur.",
+  "Dessiner le diagramme de phase du système. Indiquer par une ou plusieurs flèches le sens de l'évolution du système.",
+  "L'évolution du système ne s'arrête-t-elle nécessairement que pour $q = 0$ ? Trouver l'intervalle des valeurs de $q$ sur le condensateur pour lesquelles l'évolution du système s'arrêtera nécessairement.",
+  "Trouver la diminution $\\Delta q$ de la valeur positive maximale de la charge $q$ du condensateur après une oscillation complète. Combien de temps faut-il avant que l'oscillation s'arrête ?"
+ ]
+}

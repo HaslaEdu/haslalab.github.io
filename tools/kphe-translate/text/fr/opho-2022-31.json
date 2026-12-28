@@ -1,0 +1,6 @@
+{
+ "31": [
+  "En mécanique quantique, pour calculer l'interaction entre l'électron et le proton dans un atome d'hydrogène, on doit évaluer l'intégrale de volume suivante (sur tout l'espace) :\n$$\\mathbf{I} = \\int \\mathbf{B}(\\mathbf{r})|\\Psi(\\mathbf{r})|^2\\,dV$$\noù $\\Psi(\\mathbf{r})$ est la fonction d'onde spatiale de l'électron en fonction de la position $\\mathbf{r}$, et $\\mathbf{B}(\\mathbf{r})$ est (les caractères gras désignent des vecteurs) le champ magnétique créé par le proton à la position $\\mathbf{r}$. On suppose que le proton est à l'origine et se comporte comme un dipôle magnétique de moment dipolaire $\\mu_p = 1.41\\times 10^{-26}\\ \\mathrm{J/T}$ et de taille finie (mais très inférieure à $a_0$). Si l'atome d'hydrogène est dans son état fondamental, $\\Psi(\\mathbf{r}) = \\frac{e^{-r/a_0}}{\\sqrt{\\pi a_0^3}}$, où $a_0 = 5.29\\times 10^{-11}\\ \\mathrm{m}$ est le rayon de Bohr. Calculer la norme de l'intégrale, $|\\mathbf{I}|$ (en unités SI).",
+  "**Constantes** (tirées des instructions générales et de la liste de constantes de l'épreuve, lorsque l'énoncé ne les donne pas)\n- perméabilité du vide $\\mu_0 = 4\\pi\\cdot 10^{-7}\\ \\mathrm{T\\cdot m/A}$"
+ ]
+}

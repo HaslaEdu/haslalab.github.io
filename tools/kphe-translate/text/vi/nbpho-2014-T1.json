@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Để có được nguồn điện áp cao từ một bộ pin, người ta dùng mạch điện sau.\n{{fig:fig1}}\n\nMột khóa điện từ $K_1$ nối bộ pin có suất điện động $\\mathcal{E}$ với một cuộn cảm có độ tự cảm $L$: nó đóng nếu không có dòng điện trong cuộn cảm (một lò xo giữ cho nó đóng), nhưng nếu dòng điện qua cuộn cảm đạt đến một giá trị tới hạn $I_0$ thì từ trường do cuộn cảm tạo ra kéo nó mở ra. Do quán tính, một khi khóa đã mở, cần một khoảng thời gian nhất định $\\tau_K$ để nó đóng lại, ngay cả khi dòng điện giảm về không.\n\nĐối với điôt $D$, có thể giả sử rằng dòng điện qua nó bằng không với mọi điện áp ngược ($V_D < 0$), và cả với mọi điện áp thuận nhỏ hơn điện áp mở $V_0$ (tức là với $0 < V_D < V_0$). Với mọi dòng điện thuận khác không, điện áp trên điôt $V_D$ luôn bằng $V_0$.\n\nBạn có thể biểu diễn đáp số theo $L$, $\\mathcal{E}$, $I_0$, $V_0$, và điện dung $C$ (xem hình vẽ).",
+  "Trước hết, cho khóa $K_2$ mở. Nếu dòng điện ban đầu qua cuộn cảm bằng không thì sau thời gian $\\tau_L$ bao lâu khóa $K_1$ sẽ mở?",
+  "Giả sử (ở đây và về sau) $L/R \\ll \\tau_K \\ll \\tau_L$, vẽ đồ thị dòng điện qua cuộn cảm theo thời gian $t$ (với $0 \\le t < 3\\tau_L$).",
+  "Điện áp cực đại $V_{\\max}$ trên điện trở $R$ là bao nhiêu?",
+  "Giả sử $V_{\\max} \\gg V_0$, công suất hao phí trung bình trên điôt là bao nhiêu?",
+  "Bây giờ, cho khóa $K_2$ đóng, và để đơn giản giả sử $V_0 = 0$; ngoài ra, $RC \\gg \\tau_L$ và $\\tau_K > \\pi\\sqrt{LC}$. Giả sử mạch đã hoạt động trong một thời gian rất dài. Tìm điện áp trung bình trên điện trở.",
+  "Tìm biên độ biến thiên của điện áp trên điện trở."
+ ]
+}

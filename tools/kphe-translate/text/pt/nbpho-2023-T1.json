@@ -1,0 +1,11 @@
+{
+ "1": [
+  "No esporte curling, os participantes se revezam fazendo deslizar pedras quase cilíndricas por uma pista de gelo em direção a um alvo, tentando deixar suas pedras o mais perto possível do alvo depois de usar um conjunto de pedras. Uma seção transversal vertical de uma pedra é mostrada abaixo; ela mostra que a pedra está em contato com o gelo em um anel fino de raio $r$. O raio total da pedra é $R$, a massa da pedra é $m$ e o coeficiente de atrito com o gelo é $\\mu$.\n{{fig:fig1}}\n\nConsidere o caso em que a pedra é solta com velocidade $v_0$ com o objetivo de atingir e deslocar a pedra de um adversário a uma distância $s$.",
+  "Dê uma expressão para a velocidade de deslizamento $v_s$ em função do tempo $t$ desde que a pedra foi solta até que ela atinja a pedra do adversário.",
+  "Qual é a velocidade de deslizamento $v_{\\mathrm{hit}}$ logo antes de a pedra atingir a pedra do adversário?",
+  "Agora dá-se à pedra uma pequena rotação com velocidade angular inicial $\\omega_0$ (isso pode ser feito para alterar o ângulo de desvio da pedra quando ela atinge a pedra do adversário). Suponha que a velocidade de rotação $\\omega$ permanece pequena durante todo o movimento de deslizamento: $\\omega r \\ll v_s$. Mantenha em seus cálculos apenas os principais termos não nulos, isto é, entre os termos com um fator $(\\omega r / v_s)^n$, mantenha apenas o termo com o menor $n$. Dependendo de sua abordagem, você pode usar as seguintes aproximações para $x \\ll 1$: $(1+x)^\\alpha \\approx 1 + \\alpha x + \\frac{1}{2}\\alpha(\\alpha - 1)x^2$, $\\sin(\\alpha + x) \\approx \\sin\\alpha + x\\cos\\alpha$, $\\cos x \\approx 1 - x^2/2$. Você também pode precisar da integral $\\int (at+b)^{-1}\\,dt = a^{-1}\\ln|at+b| + C$.",
+  "De quanto muda a força de atrito sobre a pedra devido à sua rotação? Expresse sua resposta em termos da velocidade angular atual $\\omega$ e da velocidade de deslizamento $v_s$.",
+  "Dê uma expressão para o torque $T$ exercido sobre a pedra.",
+  "Qual é a velocidade angular da pedra logo antes de atingir a pedra do adversário?"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "4": [
+  "$n + 1$ elastische Bälle werden so fallen gelassen, dass sie sich genau übereinander befinden, mit einem sehr kleinen Abstand zwischen je zwei benachbarten. Der unterste Ball hat die Masse $m_0$, der darüber die Masse $f m_0$, der nächste $f^2 m_0$ und so weiter bis zum obersten Ball mit der Masse $f^n m_0$, wobei $f < 1$. In dem Moment, in dem der unterste Ball den Boden berührt, bewegen sich alle Bälle mit der Geschwindigkeit $v$.",
+  "Wie groß ist nach dem Stoß zwischen den beiden untersten Bällen die Geschwindigkeit $v_1$ des zweiten Balls von unten?",
+  "Wie groß ist die Geschwindigkeit $v_n$ des obersten Balls nach allen Stößen?",
+  "Wievielmal so hoch wie die anfängliche Fallhöhe $h$ würde dieser Ball fliegen? Verwenden Sie $f = 0.5$ und $n = 10$.\n\nEs kann nützlich sein, dass die Folge $a_0 = 1$, $a_{k+1} = a_k\\alpha + \\beta$ das allgemeine Glied $a_n = \\alpha^n + \\beta\\frac{\\alpha^n - 1}{\\alpha - 1}$ hat, wobei $\\alpha$ und $\\beta$ Konstanten sind."
+ ]
+}

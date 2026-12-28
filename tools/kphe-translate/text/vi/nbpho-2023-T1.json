@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Trong môn bi đá trên băng (curling), các vận động viên lần lượt cho trượt những viên bi đá gần như hình trụ trên sân băng về phía đích, cố gắng đưa các viên bi đá của mình đến càng gần đích càng tốt sau khi dùng hết một bộ bi đá. Mặt cắt thẳng đứng của một viên bi đá được vẽ dưới đây, cho thấy viên bi đá tiếp xúc với băng trên một vành mỏng bán kính $r$. Bán kính toàn phần của viên bi đá là $R$, khối lượng của nó là $m$ và hệ số ma sát với băng là $\\mu$.\n{{fig:fig1}}\n\nXét trường hợp viên bi đá được thả ra với tốc độ $v_0$ nhằm đánh bật viên bi đá của đối thủ ở khoảng cách $s$.",
+  "Viết biểu thức của tốc độ trượt $v_s$ theo thời gian $t$ kể từ khi viên bi đá được thả ra cho đến khi nó va vào viên bi đá của đối thủ.",
+  "Tốc độ trượt $v_{\\mathrm{hit}}$ ngay trước khi viên bi đá va vào viên bi đá của đối thủ là bao nhiêu?",
+  "Bây giờ viên bi đá được cho quay nhẹ với tốc độ góc ban đầu $\\omega_0$ (điều này có thể được làm để thay đổi góc lệch của viên bi đá khi nó va vào viên bi đá của đối thủ). Giả sử tốc độ quay $\\omega$ vẫn nhỏ trong suốt chuyển động trượt: $\\omega r \\ll v_s$. Trong tính toán chỉ giữ lại các số hạng chính khác không, tức là trong số các số hạng có thừa số $(\\omega r / v_s)^n$, chỉ giữ số hạng có $n$ nhỏ nhất. Tùy theo cách giải, bạn có thể dùng các phép gần đúng sau đây với $x \\ll 1$: $(1+x)^\\alpha \\approx 1 + \\alpha x + \\frac{1}{2}\\alpha(\\alpha - 1)x^2$, $\\sin(\\alpha + x) \\approx \\sin\\alpha + x\\cos\\alpha$, $\\cos x \\approx 1 - x^2/2$. Bạn cũng có thể cần tích phân $\\int (at+b)^{-1}\\,dt = a^{-1}\\ln|at+b| + C$.",
+  "Lực ma sát tác dụng lên viên bi đá thay đổi bao nhiêu do sự quay của nó? Biểu diễn đáp số theo tốc độ góc hiện thời $\\omega$ và tốc độ trượt $v_s$.",
+  "Viết biểu thức của mômen lực $T$ tác dụng lên viên bi đá.",
+  "Tốc độ góc của viên bi đá ngay trước khi nó va vào viên bi đá của đối thủ là bao nhiêu?"
+ ]
+}

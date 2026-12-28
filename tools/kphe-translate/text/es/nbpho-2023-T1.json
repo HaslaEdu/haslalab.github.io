@@ -1,0 +1,11 @@
+{
+ "1": [
+  "En el deporte del curling, los participantes se turnan para deslizar piedras casi cilíndricas por una pista de hielo hacia un blanco, intentando que sus piedras queden lo más cerca posible del blanco después de usar un conjunto de piedras. Abajo se representa una sección vertical de una piedra, que muestra que la piedra está en contacto con el hielo en un anillo delgado de radio $r$. El radio total de la piedra es $R$, la masa de la piedra es $m$ y el coeficiente de rozamiento con el hielo es $\\mu$.\n{{fig:fig1}}\n\nConsidere el caso en que la piedra se suelta con rapidez $v_0$ con el objetivo de golpear y apartar la piedra de un oponente situada a una distancia $s$.",
+  "Dé una expresión para la rapidez de deslizamiento $v_s$ en función del tiempo $t$ desde que se soltó la piedra hasta que esta golpea la piedra del oponente.",
+  "¿Cuál es la rapidez de deslizamiento $v_{\\mathrm{hit}}$ justo antes de que la piedra golpee la piedra del oponente?",
+  "Ahora se da a la piedra una pequeña rotación con velocidad angular inicial $\\omega_0$ (esto puede hacerse para alterar el ángulo de desviación de la piedra cuando golpea la piedra del oponente). Suponga que la velocidad de rotación $\\omega$ sigue siendo pequeña durante todo el deslizamiento: $\\omega r \\ll v_s$. Conserve en sus cálculos solo los términos principales no nulos, es decir, entre los términos con un factor $(\\omega r / v_s)^n$, conserve solo el término con el menor $n$. Según su enfoque, puede usar las siguientes aproximaciones para $x \\ll 1$: $(1+x)^\\alpha \\approx 1 + \\alpha x + \\frac{1}{2}\\alpha(\\alpha - 1)x^2$, $\\sin(\\alpha + x) \\approx \\sin\\alpha + x\\cos\\alpha$, $\\cos x \\approx 1 - x^2/2$. También puede necesitar la integral $\\int (at+b)^{-1}\\,dt = a^{-1}\\ln|at+b| + C$.",
+  "¿En cuánto cambia la fuerza de rozamiento sobre la piedra debido a su rotación? Exprese su respuesta en función de la velocidad angular actual $\\omega$ y la rapidez de deslizamiento $v_s$.",
+  "Dé una expresión para el momento de fuerza $T$ ejercido sobre la piedra.",
+  "¿Cuál es la velocidad angular de la piedra justo antes de golpear la piedra del oponente?"
+ ]
+}

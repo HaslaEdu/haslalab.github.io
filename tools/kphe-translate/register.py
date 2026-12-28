@@ -32,6 +32,10 @@ OFFICIAL = {
     ('eupho', 2025): {'AR': EUPHO + '2025/06/EuPhO_2025_Theory_for_translation__Arabic_-1.pdf'},
 }
 
+# papers whose only original the site holds is listed elsewhere (tools/theory_ko.json), not among the manifest's files:
+# (contest, year) -> [(part, original file)]
+ORIGINALS = {('opho', 2022): [('T', 'OPhO_2022_T_KO.pdf')]}
+
 
 def main(contests=None):
     """kphe (default: kphe.json + kphc.json, Korean originals) or other contests by name (python3 register.py usapho fma):
@@ -48,7 +52,8 @@ def main(contests=None):
             # HaslaLab translation for that part: the paper itself is listed instead
             own = {(f.get('part'), m.group(1)) for f in year['files'] if f.get('kind') == 'paper'
                    for m in [re.search(r'_([A-Z]{2})\.pdf$', f['file'])] if m}
-            for f in year['files']:
+            elsewhere = [{'file': name, 'part': part, 'kind': 'paper'} for part, name in ORIGINALS.get((manifest[:-5], year['y']), [])]
+            for f in year['files'] + elsewhere:
                 m = re.search(r'_([A-Z]{2})\.pdf$', f['file'])
                 if f.get('kind') != 'paper' or not m or (only and m.group(1) != only):
                     continue

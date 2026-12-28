@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Beim Curling lassen die Teilnehmer abwechselnd nahezu zylindrische Steine über eine Eisbahn auf ein Ziel zugleiten und versuchen, ihre Steine nach Verwendung eines Satzes von Steinen so nah wie möglich an das Ziel zu bringen. Unten ist ein senkrechter Querschnitt eines Steins dargestellt, der zeigt, dass der Stein das Eis auf einem dünnen Ring vom Radius $r$ berührt. Der gesamte Radius des Steins ist $R$, die Masse des Steins ist $m$, und der Reibungskoeffizient mit dem Eis ist $\\mu$.\n{{fig:fig1}}\n\nBetrachten Sie den Fall, dass der Stein mit der Geschwindigkeit $v_0$ losgelassen wird, um einen gegnerischen Stein in der Entfernung $s$ herauszuschlagen.",
+  "Geben Sie einen Ausdruck für die Gleitgeschwindigkeit $v_s$ als Funktion der seit dem Loslassen des Steins vergangenen Zeit $t$ an, bis der Stein den gegnerischen Stein trifft.",
+  "Wie groß ist die Gleitgeschwindigkeit $v_{\\mathrm{hit}}$ unmittelbar bevor der Stein den gegnerischen Stein trifft?",
+  "Nun wird dem Stein eine kleine Drehung mit der anfänglichen Winkelgeschwindigkeit $\\omega_0$ erteilt (damit lässt sich der Ablenkwinkel des Steins beim Auftreffen auf den gegnerischen Stein verändern). Nehmen Sie an, dass die Drehgeschwindigkeit $\\omega$ während der gesamten Gleitbewegung klein bleibt: $\\omega r \\ll v_s$. Behalten Sie in Ihren Berechnungen nur die wichtigsten nicht verschwindenden Terme bei, d. h. unter den Termen mit einem Faktor $(\\omega r / v_s)^n$ nur den Term mit dem kleinsten $n$. Je nach Ansatz können Sie für $x \\ll 1$ die folgenden Näherungen verwenden: $(1+x)^\\alpha \\approx 1 + \\alpha x + \\frac{1}{2}\\alpha(\\alpha - 1)x^2$, $\\sin(\\alpha + x) \\approx \\sin\\alpha + x\\cos\\alpha$, $\\cos x \\approx 1 - x^2/2$. Möglicherweise benötigen Sie auch das Integral $\\int (at+b)^{-1}\\,dt = a^{-1}\\ln|at+b| + C$.",
+  "Um wie viel ändert sich die Reibungskraft auf den Stein aufgrund seiner Drehung? Drücken Sie Ihre Antwort durch die momentane Winkelgeschwindigkeit $\\omega$ und die Gleitgeschwindigkeit $v_s$ aus.",
+  "Geben Sie einen Ausdruck für das auf den Stein wirkende Drehmoment $T$ an.",
+  "Wie groß ist die Winkelgeschwindigkeit des Steins unmittelbar bevor er den gegnerischen Stein trifft?"
+ ]
+}

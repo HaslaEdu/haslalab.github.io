@@ -1,0 +1,32 @@
+{
+ "1": [
+  "On considère un polygone régulier à $2017$ côtés. Il y a $2016$ charges ponctuelles, chacune de charge $q$ et située à un sommet du polygone. Une autre charge ponctuelle $Q$ est située au centre du polygone. La distance du centre du polygone régulier à ses sommets est $a$. Déterminer la force subie par $Q$."
+ ],
+ "2": [
+  "(a-c) On considère deux groupes de charges électriques. Le groupe A est constitué de $N$ charges $q_1, q_2, \\ldots, q_N$, situées respectivement aux positions $\\vec r_1, \\vec r_2, \\ldots, \\vec r_N$. Le groupe B est constitué de $M$ charges $q'_1, q'_2, \\ldots, q'_M$, situées respectivement aux positions $\\vec r'_1, \\vec r'_2, \\ldots, \\vec r'_M$.",
+  "Écrire le potentiel électrique $\\phi_A(\\vec r)$ à la position $\\vec r$ dû aux charges du groupe A.",
+  "Écrire l'énergie potentielle électrique $E_{B|A}$ du groupe B due au potentiel électrique $\\phi_A$.",
+  "Quelle est la relation entre $E_{B|A}$ et $E_{A|B}$ ?",
+  "On considère deux grandes plaques conductrices comme le montre la Fig. 1a. La plaque supérieure porte une densité surfacique de charge uniforme $\\sigma'$ et la plaque inférieure est mise à la terre. Déterminer la densité surfacique de charge de la plaque inférieure et le potentiel $\\phi'(z)$, où $z$ est la hauteur d'un point quelconque au-dessus de la plaque inférieure.\n{{fig:fig1a}}",
+  "Une charge ponctuelle $q$ est placée entre deux très grandes plaques conductrices parallèles mises à la terre. Si $z_0$ est la distance entre $q$ et la plaque inférieure, déterminer la charge totale induite sur la plaque supérieure en fonction de $q$, $z_0$ et $l$, où $l$ est la distance entre les plaques, comme le montre la Fig. 1b.\n{{fig:fig1b}}"
+ ],
+ "3": [
+  "Enveloppe de sûreté : un canon au sol peut tirer un boulet à une vitesse fixe $u$ dans n'importe quelle direction. L'enveloppe de sûreté est la courbe à l'intérieur de laquelle une cible peut être touchée par le boulet, et à l'extérieur de laquelle il est impossible qu'une cible soit touchée par le boulet. Déterminer l'équation de l'enveloppe de sûreté dans l'espace.",
+  "Une bombe explose à une hauteur $H$ en de nombreux petits fragments. On sait qu'après l'explosion les fragments ont la même vitesse $u$ et une distribution angulaire uniforme dans toutes les directions. Après un certain temps, tous les fragments touchent le sol et les collisions avec le sol sont parfaitement inélastiques. Déterminer le rayon $R$ de la répartition des débris.",
+  "Une bombe explose au sol. Ses fragments sont projetés à la même vitesse $u$, et la distribution angulaire est uniforme à l'intérieur d'un petit angle $\\alpha$ par rapport à la verticale ascendante. Après un certain temps, tous les fragments touchent le sol. Soit $M$ la masse de la bombe. Déterminer le rayon $R$ de la répartition des débris jusqu'à l'ordre $\\alpha$. Calculer la répartition radiale de densité $\\rho(r)$ à l'intérieur du rayon $R$ jusqu'à l'ordre $r^2$, où $\\rho(r)2\\pi r\\,dr$ est la masse des débris situés à une distance comprise entre $r$ et $r + dr$ du centre de la répartition.\n\n[Remarque : $\\tan\\varepsilon \\approx \\varepsilon\\left(1 + \\frac{\\varepsilon^2}{3}\\right)$ et $\\sin\\varepsilon \\approx \\varepsilon\\left(1 - \\frac{\\varepsilon^2}{6}\\right)$ pour $\\varepsilon \\ll 1$.]"
+ ],
+ "4": [
+  "Une tige mince de longueur $L$, de masse $m$ et de densité uniforme se trouve sur l'axe $y$, son milieu étant à l'origine. Un objet ponctuel A de masse $m$, se déplaçant à la vitesse $u$ dans le sens des $x$ positifs, heurte la tige avec un paramètre d'impact $h$, où $-L/2 \\le h < L/2$, comme le montre la Fig. 2a. La collision est parfaitement inélastique.\n{{fig:fig2a}}",
+  "Déterminer l'énergie cinétique totale juste après la collision entre A et la tige.",
+  "Déterminer la vitesse $v$ du point C, à l'extrémité supérieure de la tige, en fonction de $h$.",
+  "Déterminer $H$ tel que $v(H) = 0$.",
+  "On suppose qu'un autre objet ponctuel B de masse $m$ est situé très près du point C, du côté gauche, comme le montre la Fig. 2b. On suppose en outre que l'objet ponctuel A heurte la tige à l'extrémité inférieure. Déterminer la vitesse de l'objet ponctuel B juste après que la tige est entrée en collision élastique avec lui.\n{{fig:fig2b}}"
+ ],
+ "5": [
+  "On considère le cycle thermodynamique d'un gaz parfait monoatomique représenté dans le diagramme $pV$ de la Fig. 3. Le cycle est constitué de quatre transformations :\nA → B : détente isobare à la pression $rp$, où $r > 1$\nB → C : détente isotherme à la température $T_2$\nC → D : compression isobare à la pression $p$\nD → A : compression isotherme à la température $T_1$\n{{fig:fig3}}",
+  "Écrire la température la plus élevée $T_H$ et la température la plus basse $T_C$ du cycle. Aucune démonstration n'est demandée.",
+  "Écrire le rendement $e_C$ d'une machine de Carnot fonctionnant avec une source chaude à la température $T_H$ et une source froide à la température $T_C$.",
+  "Sachant que le gaz est en contact thermique avec une source chaude à la température $T_H$ chaque fois que de la chaleur est fournie au gaz, et en contact thermique avec une source froide à la température $T_C$ chaque fois que de la chaleur est retirée du gaz, déterminer le rendement $e$ d'une machine décrivant le cycle du diagramme $pV$. Exprimer la réponse en fonction de $T_C$, $T_H$, $p$ et $r$.",
+  "Déterminer le rapport $\\frac{e}{e_C}$. En déduire un domaine de paramètres dans lequel le rendement s'approche de celui de la machine idéale."
+ ]
+}

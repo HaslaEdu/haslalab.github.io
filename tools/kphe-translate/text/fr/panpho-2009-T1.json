@@ -1,0 +1,56 @@
+{
+ "1": [
+  "Deux grandes plaques conductrices carrées parallèles $C_1$ et $C_2$, de côté $a$, sont séparées par deux types de milieux. La coupe transversale est représentée sur la figure. La distance entre les plaques est $d$. Le milieu 2 est une lame isolante rectangulaire de constante diélectrique $\\varepsilon_2$, d'épaisseur $d/2$ et de côtés respectifs $a$ et $a/2$. Le reste de l'espace entre les plaques est rempli par le milieu 1, de conductivité $\\sigma_1$ et de constante diélectrique $\\varepsilon_1$. Déterminer la résistance et la capacité entre les deux plaques.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Une galaxie est constituée de nombreuses étoiles tournant autour de son centre sur des orbites circulaires. L'une des façons dont les scientifiques étudient les galaxies consiste à mesurer la relation entre la vitesse de révolution $v$ d'une étoile de la galaxie et sa distance $r$ au centre. En exprimant cette relation sous la forme $v \\propto r^n$, les scientifiques accordent une attention particulière à l'exposant $n$.",
+  "Si la force de gravitation exercée sur l'étoile étudiée provient principalement d'un trou noir massif situé au centre de la galaxie, établir la valeur de $n$.",
+  "On suppose qu'il n'y a pas de trou noir au centre et que les étoiles de la galaxie sont uniformément réparties, de telle sorte que la masse de la galaxie est uniformément répartie dans un disque plat. On considère une étoile du disque à la distance $r$ du centre. La force de gravitation totale exercée sur l'étoile par les étoiles situées à l'intérieur de son orbite circulaire peut être traitée comme si celles-ci étaient concentrées au centre. La force de gravitation totale exercée sur l'étoile par les étoiles situées à l'extérieur de l'orbite est nulle. (C'est comme dans le cas d'une sphère de densité uniforme.) Établir la valeur de $n$.",
+  "Ce que les scientifiques ont constaté à partir des galaxies réelles, c'est que, pour la plupart d'entre elles, $n$ est supérieur à $1$. Donner une brève explication de cette énigme scientifique."
+ ],
+ "3": [
+  "Comme le montre la figure, un bloc de masse $m_1$ est relié à un ressort de raideur $k$ sur la pente lisse (angle d'inclinaison $\\theta$) d'un coin de masse $m_2$ posé sur un sol lisse. On soumet le bloc à une petite perturbation et le système se met à osciller. Pendant le mouvement d'oscillation, le bloc reste en contact avec la pente et le coin reste en contact avec le sol. Déterminer la fréquence d'oscillation, et vérifier la réponse dans les deux cas particuliers $\\theta = 0$ et $\\theta = 90^{\\circ}$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Une onde électromagnétique (EM) se propage suivant la direction $z_0$ dans un milieu conducteur non magnétique de conductivité $\\sigma$ et de constante diélectrique $\\varepsilon$. Ces deux constantes sont des nombres réels. Son champ électrique est $E(z,t) = E_0x_0e^{i(\\tilde kz-\\omega t)}$, où $E_0$ et $\\omega$ sont des constantes réelles, tandis que $\\tilde k = \\frac{\\omega}{c}\\sqrt{\\varepsilon} + i\\frac{\\sigma}{2}\\sqrt{\\frac{\\mu_0}{\\varepsilon\\varepsilon_0}}$.",
+  "Déterminer le champ magnétique de l'onde EM.",
+  "Déterminer la moyenne temporelle (sur une période) du vecteur de Poynting $\\langle S\\rangle = \\frac{1}{\\mu_0}\\langle(E\\times B)\\rangle$.",
+  "La grandeur $q = -\\frac{d\\langle S\\rangle}{dz}$ décrit la perte d'énergie de l'onde EM au profit d'une unité de volume du milieu. Calculer $q$.",
+  "Déterminer la puissance consommée par une unité de volume du milieu en calculant directement la chaleur dégagée par effet Joule moyennée sur une période de l'onde $\\langle J\\cdot E\\rangle$, où $J$ est la densité de courant.",
+  "Comparer les réponses de (c) et (d) et expliquer pourquoi elles sont égales ou non."
+ ],
+ "5": [
+  "On considère un gaz **non parfait** dont l'énergie interne $U$ est donnée par $U = 3PV$, où $P$ et $V$ sont respectivement la pression et le volume du gaz.",
+  "Déterminer la relation entre $P$ et $V$ dans une transformation adiabatique.",
+  "Les expériences montrent que la température $T$ du gaz ne dépend que de $P$, quel que soit son volume. L'échelle de température peut être fixée en posant $T = 1$ lorsque $P = 1$. On considère le cycle de Carnot suivant\n{{fig:fig5}}\n[Figure : $(P_1, V_1) \\to (P_1, V_2)$ : isotherme ; $(P_1, V_2) \\to (P_2, V_3)$ : adiabatique ; $(P_2, V_3) \\to (P_2, V_4)$ : isotherme ; $(P_2, V_4) \\to (P_1, V_1)$ : adiabatique]",
+  "Calculer la chaleur $Q_1$ absorbée par le gaz au cours de la première transformation isotherme.",
+  "Calculer la chaleur $Q_2$ absorbée par le gaz au cours de la seconde transformation isotherme.",
+  "La température $T$ peut être définie par $\\frac{T_1}{T_2} = -\\frac{Q_1}{Q_2}$. Déterminer la relation $P \\sim T$.",
+  "Déterminer la capacité thermique à volume constant du gaz.",
+  "Déterminer l'entropie $S$ du gaz en fonction de $P$ et $V$, sachant que $S = 0$ lorsque $T = 0$."
+ ],
+ "6": [
+  "Aux premiers temps de notre système solaire, lorsque les planètes n'étaient pas encore formées, le Soleil était entouré d'une grande boule de gaz au repos. La masse du Soleil est $M_s$. On suppose, pour simplifier, que le gaz est parfait et constitué d'un seul type de molécules de masse moléculaire $m$, et que la masse totale du gaz est très inférieure à $M_s$. On se propose de déterminer la répartition du gaz à une distance $r$ ($\\gg$ diamètre du Soleil) du Soleil.",
+  "On suppose que le gaz est partout à la même température $T_0$. La répartition de la masse volumique du gaz peut s'exprimer par $\\rho = \\rho_0e^{\\alpha/r}$. Déterminer $\\alpha$.",
+  "L'expression de la masse volumique en (a) présente un défaut majeur. Indiquer ce défaut.",
+  "Dans un modèle amélioré, on suppose que le Soleil émet une quantité $J_0$ d'énergie thermique par seconde, et qu'il n'y a pas de perte d'énergie lorsque l'énergie thermique s'écoule du Soleil vers le gaz par conduction thermique. Déterminer la densité de courant d'énergie (énergie traversant une unité d'aire par seconde) à une distance $r$ du Soleil.",
+  "La densité de courant d'énergie thermique $I(r)$ de (c) est proportionnelle au gradient de température. Autrement dit, $I(r) = -\\sigma\\frac{dT}{dr}$, où $\\sigma$ est une constante positive appelée conductivité thermique. Le signe moins provient du fait que la chaleur s'écoule toujours d'une région de $T$ élevée vers une région de $T$ basse. Déterminer la température à la distance $r$ du Soleil.",
+  "La pression peut maintenant s'exprimer par $P = P_0(r/r_0)^{-\\beta}$. Déterminer $\\beta$ et la répartition de la masse volumique.",
+  "D'après (d), on voit qu'au-delà d'une certaine distance $r_0$ du Soleil, la température est inférieure à la température de la glace. Estimer $r_0$ par comparaison avec le rayon de l'orbite d'une planète du système solaire actuel."
+ ],
+ "7": [
+  "Un électron possède un moment cinétique permanent appelé **spin** ($S$), dont la norme est fixe et vaut $h/4\\pi$, où $h$ est la constante de Planck, tandis que sa direction peut être modifiée par des interactions extérieures. On considère un fil fin parcouru par un courant électrique $I$, dont la moitié inférieure est constituée d'un conducteur aimanté et la moitié supérieure d'un conducteur non magnétique. En vertu de la mécanique quantique, les spins des électrons ne peuvent pointer que dans l'une des deux directions suivantes : dans le sens du courant électrique ou dans le sens opposé. Dans la partie aimantée du fil, une proportion $\\alpha$ ($> 50\\%$) des électrons ont leur spin dans le sens du courant, tandis que dans la partie non magnétique, il y a des nombres égaux d'électrons ayant leur spin dans chacun des deux sens. Les électrons en excès dont le spin est dans le sens du courant dans la partie magnétique basculent instantanément dans le sens opposé dès qu'ils franchissent la frontière et entrent dans la partie non magnétique. Il en résulte qu'un couple net s'exerce sur le fil.\n{{fig:fig7a}}",
+  "Déterminer ce couple en fonction de $h$, $I$, $\\alpha$ et de la charge de l'électron $e$.",
+  "Pour mesurer ce couple, une ailette latérale conductrice est fixée rigidement au fil tout en étant isolée électriquement de celui-ci, comme le montre la figure. Le fil est suspendu entre deux points fixes A et B. Sous un courant constant $I_0$, le couple de spin tord l'ensemble du fil autour de l'axe AB jusqu'à un petit angle $\\theta_0$, où il est équilibré par le couple de rappel élastique $\\tau_e = -\\kappa\\theta_0$, où $\\kappa$ est une constante positive, aux deux points fixes. Sachant que le moment d'inertie de l'ensemble de la structure par rapport à l'axe AB est $J$, et qu'il existe aussi un couple de frottement $-\\eta\\frac{d\\theta}{dt}$, où $\\eta$ est une constante positive, déterminer l'angle $\\theta$ en fonction du temps $t$ après que le courant a été brusquement coupé à $t = 0$.\n{{fig:fig7b}}",
+  "Lorsqu'un courant électrique alternatif $I = I_0e^{i\\omega t}$ est appliqué, le fil se tord alternativement dans un sens et dans l'autre. L'ailette latérale, de longueur $L$ et située à une distance $d$ du fil, suit le mouvement de torsion du fil. Un champ magnétique $B$ est appliqué perpendiculairement à l'ailette latérale, comme l'indique la flèche pleine sur la figure. Ce champ ne modifie pas les spins. Déterminer la force électromotrice entre les deux extrémités de l'ailette latérale."
+ ],
+ "8": [
+  "Comme les électrons, la plupart des noyaux possèdent un moment cinétique permanent appelé **spin** ($S$), dont la norme est fixe tandis que sa direction peut être modifiée par un couple extérieur. Aux spins sont associés des moments magnétiques qui en font des dipôles magnétiques individuels $m = \\mu S$, où $\\mu$ est une constante. On étudie ici la dynamique des spins à l'aide de la mécanique classique.",
+  "Un noyau de spin $S$ est placé dans un champ magnétique statique $B_0z_0$ dans un laboratoire, comme le montre la figure. Déterminer le mouvement du spin du noyau vu dans le référentiel du laboratoire.\n{{fig:fig8}}",
+  "Dans un référentiel tournant à la vitesse angulaire $\\omega_0$, le spin du noyau apparaît immobile. Déterminer un tel référentiel.",
+  "La réponse correcte à (b) indique que, dans un référentiel tournant à la vitesse angulaire $\\omega$, le spin voit un champ magnétique supplémentaire $B_\\omega$. Déterminer ce champ magnétique supplémentaire.",
+  "De retour dans le référentiel du laboratoire, on applique un second champ magnétique. Ce second champ, d'intensité $B_1$, est toujours perpendiculaire à $z_0$, mais sa direction tourne dans le plan XY à la vitesse angulaire constante $-\\omega_1$. En passant dans le référentiel qui tourne avec le second champ magnétique, déterminer le champ magnétique total vu par le noyau.",
+  "Lorsque $\\omega_0 = \\omega_1$, déterminer le temps minimal nécessaire pour faire basculer le spin de $+z_0$ à $-z_0$. (Cette situation est appelée résonance magnétique nucléaire.)",
+  "Lorsque $\\omega_0 \\neq \\omega_1$, déterminer le mouvement du spin observé dans le référentiel tournant."
+ ]
+}

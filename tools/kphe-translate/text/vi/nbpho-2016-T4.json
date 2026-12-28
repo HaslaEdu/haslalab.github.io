@@ -1,0 +1,9 @@
+{
+ "4": [
+  "Một bộ điều chỉnh độ sáng (dimmer) của đèn gồm một biến trở, một tụ điện, một diac và một triac, mắc như trong sơ đồ.\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nDiac là linh kiện có hành vi được xác định bởi đồ thị điện áp-dòng điện cho ở trên. Còn triac có thể coi như một khóa được điều khiển bằng dòng điện — xem sơ đồ tương đương sau đây.\n{{fig:fig4c}}\n\nKhóa $K_t$ mở chừng nào dòng điện qua cực cổng của triac còn nhỏ hơn dòng ngưỡng $I_t$; nó đóng khi có dòng ngưỡng (theo chiều bất kì) và vẫn đóng khi còn có dòng điện chạy qua khóa $K_t$ (dòng điện cực cổng không còn quan trọng cho đến khi khóa mở lại).",
+  "Giả sử điện trở $R_t$ đủ lớn để có thể bỏ qua điện tích đi qua diac. Cho điện áp nguồn hình sin có giá trị cực đại $U$ và tần số $f$; biến trở được đặt ở điện trở $R$ và điện dung của tụ điện là $C$. Tìm giá trị cực đại của điện áp $U_C$ trên tụ điện, và độ lệch pha $\\varphi$ của nó so với điện áp nguồn.",
+  "Các điện áp đặc trưng $U_b$ và $U_d$ của diac, dòng ngưỡng $I_t$ và điện trở cực cổng $R_t$ của triac phải thỏa mãn bất đẳng thức nào để bảo đảm rằng khi diac bắt đầu dẫn điện (trong lúc điện áp trên tụ điện tăng) thì triac cũng lập tức bắt đầu dẫn điện? Có thể giả sử $I_b < I_t$ và điện áp của diac ở dòng điện $I_t$ là $U_d$.",
+  "{{fig:fig4d}}\nĐiện áp $U_l$ trên đèn thay đổi theo đồ thị ở trên. Giả sử giả thiết của phần i) và bất đẳng thức của phần ii) được thỏa mãn. Tìm khoảng thời gian $t_0$ mà trong đó điện áp trên đèn bằng không.",
+  "Biểu diễn qua $t_0$ và $f$ xem công suất trung bình của đèn thấp hơn bao nhiêu lần so với công suất của đèn không có dimmer, giả sử điện trở của đèn không thay đổi."
+ ]
+}

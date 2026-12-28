@@ -1,0 +1,56 @@
+{
+ "1": [
+  "Zwei große parallele quadratische leitende Platten $C_1$ und $C_2$ der Seitenlänge $a$ sind durch zwei Arten von Medien getrennt. Der Querschnitt ist in der Abbildung gezeigt. Der Abstand zwischen den Platten ist $d$. Medium 2 ist eine rechteckige Isolatorplatte mit der Dielektrizitätskonstante $\\varepsilon_2$, der Dicke $d/2$ und den Seitenlängen $a$ bzw. $a/2$. Der restliche Raum zwischen den Platten ist mit Medium 1 der Leitfähigkeit $\\sigma_1$ und der Dielektrizitätskonstante $\\varepsilon_1$ gefüllt. Bestimmen Sie den Widerstand und die Kapazität zwischen den beiden Platten.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Eine Galaxie besteht aus vielen Sternen, die auf Kreisbahnen um ihr Zentrum laufen. Eine Möglichkeit, Galaxien zu untersuchen, besteht für Wissenschaftler darin, die Beziehung zwischen der Umlaufgeschwindigkeit $v$ eines Sterns in der Galaxie und seinem Abstand $r$ vom Zentrum zu messen. Drückt man die Beziehung als $v \\propto r^n$ aus, so gilt das besondere Interesse der Wissenschaftler dem Exponenten $n$.",
+  "Leiten Sie den Wert von $n$ für den Fall her, dass die Gravitationskraft auf den untersuchten Stern hauptsächlich von einem massereichen Schwarzen Loch im Zentrum der Galaxie stammt.",
+  "Nehmen Sie an, dass es im Zentrum kein Schwarzes Loch gibt und die Sterne in der Galaxie gleichmäßig verteilt sind, sodass die Masse der Galaxie gleichmäßig in einer flachen Scheibe verteilt ist. Betrachten Sie einen Stern in der Scheibe im Abstand $r$ vom Zentrum. Die gesamte Gravitationskraft auf den Stern durch die Sterne, die von seiner Kreisbahn eingeschlossen werden, kann so behandelt werden, als wären diese im Zentrum konzentriert. Die gesamte Gravitationskraft auf den Stern durch die Sterne außerhalb der Bahn ist null. (Dies ist wie im Fall einer Kugel gleichmäßiger Dichte.) Leiten Sie den Wert von $n$ her.",
+  "Bei realen Galaxien fanden die Wissenschaftler, dass $n$ für die meisten von ihnen größer als $1$ ist. Geben Sie Ihre kurze Erklärung für dieses wissenschaftliche Rätsel."
+ ],
+ "3": [
+  "Wie gezeigt, ist ein Block der Masse $m_1$ mit einer Feder der Federkonstante $k$ auf der glatten schiefen Ebene (Neigungswinkel $\\theta$) eines Keils der Masse $m_2$ verbunden, der auf einem glatten Boden steht. Der Block wird ein wenig gestört, und das System beginnt zu schwingen. Während der Schwingung bleibt der Block in Kontakt mit der schiefen Ebene, und der Keil bleibt in Kontakt mit dem Boden. Bestimmen Sie die Schwingungsfrequenz und überprüfen Sie Ihre Antwort für die beiden Spezialfälle $\\theta = 0$ und $\\theta = 90^{\\circ}$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Eine elektromagnetische (EM-)Welle breitet sich in $z_0$-Richtung in einem nichtmagnetischen leitenden Medium mit der Leitfähigkeit $\\sigma$ und der Dielektrizitätskonstante $\\varepsilon$ aus. Beide Konstanten sind reelle Zahlen. Ihr elektrisches Feld ist $E(z,t) = E_0x_0e^{i(\\tilde kz-\\omega t)}$, wobei $E_0$ und $\\omega$ reelle Konstanten sind, während $\\tilde k = \\frac{\\omega}{c}\\sqrt{\\varepsilon} + i\\frac{\\sigma}{2}\\sqrt{\\frac{\\mu_0}{\\varepsilon\\varepsilon_0}}$ gilt.",
+  "Bestimmen Sie das Magnetfeld der EM-Welle.",
+  "Bestimmen Sie den (über eine Periode) zeitlich gemittelten Poynting-Vektor $\\langle S\\rangle = \\frac{1}{\\mu_0}\\langle(E\\times B)\\rangle$.",
+  "Die Größe $q = -\\frac{d\\langle S\\rangle}{dz}$ beschreibt den Energieverlust der EM-Welle an ein Einheitsvolumen des Mediums. Berechnen Sie $q$.",
+  "Bestimmen Sie die von einem Einheitsvolumen des Mediums aufgenommene Leistung, indem Sie direkt die über eine Periode der Welle gemittelte Joulesche Wärme $\\langle J\\cdot E\\rangle$ berechnen, wobei $J$ die Stromdichte ist.",
+  "Vergleichen Sie die Antworten in (c) und (d) und erklären Sie, warum sie gleich oder nicht gleich sind."
+ ],
+ "5": [
+  "Betrachten Sie ein **nichtideales** Gas mit der inneren Energie $U$, die durch $U = 3PV$ gegeben ist, wobei $P$ und $V$ der Druck bzw. das Volumen des Gases sind.",
+  "Bestimmen Sie die Beziehung zwischen $P$ und $V$ bei einem adiabatischen Prozess.",
+  "Experimente zeigen, dass die Temperatur $T$ des Gases nur von $P$ abhängt, unabhängig von seinem Volumen. Die Temperaturskala kann festgelegt werden, indem man $T = 1$ für $P = 1$ setzt. Betrachten Sie den folgenden Carnot-Prozess:\n{{fig:fig5}}\n[Abbildung: $(P_1, V_1) \\to (P_1, V_2)$: isotherm; $(P_1, V_2) \\to (P_2, V_3)$: adiabatisch; $(P_2, V_3) \\to (P_2, V_4)$: isotherm; $(P_2, V_4) \\to (P_1, V_1)$: adiabatisch]",
+  "Berechnen Sie die vom Gas im ersten isothermen Prozess aufgenommene Wärme $Q_1$.",
+  "Berechnen Sie die vom Gas im zweiten isothermen Prozess aufgenommene Wärme $Q_2$.",
+  "Die Temperatur $T$ kann durch $\\frac{T_1}{T_2} = -\\frac{Q_1}{Q_2}$ definiert werden. Bestimmen Sie die Beziehung $P \\sim T$.",
+  "Bestimmen Sie die Wärmekapazität des Gases bei konstantem Volumen.",
+  "Bestimmen Sie die Entropie $S$ des Gases in Abhängigkeit von $P$ und $V$, wenn $S = 0$ für $T = 0$ gilt."
+ ],
+ "6": [
+  "In der Frühzeit unseres Sonnensystems, als die Planeten noch nicht entstanden waren, war die Sonne von einer großen, ruhenden Gaskugel umgeben. Die Masse der Sonne ist $M_s$. Nehmen Sie der Einfachheit halber an, dass das Gas ideal ist und aus einer einzigen Art von Molekülen der Molekülmasse $m$ besteht und dass die Gesamtmasse des Gases viel kleiner als $M_s$ ist. Sie sollen die Verteilung des Gases im Abstand $r$ ($\\gg$ Durchmesser der Sonne) von der Sonne bestimmen.",
+  "Angenommen, das Gas hat überall dieselbe Temperatur $T_0$. Die Massendichteverteilung des Gases lässt sich als $\\rho = \\rho_0e^{\\alpha/r}$ ausdrücken. Bestimmen Sie $\\alpha$.",
+  "Der Ausdruck für die Massendichte in (a) hat einen wesentlichen Mangel. Benennen Sie den Mangel.",
+  "Nehmen Sie in einem verbesserten Modell an, dass die Sonne pro Sekunde die Wärmeenergie $J_0$ abgibt und dass kein Energieverlust auftritt, wenn die Wärmeenergie durch Wärmeleitung von der Sonne nach außen in das Gas strömt. Bestimmen Sie die Energiestromdichte (Energie durch eine Einheitsfläche pro Sekunde) im Abstand $r$ von der Sonne.",
+  "Die Wärmeenergiestromdichte $I(r)$ in (c) ist proportional zum Temperaturgradienten. Das heißt, $I(r) = -\\sigma\\frac{dT}{dr}$, wobei $\\sigma$ eine positive Konstante ist, die Wärmeleitfähigkeit genannt wird. Das Minuszeichen rührt daher, dass Wärme immer von Bereichen mit hohem $T$ zu Bereichen mit niedrigem $T$ fließt. Bestimmen Sie die Temperatur im Abstand $r$ von der Sonne.",
+  "Der Druck lässt sich nun als $P = P_0(r/r_0)^{-\\beta}$ ausdrücken. Bestimmen Sie $\\beta$ und die Massendichteverteilung.",
+  "Aus (d) ist ersichtlich, dass die Temperatur jenseits eines bestimmten Abstands $r_0$ von der Sonne unter der Eistemperatur liegt. Schätzen Sie $r_0$ ab, ausgedrückt durch den Bahnradius eines Planeten des heutigen Sonnensystems."
+ ],
+ "7": [
+  "Ein Elektron besitzt einen permanenten Drehimpuls, genannt **Spin** ($S$), dessen Betrag fest $h/4\\pi$ ist, wobei $h$ die Planck-Konstante ist, während seine Richtung durch äußere Wechselwirkungen geändert werden kann. Betrachten Sie einen dünnen Draht mit dem elektrischen Strom $I$, dessen untere Hälfte aus einem magnetisierten Leiter und dessen obere Hälfte aus einem nichtmagnetischen Leiter besteht. Aufgrund der Quantenmechanik können die Elektronenspins nur in eine von zwei Richtungen zeigen, nämlich in Richtung des elektrischen Stroms oder ihr entgegen. Im magnetisierten Abschnitt des Drahtes hat ein Anteil $\\alpha$ ($> 50\\%$) der Elektronen Spins in Stromrichtung, während es im nichtmagnetischen Abschnitt gleich viele Elektronen mit Spins in den beiden Richtungen gibt. Die überzähligen Elektronen mit Spins in Stromrichtung im magnetischen Abschnitt klappen augenblicklich in die entgegengesetzte Richtung um, sobald sie die Grenze überqueren und in den nichtmagnetischen Abschnitt eintreten. Infolgedessen wirkt ein Nettodrehmoment auf den Draht.\n{{fig:fig7a}}",
+  "Bestimmen Sie das Drehmoment in Abhängigkeit von $h$, $I$, $\\alpha$ und der Elektronenladung $e$.",
+  "Um das Drehmoment zu messen, wird ein leitender Seitenflügel starr am Draht befestigt, aber elektrisch von ihm isoliert, wie in der Abbildung gezeigt. Der Draht ist zwischen zwei festen Punkten A und B aufgespannt. Bei konstantem Strom $I_0$ verdreht das Spindrehmoment den gesamten Draht um die Achse AB bis zu einem kleinen Winkel $\\theta_0$, bis es durch das elastische Rückstellmoment $\\tau_e = -\\kappa\\theta_0$ an den beiden festen Punkten ausgeglichen wird, wobei $\\kappa$ eine positive Konstante ist. Das Trägheitsmoment der gesamten Anordnung bezüglich der Achse AB ist $J$, und außerdem wirkt ein Reibungsdrehmoment $-\\eta\\frac{d\\theta}{dt}$, wobei $\\eta$ eine positive Konstante ist. Bestimmen Sie den Winkel $\\theta$ als Funktion der Zeit $t$, nachdem der Strom bei $t = 0$ plötzlich abgeschaltet wurde.\n{{fig:fig7b}}",
+  "Wird ein elektrischer Wechselstrom $I = I_0e^{i\\omega t}$ angelegt, verdreht sich der Draht hin und her. Der Seitenflügel der Länge $L$ im Abstand $d$ vom Draht folgt der Drehbewegung des Drahtes. Ein Magnetfeld $B$ wird senkrecht zum Seitenflügel angelegt, wie durch den ausgefüllten Pfeil in der Abbildung gezeigt. Das Feld ändert die Spins nicht. Bestimmen Sie die elektromotorische Spannung zwischen den beiden Enden des Seitenflügels."
+ ],
+ "8": [
+  "Wie die Elektronen besitzen die meisten Kerne einen permanenten Drehimpuls, genannt **Spin** ($S$), dessen Betrag fest ist, während seine Richtung durch ein äußeres Drehmoment geändert werden kann. Mit den Spins sind magnetische Momente verbunden, die sie zu einzelnen magnetischen Dipolen $m = \\mu S$ machen, wobei $\\mu$ eine Konstante ist. Hier untersuchen wir die Spindynamik mithilfe der klassischen Mechanik.",
+  "Ein Kern mit dem Spin $S$ befindet sich in einem Labor in einem statischen Magnetfeld $B_0z_0$, wie in der Abbildung gezeigt. Bestimmen Sie die Bewegung des Kernspins, wie sie im Laborsystem gesehen wird.\n{{fig:fig8}}",
+  "In einem rotierenden Bezugssystem mit der Winkelgeschwindigkeit $\\omega_0$ erscheint der Kernspin ruhend. Bestimmen Sie dieses Bezugssystem.",
+  "Die richtige Antwort zu (b) zeigt, dass der Spin in einem rotierenden Bezugssystem mit der Winkelgeschwindigkeit $\\omega$ ein zusätzliches Magnetfeld $B_\\omega$ sieht. Bestimmen Sie das zusätzliche Magnetfeld.",
+  "Zurück im Laborsystem wird ein zweites Magnetfeld angelegt. Das zweite Feld der Stärke $B_1$ steht immer senkrecht zu $z_0$, aber seine Richtung rotiert in der XY-Ebene mit der konstanten Winkelgeschwindigkeit $-\\omega_1$. Wechseln Sie in das Bezugssystem, das mit dem zweiten Magnetfeld rotiert, und bestimmen Sie das gesamte Magnetfeld, das der Kern sieht.",
+  "Bestimmen Sie für $\\omega_0 = \\omega_1$ die minimale Zeit, die nötig ist, um den Spin von $+z_0$ nach $-z_0$ umzuklappen. (Diese Situation heißt Kernspinresonanz.)",
+  "Bestimmen Sie für $\\omega_0 \\neq \\omega_1$ die im rotierenden System beobachtete Bewegung des Spins."
+ ]
+}

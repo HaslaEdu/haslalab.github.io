@@ -1,0 +1,10 @@
+{
+ "1": [
+  "Neste problema, estudaremos a dinâmica de um haltere formado por duas bolas de aço, cada uma de raio $r = 1\\ \\mathrm{cm}$, ligadas por uma haste de aço de diâmetro $d = 1\\ \\mathrm{mm}$ e comprimento $l = 10\\ \\mathrm{cm}$, na ausência de gravidade. Salvo instrução em contrário, suponha que o aço é perfeitamente elástico. Você pode simplificar seus cálculos supondo $l \\gg r$.",
+  "Dado que o módulo de Young do aço é $Y = 2\\times 10^{11}\\ \\mathrm{Pa}$ e a densidade do aço é $\\rho = 7800\\ \\mathrm{kg\\,m^{-3}}$, determine o período $T$ das oscilações longitudinais livres do haltere. (Não considere oscilações com ondas estacionárias na haste nas quais as bolas permanecem quase em repouso.) O módulo de Young é a razão entre a tensão (força por unidade de área) de um material e sua deformação (deformação relativa).",
+  "Estime o tempo de impacto $\\tau$ quando uma bola de aço quica em uma parede de aço.",
+  "O haltere move-se em direção a uma parede de aço com velocidade $\\vec{v} = -v\\hat{x}$, com seu eixo perpendicular à parede, e quica de volta. Aqui, $\\hat{x}$ denota um vetor unitário ao longo do eixo perpendicular à parede. Esboce como a componente $x$, $v_x$, da velocidade da bola dianteira (a bola que colide com a parede) depende do tempo.",
+  "Agora, o haltere move-se em direção a uma parede de aço com velocidade $\\vec{v} = -v\\hat{x}$ como antes, mas seu eixo forma um ângulo $\\alpha$ com o eixo $x$. A interação da bola dianteira com a parede depende qualitativamente do ângulo $\\alpha$, com uma transição de um tipo de interação para outro em $\\alpha = \\alpha_0$. Determine o valor de $\\alpha_0$. Sugestão: $\\min\\left(\\frac{\\sin x}{x}\\right) \\approx -0.217$.",
+  "Nas hipóteses da tarefa anterior, seja $\\alpha > \\alpha_0$. Além disso, suponha que, embora o aço seja altamente elástico, não o é infinitamente: quaisquer oscilações excitadas na haste terão se amortecido até o momento em que a bola traseira colidir com a parede. Determine a velocidade com que o centro de massa do haltere se afasta da parede."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Dalam olahraga curling, para peserta bergiliran meluncurkan batu yang hampir berbentuk silinder melintasi lapangan es menuju sasaran, dan berusaha agar batu mereka berada sedekat mungkin dengan sasaran setelah satu set batu digunakan. Penampang vertikal sebuah batu digambarkan di bawah, yang menunjukkan bahwa batu bersentuhan dengan es pada cincin tipis berjari-jari $r$. Jari-jari penuh batu adalah $R$, massa batu adalah $m$ dan koefisien gesek dengan es adalah $\\mu$.\n{{fig:fig1}}\n\nTinjau kasus ketika batu dilepaskan dengan kelajuan $v_0$ dengan tujuan menyingkirkan batu lawan pada jarak $s$.",
+  "Berikan ungkapan untuk kelajuan luncur $v_s$ sebagai fungsi waktu $t$ sejak batu dilepaskan sampai batu mengenai batu lawan.",
+  "Berapakah kelajuan luncur $v_{\\mathrm{hit}}$ tepat sebelum batu mengenai batu lawan?",
+  "Sekarang batu diberi putaran kecil dengan kelajuan sudut awal $\\omega_0$ (ini dapat dilakukan untuk mengubah sudut simpangan batu ketika mengenai batu lawan). Anggaplah kelajuan putar $\\omega$ tetap kecil sepanjang gerak meluncur: $\\omega r \\ll v_s$. Dalam perhitungan Anda, pertahankan hanya suku-suku utama yang tidak nol, yaitu di antara suku-suku dengan faktor $(\\omega r / v_s)^n$, pertahankan hanya suku dengan $n$ terkecil. Bergantung pada pendekatan Anda, Anda dapat menggunakan pendekatan berikut untuk $x \\ll 1$: $(1+x)^\\alpha \\approx 1 + \\alpha x + \\frac{1}{2}\\alpha(\\alpha - 1)x^2$, $\\sin(\\alpha + x) \\approx \\sin\\alpha + x\\cos\\alpha$, $\\cos x \\approx 1 - x^2/2$. Anda mungkin juga memerlukan integral $\\int (at+b)^{-1}\\,dt = a^{-1}\\ln|at+b| + C$.",
+  "Seberapa besar perubahan gaya gesek pada batu akibat putarannya? Nyatakan jawaban Anda dalam kelajuan sudut $\\omega$ dan kelajuan luncur $v_s$ saat itu.",
+  "Berikan ungkapan untuk torsi $T$ yang dikerjakan pada batu.",
+  "Berapakah kelajuan sudut batu tepat sebelum mengenai batu lawan?"
+ ]
+}

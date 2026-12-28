@@ -1,0 +1,8 @@
+{
+ "4": [
+  "On laisse tomber $n + 1$ balles élastiques de sorte qu'elles soient exactement l'une au-dessus de l'autre, avec un très petit espace entre elles. La balle du bas a une masse $m_0$, celle du dessus a une masse $f m_0$, la suivante $f^2 m_0$, et ainsi de suite jusqu'à la balle la plus haute, de masse $f^n m_0$, où $f < 1$. Au moment où la balle du bas touche le sol, toutes les balles se déplacent à la vitesse $v$.",
+  "Après le choc entre les deux balles les plus basses, quelle est la vitesse $v_1$ de la deuxième balle à partir du bas ?",
+  "Quelle est la vitesse $v_n$ de la balle la plus haute après tous les chocs ?",
+  "Combien de fois plus haut cette balle s'élèverait-elle par rapport à la hauteur de chute initiale $h$ ? Prendre $f = 0.5$ et $n = 10$.\n\nIl peut être utile de savoir que la suite $a_0 = 1$, $a_{k+1} = a_k\\alpha + \\beta$ a pour terme général $a_n = \\alpha^n + \\beta\\frac{\\alpha^n - 1}{\\alpha - 1}$, où $\\alpha$ et $\\beta$ sont des constantes."
+ ]
+}

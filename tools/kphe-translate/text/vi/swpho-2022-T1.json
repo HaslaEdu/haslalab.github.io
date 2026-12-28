@@ -1,0 +1,113 @@
+{
+ "1.1": [
+  "Trong bài toán này, ta xét một mô hình của va chạm không đàn hồi. Hệ (vẽ trong hình 1.1.1) gồm ba vật A (khối lượng $M$), B và C (cùng có khối lượng $m$), trong đó B và C được nối với nhau bằng một lò xo có độ cứng $k$. Ban đầu vật A chuyển động với vận tốc $V$ và cuối cùng sẽ va chạm với hệ B+C ban đầu đứng yên.\n{{fig:fig1-1-1}}\n\nHình 1.1.1: Bố trí của bài toán.",
+  "**Phần A. Tiếp xúc đầu tiên (5 điểm)**\n\nTrước hết ta khảo sát va chạm *đàn hồi* giữa hai vật A và B.",
+  "Những đại lượng bảo toàn nào có liên quan đối với một va chạm như vậy?",
+  "Vận tốc tức thời $V'$ của vật A ngay sau va chạm là bao nhiêu?",
+  "Vận tốc tức thời $v_1$ của vật B ngay sau va chạm là bao nhiêu?",
+  "**Phần B. Trong hệ quy chiếu khối tâm (5 điểm)**\n\nTừ đây trở đi, có thể giả sử vật A không còn tương tác gì với các vật B và C nữa. Bây giờ ta sẽ phân tích chuyển động của hệ B+C. Hệ này sẽ thực hiện cả chuyển động tịnh tiến lẫn chuyển động dao động. Vì vậy, dễ nhất là khảo sát hệ B+C trong hệ quy chiếu khối tâm của nó.",
+  "Tìm vận tốc $v_{\\mathrm{CM}}$ của khối tâm hệ B+C ngay sau khi A và B tiếp xúc với nhau. Vận tốc này của khối tâm sẽ không thay đổi trong chuyển động tiếp theo. Hãy biểu diễn câu trả lời qua $v_1$ và $m$.",
+  "Vận tốc tức thời $v_B^{\\mathrm{CM}}$ và $v_C^{\\mathrm{CM}}$ của các vật B và C trong hệ quy chiếu khối tâm tại thời điểm A và B tiếp xúc với nhau là bao nhiêu? Hãy biểu diễn câu trả lời qua $v_1$ và $m$.",
+  "Tại thời điểm A và B tiếp xúc với nhau, lò xo ở vị trí cân bằng của nó. Năng lượng $E^{\\mathrm{CM}}$ và biên độ $A$ (xem hình 1.1.2) của dao động xảy ra sau đó trong hệ khối tâm là bao nhiêu? Hãy biểu diễn câu trả lời theo $v_1$, $m$ và $k$.\n{{fig:fig1-1-2}}\n\nHình 1.1.2: Định nghĩa biên độ dao động.",
+  "**Phần C. Năng lượng bị mất (6 điểm)**\n\nTrở lại hệ quy chiếu gắn với mặt đất, ta xét va chạm giữa vật A và hệ ghép B+C có khối lượng $2m$ và vận tốc $v_{\\mathrm{CM}}$. Tổng động năng là tổng của động năng vật A và động năng của hệ ghép.",
+  "Hiệu $Q$ của tổng động năng trước và sau va chạm là bao nhiêu? Hãy biểu diễn câu trả lời theo $V$, $m$ và $M$.",
+  "Chứng minh rằng năng lượng “bị mất” $Q$ bằng năng lượng của chuyển động nội tại của hệ B+C trong hệ quy chiếu khối tâm của B+C.",
+  "Ta định nghĩa $q$ là tỉ số giữa năng lượng “bị mất” $Q$ và động năng ban đầu của A. Hãy biểu diễn $q$ theo tỉ số $\\alpha = \\frac{M}{m}$.",
+  "Với giá trị nào của $\\alpha$ thì tỉ số $q$ lớn nhất?"
+ ],
+ "1.2": [
+  "Xét hai bình chứa thể tích $17.5\\ \\mathrm{L}$ được nạp đầy $n_0 = 1\\ \\mathrm{mol}$ hơi nước ở áp suất $2\\ \\mathrm{bar}$. Ta muốn tìm hiểu làm thế nào có thể ngưng tụ hơi nước thành nước lỏng bằng cách làm lạnh. Để thực hiện các phép tính, trong phần sau đây ta giả sử hơi nước có thể được mô tả như một khí lí tưởng có ba bậc tự do. Ngoài ra, cho biết các số liệu đo sau đây của nước\n\n• Khối lượng mol của nước: $18\\ \\mathrm{g\\cdot mol^{-1}}$\n• Khối lượng riêng của nước: $1000\\ \\mathrm{kg\\cdot m^{-3}}$\n\nĐể đơn giản, giả sử khối lượng riêng của nước không phụ thuộc vào áp suất và nhiệt độ trong khoảng được xét ở bài này. Bạn cũng được phát một tờ riêng, trên đó có vẽ một phần giản đồ pha $p$-$T$ của nước.",
+  "**Phần A. Làm lạnh (8 điểm)**",
+  "Nhiệt độ của hơi nước trong các bình là bao nhiêu? Hãy vẽ trạng thái ban đầu này lên giản đồ $p$-$T$ kèm theo.",
+  "Bây giờ ta muốn làm cho hơi nước trong hai bình ngưng tụ. Để làm điều đó, ta làm lạnh đẳng tích một bình và làm lạnh đẳng áp bình kia cho đến khi hơi vừa bắt đầu ngưng tụ.",
+  "Hãy vẽ hai quá trình này lên giản đồ $p$-$T$ kèm theo.",
+  "Hơi nước trong các bình bắt đầu ngưng tụ ở áp suất và nhiệt độ nào?",
+  "Hãy tính nhiệt lượng đã lấy ra khỏi hơi nước trong cả hai quá trình. Trong quá trình nào nhiệt lượng lấy ra ít hơn?",
+  "**Phần B. Chuyển pha (6 điểm)**\n\nTrong phần sau, ta chỉ xét bình mà cho đến lúc này đã được làm lạnh đẳng áp. Ta tiếp tục làm lạnh đẳng áp bình này để cho hơi nước ngưng tụ. Điều này có nghĩa là áp suất $p_t$ giữ không đổi, và do đó nhiệt độ $T_t$ cũng được ấn định bởi đường cong áp suất hơi trong suốt quá trình chuyển pha. Trong khi chuyển pha, pha lỏng và pha khí cùng tồn tại. Ta kí hiệu các thể tích tương ứng là $V_{\\mathrm{li}}$ và $V_{\\mathrm{gas}}$. Ta nói quá trình chuyển pha hoàn tất khi toàn bộ hơi đã ngưng tụ thành nước.",
+  "Gọi $n_0$ là số phân tử khí trước khi quá trình chuyển pha bắt đầu và $n_{\\mathrm{gas}}$ là số phân tử khí trong khi chuyển pha. Số phân tử ở pha lỏng là bao nhiêu?",
+  "Các thể tích $V_{\\mathrm{li}}$ và $V_{\\mathrm{gas}}$ lúc bắt đầu quá trình chuyển pha là bao nhiêu?",
+  "Các thể tích $V_{\\mathrm{li}}$ và $V_{\\mathrm{gas}}$ sau khi quá trình chuyển pha hoàn tất là bao nhiêu?",
+  "Hãy tính công cơ học thực hiện lên khí trong quá trình chuyển pha.",
+  "Bây giờ ta muốn tìm hiểu chi tiết hơn điều gì xảy ra trong quá trình chuyển pha.",
+  "Hãy tìm công thức cho thể tích của hệ trong quá trình chuyển pha theo số hạt hơi nước tức thời $n_{\\mathrm{gas}} < n_0$, số hạt hơi nước $n_0$ lúc bắt đầu quá trình chuyển pha, áp suất $p_t$ và nhiệt độ $T_t$.",
+  "**Phần C. Chuyển pha đẳng tích (2 điểm)**",
+  "Hãy mô tả định tính điều gì xảy ra nếu trong khi chuyển pha ta làm lạnh đẳng tích thay vì đẳng áp.",
+  "Hãy vẽ quá trình chuyển pha này lên giản đồ $p$-$T$.",
+  "**Các hằng số tự nhiên**\n\n| Đại lượng | Kí hiệu | Giá trị |\n| --- | --- | --- |\n| Tần số siêu tinh tế của xêsi | $\\Delta\\nu_{\\mathrm{Cs}}$ | $9.192\\,631\\,770\\times 10^{9}\\ \\mathrm{s^{-1}}$ |\n| Tốc độ ánh sáng trong chân không | $c$ | $2.997\\,924\\,58\\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ |\n| Hằng số Planck | $h$ | $6.626\\,070\\,15\\times 10^{-34}\\ \\mathrm{kg\\cdot m^{2}\\cdot s^{-1}}$ |\n| Điện tích nguyên tố | $e$ | $1.602\\,176\\,634\\times 10^{-19}\\ \\mathrm{A\\cdot s}$ |\n| Hằng số Boltzmann | $k_B$ | $1.380\\,649\\times 10^{-23}\\ \\mathrm{K^{-1}\\cdot kg\\cdot m^{2}\\cdot s^{-2}}$ |\n| Hằng số Avogadro | $N_A$ | $6.022\\,140\\,76\\times 10^{23}\\ \\mathrm{mol^{-1}}$ |\n| Hiệu suất sáng của bức xạ | $K_{\\mathrm{cd}}$ | $6.83\\times 10^{2}\\ \\mathrm{cd\\cdot kg^{-1}\\cdot m^{-2}\\cdot s^{3}\\cdot sr}$ |\n| Hằng số từ | $\\mu_0$ | $1.256\\,637\\,062\\,12(19)\\times 10^{-7}\\ \\mathrm{A^{-2}\\cdot kg\\cdot m\\cdot s^{-2}}$ |\n| Hằng số điện | $\\varepsilon_0$ | $8.854\\,187\\,812\\,8(13)\\times 10^{-12}\\ \\mathrm{A^{2}\\cdot kg^{-1}\\cdot m^{-3}\\cdot s^{4}}$ |\n| Hằng số khí | $R$ | $8.314\\,462\\,618\\ldots\\ \\mathrm{K^{-1}\\cdot kg\\cdot m^{2}\\cdot mol^{-1}\\cdot s^{-2}}$ |\n| Hằng số Stefan-Boltzmann | $\\sigma$ | $5.670\\,374\\,419\\ldots\\times 10^{-8}\\ \\mathrm{K^{-4}\\cdot kg\\cdot s^{-3}}$ |\n| Hằng số hấp dẫn | $G$ | $6.674\\,30(15)\\times 10^{-11}\\ \\mathrm{kg^{-1}\\cdot m^{3}\\cdot s^{-2}}$ |\n| Khối lượng êlectron | $m_e$ | $9.109\\,383\\,701\\,5(28)\\times 10^{-31}\\ \\mathrm{kg}$ |\n| Khối lượng nơtron | $m_n$ | $1.674\\,927\\,498\\,04(95)\\times 10^{-27}\\ \\mathrm{kg}$ |\n| Khối lượng prôtôn | $m_p$ | $1.672\\,621\\,923\\,69(51)\\times 10^{-27}\\ \\mathrm{kg}$ |\n| Gia tốc trọng trường tiêu chuẩn | $g_n$ | $9.806\\,65\\ \\mathrm{m\\cdot s^{-2}}$ |"
+ ],
+ "1.3": [
+  "Trong nhiều mạch điện, tín hiệu cần được khuếch đại, dù là tín hiệu yếu của một ăng-ten hay để vặn nhạc to hơn. Trong bài này, ta muốn xem làm thế nào có thể đặt hệ số khuếch đại của một số bộ khuếch đại điện ở một giá trị cho trước.",
+  "**Phần A. Bài khởi động (2 điểm)**\n\nĐể chuẩn bị cho các câu hỏi tiếp theo, ta ôn lại ngắn gọn hai định luật Kirchhoff. Để làm việc đó, ta phân tích mạch sau đây với ba điểm nối A, B và C:\n{{fig:fig1-3a}}\n\nDựa trên các phép đo, ta biết rằng có dòng điện $1\\ \\mathrm{A}$ chạy vào mạch tại điểm nối A, có dòng điện $1\\ \\mathrm{A}$ chạy ra tại điểm nối B, và hiệu điện thế trên điện trở $R_1$ là $30\\ \\mathrm{V}$.",
+  "Nếu điện trở $R_3$ lớn gấp đôi $R_2$ thì hiệu điện thế trên $R_2$ là bao nhiêu?",
+  "**Phần B. Điều chỉnh hệ số khuếch đại (8 điểm)**\n\nTrong phần này ta xét một bộ khuếch đại đảo (xem Hình 1.3.1) và đặt ra các giả thiết sau:\n\n• Điện áp vào và điện áp ra trái dấu nhau (do đó có tên “bộ khuếch đại đảo”).\n• Điện áp vào $U_{\\mathrm{in}}$ được khuếch đại với hệ số $k_0 = -10^{6}$.\n• Bộ khuếch đại được nối với nguồn điện $12\\ \\mathrm{V}$ và $-12\\ \\mathrm{V}$ (không vẽ) và chỉ có thể tạo ra điện áp ra trong khoảng này.\n• Điện trở vào (điện trở trong giữa đầu vào và đất) của bộ khuếch đại rất lớn, $R_i = 10\\ \\mathrm{M\\Omega}$.",
+  "Khoảng điện áp lớn nhất $\\Delta U$ có thể đặt vào đầu vào để bộ khuếch đại vẫn hoạt động đúng là bao nhiêu?\n{{fig:fig1-3-1}}\n\nHình 1.3.1: Hình chữ nhật tượng trưng cho bộ khuếch đại, điện áp ra $U_{\\mathrm{out}}$ là điện áp vào $U_{\\mathrm{in}}$ được khuếch đại $k_0$ lần.",
+  "Nếu đặt điện áp $U_{\\mathrm{in}} = 1\\ \\mathrm{\\mu V}$ vào đầu vào thì dòng điện chạy qua đầu vào (in) là bao nhiêu?",
+  "Bằng cách thêm hai điện trở $R_1, R_2 \\ll R_i$, có thể đặt hệ số khuếch đại ở bất kì giá trị nào $k < k_0$, xem Hình 1.3.2. Hệ thức (với độ gần đúng tốt) giữa các dòng điện $I_1$ và $I_2$ là gì?\n{{fig:fig1-3-2}}\n\nHình 1.3.2: Bộ khuếch đại với hai điện trở thêm vào $R_1$ và $R_2$. Ngoài ra, hình còn vẽ điện áp đặt vào $U_1$ và dòng điện $I_1$ qua $R_1$, cũng như tương tự là điện áp $U_2$ và dòng điện $I_2$.",
+  "Giả sử ta muốn đạt hệ số khuếch đại $k \\ll k_0$. Tỉ số giữa $U_1$ và $U_2$ là bao nhiêu, hay nói cách khác, hệ số khuếch đại thu được theo $R_1$ và $R_2$ là bao nhiêu?",
+  "Điện áp $U_{\\mathrm{in}}$ đặt vào bộ khuếch đại là bao nhiêu?",
+  "Giả sử bạn muốn khuếch đại một tín hiệu yếu có điện áp vào $U_1 = 20\\ \\mathrm{mV}$ lên $k = 100$ lần sao cho tín hiệu có cường độ dòng điện lớn nhất là $10\\ \\mathrm{\\mu A}$. Bạn chọn các giá trị $R_1$ và $R_2$ bằng bao nhiêu? Phép gần đúng $R_1, R_2 \\ll R_i$ có còn đúng không?",
+  "**Phần C. Tốc độ quét (6 điểm)**\n\nTa trở lại với bộ khuếch đại không có các điện trở thêm vào, xem Hình 1.3.1. Thông thường các bộ khuếch đại không thể tăng điện áp vào nhanh tùy ý mà cần một thời gian nhất định để phản ứng. Tốc độ quét (slew rate) cho biết tốc độ lớn nhất mà điện áp ở đầu ra (out) của bộ khuếch đại có thể tăng.",
+  "Giả sử tốc độ quét là $10\\ \\mathrm{V\\cdot\\mu s^{-1}}$. Tần số lớn nhất vẫn còn có thể được khuếch đại xấp xỉ bằng bao nhiêu? Lưu ý: Giả sử biên độ của tín hiệu ra vào khoảng $1\\ \\mathrm{V}$ và tín hiệu vào có dạng hình sin.",
+  "Giả sử ta thay đổi tức thời điện áp ở đầu vào (in) từ $0\\ \\mathrm{V}$ lên $10\\ \\mathrm{\\mu V}$ tại $t = 0$. Điện áp ra có dạng như thế nào (hãy dùng các giá trị bằng số cho trong bài này)? Hãy vẽ đồ thị."
+ ],
+ "2.1": [
+  "Mỗi năm loài người tiêu thụ bao nhiêu trứng?\n\nA) $7.67\\times 10^{7}\\ \\mathrm{t}$\nB) $7.67\\times 10^{8}\\ \\mathrm{t}$\nC) $7.67\\times 10^{9}\\ \\mathrm{t}$\nD) $7.67\\times 10^{10}\\ \\mathrm{t}$"
+ ],
+ "2.2": [
+  "Công suất cực đại trung bình của một người đi xe đạp (trong một thời gian ngắn) là bao nhiêu?\n\nA) $10\\ \\mathrm{W}$\nB) $100\\ \\mathrm{W}$\nC) $1000\\ \\mathrm{W}$\nD) $10\\,000\\ \\mathrm{W}$\nE) $100\\,000\\ \\mathrm{W}$"
+ ],
+ "2.3": [
+  "Nhiệt độ $T$ của một lỗ đen (gọi là nhiệt độ bức xạ Hawking) về cơ bản có thể được viết như một hàm của khối lượng $M$ của nó và các hằng số cơ bản $h$ (hằng số Planck), $c$ (tốc độ ánh sáng), $k_{\\mathrm{B}}$ (hằng số Boltzmann) và $G$ (hằng số hấp dẫn). Nếu bỏ qua mọi hằng số bằng số thì $T$ tỉ lệ với:\n\nA) $\\frac{hcG}{k_{\\mathrm{B}}M}$\nB) $\\frac{hc^6}{G^2M^2}$\nC) $\\frac{hc^7}{G^2k_{\\mathrm{B}}}$\nD) $\\frac{k_{\\mathrm{B}}c^2}{GMh}$\nE) $\\frac{hc^3}{Gk_{\\mathrm{B}}M}$"
+ ],
+ "2.4": [
+  "Sabrine hoàn toàn không thích là quần áo. Vì vậy cô nhờ Maurice giúp. Biết rằng nếu làm một mình thì cô mất 1 giờ 30 phút, còn Maurice mất 3 giờ để là xong chỗ quần áo, hỏi hai người cùng làm thì cần bao nhiêu thời gian để hoàn thành công việc?\n\nA) $50\\ \\mathrm{min}$\nB) $60\\ \\mathrm{min}$\nC) $70\\ \\mathrm{min}$\nD) $80\\ \\mathrm{min}$"
+ ],
+ "2.5": [
+  "Một tảng băng (khối lượng riêng $920\\ \\mathrm{kg\\cdot m^{-3}}$) nổi trên nước (khối lượng riêng $1000\\ \\mathrm{kg\\cdot m^{-3}}$) có dạng một hình trụ thẳng đứng. Trong một ngày, nó tan nhiều đến mức phần nhô lên khỏi mặt nước ngắn đi $10\\ \\mathrm{cm}$ (nhưng vẫn có dạng hình trụ). Phần băng ở dưới mặt nước đã tan đi bao nhiêu?\n\nA) $10\\ \\mathrm{cm}$\nB) $85\\ \\mathrm{cm}$\nC) $115\\ \\mathrm{cm}$\nD) $230\\ \\mathrm{cm}$"
+ ],
+ "2.6": [
+  "Gia tốc trọng trường ($g$) phụ thuộc vào những đại lượng nào?\n\nA) Không phụ thuộc vào đại lượng nào, nó là một hằng số cơ bản.\nB) Vào khoảng cách giữa Mặt Trời và Trái Đất.\nC) Vào khối lượng của Mặt Trời.\nD) Vào độ cao.\nE) Vào áp suất khí quyển."
+ ],
+ "2.7": [
+  "Người ta cần xây một con đê để chống lũ của hồ Biel (diện tích $39\\ \\mathrm{km^2}$, chu vi $45\\ \\mathrm{km}$). Con đê phải chịu được áp suất bao nhiêu để ngăn được mực nước dâng tràn $10\\ \\mathrm{cm}$?\n\nA) $9.8\\ \\mathrm{hPa}$\nB) $8.5\\ \\mathrm{MPa}$\nC) $61\\ \\mathrm{MPa}$\nD) $440\\ \\mathrm{MPa}$\nE) $3.8\\ \\mathrm{TPa}$"
+ ],
+ "2.8": [
+  "Trong một bữa trưa thong thả, bạn nghe từ bàn đối diện rằng một con cá voi xanh có thể dài tới $33\\ \\mathrm{m}$ và nặng $200\\ \\mathrm{t}$. Đường kính của con cá voi là bao nhiêu? Để đơn giản, giả sử con cá voi được cấu tạo từ nước và có dạng hình trụ.\n\nA) $0.75\\ \\mathrm{m}$\nB) $1.5\\ \\mathrm{m}$\nC) $3\\ \\mathrm{m}$\nD) $5\\ \\mathrm{m}$\nE) $10\\ \\mathrm{m}$"
+ ],
+ "2.9": [
+  "Tim của con cá voi xanh của chúng ta bơm tới $5000\\ \\mathrm{L}$ máu mỗi phút mà chỉ cần khoảng 5 nhịp đập. Động mạch chủ có đường kính $20\\ \\mathrm{cm}$. Để được như vậy, tốc độ chảy của máu phải bằng bao nhiêu (giả sử tốc độ chảy không đổi trên toàn bộ tiết diện)?\n\nA) $50\\ \\mathrm{km\\cdot h^{-1}}$\nB) $10\\ \\mathrm{km\\cdot h^{-1}}$\nC) $5\\ \\mathrm{km\\cdot h^{-1}}$\nD) $1\\ \\mathrm{km\\cdot h^{-1}}$\nE) $0.5\\ \\mathrm{km\\cdot h^{-1}}$"
+ ],
+ "2.10": [
+  "Như chắc chắn bạn đã từng quan sát, hoa thường mọc thẳng đứng lên trên, bất kể chúng mọc trên mặt đất bằng hay trên sườn dốc. Về mặt vật lí, có thể phát biểu rằng chúng luôn mọc ngược hướng với hợp lực trung bình theo thời gian tác dụng lên chúng. Bây giờ ta đặt một chậu hoa lên một đĩa quay. Những bông hoa mới sẽ mọc theo dạng nào (chúng còn rất nhỏ khi được đặt lên đĩa quay)?\n{{fig:fig2-10}}\n\nA) I\nB) II\nC) III\nD) IV"
+ ],
+ "2.11": [
+  "Barbara có một thấu kính tiêu cự $30\\ \\mathrm{cm}$. Cô muốn nhóm lửa. Cô cần giữ thấu kính cách củi bao xa?\n\nA) Càng gần càng tốt.\nB) $15\\ \\mathrm{cm}$\nC) $30\\ \\mathrm{cm}$\nD) $60\\ \\mathrm{cm}$\nE) Càng xa càng tốt."
+ ],
+ "2.12": [
+  "Nhà du hành vũ trụ Gabriel mang theo một chai Rivella lên Mặt Trăng để giải khát. Tuy nhiên, trong chuyến đi chai Rivella đã bị lắc rất mạnh. Gabriel được cho biết rằng trên Trái Đất các chai này có áp suất nổ khoảng $5\\ \\mathrm{bar}$. Axit cacbonic thoát ra do bị lắc làm tăng áp suất riêng phần của $\\mathrm{CO_2}$ trong chai thêm $3.5\\ \\mathrm{bar}$. Gabriel có thể mang chai Rivella ra khỏi tàu vũ trụ qua khoang điều áp và chụp ảnh tự sướng với nó mà không làm bẩn bộ đồ vũ trụ (từ bên ngoài) không?\n\nA) Không, chai sẽ nổ.\nB) Có, không vấn đề gì.\nC) Không, chai sẽ bị bóp nát vào trong."
+ ],
+ "2.13": [
+  "Một nhà vật lí đãng trí đã đặt $2\\ \\mathrm{dm^3}$ bánh mì ở tiệm bánh. Người thợ làm bánh biết bạn am hiểu nhiệt động lực học nên nhờ bạn giúp nướng bánh.\nÔng nhớ rằng khối bột của ông đã nở gấp đôi thể tích khi ủ và có thể tích ban đầu là $0.8\\ \\mathrm{L}$. Phải nướng bánh ở nhiệt độ nào để bánh đạt được thể tích mong muốn một cách sát nhất có thể? Giả sử bánh đạt ngay nhiệt độ của lò và áp suất trong bánh luôn bằng $1\\ \\mathrm{bar}$. Giả sử toàn bộ khí ban đầu vẫn ở lại trong bánh. Bỏ qua sự nở vì nhiệt của chất rắn.\n\nA) $125\\ ^{\\circ}\\mathrm{C}$\nB) $175\\ ^{\\circ}\\mathrm{C}$\nC) $225\\ ^{\\circ}\\mathrm{C}$\nD) $275\\ ^{\\circ}\\mathrm{C}$\nE) $325\\ ^{\\circ}\\mathrm{C}$"
+ ],
+ "2.14": [
+  "Có $1\\ \\mathrm{kg}$ nước đang sôi trong một bình hở. Ta thả vào nước một miếng chì khối lượng $0.5\\ \\mathrm{kg}$ có nhiệt độ ban đầu $250\\ ^{\\circ}\\mathrm{C}$. Có thể nói gì về nhiệt độ $T_{\\mathrm{w}}$ của nước và $T_{\\mathrm{l}}$ của chì ngay sau khi thả miếng chì vào?\n\nA) $T_{\\mathrm{w}}$ giảm và $T_{\\mathrm{l}}$ không đổi.\nB) $T_{\\mathrm{w}}$ tăng và $T_{\\mathrm{l}}$ không đổi.\nC) $T_{\\mathrm{w}}$ tăng và $T_{\\mathrm{l}}$ giảm.\nD) $T_{\\mathrm{w}}$ không đổi và $T_{\\mathrm{l}}$ giảm.\nE) $T_{\\mathrm{w}}$ không đổi và $T_{\\mathrm{l}}$ tăng."
+ ],
+ "2.15": [
+  "Đồ thị nào mô tả đúng nhất mối quan hệ giữa động năng trung bình $E_{\\mathrm{k}}$ của một phân tử khí lí tưởng và nhiệt độ tuyệt đối $T$ của khí?\n{{fig:fig2-15}}\n\nA) a\nB) b\nC) c\nD) d\nE) e"
+ ],
+ "2.16": [
+  "Mathilde đang lắp một mạch điện nhỏ để khuếch đại tín hiệu. Cô cần một điện trở đúng $72\\ \\mathrm{m\\Omega}$. Vì không tìm được cái nào, cô quyết định tự làm bằng một đoạn dây đồng đường kính $0.5\\ \\mathrm{mm}$. Biết độ dẫn điện của đồng là $\\sigma = 5.95\\times 10^{7}\\ \\mathrm{\\Omega^{-1}\\cdot m^{-1}}$, cô cần đoạn dây dài bao nhiêu?\n\nA) $5.90\\times 10^{-1}\\ \\mathrm{m}$\nB) $8.40\\times 10^{-1}\\ \\mathrm{m}$\nC) $1.19\\ \\mathrm{m}$\nD) $1.69\\ \\mathrm{m}$"
+ ],
+ "2.17": [
+  "Bạn có một điện trở có hình dạng người tuyết.\n{{fig:fig2-17a}}\n\nĐộ giảm điện thế theo khoảng cách sẽ có dạng như thế nào?\n{{fig:fig2-17b}}\n\nA) I\nB) II\nC) III\nD) IV"
+ ],
+ "2.18": [
+  "Điện nghiệm lá là một dụng cụ dùng để phát hiện sự có mặt của điện tích. Nó gồm một núm kim loại và hai lá kim loại nhỏ đặt bên trong một buồng chân không (màu đỏ), được nối với núm bằng một thanh kim loại. Hai lá có thể chuyển động tự do. Hình vẽ cho thấy một điện nghiệm tích điện *dương*. Bây giờ giả sử ta đưa một thanh thủy tinh tích điện *dương* lại gần núm của điện nghiệm này nhưng không chạm vào nó. Có thể nói gì về điện tích của núm và khoảng cách giữa hai lá?\n{{fig:fig2-18}}\n\nA) Điện tích trên núm giảm và khoảng cách giữa hai lá giảm.\nB) Điện tích trên núm giảm nhưng khoảng cách giữa hai lá tăng.\nC) Điện tích trên núm tăng và khoảng cách giữa hai lá tăng.\nD) Điện tích trên núm tăng nhưng khoảng cách giữa hai lá giảm.\nE) Không có gì thay đổi."
+ ],
+ "2.19": [
+  "Trong mạch điện sau, ta biết có dòng điện $3\\ \\mathrm{A}$ chạy qua điện trở $2\\ \\Omega$. Điện áp do nguồn điện áp cung cấp là bao nhiêu?\n{{fig:fig2-19}}\n\nA) $U = 12\\ \\mathrm{V}$\nB) $U = 21\\ \\mathrm{V}$\nC) $U = 24\\ \\mathrm{V}$\nD) $U = 30\\ \\mathrm{V}$\nE) $U = 42\\ \\mathrm{V}$\nF) $U = 51\\ \\mathrm{V}$"
+ ],
+ "2.20": [
+  "Một xung hình tam giác có chiều dài $L$ bị phản xạ hoàn toàn tại đầu cố định của sợi dây mà nó truyền trên đó. Xung sẽ có hình dạng như thế nào sau khi một đoạn dài $\\frac{3L}{4}$ của xung đã bị phản xạ?\n{{fig:fig2-20a}}\n{{fig:fig2-20b}}"
+ ]
+}
