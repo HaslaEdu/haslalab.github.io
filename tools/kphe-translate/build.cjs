@@ -116,9 +116,24 @@ function title(rec, L) {
 const JAMO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ', LATIN = 'ABCDEFGHIJ';
 const WORDS = { 렌즈: 'lens', 공기: 'air', 물: 'water', 수은: 'mercury', 처음: 'initial', 나중: 'final', 전: 'before', 후: 'after' };
 
+/* the Chinese and Japanese words of the CPhO and JPhO formulas (math-words.cjs), and the glosses that explained them:
+   "(一定 = constant)", "(前: front, 后: rear)", "spaceship A (甲)" */
+const { WORD } = require('./math-words.cjs');
+const KEYS = Object.keys(WORD).sort((a, b) => b.length - a.length).join('|');
+const GLOSS = '[(（](?:(?:' + KEYS + ')(?:…の仕事率)? ?[=:：] ?[^,،、，()（）]+[,،、，]? ?)+[)）]';
+const CJK_GLOSS = new RegExp('(^|\\n)' + GLOSS + '[.,;:।。、，]? ?|[ ]?' + GLOSS + '|[ ]?[(（][甲乙丙][)）]| ?\\(内는 ‘안쪽’\\)', 'g');
+function mathWords(text, rec, lang) {
+  const from = (rec.source_language || '').toLowerCase();
+  if (!/^(ja|zh)$/.test(from) || from === lang) return text;
+  let hit = false;
+  const t = text.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, m => m
+    .replace(/\\text\{([^{}]+)\}/g, (all, w) => { if (!WORD[w]) return all; hit = true; return WORD[w][lang] ? '\\text{' + WORD[w][lang] + '}' : ''; })
+    .replace(/\/日\}/g, () => { hit = true; return '}/\\text{' + WORD['日'][lang] + '}'; }));
+  return hit ? t.replace(CJK_GLOSS, (m, start) => start || '').replace(/(\\text\{([^{}]+)\}\$) ?[(（]\2[)）]/g, '$1') : t;   // "= constant (constant)"
+}
 function clean(text, rec, lang, L) {
-  if (lang === 'ko') return text;   // nothing Korean to replace or explain
-  let t = text;
+  let t = mathWords(text, rec, lang);
+  if (lang === 'ko') return t;   // nothing Korean to replace or explain
   // statement letters
   // (not where the letter names a shape: "an ㄴ-shaped hole", "en forma de ㄷ", "berbentuk ㄷ")
   /* a letter used as a shape (an ㄴ-shaped hole, forma de ㄷ, ㄴ字形, chữ ㄷ, буквы ㄷ, ㄷ-образный, ㄴ-förmig, ㄴ-आकार,
@@ -158,6 +173,18 @@ function pngSize(f) { const b = fs.readFileSync(f); return { width: b.readUInt32
 const CHOICE = /^[①②③④⑤⑥⑦⑧⑨⑩]/;
 // some transcriptions carry a written-out "\n" for a line break: outside $…$ it can only be one (\nu, \neq live in maths)
 const realBreaks = t => t.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g).map((x, i) => i % 2 ? x : x.replace(/\\n/g, '\n')).join('');
+/* "① a ② b" on one line is two choices, but "⑤ none of ① to ④" is one: inside a line a marker opens a new choice
+   only when it is the next number */
+function splitChoices(lines) {
+  const items = [];
+  for (const line of lines) {
+    let start = 0, n = MARKS.indexOf(line[0]);
+    for (let i = 1; i < line.length; i++) if (n >= 0 && MARKS[n + 1] === line[i] && /\s/.test(line[i - 1])) { items.push(line.slice(start, i)); start = i; n++; }
+    items.push(line.slice(start));
+  }
+  return items.map(x => x.trim()).filter(Boolean);
+}
+const MARKS = '①②③④⑤⑥⑦⑧⑨⑩';
 function blockHtml(rec, text, lang) {
   const lines = realBreaks(text).split('\n'), out = [];
   let para = [], table = [];
@@ -172,10 +199,10 @@ function blockHtml(rec, text, lang) {
   const flushChoices = () => {
     if (!choices.length) return;
     // choices may share a line: "① a ② b"
-    const items = choices.join(' ').split(/(?=[①②③④⑤⑥⑦⑧⑨⑩])/).map(x => x.trim()).filter(Boolean);
+    const items = splitChoices(choices);
     const longest = Math.max(...items.map(x => x.replace(/\$[^$]*\$/g, 'xxxx').length));
     const cols = longest <= 14 ? Math.min(5, items.length) : longest <= 34 ? 2 : 1;
-    out.push(`<div class="ch" style="grid-template-columns:repeat(${cols},1fr)">` + items.map(x => '<div>' + inline(x, lang) + '</div>').join('') + '</div>');
+    out.push(`<div class="ch" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">` + items.map(x => '<div>' + inline(x, lang) + '</div>').join('') + '</div>');
     choices = [];
   };
   for (const raw of lines) {
@@ -192,6 +219,28 @@ function blockHtml(rec, text, lang) {
   }
   flushPara(); flushTable(); flushChoices();
   return out.join('\n');
+}
+
+/* Runs in the page. A table or formula wider than its column is cut off at the page edge (or, left to right, shrinks the
+   whole paper): give a choice row fewer columns, then set what is still too wide smaller. */
+function fitWidth() {
+  // a displayed formula's own box is as wide as the column whatever it holds: measure its parts
+  const span = e => {
+    const rs = [...(e.matches('.katex-html') ? e.querySelectorAll('.base, .tag') : [])].map(x => x.getBoundingClientRect()).filter(r => r.width);
+    if (!rs.length) rs.push(e.getBoundingClientRect());
+    return [Math.min(...rs.map(r => r.left)), Math.max(...rs.map(r => r.right))];
+  };
+  const wide = (e, box) => { const [l, r] = span(e), b = box.getBoundingClientRect(); return Math.max(b.left - l, r - b.right) > 1; };
+  const parts = c => [...c.querySelectorAll('.katex-html')];
+  for (const ch of document.querySelectorAll('.ch')) {
+    let cols = getComputedStyle(ch).gridTemplateColumns.split(' ').length;
+    const tight = d => parts(d).some(k => wide(k, d) || (span(k)[1] - span(k)[0] + 26 > d.clientWidth));   // the marker needs room too
+    while (cols > 1 && [...ch.children].some(tight)) { cols = cols > 2 ? 2 : 1; ch.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))'; }
+  }
+  const shrink = (e, box) => { for (let f = 95; f >= 40 && wide(e, box); f -= 5) (e.closest('.katex') || e).style.fontSize = f + '%'; };
+  for (const t of document.querySelectorAll('.tb')) shrink(t, t.parentElement);
+  for (const k of document.querySelectorAll('.katex-html')) { const box = k.closest('.ch > div, .dm, p, .b, .sh'); if (box && !k.closest('.tb')) shrink(k, box); }
+  document.body.dataset.fit = '1';
 }
 
 function paperHtml(rec, lang) {
@@ -226,6 +275,7 @@ function paperHtml(rec, lang) {
 @font-face{font-family:"HL KR";src:url("${url(FONTS + '/NotoSansKR-Bold.ttf')}");font-weight:700}
 ${(L.faces || []).map(([family, file, weight]) => `@font-face{font-family:"${family}";src:url("${url(file.startsWith('/') ? file : path.join(__dirname, 'fonts', file))}");font-weight:${weight}}`).join('\n')}
 .katex{direction:ltr;unicode-bidi:isolate}
+.katex .katex-mathml{display:none}  /* the hidden copy still counts for the printed width: one long formula shrinks and cuts off the page */
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:10.2pt;line-height:1.5;color:#111${L.keepWords ? ';word-break:keep-all;overflow-wrap:anywhere' : ''}}
@@ -234,7 +284,7 @@ body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:
 .cover h1{font-size:17pt;margin:1mm 0 0.5mm}
 .cover .l{font-size:11pt;font-weight:700}
 .cover .note{font-size:8.3pt;color:#444;margin-top:2.5mm;line-height:1.45}
-.pr{display:grid;grid-template-columns:${Math.max(9, 3.4 + 2.4 * Math.max(...rec.problems.map(p => String(p.n).length))).toFixed(1)}mm 1fr;margin:0 0 5mm;break-inside:avoid-page}
+.pr{display:grid;grid-template-columns:${Math.max(9, 3.4 + 2.4 * Math.max(...rec.problems.map(p => String(p.n).length))).toFixed(1)}mm minmax(0,1fr);margin:0 0 5mm;break-inside:avoid-page}
 .pr .n{font-weight:700;font-size:11pt}
 .pr.long{break-inside:auto}
 .sh{border:0.3mm solid #888;border-radius:1.5mm;padding:2.5mm 3.5mm 1mm;margin:0 0 4mm;break-inside:avoid-page}
@@ -253,7 +303,8 @@ figure img{max-width:100%;max-height:105mm;object-fit:contain}
 <div class="cover"><div class="c">${esc(T.comp)} · ${T.year}</div><h1>${esc(T.line || T.comp)}</h1><div class="l">${esc(L.name)} · ${esc(L.unofficial)}</div>
 <div class="note">${esc(rec.contest === 'kphe' ? L.note : recordNote(rec, lang))}${hasPanels && rec.contest === 'kphe' ? ' ' + esc(L.panels) : ''}</div></div>
 ${probs}
-<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#c00'});</script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#c00'});
+document.fonts.ready.then(${fitWidth});</script>
 </body></html>`;
 }
 
@@ -291,8 +342,10 @@ async function main() {
       p.on('pageerror', e => errors.push(String(e)));
       const tmp = path.join(require('os').tmpdir(), 'kphe-tr-' + process.pid + '.html');
       fs.writeFileSync(tmp, paperHtml(rec, lang));
+      await p.setViewportSize({ width: Math.floor(178 / 25.4 * 96), height: 1000 });   // the text column of the printed page
+      await p.emulateMedia({ media: 'print' });
       await p.goto(url(tmp), { waitUntil: 'load' });
-      await p.evaluate(() => document.fonts.ready);
+      await p.waitForFunction(() => document.body.dataset.fit);
       const bad = await p.$$eval('.katex-error', xs => xs.map(x => x.title || x.textContent).slice(0, 5));
       for (const img of await p.$$eval('img', xs => xs.filter(x => !x.complete || !x.naturalWidth).map(x => x.src))) errors.push('image not loaded: ' + img);
       if (errors.length) throw new Error(rec.id + ' ' + lang + ': ' + errors.join('; '));
