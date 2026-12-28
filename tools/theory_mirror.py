@@ -32,7 +32,15 @@ def gh(*args, check=True):
 
 def assets(tag, cache={}):
     if tag not in cache:
-        r = gh('release', 'view', tag, '--json', 'assets', check=False)
+        # Only a missing release is created; any other failure (rate limit, network) is tried again.
+        for i in range(6):
+            r = gh('release', 'view', tag, '--json', 'assets', check=False)
+            if not r.returncode or 'release not found' in r.stderr:
+                break
+            print('release view %s failed: %s' % (tag, r.stderr.strip()[:200]), flush=True)
+            time.sleep(20 * (i + 1))
+        else:
+            raise RuntimeError('cannot read release ' + tag)
         if r.returncode:
             gh('release', 'create', tag, '--title', tag, '--notes', 'Problem sheets and solutions (%s), served by the PDF Worker.' % tag)
             cache[tag] = set()

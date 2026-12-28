@@ -1,0 +1,41 @@
+{
+ "1": [
+  "Tarmo tem uma xícara da qual bebe água o dia inteiro. Ao acordar de manhã, ele enche de água a xícara inicialmente vazia. Em $T = 10$ minutos, Tarmo bebe, a uma taxa constante, exatamente metade da água da xícara e, em seguida, completa a xícara com água da torneira até que ela esteja cheia de novo. Depois disso, ele bebe novamente, a uma taxa constante, em $T = 10$ minutos, até a metade da xícara, enche-a de novo, e assim por diante, continuando até a noite, quando esvazia a xícara ao ir dormir. Determine o tempo médio passado na xícara entre todas as moléculas de água que estiveram na xícara em algum momento do dia. Você pode supor que o tempo em que Tarmo fica acordado é muito maior que $T$ e que o tempo gasto para encher a xícara é desprezível."
+ ],
+ "2": [
+  "Rando andava de ônibus e notou que havia se acumulado água entre os vidros da janela do ônibus. O ônibus da linha regional atravessa a plana Estônia e já vem trafegando há bastante tempo no limite de velocidade. Como o ponto de ônibus já estava à vista, o ônibus começou a frear uniformemente com desaceleração $a$. Com isso, a água entre os vidros da janela começou a se mover até chegar a uma nova posição de equilíbrio. Determine a variação da energia potencial da água causada pela frenagem do ônibus. O espaço entre os vidros tem comprimento $x$, altura $h$ e espessura $d$. A altura da água é $h_0$, e a quantidade dela é justamente tal que o fundo do espaço entre os vidros está sempre coberto e a água não chega ao topo. A densidade da água é $\\rho$, a aceleração da gravidade da Terra é $g$, e não é necessário levar em conta a tensão superficial."
+ ],
+ "3": [
+  "A figura mostra os planos de duas lentes convergentes e a trajetória de um feixe estreito de raios paralelos que entra no sistema. Construa os eixos ópticos principais das lentes, sabendo que o feixe que sai do sistema também é paralelo e duas vezes mais largo que o que entra. Resolva o problema na folha extra.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Os potes de sopa costumam trazer no rótulo o volume de $500\\ \\mathrm{ml}$. Mas, medindo com mais atenção, constata-se que na verdade cabem no pote $580\\ \\mathrm{ml}$ de líquido. Os potes modernos têm também um chamado botão de segurança, pelo qual se pode saber se o pote já foi aberto: se o botão está afundado, há no pote uma pressão abaixo da atmosférica, o que significa que o pote não foi aberto desde que foi fechado.",
+  "Qual deve ter sido, aproximadamente, a temperatura mínima da sopa no momento em que foi colocada no pote para que o botão de segurança se feche, se para pressionar o botão são necessários $5\\ \\mathrm{N}$, o diâmetro do botão é $2.5\\ \\mathrm{cm}$, a capacidade térmica do ar é desprezível em comparação com a da sopa e a dilatação térmica da sopa é desprezível nessas condições?",
+  "Com que força se deve girar a tampa do pote para abri-lo, sabendo que a temperatura da sopa no momento em que foi colocada no pote era $90\\ ^\\circ\\mathrm{C}$? O diâmetro da tampa é $8.4\\ \\mathrm{cm}$ e o ângulo de hélice da rosca do pote é $6^\\circ$.",
+  "A temperatura ambiente é $20\\ ^\\circ\\mathrm{C}$ e a pressão do ar, $101\\ \\mathrm{kPa}$. Não leve em conta os efeitos devidos à condensação do vapor de água."
+ ],
+ "5": [
+  "Considere uma barra de comprimento $L$ orientada verticalmente ($L$ é paralelo ao raio vetor) em uma órbita circular a uma distância $R$ do centro da Terra. Determine a tensão mecânica, isto é, a razão entre a força de tração e a área da seção transversal da barra, no ponto médio da barra, supondo que $L \\ll R$. A densidade da barra é $\\rho$, a massa da Terra, $M$, e a constante gravitacional, $G$.\n\nDica: se $L \\ll R$, a força da gravidade em função da distância ao ponto médio da barra pode ser linearizada, isto é, pode-se usar a aproximação $1/(R+x)^2 \\approx 1/R^2 - 2x/R^3$."
+ ],
+ "6": [
+  "Um cômodo é iluminado por um grande número de diodos emissores de luz. Para mantê-los funcionando, usa-se uma fonte de corrente contínua que fornece ao par de fios que leva aos diodos uma corrente contínua $I_0 = 2\\ \\mathrm{A}$, desde que a tensão entre os fios não exceda $U_0 = 24\\ \\mathrm{V}$. Se a tensão $U_0$ não basta para atingir a corrente $I_0$, a tensão entre os fios é igual a $U_0$. Os LEDs estão ligados em série, e sua potência total em funcionamento é $P_0 = 38\\ \\mathrm{W}$. Da fonte aos diodos vai um par de fios de cobre de comprimento $l = 10\\ \\mathrm{m}$; o diâmetro do fio é $d = 1\\ \\mathrm{mm}$ e a distância entre os eixos dos dois fios é $a = 5\\ \\mathrm{mm}$. Para calcular a indutância por unidade de comprimento do par de fios, você pode usar a fórmula $\\lambda = \\frac{\\mu_0}{\\pi}\\ln a/d$, em que $\\mu_0 = 4\\pi\\cdot 10^{-7}\\ \\mathrm{H/m}$. Para os LEDs, pode-se usar um modelo simplificado: enquanto a tensão no diodo é menor que a chamada tensão de condução, não passa corrente pelo diodo; quando passa corrente pelo diodo, a tensão nele é igual à tensão de condução.\n\nNo início, o sistema está desligado. Quanto tempo depois de ligada a fonte de alimentação os diodos atingem a potência máxima? Esboce em um gráfico como a potência da fonte depende do tempo depois do fechamento da chave do circuito."
+ ],
+ "7": [
+  "Determine a distância entre a peça de xadrez das fotos e a lente da câmera. As duas fotos foram tiradas com a mesma câmera e à mesma distância da borda do tabuleiro de xadrez. Sabe-se que, entre a primeira e a segunda foto, a câmera foi deslocada no plano horizontal de $s = 2\\ \\mathrm{cm}$ paralelamente à borda do tabuleiro. O lado de uma casa do tabuleiro mede $d = 3\\ \\mathrm{cm}$. Não leve em conta os efeitos esféricos devidos à curvatura da lente. Você pode fazer medições na folha extra (nas imagens em preto e branco).\n{{fig:fig7}}"
+ ],
+ "8": [
+  "Um planador de massa $m = 120\\ \\mathrm{kg}$ está a uma altura $h = 500\\ \\mathrm{m}$ acima do solo. A resistência do ar que atua sobre o planador é dada pela fórmula $F_t = kv^2C_d$, em que $k$ é uma constante de valor $0.5\\ \\mathrm{kg/m}$, $v$, a velocidade da aeronave e $C_d$, um coeficiente. A força de sustentação das asas é dada pela fórmula $F_l = kv^2C_l$, em que $k$ e $v$ são os mesmos da fórmula da resistência do ar e $C_l$ é outro coeficiente. Os valores dos coeficientes que descrevem a resistência do ar e a sustentação das asas dependem do ângulo da asa em relação à fuselagem, que o piloto pode alterar conforme a necessidade. A aceleração da gravidade é $g = 9.8\\ \\mathrm{m/s^2}$; além disso, pode-se supor que na situação estudada vale $C_l \\gg C_d$. Qual é o maior tempo de voo possível do planador, se sua velocidade é constante e o voo ocorre em ar parado? Na resolução, use o gráfico anexo, que descreve a relação entre $C_l$ e $C_d$.\n{{fig:fig8}}"
+ ],
+ "9": [
+  "Uma bolha de sabão de raio $R = 1\\ \\mathrm{cm}$ gruda em uma superfície de água. Quanto variou, nesse processo, a pressão dentro da bolha de sabão? Você pode fazer aproximações razoáveis nos cálculos. O volume da bolha de sabão aumentou ou diminuiu? O coeficiente de tensão superficial da água com sabão é $\\sigma = 36\\cdot 10^{-3}\\ \\mathrm{N/m}$; o processo ocorre à pressão atmosférica $P_0 = 1.01\\cdot 10^5\\ \\mathrm{Pa}$."
+ ],
+ "10": [
+  "Um solenoide (uma hélice cilíndrica) tem $N$ espiras, raio $r$ e comprimento $L$, sendo $r \\ll L$, e é percorrido por uma corrente $I$. Um elétron é disparado para dentro de uma das extremidades do solenoide com velocidade $v$. Quanto diferem o tempo máximo e o tempo mínimo gastos para atravessar o solenoide, de modo que o elétron saia pela outra extremidade do solenoide? O ponto e o ângulo de entrada do elétron podem ser escolhidos livremente. A massa do elétron é $m$ e sua carga é $-e$."
+ ],
+ "E1": [
+  "Determine a densidade da madeira. A densidade da água é $\\rho_v = 1000\\ \\mathrm{kg/m^3}$.\n\nMaterial: uma régua de madeira com um pequeno peso preso a uma das extremidades, que não pode ser removido; um recipiente largo com água."
+ ],
+ "E2": [
+  "Determine o circuito que está dentro da caixa-preta e os valores das grandezas que caracterizam seus componentes.\n\nMaterial: uma caixa-preta com três terminais de saída, contendo três componentes elétricos ligados de maneira desconhecida, um multímetro, um capacitor de capacitância conhecida ($3.3\\ \\mathrm{mF}$)."
+ ]
+}

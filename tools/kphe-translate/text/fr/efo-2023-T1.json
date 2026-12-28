@@ -1,0 +1,44 @@
+{
+ "1": [
+  "Un conducteur de bus veut rouler en douceur, c'est-à-dire de telle sorte que les passagers qui se tiennent debout dans le bus sans se tenir à quoi que ce soit ne risquent pas de perdre l'équilibre et de tomber à cause d'une accélération ou d'un freinage brusques. C'est pourquoi, lorsqu'il freine, il augmente peu à peu la pression sur la pédale de frein jusqu'à l'arrêt du bus. Une telle conduite est-elle douce ? Si elle est douce, justifiez pourquoi. Si elle n'est pas douce, expliquez à quel moment les passagers debout risquent de perdre l'équilibre, dans quel sens ils risquent de tomber et comment il faudrait freiner pour que le freinage soit doux, c'est-à-dire pour que les passagers debout ne risquent à aucun moment de perdre l'équilibre."
+ ],
+ "2": [
+  "Lorsqu'on fait paître des bêtes avec une clôture électrique, le pâturage est entouré d'un long fil isolé électriquement du sol par des piquets. Le générateur de la clôture électrique envoie dans ce fil une tension impulsionnelle : des périodes sans tension alternent avec de courtes périodes avec tension. Pendant une impulsion de tension, on peut considérer le générateur de tension de la clôture comme une force électromotrice $\\mathcal{E}$ ayant une certaine résistance interne $R$. Une impulsion électrique est mortellement dangereuse si une personne est traversée par un courant supérieur à $I_0 = 30\\ \\mathrm{mA}$. On sait ce qui suit sur une certaine marque de clôture électrique : si l'une des bornes de sortie du générateur est mise à la terre et si le fil de clôture partant de l'autre est parfaitement isolé du sol, alors la tension entre le fil et le sol est, pendant l'impulsion, $U_m = 15\\ \\mathrm{kV}$. Une personne qui marche pieds nus, et qui est donc en bon contact électrique avec le sol, touche le fil de la clôture avec la main sèche et reçoit une décharge électrique. On supposera que la résistance du corps humain est très inférieure à la résistance de la peau sèche de la main, $r = 5\\ \\mathrm{k\\Omega}$.",
+  "Dessinez un schéma électrique décrivant la situation au moment où la personne reçoit une décharge de la clôture.",
+  "Quelles valeurs de la résistance interne $R$ sont admissibles ?"
+ ],
+ "3": [
+  "Construisez toutes les images de l'objet $AB$ (voir le dessin sur la feuille annexe). Le schéma comporte un mur gris, un miroir semi-transparent bleu incliné à $45^\\circ$ (la moitié de la lumière le traverse tout droit, l'autre moitié est réfléchie comme par un miroir plan ordinaire), une lentille convergente de distance focale $f$ et un miroir plan. Résolvez le problème sur la feuille annexe.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Un navire qui traversait le canal de Suez s'y est coincé de telle sorte qu'il a bloqué tout le canal. La longueur du navire est $l$, sa largeur $w$, sa hauteur $h$ et sa masse $m$. Une fraction $k$ du volume du navire se trouve au-dessous de la ligne de flottaison, avec $klwh\\rho < m$. On peut supposer que le navire est un parallélépipède rectangle à répartition de masse uniforme et que $l \\gg w$. La masse volumique de l'eau est $\\rho$, l'accélération de la pesanteur $g$ et la largeur du canal $d$. Le coefficient de frottement entre la coque du navire et le canal est $\\mu$. Des remorqueurs tirent les deux extrémités du navire dans la direction du canal, en sens opposés. Avec quelle force $F$ les remorqueurs doivent-ils tirer pour que le navire coincé commence à bouger ?"
+ ],
+ "5": [
+  "Mari a chez elle une ventilation mécanique. Elle a constaté qu'elle doit remplir son humidificateur, dont le réservoir contient $m = 1\\ \\mathrm{kg}$ d'eau, toutes les dix heures pour maintenir dans la pièce une humidité relative de $r_1 = 50\\%$. À l'extérieur, la température est $T_2 = -5\\ ^\\circ\\mathrm{C}$ et l'humidité relative $r_2 = 80\\%$ ; dans la pièce, la température est $T_1 = 20\\ ^\\circ\\mathrm{C}$. À l'aide du graphique ci-joint de la pression de vapeur saturante, trouvez à quel débit la ventilation mécanique renouvelle l'air de la pièce. La masse molaire de l'eau est $M = 18\\ \\mathrm{g/mol}$, la constante universelle des gaz $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$ et la pression de l'air $p = 100\\ \\mathrm{kPa}$.\n{{fig:fig5}}"
+ ],
+ "6": [
+  "On pose lentement une aiguille de masse $m = 0.5\\ \\mathrm{g}$ et de longueur $l = 6\\ \\mathrm{cm}$ à la surface de l'eau. De quel angle par rapport à l'horizontale la surface de l'eau est-elle inclinée au contact de l'aiguille ? Le coefficient de tension superficielle de l'eau est $\\sigma = 72.8\\ \\mathrm{mN/m}$ et l'accélération de la pesanteur $g = 9.81\\ \\mathrm{m/s^2}$. On peut ne pas tenir compte de la poussée d'Archimède."
+ ],
+ "7": [
+  "Un satellite artificiel tourne autour d'une planète sur une orbite circulaire de rayon $r = 55\\,199\\ \\mathrm{km}$ à la vitesse $v = 2.4\\ \\mathrm{km/s}$. On peut communiquer au satellite, en un temps bref, une variation de vitesse $\\Delta v = 0.7\\ \\mathrm{km/s}$.",
+  "Quelle serait la plus grande distance $R_1$ du satellite au centre de la planète si l'on accélérait le satellite dans le sens de son mouvement ?",
+  "Quelle serait la plus grande distance $R_2$ si l'accélération était dirigée à l'opposé de la planète ?"
+ ],
+ "8": [
+  "Comme on le sait bien en mécanique, pour une vitesse initiale donnée (et en l'absence de résistance de l'air), un corps lancé va le plus loin lorsque l'angle de lancer par rapport à l'horizontale est de $45^\\circ$. Au lancer du poids, l'angle optimal est un peu plus petit.",
+  "Trouvez sa valeur, en supposant que la portée maximale du poids est $s_{\\mathrm{m}} = 20\\ \\mathrm{m}$, que le lanceur lâche le poids à une hauteur $h_0 = 2\\ \\mathrm{m}$ au-dessus du sol et que la vitesse initiale ne dépend pas de la direction du lancer.",
+  "Quelle est la vitesse initiale d'un tel poids ?\n\nAccélération de la pesanteur $g = 9.8\\ \\mathrm{m/s^2}$."
+ ],
+ "9": [
+  "Un film plastique de format A4, d'aire totale $S = 630\\ \\mathrm{cm^2}$, est chargé d'électricité statique avec une densité surfacique positive uniforme. Si l'on applique ce film contre une plaque métallique mise à la terre, dont l'aire est très supérieure à celle du film, le film « colle » à la plaque et, pour faire glisser le film le long de la plaque, il faut exercer une force $F = 0.1\\ \\mathrm{N}$ parallèle à la plaque ; le coefficient de frottement entre le film et la plaque est $\\mu = 0.5$. La masse du film est très inférieure à $20\\ \\mathrm{g}$. Quelle tension le film acquiert-il par rapport à la plaque métallique si on le décolle de la plaque et qu'on le maintient à une distance $h = 5\\ \\mathrm{cm}$ de celle-ci, parallèlement à la plaque ? Constante électrique $\\varepsilon_0 = 8.85\\cdot 10^{-12}\\ \\mathrm{F/m}$."
+ ],
+ "10": [
+  "Une balle de tennis imbibée et pleine d'eau flotte dans l'eau de telle sorte qu'elle est presque entièrement immergée et que son bord supérieur touche la surface de l'eau. Vue de la rive, d'une hauteur $H = 2\\ \\mathrm{m}$, la balle paraît aplatie en forme d'ellipsoïde, le rapport de la largeur à la hauteur étant $k = 3$. À quelle distance de l'œil de l'observateur se trouve la balle, si l'indice de réfraction de l'eau est $n = \\frac{4}{3}$ ? On peut faire des approximations raisonnables pour résoudre le problème."
+ ],
+ "E1": [
+  "Déterminez aussi précisément que possible la longueur du filament d'une ampoule à incandescence. Le filament a la forme d'une longue hélice (c'est-à-dire d'un ressort) ; il faut trouver sa longueur totale (la longueur qu'il aurait si l'on étirait l'hélice jusqu'à la rendre rectiligne).\n\nMatériel : lentille sur socle, lampe à incandescence protégée par un boîtier, bloc d'alimentation, écran (bloc entouré de papier), mètre ruban. La lentille peut être considérée comme une lentille mince dont le plan est marqué d'un trait sur le boîtier.\n\nAvertissements ! Il est interdit de retirer la lampe du boîtier. Pour éviter une surchauffe, la lampe ne doit être allumée qu'en position debout (le verre étant vertical)."
+ ],
+ "E2": [
+  "Trouvez aussi précisément que possible le travail total nécessaire pour serrer complètement l'une contre l'autre les extrémités d'une pince à linge. Pression atmosphérique $p_0 = 1.01\\cdot 10^5\\ \\mathrm{Pa}$.\n\nMatériel : pince à linge, seringue (sans aiguille), bouchon à vis pour fermer hermétiquement l'embout de la seringue, pied à coulisse électronique.\n\nAvertissements ! Ne pas retirer le piston de la seringue de son cylindre, car il est lubrifié à l'huile de silicone et salit. Ne pas démonter la pince à linge ! Pour fermer la seringue avec le bouchon, visser le bouchon avec une force modérée ; cela suffit pour une fermeture hermétique, et un serrage trop fort peut abîmer le filetage."
+ ]
+}

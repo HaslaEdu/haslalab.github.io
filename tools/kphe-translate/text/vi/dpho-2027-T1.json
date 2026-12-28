@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Mời tất cả lên máy bay, *cleared for take-off* (được phép cất cánh), và thế là chuyến bay bắt đầu. Đồ thị biểu diễn theo thời gian các giá trị đo của ba cảm biến gia tốc, được ghi bằng ứng dụng “phyphox” trong lúc máy bay cất cánh và sau đó được làm trơn. Máy bay bắt đầu lăn bánh từ trạng thái đứng yên, còn điện thoại thông minh nằm trên một chiếc ghế.\n{{fig:fig1}}",
+  "Cho biết đồ thị nào ứng với gia tốc theo hướng của đường băng. Dùng các số liệu trong đồ thị, hãy xác định gần đúng tốc độ rời đất $v_{\\mathrm{r}}$ của máy bay trong lần cất cánh này.",
+  "Mọi việc đều ổn! Phòng trường hợp, may thay rất hiếm, xảy ra sự cố với một động cơ khi máy bay nhiều động cơ cất cánh, vì lí do an toàn người ta quy định một tốc độ quyết định $v_1$. Nếu một động cơ hỏng ở tốc độ $v \\le v_1$ thì việc cất cánh bị hủy bỏ; nếu $v > v_1$ thì việc cất cánh được tiếp tục bất chấp động cơ hỏng.\n\nTốc độ quyết định $v_1$ và chiều dài đường băng phải thỏa mãn các điều kiện sau:\ni. Đường băng phải đủ dài để đạt được $v_1$ với tất cả các động cơ rồi dừng lại hẳn với lực hãm cực đại mà không dùng lực đẩy ngược.\nii. Đường băng phải đủ dài để đạt được $v_1$ với tất cả các động cơ rồi tiếp tục tăng tốc đến tốc độ rời đất $v_{\\mathrm{r}}$ khi một động cơ đã hỏng.\n\nBây giờ xét một máy bay khối lượng $m$ có hai động cơ, mỗi động cơ tạo ra lực đẩy $F_{\\mathrm{T}}$. Hệ thống phanh tạo ra một lực hãm không đổi $F_{\\mathrm{B}}$. Ngoài lực hãm $F_{\\mathrm{B}}$, bỏ qua mọi hiệu ứng ma sát.",
+  "Với các điều kiện i. và ii., hãy xác định biểu thức cho chiều dài đường băng tối thiểu cần thiết, lần lượt là $s_{\\mathrm{i}}$ và $s_{\\mathrm{ii}}$, theo các tham số đã cho.",
+  "Với một cách chọn $v_1$ nhất định, chiều dài đường băng tối thiểu cần để thỏa mãn cả hai điều kiện sẽ nhỏ nhất.",
+  "Xác định giá trị này của $v_1$ và chiều dài đường băng nhỏ nhất $s_{\\mathrm{min}}$ cho một lần cất cánh của máy bay Airbus A320 với các giá trị: $m = 75\\ \\mathrm{t}$, $F_{\\mathrm{T}} = 118\\ \\mathrm{kN}$, $F_{\\mathrm{B}} = 100\\ \\mathrm{kN}$ và $v_{\\mathrm{r}} = 75\\ \\mathrm{m\\,s^{-1}}$."
+ ],
+ "2": [
+  "Bằng cách cọ xát vào áo len hoặc một tấm lông thú (tổng hợp), có thể làm cho lớp màng cao su mỏng của quả bóng bay nhiễm điện. Khi đó quả bóng đã nhiễm điện có thể dính vào trần nhà, như trong ảnh. Sau đây, xét một quả bóng bay hình cầu bơm đầy không khí, vỏ bóng có khối lượng $m = 2.7\\ \\mathrm{g}$ và được tích điện đều với điện tích $q = -4.0\\cdot 10^{-7}\\ \\mathrm{C}$. Quả bóng được áp vào trần nhà và dính vào đó mà không rơi xuống.\n{{fig:fig2}}",
+  "Giải thích định tính vì sao quả bóng dính vào trần nhà.",
+  "Để đơn giản, giả sử trần nhà, ngoại trừ một lớp bề mặt cách điện mỏng, là dẫn điện và được nối đất.",
+  "Hãy tìm hiểu về phương pháp ảnh điện. Dùng phương pháp này, hãy vẽ phác và giải thích dạng của các đường sức điện trường trong vùng giữa quả bóng và trần nhà.",
+  "Xác định bán kính lớn nhất $r_{\\mathrm{max}}$ mà quả bóng có thể được bơm đến trước khi nó rơi khỏi trần nhà.",
+  "Nếu cường độ điện trường trong không khí vượt quá giá trị tới hạn khoảng $3.0\\cdot 10^{6}\\ \\mathrm{V\\,m^{-1}}$ thì xảy ra hồ quang hoặc tia lửa điện và không khí mất tính cách điện. Khi điều đó xảy ra, quả bóng cũng bị hỏng.",
+  "Xác định bán kính tối thiểu $r_{\\mathrm{min}}$ mà quả bóng, lúc này ở tự do trong không gian phòng, phải có để không xảy ra tia lửa điện."
+ ],
+ "3": [
+  "Các chùm tia laser có thể được dùng để tác dụng lực lên các hạt vi mô. Nguyên tắc hoạt động của *nhíp quang học*, chẳng hạn được dùng trong nghiên cứu các hệ sinh học, dựa trên hiện tượng này. Năm 2018, Arthur Ashkin được trao giải Nobel Vật lí, trong đó có phần vì các công trình về kĩ thuật này. Đối với các hạt lớn hơn nhiều so với bước sóng của ánh sáng laser được dùng, có thể hiểu tác dụng lực này thông qua sự khúc xạ của các tia sáng.\n\nXét một quả cầu polyme trong suốt được giữ cố định, có bán kính $r = 12.0\\ \\mathrm{\\mu m}$ và chiết suất $n = 1.40$. Một tia laser chiếu tới quả cầu, như phác họa trong hình, ở khoảng cách $d = 6.0\\ \\mathrm{\\mu m}$ so với trục qua tâm được vẽ. Giả sử không có ánh sáng nào bị phản xạ.\n{{fig:fig3}}",
+  "Vẽ đường đi của tia laser khi truyền qua quả cầu polyme và xác định góc $\\theta$ mà tia laser bị lệch khỏi hướng ban đầu.",
+  "Xét một phôtôn của chùm laser có độ lớn động lượng $p$ bị quả cầu polyme làm lệch. Do khúc xạ, động lượng đổi hướng, nhưng độ lớn của nó được bảo toàn với độ gần đúng rất tốt.",
+  "Xác định độ thay đổi của các thành phần động lượng dọc theo hướng truyền ban đầu và vuông góc với hướng đó.",
+  "Bây giờ quả cầu polyme được chiếu tại vị trí đã vẽ bằng một laser có bước sóng $\\lambda = 530\\ \\mathrm{nm}$ và công suất $P = 1.0\\ \\mathrm{W}$.",
+  "Xác định các lực tác dụng lên quả cầu polyme do sự khúc xạ của ánh sáng laser, dọc theo hướng truyền ban đầu và vuông góc với hướng đó."
+ ],
+ "4": [
+  "Hãy chọc một lỗ nhỏ ở phần dưới của thành bên một chai nhựa đựng đầy nước và không vặn nắp. Khi đó nước chảy ra khỏi chai thành một tia, như trong bức ảnh bên. Hình dạng của tia nước thay đổi theo mức nước trong chai.\n{{fig:fig4}}",
+  "Xác định bằng thực nghiệm tốc độ $v$ của tia nước khi ra khỏi chai. Cho biết bạn tiến hành như thế nào để xác định $v$ và ghi lại số liệu đo ứng với ít nhất 10 giá trị khác nhau của độ cao $h$ của mực nước trong chai so với lỗ.",
+  "Chứng tỏ rằng $v_{\\mathrm{th}} = \\sqrt{2gh}$ là giới hạn trên về mặt lí thuyết của tốc độ dòng nước chảy ra.",
+  "Vẽ một đồ thị thích hợp để so sánh các kết quả đo của bạn với giới hạn trên lí thuyết. Đánh giá xem các tốc độ xác định được bằng thực nghiệm phù hợp đến mức nào với các tốc độ cực đại dự đoán theo lí thuyết.",
+  "Nêu ít nhất hai nguyên nhân vật lí có thể gây ra những sai lệch giữa dự đoán lí thuyết và kết quả thực nghiệm. Giải thích định tính xem chúng ảnh hưởng đến kết quả như thế nào."
+ ],
+ "Junior": [
+  "Đường dây cao thế được dùng để truyền tải điện năng trên những khoảng cách dài. Hình vẽ cho thấy mặt cắt ngang của một đường dây cao thế đơn giản. Dây dẫn bên trong là một sợi cáp thép và sáu dây dẫn bên ngoài làm bằng nhôm. Đường kính của mỗi sợi cáp là $d = 1.5\\ \\mathrm{cm}$ và chiều dài của đường dây cao thế được kí hiệu là $L$.\n{{fig:figj}}\n\nSợi cáp thép quan trọng đối với độ bền cơ học nhưng kém thích hợp hơn cho việc dẫn điện, vì điện trở suất của thép, $\\rho_{\\mathrm{St}} = 1.5\\cdot 10^{-7}\\ \\Omega\\,\\mathrm{m}$, lớn hơn nhiều so với điện trở suất của nhôm, $\\rho_{\\mathrm{Al}} = 2.7\\cdot 10^{-8}\\ \\Omega\\,\\mathrm{m}$.\n\nGọi $R$ là điện trở của đường dây cao thế. Nếu bỏ sợi cáp thép ở giữa đi thì điện trở này tăng thêm $\\Delta R = 6.1\\cdot 10^{-4}\\ \\Omega$.\n\nXác định chiều dài $L$ của đường dây cao thế."
+ ]
+}

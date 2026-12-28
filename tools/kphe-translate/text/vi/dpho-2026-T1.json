@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Các mẫu lấy từ sâu trong các khiên băng Bắc Cực và Nam Cực có thể cung cấp thông tin về khí hậu ở những thời kì rất xa xưa. Trong các đợt khoan của dự án NEEM (*North Greenland Eemian Ice Drilling*), người ta đã lấy được ở Greenland các mẫu lõi băng của khiên băng trung tâm từ độ sâu đến hơn $2500\\ \\mathrm{m}$. Các lớp trên cùng của khiên băng Greenland gồm tuyết hạt (firn), loại tuyết này bị nén thành băng khi độ sâu tăng dần. Đồ thị dưới đây biểu diễn khối lượng riêng ở phần trên cùng của khiên băng Greenland theo độ sâu dưới bề mặt.\n{{fig:fig1a}}\n\nXét một mẫu lấy từ lõi băng, có dạng gần đúng là một hình trụ với đường kính $d = 9.8\\ \\mathrm{cm}$ và chiều cao $h = 2.0\\ \\mathrm{cm}$. Khối lượng của mẫu là $m_{\\mathrm{Eis}} = 119.5\\ \\mathrm{g}$.",
+  "Tính khối lượng riêng gần đúng của mẫu và xác định xem nó được lấy từ độ sâu nào của khiên băng.",
+  "Trên thực tế, mẫu không có dạng hình trụ hoàn hảo, do đó xuất hiện sai số khi xác định khối lượng riêng. Một phương pháp khác để xác định khối lượng riêng tránh được vấn đề này.\n\nMuốn vậy, người ta đổ nước vào một chiếc cốc và đặt cốc lên cân. Tiếp theo, mẫu được thả vào cốc sao cho nó nổi trong nước. Cuối cùng, dùng một vật nhọn ấn mẫu chìm xuống dưới nước. Các khối lượng mà cân chỉ trong ba trường hợp này là $m_1 = 726.3\\ \\mathrm{g}$ (cốc có nước), $m_2 = 845.8\\ \\mathrm{g}$ (có thêm mẫu) và $m_3 = 873.0\\ \\mathrm{g}$ (mẫu bị ấn chìm).",
+  "Từ đó xác định một giá trị chính xác hơn cho khối lượng riêng của mẫu và độ sâu nơi lấy mẫu. Không đưa ra giả thiết nào về hình dạng của mẫu và dùng giá trị $\\rho_{\\mathrm{Wasser}} = 1000\\ \\mathrm{kg\\,m^{-3}}$ cho khối lượng riêng của nước.",
+  "Bằng cách khảo sát các tạp chất hóa học và các tỉ lệ đồng vị, có thể xác định bề dày của các lớp băng lắng đọng hằng năm trong lõi băng. Dưới áp suất, băng có những tính chất của một chất lỏng. Vì vậy, băng trong lớp băng phủ Greenland không chỉ bị nén lại mà còn di chuyển từ thềm băng về phía các bờ biển. Điều này khiến cho các lớp băng lắng đọng hằng năm mỏng dần khi độ sâu tăng. Bảng sau cho bề dày của các lớp băng, tính theo mét trên năm, đối với lõi khoan NEEM:\n\n| Độ sâu | $z$ tính theo $\\mathrm{m}$ | $0$ | $500$ | $1000$ | $1200$ | $1400$ | $1500$ | $1600$ |\n|---|---|---|---|---|---|---|---|---|\n| Bề dày mỗi năm | $\\lambda$ tính theo $\\mathrm{m\\,a^{-1}}$ | $0.25$ | $0.20$ | $0.13$ | $0.10$ | $0.037$ | $0.018$ | $0.010$ |",
+  "Dùng các số liệu trong bảng, hãy vẽ một đồ thị biểu diễn gần đúng tuổi $t$ của một mẫu băng theo độ sâu $z$ nơi lấy mẫu.",
+  "Từ đó xác định tuổi $t_1$ và $t_2$ của hai mẫu lõi băng được lấy lần lượt ở các độ sâu $z_1 = 300\\ \\mathrm{m}$ và $z_2 = 1600\\ \\mathrm{m}$.",
+  "Việc khảo sát các mẫu cho phép rút ra kết luận về những thay đổi khí hậu. Một chỉ số quan trọng cho điều này là đại lượng $\\delta^{18}\\mathrm{O}$, so sánh tỉ lệ của các đồng vị ôxi bền $^{18}\\mathrm{O}$ và $^{16}\\mathrm{O}$ trong băng với một giá trị tham chiếu. Các nghiên cứu về lớp băng Greenland cho thấy giữa đại lượng này và nhiệt độ phía trên lớp băng có một mối liên hệ gần như tuyến tính, như có thể thấy trong hình ở phía trên bên phải. Đối với hai mẫu được khảo sát, các giá trị $\\delta^{18}\\mathrm{O}$ là $\\delta_1 = -34.5$ ‰ và $\\delta_2 = -43.2$ ‰.\n{{fig:fig1c}}",
+  "Xác định gần đúng các nhiệt độ $T_1$ và $T_2$ ở phía trên lớp băng vào thời điểm hình thành của từng mẫu trong hai mẫu băng, và tính độ chênh lệch giữa hai nhiệt độ đó."
+ ],
+ "2": [
+  "Xác định độ lớn của các gia tốc $a_1$ đến $a_4$ và biểu diễn chúng dưới dạng bội số của gia tốc trọng trường $g = 9.81\\ \\mathrm{m\\,s^{-2}}$ trên bề mặt Trái Đất.",
+  "Gia tốc của một quả bóng tennis khối lượng $57.0\\ \\mathrm{g}$, khi giao bóng được tăng tốc đều trên quãng đường $40\\ \\mathrm{cm}$ đến tốc độ $150\\ \\mathrm{km\\,h^{-1}}$.",
+  "Gia tốc của một chiếc tất ướt trong lồng máy giặt có đường kính $50\\ \\mathrm{cm}$ ở chế độ vắt với $1400$ vòng quay mỗi phút.",
+  "Gia tốc mà một êlectron thu được giữa hai bản cách nhau $10\\ \\mathrm{cm}$ của một tụ điện, khi giữa hai bản có điện áp $1.0\\ \\mathrm{V}$.",
+  "Gia tốc trọng trường do Mặt Trời gây ra ở độ cao $1.0\\cdot 10^{5}\\ \\mathrm{km}$ phía trên quang quyển."
+ ],
+ "3": [
+  "Trong một chiếc hộp ở phòng dụng cụ vật lí, bạn tìm thấy một viên pin có điện áp $U$, các dây dẫn và hai tụ điện giống nhau có điện dung $C$.\n\nHãy tìm một cách để dùng các linh kiện này đạt được một điện áp càng cao càng tốt. Mô tả bạn phải tiến hành như thế nào và xác định giá trị của điện áp có thể đạt được bằng cách đó\n\n*Gợi ý:* Có thể đạt được các giá trị điện áp lớn hơn $3\\,U$."
+ ],
+ "4": [
+  "Ruột bút bi không thể bay tới Mặt Trăng, nhưng ít ra cũng có thể bay một đoạn kha khá lên phía trần nhà. Muốn vậy, hãy vặn mở một chiếc bút bi có ruột bút cỡ lớn và ấn ruột bút ép vào lò xo, sâu nhất có thể vào trong thân bút. Khi bạn buông ra, ruột bút sẽ bắn ra khỏi chiếc bút đã vặn mở. Tùy theo cấu tạo của bút, có thể nên đặt lò xo vào phần trên của bút và nếu cần thì cố định nó bằng một chút băng dính để nó không bay theo.\n{{fig:fig4}}",
+  "Dùng thước đo quãng nén của lò xo trước khi phóng.",
+  "Dùng một phương pháp đo thích hợp, hãy xác định độ cao cực đại mà ruột bút đạt được khi bay.",
+  "Dùng các số liệu đo của bạn, hãy xác định tốc độ của ruột bút lúc phóng.",
+  "Dùng cân đo khối lượng của chiếc thước. Chỉ dùng chiếc thước và chiếc bút bi, hãy xác định khối lượng của ruột bút.",
+  "Tính độ cứng của lò xo trong bút bi và “lực đẩy” cực đại tác dụng lên ruột bút."
+ ],
+ "Junior": [
+  "Một quy tắc kinh nghiệm về khoảng cách an toàn trong giao thông đường bộ là “khoảng cách tính theo mét bằng một nửa số chỉ của đồng hồ tốc độ”. Ở đây giả sử đồng hồ chỉ tốc độ theo kilômét trên giờ. Xét một con đường ngoài đô thị có một làn xe, đông ô tô qua lại, trên đó tất cả các tài xế đều tuân theo quy tắc này.",
+  "Ước tính số ô tô tối đa có thể đi qua một điểm nhất định của con đường trong một giờ. Hãy tính đến việc ô tô có chiều dài.",
+  "Nếu một trong các ô tô đột ngột phanh, các xe phía sau cũng phải giảm tốc độ. Khi đó, các tài xế thường phanh xe mình mạnh hơn so với xe chạy ngay phía trước. Giả sử một ô tô đột ngột giảm tốc độ từ $v = 100\\ \\mathrm{km\\,h^{-1}}$ đi $\\Delta v = 30\\ \\mathrm{km\\,h^{-1}}$, và mỗi ô tô tiếp theo phanh sao cho độ thay đổi tốc độ của nó lớn hơn $20\\ \\%$ so với độ thay đổi tốc độ của ô tô ngay phía trước.",
+  "Chứng tỏ rằng theo cách này giao thông có thể bị đình trệ hoàn toàn, và cho biết ô tô thứ mấy phía sau chiếc xe phanh đầu tiên là xe đầu tiên phải dừng hẳn."
+ ]
+}

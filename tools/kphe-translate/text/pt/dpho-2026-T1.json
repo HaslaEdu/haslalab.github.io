@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Amostras das profundezas dos mantos de gelo do Ártico e da Antártida podem dar informações sobre o clima em épocas muito remotas. Nas perfurações do projeto NEEM (*North Greenland Eemian Ice Drilling*), foram obtidas na Groenlândia amostras de testemunhos de gelo do manto central, de profundidades de até mais de $2500\\ \\mathrm{m}$. As camadas superiores do manto de gelo da Groenlândia são formadas pela chamada neve firn, que, com o aumento da profundidade, é comprimida até virar gelo. O gráfico mostrado abaixo apresenta a densidade na parte mais alta do manto de gelo da Groenlândia em função da profundidade abaixo da superfície.\n{{fig:fig1a}}\n\nConsidere uma amostra do testemunho de gelo que tem aproximadamente a forma de um cilindro com diâmetro $d = 9.8\\ \\mathrm{cm}$ e altura $h = 2.0\\ \\mathrm{cm}$. A massa da amostra é $m_{\\mathrm{Eis}} = 119.5\\ \\mathrm{g}$.",
+  "Calcule a densidade aproximada da amostra e determine de que profundidade do manto de gelo ela provém.",
+  "Na verdade, a amostra não é perfeitamente cilíndrica, o que causa erros na determinação da densidade. Um método alternativo de determinação da densidade contorna esse problema.\n\nPara isso, enche-se um béquer com água e coloca-se o béquer sobre uma balança. Em seguida, a amostra é colocada no béquer, de modo que flutue na água. Por fim, a amostra é empurrada para baixo da água com um objeto pontiagudo. As massas indicadas pela balança nessas três situações são $m_1 = 726.3\\ \\mathrm{g}$ (béquer com água), $m_2 = 845.8\\ \\mathrm{g}$ (com a amostra acrescentada) e $m_3 = 873.0\\ \\mathrm{g}$ (com a amostra empurrada para baixo).",
+  "Com isso, determine um valor mais exato para a densidade da amostra e para a profundidade de que ela foi retirada. Não faça nenhuma suposição sobre a forma da amostra e use o valor $\\rho_{\\mathrm{Wasser}} = 1000\\ \\mathrm{kg\\,m^{-3}}$ para a densidade da água.",
+  "Investigando impurezas químicas e razões isotópicas, é possível determinar no testemunho de gelo a espessura das camadas de gelo depositadas a cada ano. Sob pressão, o gelo apresenta propriedades de um líquido. Por isso, o gelo do manto da Groenlândia não apenas é comprimido, mas também se move da plataforma de gelo em direção às costas. Isso faz com que as camadas de gelo depositadas anualmente fiquem mais finas com o aumento da profundidade. A tabela a seguir dá a espessura das camadas de gelo, em metros por ano, para o testemunho NEEM:\n\n| Profundidade | $z$ em $\\mathrm{m}$ | $0$ | $500$ | $1000$ | $1200$ | $1400$ | $1500$ | $1600$ |\n|---|---|---|---|---|---|---|---|---|\n| Espessura por ano | $\\lambda$ em $\\mathrm{m\\,a^{-1}}$ | $0.25$ | $0.20$ | $0.13$ | $0.10$ | $0.037$ | $0.018$ | $0.010$ |",
+  "Com os dados da tabela, faça um gráfico que mostre aproximadamente a idade $t$ de uma amostra de gelo em função da profundidade $z$ em que foi retirada.",
+  "Com ele, determine as idades $t_1$ e $t_2$ de duas amostras de testemunho de gelo retiradas, respectivamente, às profundidades de $z_1 = 300\\ \\mathrm{m}$ e $z_2 = 1600\\ \\mathrm{m}$.",
+  "Estudos das amostras permitem tirar conclusões sobre mudanças climáticas. Um indicador importante para isso é a grandeza $\\delta^{18}\\mathrm{O}$, que compara com um valor de referência a razão entre os isótopos estáveis de oxigênio $^{18}\\mathrm{O}$ e $^{16}\\mathrm{O}$ no gelo. Estudos do manto de gelo da Groenlândia mostram que há uma relação aproximadamente linear entre essa grandeza e a temperatura acima do manto de gelo, como se vê na figura no alto à direita. Para as duas amostras estudadas, os valores de $\\delta^{18}\\mathrm{O}$ são $\\delta_1 = -34.5$ ‰ e $\\delta_2 = -43.2$ ‰.\n{{fig:fig1c}}",
+  "Determine aproximadamente as temperaturas $T_1$ e $T_2$ que havia acima do manto de gelo na época da formação de cada uma das duas amostras e calcule a diferença entre as temperaturas."
+ ],
+ "2": [
+  "Determine os módulos das acelerações $a_1$ a $a_4$ e indique-os como múltiplos da aceleração da gravidade $g = 9.81\\ \\mathrm{m\\,s^{-2}}$ na superfície da Terra.",
+  "A aceleração de uma bola de tênis de massa $57.0\\ \\mathrm{g}$ que, no saque, é acelerada uniformemente ao longo de uma distância de $40\\ \\mathrm{cm}$ até uma velocidade de $150\\ \\mathrm{km\\,h^{-1}}$.",
+  "A aceleração de uma meia molhada em um tambor de máquina de lavar com diâmetro de $50\\ \\mathrm{cm}$, na centrifugação a $1400$ rotações por minuto.",
+  "A aceleração sofrida por um elétron entre as placas de um capacitor, distantes $10\\ \\mathrm{cm}$ uma da outra, quando há uma tensão de $1.0\\ \\mathrm{V}$ entre as placas.",
+  "A aceleração da gravidade causada pelo Sol a $1.0\\cdot 10^{5}\\ \\mathrm{km}$ acima da fotosfera."
+ ],
+ "3": [
+  "Em uma caixa da coleção de física, você encontra uma bateria de tensão $U$, cabos e dois capacitores iguais de capacitância $C$.\n\nEncontre uma possibilidade de obter com esses componentes uma tensão tão alta quanto possível. Descreva como você deve proceder para isso e determine o valor da tensão que assim pode ser obtida\n\n*Dica:* É possível obter tensões maiores que $3\\,U$."
+ ],
+ "4": [
+  "Até a Lua, não, mas pelo menos um bom pedaço do caminho até o teto a carga de uma caneta esferográfica consegue voar. Para isso, desenrosque uma caneta com carga de grande capacidade e empurre a carga o mais fundo possível, contra a mola, para dentro da caneta. Quando você soltar a carga, ela sairá disparada da caneta desenroscada. Dependendo do modelo da caneta, pode ser conveniente colocar a mola na parte superior da caneta e, se necessário, fixá-la com um pouco de fita adesiva, para que ela não saia voando também.\n{{fig:fig4}}",
+  "Meça com uma régua a distância de que a mola é comprimida antes do lançamento.",
+  "Com um método de medição adequado, determine a altura máxima atingida pela carga durante o voo.",
+  "Com seus valores medidos, determine a velocidade da carga no lançamento.",
+  "Meça a massa da régua com uma balança. Usando apenas a régua e a caneta, determine a massa da carga.",
+  "Calcule a constante elástica da mola da caneta e a “força de empuxo” máxima sobre a carga."
+ ],
+ "Junior": [
+  "Uma regra prática para a distância de segurança no trânsito é “distância em metros igual à metade do valor do velocímetro”. Supõe-se que o velocímetro indique quilômetros por hora. Considere uma estrada de uma só faixa, com tráfego intenso de carros, em que todos os motoristas respeitam essa regra.",
+  "Estime quantos carros, no máximo, podem passar por um determinado ponto da estrada em uma hora. Leve em conta que um carro tem um comprimento.",
+  "Se um dos carros freia de repente, os que vêm atrás também precisam reduzir a velocidade. Muitas vezes, os motoristas freiam seus carros mais fortemente que o veículo imediatamente à frente. Suponha que um carro reduza repentinamente sua velocidade de $v = 100\\ \\mathrm{km\\,h^{-1}}$ em $\\Delta v = 30\\ \\mathrm{km\\,h^{-1}}$ e que cada carro seguinte freie de modo que sua variação de velocidade seja $20\\ \\%$ maior que a variação de velocidade do carro imediatamente à frente.",
+  "Mostre que, desse modo, o trânsito pode parar por completo e indique qual carro atrás do que freou primeiro é o primeiro a parar."
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Todos a bordo, *cleared for take-off*, e lá vamos nós. O diagrama mostra os valores medidos pelos três sensores de aceleração em função do tempo, registrados com o aplicativo “phyphox” durante a decolagem de um avião e depois suavizados. O avião começou a rolar a partir do repouso, e o smartphone estava deitado sobre um assento.\n{{fig:fig1}}",
+  "Indique qual dos gráficos representa a aceleração na direção da pista de decolagem. Com os dados do diagrama, determine aproximadamente a velocidade de decolagem $v_{\\mathrm{r}}$ do avião nessa ocasião.",
+  "Deu tudo certo! Para o caso, felizmente raro, de surgir um problema em um motor durante a decolagem de um avião com vários motores, define-se, por razões de segurança, uma velocidade de decisão $v_1$. Se um motor falha a uma velocidade $v \\le v_1$, a decolagem é abortada; se $v > v_1$, a decolagem prossegue apesar da falha do motor.\n\nA velocidade de decisão $v_1$ e o comprimento da pista devem satisfazer as seguintes condições:\ni. O comprimento da pista deve ser suficiente para atingir $v_1$ com todos os motores e depois voltar a parar com força de frenagem máxima, sem usar o empuxo reverso.\nii. O comprimento da pista deve ser suficiente para atingir $v_1$ com todos os motores e depois, com um motor em pane, continuar acelerando até a velocidade de decolagem $v_{\\mathrm{r}}$.\n\nConsidere agora um avião de massa $m$ com dois motores, cada um dos quais produz uma força de empuxo $F_{\\mathrm{T}}$. O sistema de freios produz uma força de frenagem constante $F_{\\mathrm{B}}$. Além da força de frenagem $F_{\\mathrm{B}}$, os efeitos de atrito devem ser desprezados.",
+  "Para as condições i. e ii., determine expressões para os comprimentos mínimos necessários da pista, $s_{\\mathrm{i}}$ e $s_{\\mathrm{ii}}$, respectivamente, em função dos parâmetros dados.",
+  "Para uma determinada escolha de $v_1$, o comprimento de pista necessário para satisfazer ambas as condições torna-se mínimo.",
+  "Determine esse valor de $v_1$ e o comprimento mínimo da pista $s_{\\mathrm{min}}$ para uma decolagem de um Airbus A320 com os valores: $m = 75\\ \\mathrm{t}$, $F_{\\mathrm{T}} = 118\\ \\mathrm{kN}$, $F_{\\mathrm{B}} = 100\\ \\mathrm{kN}$ e $v_{\\mathrm{r}} = 75\\ \\mathrm{m\\,s^{-1}}$."
+ ],
+ "2": [
+  "Esfregando a fina membrana de borracha de um balão de festa em um suéter de lã ou em uma pele (sintética), é possível carregá-la eletrostaticamente. O balão carregado pode então ficar grudado no teto, como mostra a imagem. A seguir, considere um balão esférico cheio de ar cuja membrana tem massa $m = 2.7\\ \\mathrm{g}$ e está uniformemente carregada com carga $q = -4.0\\cdot 10^{-7}\\ \\mathrm{C}$. O balão é encostado no teto e fica grudado nele, sem cair.\n{{fig:fig2}}",
+  "Explique qualitativamente por que o balão gruda no teto.",
+  "Suponha, para simplificar, que o teto, exceto por uma fina camada superficial isolante, seja condutor e esteja aterrado.",
+  "Informe-se sobre o método das cargas imagem. Com esse método, esboce e justifique o traçado das linhas do campo elétrico na região entre o balão e o teto.",
+  "Determine o raio máximo $r_{\\mathrm{max}}$ até o qual o balão pode ser inflado antes que caia do teto.",
+  "Se a intensidade do campo elétrico no ar ultrapassa um valor crítico de cerca de $3.0\\cdot 10^{6}\\ \\mathrm{V\\,m^{-1}}$, ocorre um arco elétrico ou uma faísca, e o ar perde seu efeito isolante. Se isso acontece, o balão também é destruído.",
+  "Determine o raio mínimo $r_{\\mathrm{min}}$ que o balão, agora livre no espaço, deve ter para que não ocorra uma faísca."
+ ],
+ "3": [
+  "Feixes de laser podem ser usados para exercer forças sobre partículas microscópicas. Nesse fenômeno se baseia o funcionamento de uma *pinça óptica*, usada, por exemplo, na investigação de sistemas biológicos. Em 2018, Arthur Ashkin recebeu o Prêmio Nobel de Física, entre outras razões, por seus trabalhos sobre essa técnica. Para partículas muito maiores que o comprimento de onda da luz laser utilizada, a força pode ser entendida por meio da refração de raios de luz.\n\nConsidere uma esfera de polímero transparente e fixa, com raio $r = 12.0\\ \\mathrm{\\mu m}$ e índice de refração $n = 1.40$. Um feixe de laser atinge a esfera, como esboçado na figura, a uma distância $d = 6.0\\ \\mathrm{\\mu m}$ do eixo central desenhado. Suponha que nenhuma luz seja refletida.\n{{fig:fig3}}",
+  "Desenhe a trajetória do feixe de laser ao atravessar a esfera de polímero e determine o ângulo $\\theta$ de que o feixe é desviado de sua direção original.",
+  "Considere um fóton do feixe de laser com momento linear de módulo $p$ que é desviado pela esfera de polímero. Com a refração, o momento linear muda de direção, mas seu módulo se conserva em muito boa aproximação.",
+  "Determine as variações resultantes das componentes do momento linear ao longo da direção original de propagação e perpendicularmente a ela.",
+  "A esfera de polímero é agora irradiada, na posição indicada, com um laser de comprimento de onda $\\lambda = 530\\ \\mathrm{nm}$ e potência $P = 1.0\\ \\mathrm{W}$.",
+  "Determine as forças que atuam sobre a esfera de polímero, devido à refração da luz laser, ao longo da direção original de propagação e perpendicularmente a ela."
+ ],
+ "4": [
+  "Faça um pequeno furo na parte inferior da parede lateral de uma garrafa plástica cheia de água e sem a tampa rosqueada. A água então sai da garrafa em um jato, como na foto ao lado. A forma do jato de água muda com a altura do nível da água na garrafa.\n{{fig:fig4}}",
+  "Determine experimentalmente a velocidade $v$ com que o jato de água sai da garrafa. Indique como você procede para determinar $v$ e registre medições para pelo menos 10 valores diferentes da altura $h$ do nível da água na garrafa acima do furo.",
+  "Mostre que $v_{\\mathrm{th}} = \\sqrt{2gh}$ é um limite superior teórico para a velocidade de saída.",
+  "Faça um gráfico adequado para comparar os resultados de suas medições com o limite superior teórico. Avalie quão bem as velocidades determinadas experimentalmente concordam com as máximas esperadas teoricamente.",
+  "Cite pelo menos duas razões físicas que possam ser responsáveis por eventuais desvios entre a previsão teórica e os resultados experimentais. Explique qualitativamente como elas influenciam os resultados."
+ ],
+ "Junior": [
+  "Linhas de alta tensão são usadas para transportar energia elétrica por longas distâncias. O esboço mostra a seção transversal de uma linha de alta tensão simples. O condutor interno é um cabo de aço, e os seis condutores externos são de alumínio. O diâmetro de cada um dos cabos é $d = 1.5\\ \\mathrm{cm}$, e o comprimento da linha de alta tensão é denotado por $L$.\n{{fig:figj}}\n\nO cabo de aço é importante para a estabilidade mecânica, mas menos adequado para a condução elétrica, pois a resistividade do aço, $\\rho_{\\mathrm{St}} = 1.5\\cdot 10^{-7}\\ \\Omega\\,\\mathrm{m}$, é muito maior que a do alumínio, $\\rho_{\\mathrm{Al}} = 2.7\\cdot 10^{-8}\\ \\Omega\\,\\mathrm{m}$.\n\nSeja $R$ a resistência da linha de alta tensão. Se o cabo de aço central for removido, essa resistência aumentará de $\\Delta R = 6.1\\cdot 10^{-4}\\ \\Omega$.\n\nDetermine o comprimento $L$ da linha de alta tensão."
+ ]
+}
