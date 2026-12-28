@@ -106,15 +106,16 @@ test(`${key} legacy exam entry routes to untimed grading only`,()=>{
     for(const link of links)assert.equal(link.searchParams.get('review'),'1',key);
 });
 
-test('verified Eötvös sittings offer the Hungarian original in an English timed interface',()=>{
+test('verified Eötvös sittings offer the English translation with the Hungarian original in an English timed interface',()=>{
   const a=app();a.run("lang='en';track='thy'");
   for(const year of [2014,2015,2016,2020]){
     const html=a.run(`viewYear("eotvos",${year},"exam")`),links=sessionLinks(html);
     assert.equal(links.length,1,`${year} must offer its one verified paper`);
     const q=links[0].searchParams;
     assert.equal(q.get('lang'),'en');
-    assert.equal(q.get('pl'),'hu');
-    assert.equal(q.get('p'),`pdfx/eotvos/Eotvos_${year}_T_HU.pdf`);
+    assert.equal(q.get('pl'),'en');
+    assert.equal(q.get('p'),`pdfx/eotvos/Eotvos_${year}_T_EN.pdf`);
+    assert.deepEqual(JSON.parse(q.get('papers')).hu,[`pdfx/eotvos/Eotvos_${year}_T_HU.pdf`]);
     assert.equal(q.get('s'),a.context.window.THEORY.eotvos[String(year)].f.T.sol);
     assert.equal(q.get('review'),null);
     assert.equal(a.context.HLexam.sec('eotvos',year,1,true),300*60);

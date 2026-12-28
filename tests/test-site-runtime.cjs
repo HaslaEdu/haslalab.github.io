@@ -283,6 +283,7 @@ test('new physics archives retain official metadata and historical context throu
   }
   const historical=lean.run('viewYear("eotvos",1987)'),paper=lean.run('THEORY.eotvos[1987].f.T.paper');
   assert.ok(historical.includes(pdfxUrl(paper)+'#page=2'),'the old paper opens at its verified report section');
+  assert.ok(historical.includes('pdfx/eotvos/Eotvos_1987_T_EN.pdf')||historical.includes(pdfxUrl('pdfx/eotvos/Eotvos_1987_T_EN.pdf')),'the English translation is offered');
   assert.ok(historical.includes('Report with reprinted problems'),'historical statements remain labelled as reprints');
   assert.ok(historical.includes('alongside other years and solutions'),'combined historical reports disclose unrelated solutions');
   assert.ok(historical.includes('a solution to this historical set is not supplied'),'a historical source report must not imply an unavailable matching solution');
@@ -295,8 +296,9 @@ test('lazy native papers and year-specific standalone review keep language and m
   const combined=lean.run('viewYear("nbpho",2026,"review")');assert.match(combined,/data-mode="review" data-year="2026"/);assert.ok(combined.includes('review=1'));
   const native=lean.run('viewYear("eotvos",2020,"exam")');
   const nativeLink=new URL(native.match(/href="(sim\/exam\.html\?[^\"]+)"/)[1].replaceAll('&amp;','&'),'https://haslalab.org/');
-  assert.equal(nativeLink.searchParams.get('pl'),'hu');
-  assert.equal(nativeLink.searchParams.get('p'),lean.run('THEORY.eotvos[2020].f.T.papers.hu'));
+  assert.equal(nativeLink.searchParams.get('pl'),'en');
+  assert.equal(nativeLink.searchParams.get('p'),lean.run('THEORY.eotvos[2020].f.T.papers.en'));
+  assert.equal(JSON.parse(nativeLink.searchParams.get('papers')).hu[0],lean.run('THEORY.eotvos[2020].f.T.papers.hu'),'the Hungarian original stays one tap away');
   const open=lean.run('viewComp("physcup","exam")');assert.ok(open.includes('No time limit'));assert.ok(open.includes('review=1'));assert.equal(/class="ex /.test(open),false);
 });
 

@@ -154,7 +154,7 @@ def check_translation(rec, lang):
         nums = []
         for pg in doc:
             spans = [(sp['bbox'][1], sp['text'].strip('. ')) for b in pg.get_text('dict')['blocks'] for l in b.get('lines', [])
-                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r'\.?(?:[A-Z]{1,2}\d*|\d+)\.?', sp['text'].strip())]
+                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r"\.?(?:[A-Z]{1,2}\d*|\d+)(?:[.-]\d+)?\.?", sp['text'].strip())]
             nums += [t for _, t in sorted(spans)]
         text_nums = '\n'.join(n + '.' for n in nums)
     for p in rec['problems']:

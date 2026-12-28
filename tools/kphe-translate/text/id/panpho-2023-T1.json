@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Tinjau sebuah satelit berbentuk pelat dengan luas permukaan $A$ dan ketebalan $d\\ll\\sqrt{A}$. Satelit itu dapat mengubah energi matahari menjadi energi listrik dan mengisi baterai di dalamnya dengan memanfaatkan perbedaan suhu. Rapat fluks energi matahari [daya matahari per satuan luas] di posisi satelit adalah $S$ dan satelit menghadap ke Matahari. Anggap emisivitas kedua sisi satelit adalah $\\epsilon$, suhu satelit di kedua sisinya berturut-turut adalah $T_1$ dan $T_2$, dan $\\sigma$ adalah konstanta Stefan-Boltzmann.\n{{fig:fig1}}",
+  "Berapakah fluks kalor neto [energi per sekon] yang diserap oleh sisi terang satelit (sisi yang menghadap ke Matahari)?",
+  "Berapakah fluks kalor neto [energi per sekon] yang dilepaskan dari sisi gelap satelit?",
+  "Berapakah nilai emisivitas $\\epsilon$ agar diperoleh daya pengisian maksimum teoretis $P_{\\mathrm{max}}$?",
+  "Tentukan syarat untuk suhu $T_1$ agar diperoleh daya pengisian maksimum teoretis $P_{\\mathrm{max}}$ yang diberikan satelit. Nyatakan syarat itu dalam variabel tak berdimensi $x=\\frac{\\sigma T_1^4}{S}$. Anda tidak perlu menyelesaikan persamaan itu pada bagian ini.",
+  "Berapakah daya pengisian maksimum teoretis $P_{\\mathrm{max}}$ yang diberikan satelit? Hitunglah nilai numerik $\\frac{P_{\\mathrm{max}}}{AS}$. Jawaban Anda harus benar sekurang-kurangnya sampai 2 angka penting."
+ ],
+ "2": [
+  "Tata surya bermatahari ganda: Tinjau sepasang matahari identik bermassa $M$ yang mengorbit pada bidang $x-y$ dalam orbit yang berpusat di titik asal. Konstanta gravitasi adalah $G$. Sekarang tambahkan sebuah planet bermassa $m$ dengan keadaan awal berada pada sumbu $z$ di atas pusat massa kedua matahari dan dengan kecepatan sepanjang arah $z$. Karena simetri sistem, planet kecil itu akan tetap berada pada sumbu $z$, kedua matahari akan memiliki koordinat $z$ yang sama, dan pusat massa kedua matahari juga akan tetap berada pada sumbu $z$.\n{{fig:fig2}}\n\nKita menggunakan koordinat Kartesius untuk menggambarkan dinamika sistem: koordinat planet $(0,0,u)$, dan koordinat kedua matahari $(\\pm R\\cos\\theta,\\pm R\\sin\\theta,Z)$.",
+  "Berapakah energi kinetik total $T$ dari sistem? Nyatakan jawaban dalam $R,\\theta,Z,u$ dan turunannya terhadap waktu.",
+  "Berapakah energi potensial total $V$ dari sistem? Nyatakan jawaban dalam $R,\\theta,Z,u$ dan turunannya terhadap waktu.",
+  "Berapakah momentum linear total $P$ dari sistem? Nyatakan jawaban dalam $R,\\theta,Z,u$ dan turunannya terhadap waktu.",
+  "Berapakah momentum sudut total $L$ dari sistem terhadap sumbu $z$? Nyatakan jawaban dalam $R,\\theta,Z,u$ dan turunannya terhadap waktu.",
+  "Mulai sekarang, kita memperkenalkan variabel dinamis $q(t)=u-Z$ dan koordinat pusat massa sistem $Q(t)=\\frac{mu+2MZ}{m+2M}$.",
+  "Tentukan persamaan gerak untuk $q(t)$. Nyatakan jawaban Anda dalam $\\ddot{q},q,R$ dan parameter fisis yang diberikan.",
+  "Tentukan persamaan gerak untuk $R(t)$. Nyatakan jawaban Anda dalam $\\ddot{R},R,q,L$ dan parameter fisika yang diberikan.",
+  "Dalam limit massa planet yang kecil $m\\ll M$, kita dapat mengabaikan pengaruh planet pada gerak kedua matahari. Tentukan solusi eksplisit gerak kedua matahari $R(t)$ untuk orbit dengan eksentrisitas kecil $\\epsilon\\ll1$. Tuliskan solusi Anda sebagai gerak melingkar ditambah suku yang sebanding dengan $e$, yaitu $R(t)=R_0+\\epsilon R_1(t)$ dengan $R_0$ adalah jari-jari orbit lingkaran. Anda boleh menganggap syarat awalnya $R(0)=R_0(1+\\epsilon)$.",
+  "Tentukan persamaan gerak untuk $q(t)$ dalam limit $m\\ll M$. Anda dapat melihat bahwa $q(t)$ adalah osilator nonlinear yang digerakkan oleh suku gaya nonlinear."
+ ],
+ "3": [
+  "Sebuah batang tak bermassa dapat berputar tanpa gesekan terhadap titik poros di pusatnya. Cahaya yang merambat sebagai gelombang bidang merambat dari kiri ke kanan sepanjang sumbu $x$. Medan listrik cahaya itu diberikan oleh\n$$\\vec{E}(x,t)=E_0\\hat{y}\\cos(kx-\\omega t)$$\ndengan $\\vec{k}=k\\hat{x}$ dan $E_0$ adalah bilangan real. Sudut antara batang dan $\\hat{y}$ dinyatakan dengan $\\theta$.\n{{fig:fig3}}\n\nPada ujung-ujung batang terpasang cakram yang berpusat di ujung batang, masing-masing dengan satu sisi berupa cermin sempurna dengan pemantulan $100\\%$ dan sisi lainnya menyerap $100\\%$. Kedua cakram diarahkan sedemikian sehingga cahaya di bagian atas batang (di atas poros) selalu mengenai permukaan penyerap, sedangkan di bagian bawah cahaya mengenai permukaan pemantul. Setiap cakram bermassa $m$ dan berjari-jari $r$. Anggap jarak $R$ dari poros ke pusat setiap cakram memenuhi $R\\gg r$.\n\nVektor Poynting, yang menyatakan rapat fluks energi (yaitu energi per satuan luas per satuan waktu), diberikan oleh\n$$\\vec{S}=\\frac{1}{\\mu_0}\\left(\\vec{E}\\times\\vec{B}\\right),$$\ndengan $\\mu_0$ adalah permeabilitas vakum. Rapat momentum $\\vec{p}$ yang dibawa gelombang elektromagnetik adalah\n$$\\vec{p}=\\frac{1}{c^2}\\vec{S},$$\ndengan $c$ adalah kelajuan cahaya dalam vakum.",
+  "Berapakah frekuensi $f$, panjang gelombang $\\lambda$, dan medan magnet $\\vec{B}(x,t)$ dari cahaya itu?",
+  "Berapakah vektor Poynting cahaya datang yang dirata-ratakan terhadap waktu?",
+  "Berapakah momen gaya total terhadap titik poros yang diberikan cahaya pada sistem batang dan cakram pada suatu sudut $\\theta$ tertentu? Berapakah momen gaya rata-rata selama satu putaran penuh batang?",
+  "Tentukan percepatan sudut rata-rata batang selama satu putaran."
+ ],
+ "4": [
+  "Sebuah silinder vertikal yang terisolasi termal dan tertutup rapat memiliki luas penampang $A$, dan di dalamnya terdapat piston isolator termal bermassa $m$ yang ketebalannya dapat diabaikan dibandingkan dengan panjang silinder. Pada awalnya piston dipasang tetap di tengah silinder sehingga membagi silinder menjadi dua ruang udara dengan panjang yang sama $l$, seperti ditunjukkan pada gambar. Anggap ruang gas atas dan bawah silinder masing-masing berisi $n$ mol gas ideal monoatomik bersuhu $T_0$. Dalam soal-soal berikut, dapat dianggap bahwa gesekan antara piston dan dinding silinder sangat kecil, dan bahwa $l$ jauh lebih besar daripada jarak yang ditempuh piston $(\\gg z)$.\n{{fig:fig4}}",
+  "Lepaskan piston dari keadaan diam pada waktu $t=0$ sehingga piston dapat bergerak bebas ke atas dan ke bawah. Tentukan lintasan piston $z(t)$. Anda boleh mengabaikan gesekan antara piston dan silinder pada bagian ini.",
+  "Bagaimana suhu ruang atas dan ruang bawah di dalam silinder berubah terhadap posisi piston, $z$?",
+  "Meskipun gesekan antara piston dan silinder sangat kecil, piston pada akhirnya akan berhenti setelah waktu yang lama. Tentukan posisi piston $z_f$ ketika berhenti dan suhu gas $T_f$ di dalam silinder pada saat itu. Kita dapat menganggap bahwa kapasitas kalor silinder dan piston dapat diabaikan, suhu ruang atas dan ruang bawah pada akhirnya akan menjadi sama karena gerakan piston, dan semua kalor yang hilang akibat gesekan akan berpindah menjadi energi dalam gas."
+ ]
+}

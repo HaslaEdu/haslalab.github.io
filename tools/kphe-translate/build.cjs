@@ -94,9 +94,14 @@ const CONTEST_NAMES = { usapho: 'USAPhO', fma: 'F = ma', eupho: 'EuPhO', ipho: '
   bphoii: 'BPhO Round 2', opho: 'OPhO', physcup: 'Physics Cup', inpho: 'INPhO', plancks: 'PLANCKS', wopho: 'WoPhO', panpho: 'PanPhO',
   cpho: 'CPhO', jpho: 'JPhO', rmph: 'RMPh', capphysics: 'CAP Physics', physicsbowl: 'PhysicsBowl', baupc: 'BAUPC', gpho: 'GPhO' };
 
+/* any other contest: the name the site shows for it (tools/theory/<contest>.json), e.g. SwissPhO, RuPhO (X) */
+const contestName = c => { if (CONTEST_NAMES[c]) return CONTEST_NAMES[c];
+  try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/theory', c + '.json'), 'utf8')); CONTEST_NAMES[c] = m.abbr || m.prefix; } catch { /* no manifest */ }
+  return CONTEST_NAMES[c] || (CONTEST_NAMES[c] = c.toUpperCase()); };
+
 /* the paper's title in the language */
 function title(rec, L) {
-  if (rec.contest !== 'kphe') return { comp: CONTEST_NAMES[rec.contest] || rec.contest.toUpperCase(), line: rec.code && rec.code !== 'T' ? rec.code : '', year: String(rec.year) };
+  if (rec.contest !== 'kphe') return { comp: contestName(rec.contest), line: rec.code && rec.code !== 'T' ? rec.code : '', year: String(rec.year) };
   const m = /^kphe-(\d{4})(?:-\d)?-(T(\d)?)([a-d])?$/.exec(rec.id);
   const year = m[1], round = m[3], level = m[4];
   if (+year >= 2023) return { comp: L.league, line: L.round(round) + (level ? ' · ' + L.levels[level] : ''), year };
@@ -230,7 +235,7 @@ body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:
 .cover h1{font-size:17pt;margin:1mm 0 0.5mm}
 .cover .l{font-size:11pt;font-weight:700}
 .cover .note{font-size:8.3pt;color:#444;margin-top:2.5mm;line-height:1.45}
-.pr{display:grid;grid-template-columns:9mm 1fr;margin:0 0 5mm;break-inside:avoid-page}
+.pr{display:grid;grid-template-columns:${Math.max(9, 3.4 + 2.4 * Math.max(...rec.problems.map(p => String(p.n).length))).toFixed(1)}mm 1fr;margin:0 0 5mm;break-inside:avoid-page}
 .pr .n{font-weight:700;font-size:11pt}
 .pr.long{break-inside:auto}
 .sh{border:0.3mm solid #888;border-radius:1.5mm;padding:2.5mm 3.5mm 1mm;margin:0 0 4mm;break-inside:avoid-page}

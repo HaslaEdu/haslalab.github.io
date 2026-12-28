@@ -1237,7 +1237,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="league-view.js?v=a43caea822ef"></script>
 <script src="app-bridge.js?v=ab7faaabb14c"></script>
 <script src="archive-navigation.js?v=f7a4f914fa55"></script>
-<script src="site-catalogue.js?v=e7e7f2c9e4d5"></script>
+<script src="site-catalogue.js?v=b5478aff098b"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=64f9be064799"></script>
@@ -6962,14 +6962,15 @@ function theoryHtml(key,yr){
      if(ownTranslations.includes(readerLang)&&P[0]!==paperLanguages[readerLang]){ P[0]=paperLanguages[readerLang]; P[1]=""; }
      const selectedLanguage=Object.keys(paperLanguages).find(language=>paperLanguages[language]===P[0]);
      const selectedContainsSolutions=PaperLanguages.containsSolutions(f,selectedLanguage);
-     const paperLabel=selectedLanguage==="ko"&&k.partial?(ko?"한국어 문제지 (부분)":"Korean paper (partial)"):t.sourceType==="historical_reprint"?(ko?"문제 재수록 보고서":"Report with reprinted problems"):selectedContainsSolutions?(ko?"문제·해설 합본":"Problems & solutions"):archive?.type==="publisher"?(ko?"문제·풀이 (부분)":"Problems and solutions (excerpt)"):d.thyPaper;
+     const paperLabel=selectedLanguage==="ko"&&k.partial?(ko?"한국어 문제지 (부분)":"Korean paper (partial)"):t.sourceType==="historical_reprint"&&!ownTranslations.includes(selectedLanguage)?(ko?"문제 재수록 보고서":"Report with reprinted problems"):selectedContainsSolutions?(ko?"문제·해설 합본":"Problems & solutions"):archive?.type==="publisher"?(ko?"문제·풀이 (부분)":"Problems and solutions (excerpt)"):d.thyPaper;
      const paperSourceType=f.paperSourceTypes?.[selectedLanguage];
      const paperStart=selectedLanguage==="ko"?k.paperStart:P[0]===f.paper&&(f.paperStart||f.sourcePages?.[0]);
      const paperDisplay=paperStart?P[0]+"#page="+paperStart:P[0];
-     /* (an original that also holds the solutions, e.g. a Hungarian report beside an English translation, stays) */
+     /* (an original that also holds the solutions, e.g. a Hungarian report beside an English translation, stays; so does
+        the original of a HaslaLab translation the card opens) */
      const bilingualArchive=["ieso","icho","imcho","ibo","ijso","jeem","jeea","swpho"].includes(key);
-     const languageDocs=ko&&!bilingualArchive?[]:Object.entries(paperLanguages).filter(([language,file])=>file!==P[0]&&(key==="oibf"||bilingualArchive||!paperLanguages.en||f.paperContainsSolutions?.[language]||ownTranslations.includes(language))).map(([language,file])=>{
-       const label=language==="ko"&&k.partial?`${d.thyPaper} (${ko?"부분":"partial"})`:f.paperContainsSolutions?.[language]?(ko?"문제·해설 합본":"Problems & solutions"):key==="oibf"?"Original paper":d.thyPaper;
+     const languageDocs=ko&&!bilingualArchive?[]:Object.entries(paperLanguages).filter(([language,file])=>file!==P[0]&&(key==="oibf"||bilingualArchive||!paperLanguages.en||f.paperContainsSolutions?.[language]||ownTranslations.includes(language)||ownTranslations.includes(selectedLanguage)&&file===f.paper)).map(([language,file])=>{
+       const label=language==="ko"&&k.partial?`${d.thyPaper} (${ko?"부분":"partial"})`:t.sourceType==="historical_reprint"&&file===f.paper?(ko?"문제 재수록 보고서":"Report with reprinted problems"):f.paperContainsSolutions?.[language]?(ko?"문제·해설 합본":"Problems & solutions"):key==="oibf"?"Original paper":d.thyPaper;
        const start=file===f.paper&&f.sourcePages?.[0];
        if(ownTranslations.includes(language)) return a(file,esc(language==="id"?"Indonesia":PaperLanguages.label(language,lang)));
        return a(start?file+"#page="+start:file,key==="kphe"?d.thyPaper:`${label} · ${esc(PaperLanguages.label(language,lang))}`);
@@ -6988,7 +6989,7 @@ function theoryHtml(key,yr){
     return probCard({code, report:S[0]?archiveReportKey(key,yr.y,code):"", mode:has?"live":"dl", chip:archive?(archiveLabels[archive.type]||archive.type):has?d.thyKoChip:paperSourceType==="unofficial_translation"?(ko?"비공식 영문 번역":selectedLanguage&&selectedLanguage!=="en"?"Unofficial translation":"Unofficial English translation"):paperSourceType==="official_translation"?(ko?"공식 번역":"Official translation"):d.thyOrigChip,
       heading:head||(f.title?.[lang]||(many||!titles.length?(code==="T"?d.thyAll:code):titles[0])), body:(many?clip(titles):alt.map(esc).join(" · "))+(archive?`<p><b>${archiveLabels[archive.type]||esc(archive.type)}</b> · ${esc(archive.note)}</p>`:""),
       tags:[TL(compOf(key),"trkThy")].concat(many?[TL(compOf(key),"thyCnt")(titles.length)]:[], has?[d.thyKo]:[],archive?[archiveLabels[archive.type]||archive.type]:[]),
-      note:(selectedContainsSolutions?`<p class="trknote">${t.sourceType==="historical_reprint"?(ko?"선택한 연도의 문제와 다른 회차의 문제·해설이 함께 실린 보고서입니다. 해당 연도 문제 쪽으로 열리며, 이 회차의 해설을 제공하는 것은 아닙니다.":"This report reprints the selected year's problems alongside other years and solutions. The link opens at the relevant pages; a solution to this historical set is not supplied."):(ko?"당시 보고서에 문제와 해설이 함께 실려 있습니다. 학습용 합본이며 해설을 포함합니다.":"This contemporary report includes the problem statements and worked solutions together.")}</p>`:"")+(f.component==="mixed"?`<p class="trknote">${ko?"Part II에는 실험 문제와 이론 문제가 함께 실려 있습니다.":"Part II contains both an experimental and a theoretical problem."}</p>`:"")+((k.paperNotes?.[lang]||f.paperNotes?.[selectedLanguage])?`<p class="trknote">${esc(k.paperNotes?.[lang]||f.paperNotes[selectedLanguage])}</p>`:""),
+      note:(selectedContainsSolutions||t.sourceType==="historical_reprint"&&ownTranslations.includes(selectedLanguage)?`<p class="trknote">${t.sourceType==="historical_reprint"?(ko?"선택한 연도의 문제와 다른 회차의 문제·해설이 함께 실린 보고서입니다. 해당 연도 문제 쪽으로 열리며, 이 회차의 해설을 제공하는 것은 아닙니다.":"This report reprints the selected year's problems alongside other years and solutions. The link opens at the relevant pages; a solution to this historical set is not supplied."):(ko?"당시 보고서에 문제와 해설이 함께 실려 있습니다. 학습용 합본이며 해설을 포함합니다.":"This contemporary report includes the problem statements and worked solutions together.")}</p>`:"")+(f.component==="mixed"?`<p class="trknote">${ko?"Part II에는 실험 문제와 이론 문제가 함께 실려 있습니다.":"Part II contains both an experimental and a theoretical problem."}</p>`:"")+((k.paperNotes?.[lang]||f.paperNotes?.[selectedLanguage])?`<p class="trknote">${esc(k.paperNotes?.[lang]||f.paperNotes[selectedLanguage])}</p>`:""),
        main:f.keyOnly?[a(K[0],ko?"공식 정답표":"Official answer key",true,K[1])]:[a(paperDisplay,paperLabel,true,key==="kphe"?"":P[1])].concat(key==="kmo"||key==="kmchc"?[a(S[0],archive?(P[0]===S[0]?(ko?"문제·풀이 합본":"Problems and solutions"):(ko?"재수록 풀이":"Reprinted solutions")):P[0]===S[0]?(ko?"문제·정답 합본":"Problems and answers"):(ko?"공식 정답":"Official answers"),false,S[1])]:omr?
          (K[0]?[a(K[0],key==="kphe"?(ko?"답안":"Answers"):t.keySources&&t.keySources[code]==="user_supplied_marked_paper"?(ko?"제공 표시 답안":"Supplied marked answers"):d.omrKey,false,K[1])]:[]).concat(S[0]?[a(S[0],solutionLabel,false,S[1])]:[]):(K[0]?[a(K[0],ko?"공식 정답표":"Official answer key",false,K[1])]:[]).concat([a(S[0],solutionLabel,false,S[1])])),
       /* a year's card (yearly): its invitational round; RMPh 2012: the revised problem 2; a multiple-choice paper with
