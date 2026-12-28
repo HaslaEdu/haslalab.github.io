@@ -1,0 +1,39 @@
+{
+ "1": [
+  "Pada bidang $Oxy$, di titik asal koordinat $O$ dipasang tetap sebuah dipol listrik dengan momen dipol $\\vec p$. Vektor $\\vec p$ terletak pada sumbu $Ox$ dan mengarah ke arah positif $Ox$ (Gambar 1). Sebuah partikel kecil bermassa $m$ dan bermuatan $q$ bergerak di daerah yang jauh dari titik asal $O$, pada bidang tersebut, di bawah pengaruh medan listrik yang ditimbulkan dipol. Abaikan pengaruh gravitasi dan gaya hambat. Tinjau gerak partikel dalam koordinat polar. Posisi $M$ partikel pada saat $t$ ditentukan oleh vektor $\\vec r = \\overrightarrow{OM}$ dan sudut $\\theta = (\\overrightarrow{OM}, \\vec p)$.\n{{fig:fig1}}",
+  "Buktikan bahwa gerak partikel memenuhi persamaan diferensial berikut:\n$$\\begin{cases} (r^2\\theta')' = \\dfrac{qp\\sin\\theta}{4\\pi\\varepsilon_0 m r^2} & (1) \\\\ r'^2 + rr'' = \\dfrac{2W_0}{m} & (2) \\end{cases}$$\ndengan $W_0$ energi awal partikel.",
+  "Diketahui pada saat $t = 0$ partikel berada di posisi $M_0$ dengan $r(0) = r_0$; $\\theta(0) = \\theta_0$; $r'(0) = r'_0$; $\\theta'(0) = \\theta'_0$. Tentukan jarak $r(t)$ dari partikel ke titik asal $O$ sebagai fungsi $t$.",
+  "Tentukan syarat-syarat agar partikel bergerak pada lintasan berupa busur lingkaran dengan pusat $O$ dan jari-jari $r_0$. Hitung periode dan kelajuan sudut maksimum partikel. Uraikan gerak partikel dalam dua kasus: $q > 0$ dan $q < 0$.\n\nDiketahui $\\displaystyle\\int_0^{\\pi/2} \\frac{d\\theta}{\\sqrt{\\cos\\theta}} \\approx 2.62$."
+ ],
+ "2": [
+  "Dalam daerah ruang di sekitar titik $O$ terdapat medan magnet. Induksi magnetik di sembarang titik $M$ ($\\overrightarrow{OM} = \\vec r$) adalah $\\vec B = \\dfrac{k}{r^2}\\dfrac{\\vec r}{r}$, dengan $k$ suatu konstanta. Pada saat $t = 0$, di titik $M_0$ ($OM_0 = r_0$) terdapat sebuah partikel bermuatan $q$ dan bermassa $m$ yang bergerak dengan kecepatan $\\vec v_0$ tegak lurus $OM_0$. Abaikan gravitasi dan gaya hambat.",
+  "Buktikan bahwa besar kecepatan $v$ partikel konstan di sepanjang lintasannya.",
+  "Dengan mengambil turunan terhadap waktu dari hasil kali skalar $\\vec r\\cdot\\vec v$ lalu menghitung hasil kali skalar itu:",
+  "Tentukan kebergantungan terhadap waktu dari kuadrat jarak partikel ke titik $O$ dan dari $\\cot\\alpha$, dengan $\\alpha$ sudut antara $\\vec v$ dan $\\vec r$ pada saat $t$.",
+  "Hitung $\\alpha$ pada saat $r = \\sqrt{2}r_0$.",
+  "Dengan mengambil turunan terhadap waktu dari hasil kali vektor $\\vec r\\wedge\\vec v$, lalu menghitung hasil kali vektor itu, simpulkan bahwa lintasan partikel terletak pada permukaan kerucut dengan puncak $O$. Hitung setengah sudut puncak kerucut itu dinyatakan dalam $k$, $m$, $q$, $r_0$ dan $v_0$.\n\nPetunjuk: Gunakan rumus $\\vec r\\wedge(\\vec v\\wedge\\vec r) = \\vec v\\,r^2 - \\vec r\\,(\\vec v\\cdot\\vec r)$."
+ ],
+ "3": [
+  "Sebuah pelat datar horizontal dengan luas $S$ ditahan diam di daerah gas renggang bertekanan $p$, dan suhu permukaan atasnya dijaga konstan $t_1$ sedangkan permukaan bawahnya $t_2$ ($t_2 > t_1$). Perkirakan gaya angkat yang ditimbulkan oleh molekul-molekul gas yang menumbuk kedua permukaan pelat ini. Diketahui suhu gas adalah $t$ ($t < t_2$).\n\nTerapkan secara numerik dengan $t_1 = 20^{\\circ}\\mathrm{C}$; $t_2 = 300^{\\circ}\\mathrm{C}$; $t = 10^{\\circ}\\mathrm{C}$; $S = 10\\ \\mathrm{dm^2}$; $p = 1\\ \\mathrm{mmHg}$."
+ ],
+ "4": [
+  "Sepotong serat optik lurus berbentuk silinder berjari-jari $R$, dengan kedua ujung datar dan tegak lurus sumbu serat, ditempatkan di udara sedemikian sehingga sumbu simetrinya berimpit dengan sumbu koordinat $Ox$. Anggap indeks bias bahan serat berubah menurut hukum $n = n_1\\sqrt{1 - k^2r^2}$, dengan $r$ jarak dari titik yang ditinjau ke sumbu $Ox$, dan $n_1$ dan $k$ konstanta positif. Seberkas sinar datang pada salah satu ujung serat di titik $O$ dengan sudut $\\alpha$ seperti pada gambar 2.\n{{fig:fig4}}",
+  "Misalkan $\\theta$ adalah sudut antara arah rambat sinar di titik dengan absis $x$ dan sumbu $Ox$. Buktikan bahwa $n\\cos\\theta = C$, dengan $n$ indeks bias di titik dengan absis $x$ pada lintasan sinar dan $C$ suatu konstanta. Hitung $C$.",
+  "Tuliskan persamaan lintasan yang menggambarkan jalannya sinar di dalam serat optik.",
+  "Tentukan syarat agar semua sinar yang datang pada serat optik di $O$ tidak keluar melalui dinding serat.",
+  "Syarat apa yang harus dipenuhi panjang serat $L$ agar sinar keluar dari ujung serat yang lain dalam arah sejajar sumbu $Ox$?"
+ ],
+ "5": [
+  "Dua partikel $A$ dan $B$ keduanya adalah inti atom deuterium (${}^2_1\\mathrm{H}$) dengan massa diam $1875\\ \\mathrm{MeV/c^2}$.",
+  "Tinjau proses ketika partikel $A$ dengan energi kinetik $W_{\\text{đ}} = 820\\ \\mathrm{MeV}$ bertumbukan lenting dengan partikel $B$ yang diam. Misalkan setelah tumbukan, vektor kecepatan $\\vec{v}'_A$, $\\vec{v}'_B$ kedua partikel sama besar.",
+  "Buktikan bahwa vektor $\\vec{v}'_A$ dan $\\vec{v}'_B$ simetris terhadap arah gerak partikel $A$ sebelum tumbukan.",
+  "Hitung sudut $\\varphi$ antara $\\vec{v}'_A$ dan $\\vec{v}'_B$. Apa perbedaan hasilnya jika tumbukan lenting antara $A$ dan $B$ dianggap sebagai tumbukan klasik?",
+  "Untuk melakukan suatu reaksi inti, kedua partikel $A$ dan $B$ di atas dibuat bertumbukan sentral dengan kelajuan relatif di antara keduanya $u = 0.95c$ ($c$ kelajuan cahaya dalam vakum) dengan dua cara berikut:\n\nCara 1: Partikel $A$ ditembakkan ke partikel $B$ yang diam. Hitung energi total partikel $A$.\n\nCara 2: Kedua partikel bergerak dengan kecepatan yang sama besar $v$ sedemikian sehingga kelajuan relatif di antara keduanya tetap $u$. Hitung energi total setiap partikel."
+ ],
+ "6": [
+  "Kerangka acuan $K'$ ($O'x'y'z'$) bergerak dengan kecepatan konstan $\\vec V$ sepanjang sumbu $O'x'$ ($O'x'$ berimpit dengan sumbu $Ox$, $O'y'$ dan $O'z'$ berturut-turut sejajar dengan $Oy$ dan $Oz$) terhadap kerangka acuan $K$ ($Oxyz$). Tentukan percepatan $a'$ yang bersesuaian dari sebuah partikel dalam kerangka $K'$ pada saat dalam kerangka $K$ partikel itu bergerak dengan kecepatan $u$ dan percepatan $a$ sepanjang garis lurus",
+  "sejajar dengan $\\vec V$.",
+  "tegak lurus $\\vec V$.",
+  "yang terletak pada bidang $xOy$ dan arahnya membentuk dengan $\\vec V$ sudut $\\alpha$."
+ ]
+}

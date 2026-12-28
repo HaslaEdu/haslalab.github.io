@@ -1,0 +1,39 @@
+{
+ "1": [
+  "In der Ebene $Oxy$ befindet sich, fest im Ursprung $O$, ein elektrischer Dipol mit dem Dipolmoment $\\vec p$. Der Vektor $\\vec p$ liegt auf der Achse $Ox$ und zeigt in die positive Richtung von $Ox$ (Abbildung 1). Ein kleines Teilchen der Masse $m$ und der Ladung $q$ bewegt sich im Bereich weit entfernt vom Ursprung $O$ in dieser Ebene unter der Wirkung des vom Dipol erzeugten elektrischen Feldes. Schwerkraft und Widerstandskräfte werden vernachlässigt. Betrachten Sie die Bewegung des Teilchens in Polarkoordinaten. Der Ort $M$ des Teilchens zum Zeitpunkt $t$ ist durch den Vektor $\\vec r = \\overrightarrow{OM}$ und den Winkel $\\theta = (\\overrightarrow{OM}, \\vec p)$ gegeben.\n{{fig:fig1}}",
+  "Beweisen Sie, dass die Bewegung des Teilchens den folgenden Differentialgleichungen genügt:\n$$\\begin{cases} (r^2\\theta')' = \\dfrac{qp\\sin\\theta}{4\\pi\\varepsilon_0 m r^2} & (1) \\\\ r'^2 + rr'' = \\dfrac{2W_0}{m} & (2) \\end{cases}$$\nwobei $W_0$ die Anfangsenergie des Teilchens ist.",
+  "Zum Zeitpunkt $t = 0$ befindet sich das Teilchen am Ort $M_0$ mit $r(0) = r_0$; $\\theta(0) = \\theta_0$; $r'(0) = r'_0$; $\\theta'(0) = \\theta'_0$. Bestimmen Sie den Abstand $r(t)$ des Teilchens vom Ursprung $O$ als Funktion von $t$.",
+  "Bestimmen Sie die Bedingungen dafür, dass sich das Teilchen auf einer Bahn bewegt, die ein Kreisbogen mit dem Mittelpunkt $O$ und dem Radius $r_0$ ist. Berechnen Sie die Periodendauer und die maximale Winkelgeschwindigkeit des Teilchens. Beschreiben Sie die Bewegung des Teilchens in den beiden Fällen $q > 0$ und $q < 0$.\n\nGegeben: $\\displaystyle\\int_0^{\\pi/2} \\frac{d\\theta}{\\sqrt{\\cos\\theta}} \\approx 2.62$."
+ ],
+ "2": [
+  "Im Raumbereich um einen Punkt $O$ besteht ein Magnetfeld. Die magnetische Flussdichte in einem beliebigen Punkt $M$ ($\\overrightarrow{OM} = \\vec r$) ist $\\vec B = \\dfrac{k}{r^2}\\dfrac{\\vec r}{r}$, wobei $k$ eine Konstante ist. Zum Zeitpunkt $t = 0$ befindet sich im Punkt $M_0$ ($OM_0 = r_0$) ein Teilchen der Ladung $q$ und der Masse $m$, das sich mit der Geschwindigkeit $\\vec v_0$ senkrecht zu $OM_0$ bewegt. Schwerkraft und Widerstandskräfte werden vernachlässigt.",
+  "Beweisen Sie, dass der Betrag $v$ der Geschwindigkeit des Teilchens entlang der gesamten Bahn konstant ist.",
+  "Bilden Sie die Zeitableitung des Skalarprodukts $\\vec r\\cdot\\vec v$ und berechnen Sie dann dieses Skalarprodukt, um Folgendes auszuführen:",
+  "Bestimmen Sie die Zeitabhängigkeit des Quadrats des Abstands des Teilchens vom Punkt $O$ und von $\\cot\\alpha$, wobei $\\alpha$ der Winkel zwischen $\\vec v$ und $\\vec r$ zum Zeitpunkt $t$ ist.",
+  "Berechnen Sie $\\alpha$ zu dem Zeitpunkt, in dem $r = \\sqrt{2}r_0$ ist.",
+  "Bilden Sie die Zeitableitung des Vektorprodukts $\\vec r\\wedge\\vec v$, berechnen Sie dann dieses Vektorprodukt und folgern Sie daraus, dass die Bahn des Teilchens auf einem Kegelmantel mit der Spitze $O$ liegt. Berechnen Sie den halben Öffnungswinkel dieses Kegels in Abhängigkeit von $k$, $m$, $q$, $r_0$ und $v_0$.\n\nHinweis: Verwenden Sie die Formel $\\vec r\\wedge(\\vec v\\wedge\\vec r) = \\vec v\\,r^2 - \\vec r\\,(\\vec v\\cdot\\vec r)$."
+ ],
+ "3": [
+  "Eine horizontale ebene Platte mit dem Flächeninhalt $S$ wird in einem Bereich verdünnten Gases mit dem Druck $p$ in Ruhe gehalten; ihre Oberseite wird auf der konstanten Temperatur $t_1$ und ihre Unterseite auf der konstanten Temperatur $t_2$ ($t_2 > t_1$) gehalten. Schätzen Sie die Auftriebskraft ab, die durch die Stöße der Gasmoleküle mit den beiden Seiten der Platte entsteht. Die Temperatur des Gases ist $t$ ($t < t_2$).\n\nZahlenbeispiel: $t_1 = 20^{\\circ}\\mathrm{C}$; $t_2 = 300^{\\circ}\\mathrm{C}$; $t = 10^{\\circ}\\mathrm{C}$; $S = 10\\ \\mathrm{dm^2}$; $p = 1\\ \\mathrm{mmHg}$."
+ ],
+ "4": [
+  "Ein gerades Stück Lichtleitfaser in Form eines Zylinders mit dem Radius $R$, dessen beide Enden eben und senkrecht zur Faserachse sind, befindet sich in Luft, sodass seine Symmetrieachse mit der Koordinatenachse $Ox$ zusammenfällt. Man nehme an, dass sich die Brechzahl des Fasermaterials nach dem Gesetz $n = n_1\\sqrt{1 - k^2r^2}$ ändert, wobei $r$ der Abstand des betrachteten Punktes von der Achse $Ox$ ist und $n_1$ und $k$ positive Konstanten sind. Ein Lichtstrahl fällt an einem Ende der Faser im Punkt $O$ unter dem Winkel $\\alpha$ ein, wie in Abbildung 2.\n{{fig:fig4}}",
+  "$\\theta$ sei der Winkel zwischen der Ausbreitungsrichtung des Lichtstrahls im Punkt mit der Abszisse $x$ und der Achse $Ox$. Beweisen Sie, dass $n\\cos\\theta = C$ gilt, wobei $n$ die Brechzahl im Punkt mit der Abszisse $x$ auf dem Weg des Lichtstrahls und $C$ eine Konstante ist. Berechnen Sie $C$.",
+  "Stellen Sie die Bahngleichung auf, die den Verlauf des Lichtstrahls in der Faser beschreibt.",
+  "Bestimmen Sie die Bedingung dafür, dass kein bei $O$ auf die Faser fallender Lichtstrahl durch die Seitenwand der Faser austritt.",
+  "Welche Bedingung muss die Länge $L$ der Faser erfüllen, damit der Lichtstrahl aus der anderen Endfläche der Faser parallel zur Achse $Ox$ austritt?"
+ ],
+ "5": [
+  "Zwei Teilchen $A$ und $B$ sind beide Kerne von Deuteriumatomen (${}^2_1\\mathrm{H}$) mit der Ruhemasse $1875\\ \\mathrm{MeV/c^2}$.",
+  "Betrachtet wird der Vorgang, bei dem das Teilchen $A$ mit der kinetischen Energie $W_{\\text{đ}} = 820\\ \\mathrm{MeV}$ elastisch mit dem ruhenden Teilchen $B$ stößt. Angenommen, nach dem Stoß haben die Geschwindigkeitsvektoren $\\vec{v}'_A$, $\\vec{v}'_B$ der beiden Teilchen gleiche Beträge.",
+  "Beweisen Sie, dass die Vektoren $\\vec{v}'_A$ und $\\vec{v}'_B$ symmetrisch zur Bewegungsrichtung des Teilchens $A$ vor dem Stoß sind.",
+  "Berechnen Sie den Winkel $\\varphi$ zwischen $\\vec{v}'_A$ und $\\vec{v}'_B$. Wie würde sich das Ergebnis unterscheiden, wenn der elastische Stoß zwischen $A$ und $B$ als klassischer Stoß behandelt würde?",
+  "Um eine Kernreaktion auszulösen, lässt man die beiden genannten Teilchen $A$ und $B$ frontal mit der Relativgeschwindigkeit $u = 0.95c$ ($c$ ist die Lichtgeschwindigkeit im Vakuum) auf die folgenden zwei Arten zusammenstoßen:\n\nMethode 1: Das Teilchen $A$ wird auf das ruhende Teilchen $B$ geschossen. Berechnen Sie die Gesamtenergie des Teilchens $A$.\n\nMethode 2: Beide Teilchen bewegen sich mit Geschwindigkeiten vom gleichen Betrag $v$, sodass ihre Relativgeschwindigkeit weiterhin $u$ ist. Berechnen Sie die Gesamtenergie jedes Teilchens."
+ ],
+ "6": [
+  "Ein Bezugssystem $K'$ ($O'x'y'z'$) bewegt sich relativ zum Bezugssystem $K$ ($Oxyz$) mit der konstanten Geschwindigkeit $\\vec V$ entlang der Achse $O'x'$ ($O'x'$ fällt mit der Achse $Ox$ zusammen; $O'y'$ und $O'z'$ sind parallel zu $Oy$ bzw. $Oz$). Bestimmen Sie die entsprechende Beschleunigung $a'$ eines Teilchens im System $K'$ zu dem Zeitpunkt, in dem sich das Teilchen im System $K$ mit der Geschwindigkeit $u$ und der Beschleunigung $a$ entlang einer Geraden bewegt, die",
+  "parallel zu $\\vec V$ ist.",
+  "senkrecht zu $\\vec V$ ist.",
+  "in der Ebene $xOy$ liegt und mit $\\vec V$ einen Winkel $\\alpha$ einschließt."
+ ]
+}

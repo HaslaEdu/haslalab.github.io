@@ -29,7 +29,7 @@ CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩'
 STOP = {'en': ['the', 'of', 'and', 'is'], 'es': ['el', 'la', 'de', 'que'], 'pt': ['o', 'a', 'de', 'que'],
         'id': ['yang', 'dan', 'adalah', 'pada'], 'fr': ['le', 'la', 'de', 'est'], 'de': ['der', 'die', 'und', 'ist'],
         'vi': ['của', 'là', 'và', 'có'], 'ru': ['и', 'в', 'на', 'что']}
-SCRIPT = {'ja': r'[\u3040-\u30ff\u4e00-\u9fff]', 'zh': r'[\u4e00-\u9fff]', 'hi': r'[\u0900-\u097f]',
+SCRIPT = {'ko': r'[가-힣]', 'ja': r'[\u3040-\u30ff\u4e00-\u9fff]', 'zh': r'[\u4e00-\u9fff]', 'hi': r'[\u0900-\u097f]',
           'bn': r'[\u0980-\u09ff]', 'ar': r'[\u0600-\u06ff]'}
 
 
@@ -173,7 +173,7 @@ def check_translation(rec, lang):
     body = text.split('\n', 8)[-1]   # past the first-page note, which names the Korean letters
     body = re.sub(r'[가-힣]+\s*=\s*', ' ', body)   # glosses of Korean figure labels, e.g. (렌즈 = lens)
     left = sorted(set(re.findall(r'[가-힣]{2,}', body)))
-    if left:
+    if left and lang != 'ko':
         issues.append('Korean left: ' + ' '.join(left[:8]))
     words = re.findall(r'[^\W\d_]+', text.lower())
     if lang in STOP and words:

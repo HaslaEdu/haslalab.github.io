@@ -3,22 +3,22 @@
    language's, in the same grammatical form as the sentence needs. */
 const LANGS = require('./langs.cjs');
 const KO = { en: 'Korean', es: 'coreano', pt: 'coreano', id: 'Korea', fr: 'coréen', de: 'koreanischen', ru: 'корейского',
-  vi: 'tiếng Hàn', ja: '韓国語', zh: '韩文', hi: 'कोरियाई', bn: 'কোরীয়', ar: 'الكورية' };
+  vi: 'tiếng Hàn', ja: '韓国語', zh: '韩文', hi: 'कोरियाई', bn: 'কোরীয়', ar: 'الكورية', ko: '한국어' };
 const NAMES = {
-  zh: { en: 'Chinese', es: 'chino', pt: 'chinês', id: 'Tionghoa', fr: 'chinois', de: 'chinesischen', ru: 'китайского', vi: 'tiếng Trung', ja: '中国語', hi: 'चीनी', bn: 'চীনা', ar: 'الصينية' },
-  hu: { en: 'Hungarian', es: 'húngaro', pt: 'húngaro', id: 'Hungaria', fr: 'hongrois', de: 'ungarischen', ru: 'венгерского', vi: 'tiếng Hungary', ja: 'ハンガリー語', zh: '匈牙利文', hi: 'हंगेरियाई', bn: 'হাঙ্গেরীয়', ar: 'المجرية' },
-  ru: { en: 'Russian', es: 'ruso', pt: 'russo', id: 'Rusia', fr: 'russe', de: 'russischen', vi: 'tiếng Nga', ja: 'ロシア語', zh: '俄文', hi: 'रूसी', bn: 'রুশ', ar: 'الروسية' },
-  id: { en: 'Indonesian', es: 'indonesio', pt: 'indonésio', fr: 'indonésien', de: 'indonesischen', ru: 'индонезийского', vi: 'tiếng Indonesia', ja: 'インドネシア語', zh: '印尼文', hi: 'इंडोनेशियाई', bn: 'ইন্দোনেশীয়', ar: 'الإندونيسية' },
-  ja: { en: 'Japanese', es: 'japonés', pt: 'japonês', id: 'Jepang', fr: 'japonais', de: 'japanischen', ru: 'японского', vi: 'tiếng Nhật', zh: '日文', hi: 'जापानी', bn: 'জাপানি', ar: 'اليابانية' },
-  vi: { en: 'Vietnamese', es: 'vietnamita', pt: 'vietnamita', id: 'Vietnam', fr: 'vietnamien', de: 'vietnamesischen', ru: 'вьетнамского', ja: 'ベトナム語', zh: '越南文', hi: 'वियतनामी', bn: 'ভিয়েতনামি', ar: 'الفيتنامية' },
-  ro: { en: 'Romanian', es: 'rumano', pt: 'romeno', id: 'Rumania', fr: 'roumain', de: 'rumänischen', ru: 'румынского', vi: 'tiếng Romania', ja: 'ルーマニア語', zh: '罗马尼亚文', hi: 'रोमानियाई', bn: 'রোমানীয়', ar: 'الرومانية' },
-  es: { en: 'Spanish', pt: 'espanhol', id: 'Spanyol', fr: 'espagnol', de: 'spanischen', ru: 'испанского', vi: 'tiếng Tây Ban Nha', ja: 'スペイン語', zh: '西班牙文', hi: 'स्पेनी', bn: 'স্প্যানিশ', ar: 'الإسبانية' },
-  az: { en: 'Azerbaijani', es: 'azerbaiyano', pt: 'azerbaijano', id: 'Azerbaijan', fr: 'azerbaïdjanais', de: 'aserbaidschanischen', ru: 'азербайджанского', vi: 'tiếng Azerbaijan', ja: 'アゼルバイジャン語', zh: '阿塞拜疆文', hi: 'अज़रबैजानी', bn: 'আজারবাইজানি', ar: 'الأذربيجانية' },
-  et: { en: 'Estonian', es: 'estonio', pt: 'estoniano', id: 'Estonia', fr: 'estonien', de: 'estnischen', ru: 'эстонского', vi: 'tiếng Estonia', ja: 'エストニア語', zh: '爱沙尼亚文', hi: 'एस्टोनियाई', bn: 'এস্তোনীয়', ar: 'الإستونية' },
-  de: { en: 'German', es: 'alemán', pt: 'alemão', id: 'Jerman', fr: 'allemand', ru: 'немецкого', vi: 'tiếng Đức', ja: 'ドイツ語', zh: '德文', hi: 'जर्मन', bn: 'জার্মান', ar: 'الألمانية' },
-  pl: { en: 'Polish', es: 'polaco', pt: 'polonês', id: 'Polandia', fr: 'polonais', de: 'polnischen', ru: 'польского', vi: 'tiếng Ba Lan', ja: 'ポーランド語', zh: '波兰文', hi: 'पोलिश', bn: 'পোলিশ', ar: 'البولندية' },
-  it: { en: 'Italian', es: 'italiano', pt: 'italiano', id: 'Italia', fr: 'italien', de: 'italienischen', ru: 'итальянского', vi: 'tiếng Ý', ja: 'イタリア語', zh: '意大利文', hi: 'इतालवी', bn: 'ইতালীয়', ar: 'الإيطالية' },
-  pt: { en: 'Portuguese', es: 'portugués', id: 'Portugis', fr: 'portugais', de: 'portugiesischen', ru: 'португальского', vi: 'tiếng Bồ Đào Nha', ja: 'ポルトガル語', zh: '葡萄牙文', hi: 'पुर्तगाली', bn: 'পর্তুগিজ', ar: 'البرتغالية' },
+  zh: { en: 'Chinese', es: 'chino', pt: 'chinês', id: 'Tionghoa', fr: 'chinois', de: 'chinesischen', ru: 'китайского', vi: 'tiếng Trung', ja: '中国語', hi: 'चीनी', bn: 'চীনা', ar: 'الصينية', ko: '중국어' },
+  hu: { en: 'Hungarian', es: 'húngaro', pt: 'húngaro', id: 'Hungaria', fr: 'hongrois', de: 'ungarischen', ru: 'венгерского', vi: 'tiếng Hungary', ja: 'ハンガリー語', zh: '匈牙利文', hi: 'हंगेरियाई', bn: 'হাঙ্গেরীয়', ar: 'المجرية', ko: '헝가리어' },
+  ru: { en: 'Russian', es: 'ruso', pt: 'russo', id: 'Rusia', fr: 'russe', de: 'russischen', vi: 'tiếng Nga', ja: 'ロシア語', zh: '俄文', hi: 'रूसी', bn: 'রুশ', ar: 'الروسية', ko: '러시아어' },
+  id: { en: 'Indonesian', es: 'indonesio', pt: 'indonésio', fr: 'indonésien', de: 'indonesischen', ru: 'индонезийского', vi: 'tiếng Indonesia', ja: 'インドネシア語', zh: '印尼文', hi: 'इंडोनेशियाई', bn: 'ইন্দোনেশীয়', ar: 'الإندونيسية', ko: '인도네시아어' },
+  ja: { en: 'Japanese', es: 'japonés', pt: 'japonês', id: 'Jepang', fr: 'japonais', de: 'japanischen', ru: 'японского', vi: 'tiếng Nhật', zh: '日文', hi: 'जापानी', bn: 'জাপানি', ar: 'اليابانية', ko: '일본어' },
+  vi: { en: 'Vietnamese', es: 'vietnamita', pt: 'vietnamita', id: 'Vietnam', fr: 'vietnamien', de: 'vietnamesischen', ru: 'вьетнамского', ja: 'ベトナム語', zh: '越南文', hi: 'वियतनामी', bn: 'ভিয়েতনামি', ar: 'الفيتنامية', ko: '베트남어' },
+  ro: { en: 'Romanian', es: 'rumano', pt: 'romeno', id: 'Rumania', fr: 'roumain', de: 'rumänischen', ru: 'румынского', vi: 'tiếng Romania', ja: 'ルーマニア語', zh: '罗马尼亚文', hi: 'रोमानियाई', bn: 'রোমানীয়', ar: 'الرومانية', ko: '루마니아어' },
+  es: { en: 'Spanish', pt: 'espanhol', id: 'Spanyol', fr: 'espagnol', de: 'spanischen', ru: 'испанского', vi: 'tiếng Tây Ban Nha', ja: 'スペイン語', zh: '西班牙文', hi: 'स्पेनी', bn: 'স্প্যানিশ', ar: 'الإسبانية', ko: '스페인어' },
+  az: { en: 'Azerbaijani', es: 'azerbaiyano', pt: 'azerbaijano', id: 'Azerbaijan', fr: 'azerbaïdjanais', de: 'aserbaidschanischen', ru: 'азербайджанского', vi: 'tiếng Azerbaijan', ja: 'アゼルバイジャン語', zh: '阿塞拜疆文', hi: 'अज़रबैजानी', bn: 'আজারবাইজানি', ar: 'الأذربيجانية', ko: '아제르바이잔어' },
+  et: { en: 'Estonian', es: 'estonio', pt: 'estoniano', id: 'Estonia', fr: 'estonien', de: 'estnischen', ru: 'эстонского', vi: 'tiếng Estonia', ja: 'エストニア語', zh: '爱沙尼亚文', hi: 'एस्टोनियाई', bn: 'এস্তোনীয়', ar: 'الإستونية', ko: '에스토니아어' },
+  de: { en: 'German', es: 'alemán', pt: 'alemão', id: 'Jerman', fr: 'allemand', ru: 'немецкого', vi: 'tiếng Đức', ja: 'ドイツ語', zh: '德文', hi: 'जर्मन', bn: 'জার্মান', ar: 'الألمانية', ko: '독일어' },
+  pl: { en: 'Polish', es: 'polaco', pt: 'polonês', id: 'Polandia', fr: 'polonais', de: 'polnischen', ru: 'польского', vi: 'tiếng Ba Lan', ja: 'ポーランド語', zh: '波兰文', hi: 'पोलिश', bn: 'পোলিশ', ar: 'البولندية', ko: '폴란드어' },
+  it: { en: 'Italian', es: 'italiano', pt: 'italiano', id: 'Italia', fr: 'italien', de: 'italienischen', ru: 'итальянского', vi: 'tiếng Ý', ja: 'イタリア語', zh: '意大利文', hi: 'इतालवी', bn: 'ইতালীয়', ar: 'الإيطالية', ko: '이탈리아어' },
+  pt: { en: 'Portuguese', es: 'portugués', id: 'Portugis', fr: 'portugais', de: 'portugiesischen', ru: 'португальского', vi: 'tiếng Bồ Đào Nha', ja: 'ポルトガル語', zh: '葡萄牙文', hi: 'पुर्तगाली', bn: 'পর্তুগিজ', ar: 'البرتغالية', ko: '포르투갈어' },
 };
 /* the source line of a translation into lang from an original in source */
 function sourceNote(source, lang) {
@@ -39,10 +39,12 @@ const VIA = {
   vi: 'Bản dịch được thực hiện qua một bản tiếng Anh.', ja: '翻訳は英語版を介して行いました。', zh: '本译文经由英文版译出。',
   hi: 'यह अनुवाद अंग्रेज़ी संस्करण के माध्यम से किया गया है।', bn: 'অনুবাদটি একটি ইংরেজি সংস্করণের মাধ্যমে করা হয়েছে।',
   ar: 'أُنجزت الترجمة عبر نسخة إنجليزية.',
+  ko: '영어판을 거쳐 번역했습니다.',
 };
 /* papers known only from what participants wrote down afterwards: there is no official text to call authoritative */
 const RECONSTRUCTED = new Set(['spho-2025-T1', 'spho-2026-T']);
 const RECON = {
+  ko: '참가자들이 복원한 비공식 문제를 HaslaLab이 번역한 것으로, 오류가 있을 수 있습니다.',
   en: 'Translated by HaslaLab from an unofficial reconstruction by participants; it may contain errors.',
   es: 'Traducción de HaslaLab de una reconstrucción no oficial hecha por participantes; puede contener errores.',
   pt: 'Tradução da HaslaLab de uma reconstrução não oficial feita por participantes; pode conter erros.',

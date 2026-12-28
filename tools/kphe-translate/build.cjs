@@ -81,6 +81,8 @@ const outDir = rec => rec.contest === 'kphe' ? 'pdfx/kphe' : 'pdfx/' + rec.conte
    as separate records but printed as one paper, like the original; each problem keeps its own record (overlay, figures) */
 function merged(recs) {
   const groups = new Map();
+  // a record whose original the site does not list (vpho-2025-T3) has no name to be printed under
+  recs = recs.filter(pdfName);
   for (const r of recs) { const k = outDir(r) + '/' + outName(r, 'xx'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   // a paper transcribed both whole (PLANCKS-<y>-T) and problem by problem is printed once, from the whole record
   for (const [k, g] of groups) {
@@ -115,6 +117,7 @@ const JAMO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ', LATIN = 'ABCDEFGHIJ';
 const WORDS = { 렌즈: 'lens', 공기: 'air', 물: 'water', 수은: 'mercury', 처음: 'initial', 나중: 'final', 전: 'before', 후: 'after' };
 
 function clean(text, rec, lang, L) {
+  if (lang === 'ko') return text;   // nothing Korean to replace or explain
   let t = text;
   // statement letters
   // (not where the letter names a shape: "an ㄴ-shaped hole", "en forma de ㄷ", "berbentuk ㄷ")
@@ -225,7 +228,7 @@ ${(L.faces || []).map(([family, file, weight]) => `@font-face{font-family:"${fam
 .katex{direction:ltr;unicode-bidi:isolate}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:10.2pt;line-height:1.5;color:#111}
+body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:10.2pt;line-height:1.5;color:#111${L.keepWords ? ';word-break:keep-all;overflow-wrap:anywhere' : ''}}
 .cover{border-bottom:0.5mm solid #111;padding-bottom:3mm;margin-bottom:4mm}
 .cover .c{font-size:9pt;color:#444;letter-spacing:.02em}
 .cover h1{font-size:17pt;margin:1mm 0 0.5mm}
@@ -254,6 +257,16 @@ ${probs}
 </body></html>`;
 }
 
+/* the Korean edition the site already has for the paper (tools/theory_ko.json, or a paper of the manifest) */
+const KOREAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/theory_ko.json'), 'utf8'));
+function koreanEdition(rec) {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/theory', rec.contest + '.json'), 'utf8')), y = m.years.find(y => y.y === rec.year), name = pdfName(rec);
+  const own = y && y.files.find(f => f.file === name), part = own ? own.part : rec.code, k = ((KOREAN[rec.contest] || {})[rec.year] || {})[part];
+  if (k && k.paper) return k.paper;
+  const listed = y && y.files.find(f => f.kind === 'paper' && f.part === part && /_KO\.pdf$/.test(f.file) && !f.beside_original);
+  return listed ? listed.file : '';
+}
+
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
   const langs = (opt('--lang', 'en')).split(','), ids = args.filter((a, i) => args[i - 1] === '--id'), check = args.includes('--check');
@@ -271,6 +284,7 @@ async function main() {
       /* the paper's own language is the original, not a translation: never typeset it as one (it would also
          overwrite an original kept under the same name, e.g. CPhO_2026_T_ZH.pdf) */
       if ((rec.source_language || '').toLowerCase() === lang) { console.log('skip (original language)', rec.id, lang); continue; }
+      if (lang === 'ko' && koreanEdition(rec)) { console.log('skip (Korean edition exists)', rec.id); continue; }
       if (!complete(rec, lang)) { console.log('skip (text missing)', rec.id, lang); continue; }
       const L = LANGS[lang], T = title(rec, L);
       const ctx = await browser.newContext(), p = await ctx.newPage(), errors = [];

@@ -179,3 +179,13 @@ const more = {
   },
 };
 Object.assign(module.exports, more);
+
+/* Korean, for the papers whose Korean text exists only in the transcription (no Korean PDF of their own) */
+Object.assign(module.exports, {
+  ko: {
+    name: '한국어', unofficial: '비공식 번역', font: "'HL KR'", keepWords: true,
+    options: '보기',
+    note: 'HaslaLab이 공식 한국어 문제지를 번역한 것이며, 공식 문제지가 기준입니다. 그림, 숫자, 선택지는 원문을 따릅니다.',
+    noteEn: 'HaslaLab이 공식 영어 문제지를 번역한 것이며, 공식 문제지가 기준입니다. 그림, 숫자, 선택지는 원문을 따릅니다.',
+  },
+});

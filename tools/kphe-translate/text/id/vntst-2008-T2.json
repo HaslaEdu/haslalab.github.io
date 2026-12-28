@@ -1,0 +1,27 @@
+{
+ "I": [
+  "Untuk mengukur percepatan mobil yang bergerak di jalan horizontal, dapat digunakan transduser kapasitif yang dipadukan dengan beberapa resistor dan alat ukur lainnya.\n\n**Tersedia alat, komponen, dan perlengkapan berikut:**\n- Satu unit transduser kapasitif;\n- Dua resistor identik $R_1$ dan $R_2$;\n- Sumber listrik searah;\n- 01 osiloskop elektronik;\n- Kabel-kabel penghubung dan alat-alat untuk pemasangan.\n\n**Kerjakan hal-hal berikut:**",
+  "Gambarkan diagram sistem untuk mengukur percepatan mobil yang bergerak lurus di jalan horizontal. Jelaskan cara pengukurannya.",
+  "Turunkan persamaan untuk menghitung percepatan mobil dinyatakan dalam nilai tegangan $U$ yang terbaca pada osiloskop.",
+  "Bahaslah batas-batas kemampuan sistem pengukuran tersebut.",
+  "**Deskripsi transduser kapasitif:**\n\nTransduser kapasitif adalah sistem yang ditempatkan di dalam kotak vakum (gambar di samping) dan terdiri atas:\n- Sebuah kapasitor keping sejajar dengan kapasitansi $C$ yang diketahui, yang kedua terminalnya $M$, $N$ disalurkan ke luar kotak.\n- Sebuah bandul: kawat penggantung logam sepanjang $l$ yang menembus sebuah bola bermassa $m$. Sebuah pelat logam $AB$ dengan luas $S$ (sama dengan luas keping kapasitor) selalu sejajar dengan keping-keping kapasitor dan dihubungkan langsung dengan kawat penggantung bandul. Massa pelat $AB$ sangat kecil dibandingkan massa $m$ bandul.\n- Bandul digantungkan di titik $O$ dan dihubungkan dengan kawat penghantar yang disalurkan ke luar kotak di $P$.\n\nSeluruh kotak digantungkan pada langit-langit mobil.\n{{fig:fig1}}"
+ ],
+ "II": [
+  "Fotoresistor adalah komponen yang hambatannya $R$ berubah terhadap fluks radiasi yang datang $\\Phi$ dalam bentuk $R = A\\Phi^{-\\gamma}$, dengan $A$, $\\gamma$ konstanta yang bergantung pada sifat bahan, ukuran, dan bentuk fotoresistor.\n\nHambatan kawat logam wolfram bergantung pada suhu menurut fungsi:\n$$R_t = R_o(1 + \\alpha t + \\beta t^2)$$\n$R_t$ dan $R_o$ adalah hambatan filamen lampu pada $t^{\\circ}\\mathrm{C}$ dan $0^{\\circ}\\mathrm{C}$; $\\alpha$, $\\beta$ adalah koefisien suhu hambatan filamen wolfram: $\\alpha = 4.82\\times 10^{-3}\\ \\mathrm{K^{-1}}$; $\\beta = 6.76\\times 10^{-7}\\ \\mathrm{K^{-2}}$.\n\n**Tersedia alat, komponen, dan perlengkapan berikut:**\n- Fotoresistor;\n- Lampu pijar dengan filamen wolfram;\n- Sebuah sumber listrik searah;\n- Sebuah reostat;\n- Sebuah amperemeter; sebuah voltmeter; sebuah ohmmeter;\n- Termometer;\n- Kabel penghubung, perlengkapan penghalang cahaya, dan statif yang diperlukan.\n\n**Uraikan:**",
+  "Dasar teori untuk menentukan konstanta $\\gamma$ dalam rumus $R = A\\Phi^{-\\gamma}$. Dapatkah fotoresistor digunakan untuk mengukur iluminansi cahaya?",
+  "Diagram susunan percobaan, cara mengumpulkan dan mengolah data.",
+  "Hal-hal yang perlu diperhatikan dalam percobaan dan ketidakpastian pengukuran."
+ ],
+ "III": [
+  "Dalam penelitian pembuatan kaca antiembun untuk industri mobil, permukaan kaca dilapisi dengan lapisan tipis bahan $\\mathrm{TiO_2}$ yang indeks biasnya $n$ dan ketebalannya berorde $\\mu\\mathrm{m}$. Untuk menentukan ketebalan lapisan bahan $\\mathrm{TiO_2}$ yang dilapiskan pada pelat kaca sampel, digunakan perlengkapan dan alat berikut:\n- Interferometer Young (interferometer ini memiliki jarak antara dua celah $a$, jarak dari celah ke layar $D$, dan memungkinkan penentuan posisi pita-pita interferensi dan jarak antarpita secara akurat);\n- Dua pelat kaca tipis yang persis sama, salah satunya dilapisi pada permukaannya dengan lapisan $\\mathrm{TiO_2}$ transparan.\n\n**Uraikan:**",
+  "Dasar teori untuk menentukan panjang gelombang cahaya yang digunakan dalam percobaan dan ketebalan lapisan bahan $\\mathrm{TiO_2}$.",
+  "Cara melakukan percobaan dan ketidakpastian yang timbul."
+ ],
+ "IV": [
+  "**Tersedia alat, komponen, dan perlengkapan berikut:**\n- Fotoresistor;\n- Lampu pijar;\n- Amperemeter, voltmeter, ohmmeter;\n- Filter warna (panjang gelombang $\\lambda$);\n- Polarisator (dengan koefisien serapan dan pantulan $k$);\n- Sumber listrik searah, reostat;\n- Termometer;\n- Sakelar, kabel penghubung, penghalang cahaya, dan statif yang diperlukan.\n\n**Kerjakan hal-hal berikut:**",
+  "Turunkan rumus-rumus yang digunakan dalam percobaan untuk menentukan konstanta Planck.",
+  "Uraikan langkah-langkah pelaksanaan percobaan dan pengolahan data.",
+  "Sebutkan hal-hal yang perlu diperhatikan selama percobaan.",
+  "Diketahui suhu filamen lampu $T$ berubah terhadap hambatan lampu $R_B$ menurut fungsi $T = aR_B^{0.83}$, dengan $a$ koefisien yang belum diketahui.\n\n**Petunjuk:**\n\nFotoresistor adalah komponen yang hambatannya $R$ berubah terhadap fluks radiasi $\\Phi$ menurut hukum $R = A\\Phi^{-\\gamma}$, dengan $A$, $\\gamma$ konstanta yang bergantung pada sifat bahan, ukuran, dan bentuk fotoresistor. Konstanta $\\gamma$ perlu ditentukan secara eksperimen.\n\nDaya pancar monokromatik pada panjang gelombang $\\lambda$ dari benda hitam pada suhu $T$:\n$$f(\\lambda, T) = \\frac{2\\pi}{\\lambda^3}\\frac{hc}{e^{\\frac{hc}{\\lambda k_B T}} - 1}$$\ndengan $c = 3\\times 10^{8}\\ \\mathrm{m/s}$ dan $k_B = 1.38\\times 10^{-23}\\ \\mathrm{J\\cdot K^{-1}}$, $h$ adalah konstanta Planck."
+ ]
+}

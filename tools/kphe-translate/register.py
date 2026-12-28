@@ -15,7 +15,7 @@ import pymupdf
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NAMES = {'EN': 'English', 'ES': 'Spanish', 'PT': 'Portuguese', 'ID': 'Indonesian', 'VI': 'Vietnamese', 'FR': 'French',
-         'DE': 'German', 'RU': 'Russian', 'JA': 'Japanese', 'ZH': 'Chinese', 'HI': 'Hindi', 'BN': 'Bengali', 'AR': 'Arabic'}
+         'DE': 'German', 'RU': 'Russian', 'JA': 'Japanese', 'ZH': 'Chinese', 'HI': 'Hindi', 'BN': 'Bengali', 'AR': 'Arabic', 'KO': 'Korean'}
 
 
 SOURCE = {'KO': 'Korean', 'EN': 'English', 'RU': 'Russian', 'ZH': 'Chinese', 'ID': 'Indonesian', 'HU': 'Hungarian', 'JA': 'Japanese',
@@ -47,6 +47,7 @@ def main(contests=None):
         path = os.path.join(ROOT, 'tools', 'theory', manifest)
         data = json.load(open(path, encoding='utf-8'))
         added = 0
+        korean = json.load(open(os.path.join(ROOT, 'tools', 'theory_ko.json'), encoding='utf-8')).get(manifest[:-5], {})
         for year in data['years']:
             year['files'] = [f for f in year['files'] if not f.get('beside_original')]
             extra = []
@@ -63,6 +64,9 @@ def main(contests=None):
                 official = OFFICIAL.get((manifest[:-5], year['y']), {})
                 for language in NAMES:
                     if language == source or (f['part'], language) in own:
+                        continue
+                    # the Korean edition tools/theory_ko.json lists for the part stays the only one
+                    if language == 'KO' and (korean.get(str(year['y']), {}).get(f['part']) or {}).get('paper'):
                         continue
                     name = f['file'][:-len('_XX.pdf')] + '_' + language + '.pdf'
                     if language in official:

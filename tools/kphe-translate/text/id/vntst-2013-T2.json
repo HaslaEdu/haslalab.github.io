@@ -1,0 +1,43 @@
+{
+ "I": [
+  "Sebuah pegas memiliki konstanta pegas $k$, panjang alami $L_0$, dan massa $M$ yang terdistribusi merata sepanjang pegas ketika tidak terdeformasi. Salah satu ujung pegas dipasang tetap di $O$, sedangkan ujung lainnya dihubungkan dengan bola kecil $A$ bermassa $m$. Bola dapat bergerak tanpa gesekan sepanjang sumbu mendatar $Ox$ (Gambar 1). Sumbu $Ox$ diputar dengan kecepatan sudut tetap $\\omega$ mengelilingi sumbu vertikal yang melalui ujung $O$ pegas. Misalkan panjang pegas ketika sistem berada dalam kesetimbangan adalah $L$.\n{{fig:fig1}}",
+  "Tentukan $L$ dalam dua kasus berikut:",
+  "Massa $m$ dapat diabaikan terhadap $M$ ($m \\ll M$).",
+  "Massa $m$ tidak dapat diabaikan terhadap $M$.",
+  "Tentukan energi kinetik sistem yang terdiri atas bola dan pegas ketika sistem berada dalam kesetimbangan.",
+  "Diketahui: $\\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}} = \\arcsin x$; $\\int \\frac{x^2\\,\\mathrm{d}x}{\\sqrt{a^2 - x^2}} = \\frac{a^2}{2}\\left(\\arcsin\\frac{x}{a} - \\frac{x}{a}\\sqrt{1 - \\frac{x^2}{a^2}}\\right)$."
+ ],
+ "II": [
+  "Salah satu metode pendinginan modern yang dapat mencapai suhu sangat rendah adalah demagnetisasi adiabatik. Untuk memahami metode ini, tinjau sebuah model sederhana: sistem yang terdiri atas $N$ partikel identik, masing-masing memiliki momen magnetik dengan besar tetap $\\mu$. Ketika sistem $N$ partikel tersebut ditempatkan dalam medan magnet homogen dengan induksi $\\vec{B}$, anggap bahwa momen magnetik partikel hanya dapat berorientasi sejajar dengan garis arah medan magnet (searah atau berlawanan arah) dan bahwa perubahan energi sistem terutama disebabkan oleh interaksi momen-momen magnetik dengan medan magnet. Ketika sistem berada pada suhu $T$, peluang momen magnetik berorientasi searah dengan medan magnet adalah $P_+ = A e^{-\\frac{E_+}{kT}}$ dan peluang berorientasi berlawanan arah dengan medan magnet adalah $P_- = A e^{-\\frac{E_-}{kT}}$. Di sini $A$ adalah koefisien normalisasi, $E_+ = -\\mu B$ dan $E_- = \\mu B$ adalah nilai energi partikel ketika momen magnetiknya searah atau berlawanan arah dengan medan magnet, $k$ adalah konstanta Boltzmann, dan $T$ adalah suhu mutlak. Abaikan interaksi antarpartikel dalam sistem.",
+  "Tentukan koefisien normalisasi $A$ dan energi rata-rata sistem.",
+  "Tentukan entropi $S$ sistem sebagai fungsi induksi magnetik $B$ dan suhu $T$. Diketahui bahwa $\\lim_{T\\to 0} S = 0$.",
+  "Suhu awal sistem adalah $100\\ \\mathrm{K}$ ketika ditempatkan dalam medan magnet dengan induksi $B = 1\\ \\mathrm{Tesla}$. Sistem dijaga terisolasi secara termal (adiabatik) dan medan magnet luar diturunkan secara perlahan hingga $10^{-3}\\ \\mathrm{Tesla}$. Tentukan suhu sistem pada saat itu.",
+  "Energi potensial molekul-molekul gas dalam suatu medan sentral bergantung pada jarak ke pusat medan menurut rumus $U(r) = \\alpha r^2$, dengan $\\alpha$ suatu konstanta positif. Ketika suhu gas adalah $T$, kerapatan gas di pusat medan adalah $n_0$.",
+  "Buktikan bahwa kerapatan gas di titik yang berjarak $r$ dari pusat memenuhi distribusi Boltzmann $n(r) = n_0 e^{-\\frac{U(r)}{kT}} = n_0 e^{-\\frac{\\alpha r^2}{kT}}$, dengan $k$ konstanta Boltzmann.",
+  "Tentukan perbandingan antara jumlah molekul gas yang memiliki energi potensial antara $U$ dan $U + \\mathrm{d}U$ dan jumlah total molekul gas dalam medan.",
+  "Agar kerapatan molekul gas di pusat medan meningkat menjadi delapan kali semula, haruskah suhu gas dinaikkan atau diturunkan, dan dengan faktor berapa?",
+  "Diketahui: $\\int_0^{\\infty} e^{-ax^2}\\,\\mathrm{d}x = \\frac{1}{2}\\sqrt{\\frac{\\pi}{a}}$."
+ ],
+ "III": [
+  "Tinjau rangkaian listrik seperti pada gambar 2. Kedua kumparan $L_1$ dan $L_2$ bersifat induktif murni dan masing-masing memiliki induktansi $L$; resistor $R_1$ dan $R_2$ keduanya bernilai $R$; sumber memiliki ggl $E$ dan hambatan dalam yang dapat diabaikan. Mula-mula sakelar $K$ terbuka. Pilih waktu acuan $t = 0$ pada saat sakelar $K$ mulai ditutup.\n{{fig:fig2}}",
+  "Sakelar $K$ ditutup. Tentukan kuat arus yang melalui kedua kumparan sebagai fungsi waktu $t$ dan buat sketsa grafik arus-arus tersebut terhadap $t$.",
+  "Tentukan muatan total yang mengalir melalui $R_2$ setelah $K$ ditutup.",
+  "Kumparan $L_1$ diganti dengan kapasitor berkapasitansi $C$ (mula-mula kapasitor tidak bermuatan). Sakelar $K$ ditutup; tentukan kuat arus yang melalui kapasitor sebagai fungsi waktu $t$."
+ ],
+ "IV": [
+  "Sebuah balok kaca bening berbentuk prisma tegak dengan alas berupa bagian dari lingkaran (Gambar 3) dan tinggi $H$ ditempatkan di udara. Jari-jari kelengkungan alas adalah $R$, dan lebarnya $L = R$. Pilih sistem koordinat $0xyz$ sedemikian sehingga bidang $y0z$ berimpit dengan sisi samping datar prisma, titik asal $0$ berada di pusat sisi tersebut, dan bidang $x0y$ sejajar dengan bidang alas prisma. Bahan prisma memiliki indeks bias yang bergantung pada koordinat $x$ menurut rumus $n(x) = \\sqrt{3} + \\frac{2x}{R}$. Seberkas sinar laser yang lebar, sejajar dengan sumbu $0x$, diarahkan tegak lurus pada bidang $y0z$ prisma. Intensitas berkas laser terdistribusi merata sepanjang lebar berkas dalam arah sumbu $z$, tetapi berubah dalam arah sumbu $y$ menurut $I(y) = I_0\\left(1 - \\frac{|y|}{R}\\right)$, dengan $I_0$ intensitas cahaya di $y = 0$. Anggap sinar laser tidak dipantulkan pada permukaan-permukaan prisma.\n{{fig:fig3}}",
+  "Di daerah manakah sinar-sinar yang keluar dari prisma memotong bidang $x0z$?",
+  "Tentukan gaya yang dikerjakan berkas laser pada prisma.",
+  "Prisma digeser sepanjang arah $0y$ sejauh $a\\ \\left(a < \\frac{R}{2}\\right)$. Anggap prisma tidak berotasi. Tentukan komponen $F_x$, $F_y$ dari gaya yang dikerjakan berkas cahaya pada prisma."
+ ],
+ "V": [
+  "Bumi dianggap sebagai bola bermassa $M$, berpusat di $O$, dan berjari-jari $R$. Kerangka acuan yang terikat pada Bumi dianggap sebagai kerangka acuan inersia. Dari permukaan tanah, sebuah satelit buatan diluncurkan ke orbit lingkaran mengelilingi Bumi pada ketinggian $h$ di atas permukaan tanah (Gambar 4). Ketika satelit bergerak secara stabil pada ketinggian $h$, satelit secara otomatis membuka panel-panel surya ke kedua sisinya. Pada keadaan itu satelit secara pendekatan dapat dianggap sebagai sistem dua titik massa $A$, $B$ yang bermassa sama $m$, dihubungkan oleh batang tegar ringan sepanjang $2\\ell$, dengan pusat massa $C$ pada ketinggian $h$. Batang tersebut terletak pada bidang orbit dan membentuk dengan arah $OC$ sudut $\\alpha$. $AB$ hanya dapat berotasi terhadap sumbu yang tegak lurus bidang orbit dan melalui $C$.\n{{fig:fig4}}",
+  "Tentukan nilai-nilai $\\alpha$ yang bersesuaian dengan posisi-posisi kesetimbangan satelit.",
+  "Ketika satelit bergerak, panel surya berosilasi kecil di sekitar posisi kesetimbangan stabil. Tentukan periode osilasi tersebut."
+ ],
+ "VI": [
+  "Untuk menentukan hambatan dan induktansi sebuah kumparan yang diberikan, digunakan rangkaian jembatan dengan galvanometer $G$ untuk mendeteksi keadaan ketika jembatan setimbang.\n\nTersedia alat dan komponen berikut:\n- 01 kumparan yang akan ditentukan induktansi $L$ dan hambatan $r$-nya;\n- 02 kotak hambatan yang nilai hambatannya dapat diatur;\n- 01 resistor yang nilainya diketahui;\n- 01 kapasitor yang kapasitansinya $C$ diketahui;\n- 01 sumber arus searah (DC) yang tegangannya tidak diketahui;\n- 01 sumber arus bolak-balik (AC) yang frekuensinya dapat diubah dalam rentang lebar, tetapi tegangan dan frekuensinya tidak diketahui;\n- 01 galvanometer $G$ dengan mode-mode yang memungkinkan penentuan keadaan ketika arus searah atau arus bolak-balik yang melaluinya nol;\n- Kabel penghubung dan sakelar $K$ seperlunya.\n\nTugas:",
+  "Gambarkan diagram percobaan dan jelaskan langkah-langkah untuk menentukan hambatan $r$ kumparan.",
+  "Kemukakan dua metode percobaan yang berbeda untuk menentukan induktansi $L$ kumparan. Untuk setiap metode: gambarkan diagram percobaan dan jelaskan langkah-langkah untuk menentukan $L$."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "I": [
+  "Ein dünner homogener Hohlzylinder I hat die Masse $M$ und den Radius $R$. Im Inneren des Hohlzylinders befindet sich ein homogener Vollzylinder II der Masse $m$ und des Radius $r$ mit derselben Länge wie der Hohlzylinder. In der Abbildung ist $Oxy$ die zur Achse des Hohlzylinders senkrechte Schnittebene, und $A$ und $B$ sind die Schnittpunkte der Ebene $Oxy$ mit den beiden Achsen. Auf den Hohlzylinder wirkt eine Kraft, deren Wirkungslinie durch $A$ geht, sodass der Hohlzylinder ohne zu gleiten auf der horizontalen Ebene in positiver Richtung der Achse $Ox$ rollt. Der Vollzylinder rollt ohne zu gleiten im Inneren des Hohlzylinders, wobei die Achse des Vollzylinders stets parallel zur Achse des Hohlzylinders bleibt.\n{{fig:fig1}}\n\nZum Zeitpunkt $t$ ist der Winkel zwischen $AB$ und der Vertikalen $\\varphi$; die Geschwindigkeit von $A$ ist $v_A$, und die Winkelgeschwindigkeit von $AB$ um die Achse durch $A$ ist $\\omega$.",
+  "Berechnen Sie die kinetische Energie des Systems zum Zeitpunkt $t$.",
+  "Bestimmen Sie die Reibungskraft zwischen Hohlzylinder und Vollzylinder sowie die Reibungskraft zwischen Hohlzylinder und horizontaler Ebene in Abhängigkeit von der Beschleunigung $x''_A$ von $A$ und der Winkelbeschleunigung $\\varphi''$ der Strecke $AB$ zum Zeitpunkt $t$.",
+  "Man nehme an, dass sich die Achse des Hohlzylinders gleichförmig bewegt.",
+  "Bestimmen Sie die Winkelbeschleunigung $\\varphi''$ der Strecke $AB$ in Abhängigkeit von $\\varphi$, $R$, $r$, der Beschleunigung von $A$ und der Fallbeschleunigung $g$.",
+  "Bestimmen Sie, wie sich $\\varphi$ mit der Zeit ändert, wenn $\\varphi$ nur kleine Werte annimmt."
+ ],
+ "II": [
+  "Die Sonne (MT) wird als kugelförmige Masse idealen Gases mit dem Mittelpunkt $O$ und dem Radius $R_S$ sowie konstanter Dichte $\\rho_S$ betrachtet; von der Erde (TĐ) aus gesehen ist ihr Winkeldurchmesser $2\\alpha_S = 32'$ (siehe Abbildung). Die Erde umläuft die Sonne auf einer Bahn, die praktisch als Kreis mit dem Radius $R_0 = 149.5\\times 10^{6}\\ \\mathrm{km}$ betrachtet werden kann, mit der Umlaufzeit $T = 365$ Tage. Gegeben sind die Gravitationskonstante $G = \\frac{2}{3}\\times 10^{-10}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, die molare Masse des Sonnengases $\\mu = 1.25\\times 10^{-3}\\ \\mathrm{kg\\,mol^{-1}}$ und die ideale Gaskonstante $R = 8.31\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$.\n{{fig:fig2}}",
+  "Berechnen Sie den Radius $R_S$ und die Dichte $\\rho_S$.",
+  "Bestimmen Sie den Druck $p(r)$ in einem Punkt im Inneren der Sonne im Abstand $r$ vom Mittelpunkt $O$ unter der Annahme, dass der Druck am Rand der Sonne $0$ ist. Berechnen Sie daraus den Druck $p_0$ und die Temperatur $T_0$ im Mittelpunkt der Sonne.",
+  "Berechnen Sie die potentielle Gravitationsenergie der Sonne in Abhängigkeit von $G$, $R_S$ und $\\rho_S$ und danach in Abhängigkeit von der Masse $M_S$ und dem Radius $R_S$ der Sonne."
+ ],
+ "III": [
+  "Zwei gleiche dünne Metallringe mit dem Radius $R$ tragen jeweils eine Ladung $Q$ ($Q > 0$), die gleichmäßig über den ganzen Ring verteilt ist. Die beiden Ringe sind im Vakuum parallel zueinander im Abstand $2R$ befestigt. Die Koordinatenachse $Ox$ wird entlang der Symmetrieachse der beiden Ringe gewählt; der Ursprung $O$ liegt in dem Punkt, der von beiden Ringen gleich weit entfernt ist (siehe Abbildung).\n{{fig:fig3}}",
+  "Bestimmen Sie die elektrische Feldstärke in einem beliebigen Punkt der $x$-Achse.",
+  "Eine positive Ladung $q$ der Masse $m$ bewegt sich entlang der $x$-Achse aus dem Unendlichen mit der Anfangsgeschwindigkeit $v_0$ auf die beiden Ringe zu. Bestimmen Sie mit einer grafischen Methode, welche Bedingung $v_0$ erfüllen muss, damit die Ladung $q$ den Koordinatenursprung erreichen kann.",
+  "Gibt es eine Stelle, an der man die Ladung $q$ in Ruhe platzieren kann? Wenn ja, ist dies eine stabile oder eine instabile Gleichgewichtslage?",
+  "Die Ladung $q$ wird in dem Punkt der $x$-Achse mit der Koordinate $x_0$ ($0 < x_0 \\ll R$) festgehalten. Zum Zeitpunkt $t = 0$ wird die Ladung $q$ ohne Anstoß losgelassen. Bestimmen Sie den Ort von $q$ zu einem beliebigen Zeitpunkt $t$."
+ ],
+ "IV": [
+  "Ein Strom eines einatomigen radioaktiven Gases (Halbwertszeit $T$, Masse eines Atoms $m$) durchdringt eine Schutzschicht der Dicke $a$. Die Anzahl der Gasatome, die in der Richtung $Ox$ senkrecht zur Oberfläche der Schutzschicht pro Flächeneinheit und pro Zeiteinheit diffundieren, ist proportional zur Änderung der Teilchendichte des Gases pro Längeneinheit:\n$$dN = -D\\frac{dn}{dx}$$\nwobei $D$ eine positive Konstante und $n$ die Teilchendichte des Gases ist.\n{{fig:fig4}}\n\nMan nehme an, dass sich im stationären Zustand die Teilchendichte des Gases in jedem Punkt zeitlich nicht ändert. Bestimmen Sie:",
+  "Die Massendichte des Gases in der Schutzschicht als Funktion der Koordinate $x$.",
+  "Die Dicke $a$, bei der die Teilchendichte des Gases beim Verlassen der Schutzschicht auf den $10^6$-ten Teil abgenommen hat."
+ ],
+ "V": [
+  "Folgende Geräte stehen zur Verfügung:\n- Ein dünnwandiges, offenes zylindrisches Glasgefäß mit eingravierter Längenskala auf der Wand;\n- Ein Kanister mit der durchsichtigen Flüssigkeit, deren Brechzahl bestimmt werden soll;\n- Ein Drehteller, der mit einem Wechselstrommotor verbunden ist, dessen Drehzahl über die Versorgungsspannung des Motors gesteuert werden kann. Auf dem Drehteller ist eine Spannvorrichtung angebracht, mit der das darauf gestellte zylindrische Gefäß fixiert werden kann;\n- Eine Wechselspannungsquelle $220\\ \\mathrm{V}$, ein regelbarer Widerstand;\n- Ein Elektronenstrahloszilloskop, ein Fotoelement, ein Laserpointer;\n- Ein Lineal mit geeigneter Teilung, ein Transmissionsgitter mit bekannter Gitterkonstante $N$;\n- Ein dünnes Stück Silberfolie, das als reflektierende Fläche verwendet werden kann, ein Projektionsschirm sowie die nötigen Abschirmungen, Stative, Verbindungsleitungen, Schalter, Klebeband und Markierstifte.\n\nAufgaben:",
+  "Beschreiben Sie den Versuchsaufbau, die Durchführung und die Datenauswertung zur Bestimmung der Wellenlänge des Laserpointers und der Brechzahl der Flüssigkeit im Kanister.",
+  "Stellen Sie zwei experimentelle Verfahren zur Bestimmung der Fallbeschleunigung $g$ vor, jeweils mit:\n- Herleitung der nötigen Formeln;\n- Versuchsaufbau und Durchführung zur Aufnahme der Messdaten;\n- Auswertung der Daten zur Bestimmung von $g$."
+ ]
+}
