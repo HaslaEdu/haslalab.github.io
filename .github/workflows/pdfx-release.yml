@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
     paths: ["pdfx/**.pdf", "tools/pdfx_release.py", ".github/workflows/pdfx-release.yml"]
+  # a run stops at 350 minutes and the 17,700 papers rebuilt on 2026-12-28 need several: carry on until all are up
+  # (then this schedule and REPO_FIRST in pdf-worker/src/index.js can go)
+  schedule:
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:
