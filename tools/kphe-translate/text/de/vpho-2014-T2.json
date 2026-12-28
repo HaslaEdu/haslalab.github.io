@@ -1,0 +1,37 @@
+{
+ "I": [
+  "Ein kleiner Körper der Masse $m = 10\\ \\mathrm{g}$ wird auf eine Ebene gelegt, die gegen die Horizontale um den Winkel $\\alpha = 30^\\circ$ geneigt ist. Der Körper ist durch einen dünnen, leichten, undehnbaren Faden der Länge $R = 40\\ \\mathrm{cm}$ mit einem festen Punkt $O$ auf der schiefen Ebene verbunden. Anfangs wird der Körper auf der schiefen Ebene bei horizontalem Faden festgehalten und dann sanft losgelassen (Abbildung 1). Der Körper kehrt seine Bewegungsrichtung zum ersten Mal um, wenn sich der Faden um den Winkel $120^\\circ$ aus der Anfangslage gedreht hat. Während der gesamten Bewegung bleibt der Faden gespannt. Die Reibungskraft wirkt tangential zur Bahn und entgegen der Bewegungsrichtung. Verwenden Sie $g = 10\\ \\mathrm{m/s^2}$.\n{{fig:fig1}}",
+  "Berechnen Sie die Reibungszahl zwischen dem Körper und der schiefen Ebene.",
+  "Berechnen Sie den maximalen Betrag der Geschwindigkeit und die maximale Fadenspannkraft während der Bewegung des Körpers.",
+  "Berechnen Sie den gesamten Weg, den der Körper vom Loslassen bis zum endgültigen Stillstand zurücklegt."
+ ],
+ "II": [
+  "Ein Gemisch aus Wasser, gesättigtem Wasserdampf und Luft befindet sich in einem Zylinder mit einem dicht schließenden Metallkolben. Anfangs sind die Partialdrücke des gesättigten Dampfes und der Luft gleich. Der Kolben wird unendlich langsam bewegt, sodass das Gemisch eine reversible isotherme Expansion durchläuft. Im Endzustand hat das Volumen von Dampf und Luft um den Faktor $3$ zugenommen, während der Druck des Dampf-Luft-Gemisches auf die Zylinderwände gegenüber dem Anfangszustand um den Faktor $2$ abgenommen hat. Das Volumen des flüssigen Wassers ist vernachlässigbar; Wasserdampf und Luft gehorchen der Zustandsgleichung des idealen Gases.",
+  "Beweisen Sie, dass der Wasserdampf im Endzustand trockener (ungesättigter) Dampf ist.",
+  "Berechnen Sie das Verhältnis der Masse des flüssigen Wassers zur Masse des gesättigten Dampfes, die sich anfangs im Zylinder befinden.",
+  "Zeichnen Sie das Diagramm des Drucks von Wasserdampf und Luft auf die Zylinderwände in Abhängigkeit vom Volumen für den Übergang des Systems vom Anfangs- in den Endzustand."
+ ],
+ "III": [
+  "Ein Drehstrom (Dreiphasenstrom) der Kreisfrequenz $\\omega$ wird in drei identische Spulen eingespeist, die auf drei Eisenkerne gewickelt sind, welche auf einem Kreis um jeweils $120^\\circ$ versetzt angeordnet sind; die Spulen werden dadurch zu Elektromagneten (Abbildung 2). Die magnetische Flussdichte in jeder Spule ändert sich harmonisch mit derselben Frequenz wie der Strom in dieser Spule. Die von den drei Spulen im Mittelpunkt $0$ des Kreises erzeugten magnetischen Flussdichten sind\n{{fig:fig2}}\n$$B_1 = B_0 \\sin \\omega t,\\quad B_2 = B_0 \\sin\\left(\\omega t - \\frac{2\\pi}{3}\\right),\\quad B_3 = B_0 \\sin\\left(\\omega t + \\frac{2\\pi}{3}\\right).$$\n\nIst zu einem beliebigen Zeitpunkt der Wert des Ausdrucks für die magnetische Flussdichte einer Spule in $0$ positiv, so zeigt ihr Flussdichtevektor von $0$ nach außen, senkrecht zur Stirnfläche der Spule; ist der Wert des Ausdrucks für die magnetische Flussdichte einer Spule in $0$ negativ, so zeigt ihr Flussdichtevektor von $0$ nach innen, senkrecht zur Stirnfläche der Spule.",
+  "Beweisen Sie, dass der Betrag des resultierenden magnetischen Flussdichtevektors $\\vec B$ in $0$ nicht von der Zeit abhängt. Berechnen Sie diesen Wert.",
+  "Beweisen Sie, dass sich der resultierende magnetische Flussdichtevektor $\\vec B$ in $0$ in der zu den drei Spulenachsen parallelen Ebene mit einer konstanten Winkelgeschwindigkeit $\\omega$ dreht, die genau gleich der Kreisfrequenz des Drehstroms ist. Was muss man in der technischen Praxis tun, wenn man die Drehrichtung des Feldes (die Drehrichtung des Motors) umkehren will?",
+  "Eine kleine kreisförmige Leiterschleife wird so in das Drehfeld gebracht, dass ihr Mittelpunkt mit $0$ zusammenfällt. Die Schleife kann sich um ihren Durchmesser $MN$ drehen. Der Durchmesser $MN$ steht senkrecht auf der Ebene, die die drei Spulenachsen enthält. Die Schleife hat die Fläche $S$ und den Widerstand $R$. Vernachlässigen Sie die Selbstinduktivität der Schleife.",
+  "Die Schleife wird festgehalten; zum Zeitpunkt $t = 0$ steht der resultierende magnetische Flussdichtevektor $\\vec B$ in $0$ senkrecht auf der Schleifenebene. Geben Sie den Ausdruck für die in der Schleife induzierte Spannung und den Ausdruck für das auf die Schleife wirkende magnetische Drehmoment an.",
+  "Die Schleife wird losgelassen und kann sich frei um $MN$ drehen. Beschreiben Sie die Bewegung der Schleife in diesem Magnetfeld."
+ ],
+ "IV": [
+  "Ein hohlzylindrischer Glaskörper hat den in Abbildung 3 gezeigten Querschnitt. Der Außen- und der Innenradius des Körpers betragen $R$ bzw. $R' = R/2$. Die Brechzahl des umgebenden Mediums und der Luft im zylindrischen Hohlraum ist $1$. Die Brechzahl des Glases ändert sich mit dem Abstand $r$ von der Symmetrieachse nach dem Gesetz\n{{fig:fig3}}\n$$n_r = \\sqrt{2 + \\frac{R^2}{4r^2}},\\quad (R/2 \\le r \\le R).$$\n\nEin Lichtstrahl trifft auf die Außenfläche des Glaskörpers. Der Strahl liegt in einer Ebene senkrecht zur Symmetrieachse des Körpers und bildet mit dem Einfallslot im Auftreffpunkt den Winkel $i$.",
+  "Beweisen Sie, dass an einem Punkt des Strahlengangs im Abstand $r$ von der Achse der Winkel $i_r$ zwischen dem Strahl und der radialen Richtung stets die Beziehung $n_r r \\sin i_r = \\mathrm{const}$ erfüllt.",
+  "Welche Bedingung muss der Einfallswinkel $i$ erfüllen, damit der Strahl die Innenfläche des Körpers erreicht?",
+  "Welche Bedingung muss der Einfallswinkel $i$ erfüllen, damit der Strahl in den luftgefüllten zylindrischen Hohlraum eintritt?",
+  "Berechnen Sie den Ablenkwinkel zwischen dem einfallenden und dem aus dem Körper austretenden Strahl für die Einfallswinkel $i = 30^\\circ$ und $i = 60^\\circ$.",
+  "Gegeben: $\\int \\frac{dx}{x^2 + 1} = \\arctan x$."
+ ],
+ "V": [
+  "Um das magnetische Moment eines Stabmagneten (Größenordnung $10\\ \\mathrm{A\\,m^2}$) zu bestimmen, untersucht man die Schwingungen des horizontal aufgehängten Magneten in einem Magnetfeld.\n\nFolgende Geräte und Hilfsmittel stehen zur Verfügung:\n- ein zylindrischer Stabmagnet mit dem Radius $r$, der Länge $\\ell$ und der Masse $m$;\n- ein ausreichend langer, leichter, biegsamer, undehnbarer, unelastischer Faden;\n- ein digitales Vielfachmessgerät;\n- eine Stoppuhr;\n- eine kreiszylindrische Spule, deren geometrische Symmetrieachse, senkrecht zum Querschnitt der Spule, bekannt ist. Die Spule hat viele Windungen mit dem mittleren Radius $R$ ($R$ ist sehr groß gegenüber $\\ell$ und $r$);\n- eine Gleichspannungsquelle mit $9\\ \\mathrm{V}$;\n- ein Stellwiderstand, ein Umpolschalter, Verbindungsleitungen;\n- Stative und Halterungen zum Aufbau der Versuchsgeräte;\n- ein langes Lineal, ein Messschieber.\n\nDie Horizontalkomponente des Erdmagnetfeldes am Versuchsort hat den Betrag $B_{\\mathrm{TĐ}} \\approx 0.35\\times 10^{-4}\\ \\mathrm{T}$ und eine bekannte Richtung.\n\nAufgaben:",
+  "Entwerfen Sie einen Versuchsaufbau zur Bestimmung des magnetischen Moments des Stabmagneten.",
+  "Entwickeln Sie die theoretischen Grundlagen und die notwendigen Gleichungen.",
+  "Leiten Sie den Ausdruck zur Bestimmung des magnetischen Moments des Stabmagneten her.",
+  "Nennen Sie die Fehlerquellen."
+ ]
+}

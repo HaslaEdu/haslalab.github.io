@@ -1,0 +1,10 @@
+{
+ "1": [
+  "Buku-buku Discworld karya Terry Pratchett berlatar di sebuah planet dengan bentuk tidak lazim, yaitu cakram datar.\n{{fig:fig1}}\n\nPlanet itu konon bertumpu pada empat ekor gajah besar yang berkelana di ruang angkasa di atas seekor kura-kura raksasa. Rincian ini tidak penting di sini.\n\nKita ingin menyelidiki medan gravitasi planet datar dengan memanfaatkan kemiripan antara hukum gravitasi universal Newton dan hukum Coulomb:\n$\\vec{F}_{\\mathrm{g}} = -G\\frac{m_1 m_2}{r^2}\\hat{e}_r$ (gravitasi)\n$\\vec{F}_{\\mathrm{e}} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}\\hat{e}_r$ (Coulomb)\n\ndengan $\\hat{e}_r$ menyatakan vektor satuan.\n(Diketahui: jari-jari Bumi, $R_T = 6.4\\times 10^{6}\\ \\mathrm{m}$)",
+  "Menurut hukum Gauss, fluks medan listrik melalui suatu permukaan tertutup adalah\n$$\\Phi_{\\mathrm{e}} = \\frac{q}{\\varepsilon_0}.$$\ndengan $q$ muatan yang dilingkupi permukaan itu.\nTuliskan hukum Gauss yang bersesuaian untuk medan gravitasi.",
+  "Gunakan teorema Gauss untuk menentukan medan gravitasi di luar planet berbentuk cakram, di dekat permukaannya dan jauh dari tepinya. Ketebalannya jauh lebih kecil daripada jari-jarinya dan dapat diabaikan. Gunakan $\\mu$ untuk rapat massa permukaan (massa per satuan luas).",
+  "Sekarang perhitungkan ketebalan Discworld $d$. Massa jenisnya sama dengan massa jenis Bumi, $\\rho_T$, dan percepatan gravitasi di permukaannya $g_D$ sama dengan $g$ Bumi. Hubungkan ketebalan Discworld dengan jari-jari Bumi.",
+  "Sebuah lubang menembus seluruh ketebalan Discworld, seperti pada gambar 2. Dengan menganggap massa jenis di dalam planet seragam, gunakan hukum Gauss untuk menunjukkan bahwa di dalam lubang yang tegak lurus permukaan, medannya berbentuk $\\vec{g} = g(z)\\,\\hat{e}_z$, dengan\n$$g(z) = -\\frac{2g_D}{d}z,$$\n$z$ adalah jarak vertikal dari bidang tengah planet, dan $g_D$ adalah besar percepatan gravitasi di permukaan.\n{{fig:fig2}}",
+  "Tunjukkan bahwa benda yang dilepaskan di tepi lubang itu melakukan osilasi harmonik. Tentukan periodenya."
+ ]
+}

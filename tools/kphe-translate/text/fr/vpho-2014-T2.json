@@ -1,0 +1,37 @@
+{
+ "I": [
+  "On place un petit objet de masse $m = 10\\ \\mathrm{g}$ sur un plan incliné d'un angle $\\alpha = 30^\\circ$ par rapport à l'horizontale. L'objet est relié à un point fixe $O$ du plan incliné par un fil fin, léger et inextensible de longueur $R = 40\\ \\mathrm{cm}$. Initialement, l'objet est maintenu immobile sur le plan incliné, le fil étant horizontal, puis on le lâche doucement (Figure 1). L'objet inverse le sens de son mouvement pour la première fois lorsque le fil a tourné d'un angle de $120^\\circ$ par rapport à sa position initiale. Pendant tout le mouvement, le fil reste tendu. La force de frottement est tangente à la trajectoire et de sens opposé au mouvement. Prenez $g = 10\\ \\mathrm{m/s^2}$.\n{{fig:fig1}}",
+  "Calculez le coefficient de frottement entre l'objet et le plan incliné.",
+  "Calculez la norme maximale de la vitesse et la tension maximale du fil au cours du mouvement de l'objet.",
+  "Calculez la distance totale parcourue par l'objet depuis l'instant où il est lâché jusqu'à son arrêt définitif."
+ ],
+ "II": [
+  "Un mélange d'eau, de vapeur d'eau saturante et d'air est contenu dans un cylindre fermé par un piston métallique étanche. Initialement, les pressions partielles de la vapeur saturante et de l'air sont égales. On déplace le piston infiniment lentement de façon à faire subir au mélange une détente isotherme réversible. Dans l'état final, le volume de la vapeur et de l'air a été multiplié par $3$, tandis que la pression exercée par le mélange de vapeur et d'air sur les parois du cylindre a été divisée par $2$ par rapport à l'état initial. Le volume de l'eau liquide est négligeable ; la vapeur d'eau et l'air obéissent à l'équation d'état des gaz parfaits.",
+  "Démontrez que la vapeur d'eau dans l'état final est une vapeur sèche (non saturante).",
+  "Calculez le rapport de la masse d'eau liquide à la masse de vapeur saturante contenues initialement dans le cylindre.",
+  "Tracez le graphique de la pression de la vapeur d'eau et de l'air sur les parois du cylindre en fonction du volume lorsque le système passe de l'état initial à l'état final."
+ ],
+ "III": [
+  "Un courant triphasé de pulsation $\\omega$ alimente trois bobines identiques enroulées sur trois noyaux de fer disposés à $120^\\circ$ les uns des autres sur un cercle ; les bobines deviennent des électroaimants (Figure 2). Le champ magnétique dans chaque bobine varie sinusoïdalement avec la même fréquence que le courant qui la parcourt. Les champs magnétiques créés au centre $0$ du cercle par les trois bobines sont respectivement\n{{fig:fig2}}\n$$B_1 = B_0 \\sin \\omega t,\\quad B_2 = B_0 \\sin\\left(\\omega t - \\frac{2\\pi}{3}\\right),\\quad B_3 = B_0 \\sin\\left(\\omega t + \\frac{2\\pi}{3}\\right).$$\n\nÀ un instant quelconque, si la valeur de l'expression du champ magnétique en $0$ d'une bobine est positive, son vecteur champ magnétique est dirigé de $0$ vers l'extérieur, perpendiculairement à la face de la bobine ; si la valeur de l'expression du champ magnétique en $0$ d'une bobine est négative, son vecteur champ magnétique est dirigé à partir de $0$ vers l'intérieur, perpendiculairement à la face de la bobine.",
+  "Démontrez que la norme du vecteur champ magnétique résultant $\\vec B$ en $0$ ne dépend pas du temps. Calculez cette valeur.",
+  "Démontrez que le vecteur champ magnétique résultant $\\vec B$ en $0$ tourne dans le plan parallèle aux axes des trois bobines avec une vitesse angulaire constante $\\omega$ exactement égale à la pulsation du courant triphasé. Si l'on veut inverser le sens de rotation du champ (inverser le sens de rotation du moteur), que faut-il faire en pratique ?",
+  "On place une petite spire circulaire dans le champ tournant de sorte que son centre coïncide avec $0$. La spire peut tourner autour de son diamètre $MN$. Le diamètre $MN$ est perpendiculaire au plan contenant les axes des trois bobines. La spire a une aire $S$ et une résistance $R$. Négligez l'auto-inductance de la spire.",
+  "La spire est maintenue fixe ; à l'instant $t = 0$, le vecteur champ magnétique résultant $\\vec B$ en $0$ est perpendiculaire au plan de la spire. Écrivez l'expression de la force électromotrice induite dans la spire et l'expression du moment des forces magnétiques qui s'exercent sur la spire.",
+  "On libère la spire, qui peut tourner librement autour de $MN$. Décrivez le mouvement de la spire dans ce champ magnétique."
+ ],
+ "IV": [
+  "Un bloc de verre en forme de cylindre creux a la section droite représentée sur la Figure 3. Les rayons extérieur et intérieur du bloc sont respectivement $R$ et $R' = R/2$. L'indice de réfraction du milieu extérieur et celui de l'air situé dans la cavité cylindrique valent $1$. L'indice de réfraction du verre varie avec la distance $r$ à l'axe de symétrie selon la loi\n{{fig:fig3}}\n$$n_r = \\sqrt{2 + \\frac{R^2}{4r^2}},\\quad (R/2 \\le r \\le R).$$\n\nOn envoie un rayon lumineux sur la surface extérieure du bloc de verre. Ce rayon est contenu dans un plan perpendiculaire à l'axe de symétrie du bloc et fait un angle $i$ avec la normale au point d'incidence.",
+  "Démontrez qu'en un point du trajet du rayon situé à la distance $r$ de l'axe, l'angle $i_r$ entre le rayon lumineux et la direction radiale vérifie toujours la relation $n_r r \\sin i_r = \\mathrm{const}$.",
+  "Quelle condition l'angle d'incidence $i$ doit-il vérifier pour que le rayon atteigne la surface intérieure du bloc ?",
+  "Quelle condition l'angle d'incidence $i$ doit-il vérifier pour que le rayon pénètre dans la cavité cylindrique remplie d'air ?",
+  "Calculez l'angle de déviation entre le rayon incident et le rayon émergent du bloc pour les angles d'incidence $i = 30^\\circ$ et $i = 60^\\circ$.",
+  "On donne : $\\int \\frac{dx}{x^2 + 1} = \\arctan x$."
+ ],
+ "V": [
+  "Pour déterminer le moment magnétique d'un barreau aimanté (de l'ordre de $10\\ \\mathrm{A\\,m^2}$), on étudie les oscillations de l'aimant suspendu horizontalement dans un champ magnétique.\n\nOn dispose du matériel suivant :\n- Un barreau aimanté cylindrique de rayon $r$, de longueur $\\ell$, de masse $m$ ;\n- Un fil suffisamment long, léger, souple, inextensible et non élastique ;\n- Un multimètre numérique ;\n- Un chronomètre ;\n- Un cadre de bobine cylindrique circulaire dont on connaît l'axe de symétrie géométrique, perpendiculaire à la section droite du cadre. Le cadre comporte de nombreuses spires de rayon moyen $R$ ($R$ est très grand devant $\\ell$ et $r$) ;\n- Une source de tension continue de $9\\ \\mathrm{V}$ ;\n- Un rhéostat, un inverseur, des fils de connexion ;\n- Des supports et des potences pour disposer le matériel ;\n- Une longue règle, un pied à coulisse.\n\nLa composante horizontale du champ magnétique terrestre au lieu de l'expérience a pour norme $B_{\\mathrm{TĐ}} \\approx 0.35\\times 10^{-4}\\ \\mathrm{T}$ ; sa direction et son sens sont connus.\n\nQuestions :",
+  "Concevez un montage expérimental permettant de déterminer le moment magnétique du barreau aimanté.",
+  "Établissez les bases théoriques et les équations nécessaires.",
+  "Déduisez l'expression permettant de déterminer le moment magnétique du barreau aimanté.",
+  "Indiquez les causes d'erreur."
+ ]
+}

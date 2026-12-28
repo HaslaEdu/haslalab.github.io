@@ -1,0 +1,67 @@
+{
+ "1": [
+  "Modelamos a colisão de um objeto composto com uma parede vertical rígida. O objeto é formado por uma casca esférica de massa $m_1$ ligada por uma haste horizontal ao centro de uma bola interna de massa $m_2$.\n\nA haste tem massa desprezível e constante elástica efetiva $k$, de modo que o módulo da força restauradora é $F = kx$ quando a distância entre os centros das massas é $x$. A haste não se torce nem se flexiona, mas pode se comprimir e se esticar à medida que as massas são deslocadas de suas posições inicialmente concêntricas.\n{{fig:fig1}}\n\nO objeto se move com velocidade horizontal constante $v_i$ diretamente em direção à parede e colide com ela. Suponha que $m_1 > m_2$. Ignore quaisquer forças verticais e suponha que o objeto não gire. Suponha que todas as colisões sejam elásticas.",
+  "Deduza uma expressão para o coeficiente de restituição $e \\equiv v_f/v_i$, em que $v_i$ e $v_f$ são os módulos das velocidades inicial e final do centro de massa do objeto.",
+  "Mostre que, após a colisão, as massas $m_1$ e $m_2$ oscilam em torno de seu centro de massa em movimento harmônico simples.",
+  "Determine a frequência angular $\\omega$ da oscilação e a distância máxima $X$ entre os centros das massas, em termos de $v_i$, $m_1$, $m_2$ e $k$."
+ ],
+ "2": [
+  "Esta questão trata da emissão termiônica. Considere duas placas paralelas muito grandes, cada uma de área $A$, separadas por uma distância $d$. Elétrons são emitidos a partir do repouso pelo cátodo quente, no potencial $V = 0$, e acelerados através do espaço entre as placas até o ânodo, no potencial $V = V_0$, como mostra a figura.\n{{fig:fig2}}\n\nOs elétrons em movimento, chamados de carga espacial, acumulam-se até que o campo elétrico na superfície do cátodo seja nulo, com uma corrente estacionária $I$ fluindo entre as placas.\n\nSuponha que as placas sejam grandes em comparação com a separação entre elas (isto é, $A \\gg d^2$). Definindo $x$ como a distância a partir do cátodo, a densidade de carga¹ $\\rho$ e a velocidade dos elétrons em movimento $v$ são ambas funções de $x$. Denote por $-q$ e $m$, respectivamente, a carga e a massa de um elétron.\n\n¹ Para deixar claro, referimo-nos à densidade de carga “por unidade de volume”.",
+  "Determine a relação entre o potencial $V$ e a velocidade $v$ à distância $x$ do cátodo.",
+  "Em regime estacionário, a corrente $I$ é independente de $x$. Mostre que $V$ obedece à seguinte equação diferencial como função de $x$:\n$$\\frac{d^2V}{dx^2} + \\frac{I}{\\varepsilon_0 A}\\sqrt{\\frac{m}{2q}}\\,V^{-\\frac{1}{2}} = 0.$$",
+  "A partir disso, determine o potencial $V$ em função de $x$, em termos de $I, m, A, q$ e de outras constantes fundamentais.",
+  "Determine a relação entre a corrente estacionária $I$ e a diferença de potencial aplicada $V_0$, em termos da geometria das placas e de constantes fundamentais."
+ ],
+ "3": [
+  "Uma observadora em repouso, Alice, observa um próton $P_1$ em um campo magnético com densidade de fluxo $B_z = 1.0\\ \\mathrm{T}$ no sentido $+z$. $P_1$ se move em uma circunferência de raio $R_1$ no plano $xy$ com velocidade $v = 3.00 \\times 10^5\\ \\mathrm{m/s}$.",
+  "Indique se $P_1$ se move no sentido horário ou anti-horário (olhando-se para o próton de cima para baixo).",
+  "Determine o raio $R_1$ da circunferência e o tempo que o próton leva para completar uma volta.",
+  "Em relação a Alice, outro observador, Bob, move-se com velocidade constante $v_B = 1.00 \\times 10^4\\ \\mathrm{m/s}$ no sentido $+x$.",
+  "Descreva o movimento de $P_1$ no referencial de Bob com um esboço. Lembre-se de indicar a orientação de seus eixos.",
+  "Outro próton $P_2$ está em repouso no referencial de Alice, a uma distância de $1.00\\ \\mathrm{cm}$ do centro da circunferência descrita acima, que supomos ser suficientemente grande para que a interação entre os dois prótons possa ser desprezada.",
+  "Descreva o movimento de $P_2$ no referencial de Bob com um esboço. Lembre-se de indicar a orientação de seus eixos.",
+  "Bob atribui o movimento de $P_1$ e $P_2$ a campos eletromagnéticos em seu referencial. Que campos elétrico e magnético estáticos poderiam resultar no movimento de ambos os prótons observado por ele?",
+  "Outra observadora, Carol, tem posição fixa no referencial de Alice e vê $P_1$ em repouso. Como isso é possível?",
+  "Descreva o movimento de $P_2$ no referencial de Carol com um esboço.",
+  "Carol atribui o movimento de $P_2$ a campos eletromagnéticos em seu referencial. Que campos elétrico e magnético estáticos poderiam resultar no movimento de ambos os prótons observado por ela?"
+ ],
+ "4": [
+  "A energia transferida por uma onda eletromagnética por unidade de tempo e por unidade de área de superfície é dada pelo vetor de Poynting\n$$\\mathbf{S} = \\frac{1}{\\mu_0}\\mathbf{E} \\times \\mathbf{B},$$\nem que a direção e o sentido do vetor $\\mathbf{S}$ são os da transferência de energia.",
+  "Mostre que a densidade volumétrica do momento linear de uma onda eletromagnética é\n$$\\mathbf{p}_V = \\frac{1}{c^2\\mu_0}\\mathbf{E} \\times \\mathbf{B},$$\nem que $c$ é a velocidade da luz.",
+  "Consideramos agora um “paradoxo” relativo à conservação do momento angular. Duas longas cascas cilíndricas coaxiais, mostradas na figura, têm ambas comprimento $l$. A interna tem raio $a$ e carga elétrica $+Q$ uniformemente distribuída ao longo de sua superfície, enquanto a externa tem raio $b > a$ e carga elétrica $-Q$ uniformemente distribuída sobre sua superfície.\n\nOs cilindros são feitos do mesmo material, com massa por unidade de área igual a $\\sigma$. Entre eles, há outro solenoide longo, de raio $R$ ($a < R < b$), que também é coaxial com os dois cilindros. O solenoide tem $n$ espiras por unidade de comprimento e conduz uma corrente elétrica $I$.\n{{fig:fig4}}\n\nO solenoide é mantido fixo no espaço, mas as cascas cilíndricas podem girar livre e independentemente em torno de seu eixo comum. Inicialmente, todas as partes do sistema estão em repouso. Quando a corrente no solenoide é gradualmente reduzida a zero, os cilindros começam a girar.",
+  "Determine as velocidades angulares finais de cada um dos cilindros, indicando seu módulo e sua orientação.",
+  "Como nenhuma força externa atua sobre o sistema, o momento angular total deveria se conservar. De onde veio o momento angular adicional? Fundamente sua resposta com equações."
+ ],
+ "5": [
+  "Três elementos de circuito estão ligados a uma junção central em forma de “estrela”, como mostra a figura. Um é um resistor, um é um indutor e um é um capacitor, embora não se saiba qual é qual.\n\nUma física liga uma fonte CA de tensão fixa $V_s$ a um par de terminais, ligando ao mesmo tempo um voltímetro CA a um dos terminais (a outra ponta do voltímetro está sempre fixa na junção central). Ela obtém as seguintes leituras:\n{{fig:fig5}}\n\n| Terminais da fonte CA | Terminal do voltímetro CA | Leitura do voltímetro |\n| --- | --- | --- |\n| 1 e 2 | 1 | $20.8\\ \\mathrm{V}$ |\n| 1 e 2 | 2 | $15.6\\ \\mathrm{V}$ |\n| 1 e 3 | 1 | $24.0\\ \\mathrm{V}$ |\n| 1 e 3 | 3 | $10.0\\ \\mathrm{V}$ |\n| 2 e 3 | 2 | $58.5\\ \\mathrm{V}$ |\n| 2 e 3 | 3 | $32.5\\ \\mathrm{V}$ |",
+  "Determine o valor de $V_s$ (isto é, a leitura do voltímetro CA quando ele é ligado diretamente à fonte CA).",
+  "Determine as possíveis identidades de $Z_1$, $Z_2$, $Z_3$ (isto é, qual é o resistor, qual é o indutor e qual é o capacitor).",
+  "Agora, um amperímetro CA também é ligado em série com a fonte CA. Determine a razão entre as correntes $I_{12} : I_{13} : I_{23}$, em que $I_{ij}$ denota o valor indicado pelo amperímetro CA quando a fonte CA está ligada aos terminais $i$ e $j$."
+ ],
+ "6": [
+  "Esta questão trata da dedução de identidades termodinâmicas.",
+  "Considere um mol de gás ideal à pressão $P$, volume $V$ e temperatura $T$. Denote por $C_V$ a capacidade térmica a volume constante. Mostre que a capacidade térmica $C$ é dada por\n$$C = C_V + \\frac{R}{1 + \\frac{V}{P}\\frac{dP}{dV}}.$$",
+  "Considere dois gases ideais $A$ e $B$ que são misturados. Há $n_1$ mols do gás $A$ e $n_2$ mols do gás $B$, e as capacidades térmicas molares a volume constante dos gases $A$ e $B$ são $c_{v1}$ e $c_{v2}$, respectivamente. Determine a constante adiabática do gás misturado."
+ ],
+ "7": [
+  "Balões meteorológicos flutuam em grandes altitudes e precisam suportar temperaturas e pressões muito baixas. Quando inflado, a tensão radial efetiva na superfície de um balão esférico de raio $r$ é dada por\n$$F_T = 16\\pi r_0\\kappa RT\\left(\\lambda - \\frac{1}{\\lambda^5}\\right),$$\nem que $r_0$ é o raio do balão quando não há tensão, $\\lambda \\equiv r/r_0$ é a razão de inflação do tamanho, $\\kappa$ é uma constante com dimensão de inverso de área, $R$ é a constante molar dos gases e $T$ é a temperatura do ar.",
+  "Determine a diferença de pressão $\\Delta p$ entre o ar dentro e fora do balão, dando sua resposta em termos de $\\lambda, T, r_0$ e outras constantes.",
+  "Determine a diferença de pressão máxima $\\Delta p_m$ em função de $T$ e o raio $r_m$, em termos de $r_0$, para o qual esse valor é atingido.",
+  "A constante $\\kappa$ pode ser determinada a partir da quantidade de gás necessária para inflar um balão. Suponha que, no nível do solo, a temperatura seja $T_0 = 290\\ \\mathrm{K}$ e a pressão seja $p_0 = 1.01 \\times 10^5\\ \\mathrm{Pa}$.\n\nUm balão não esticado de raio $r_0$ contém $n_i = 10\\ \\mathrm{mol}$ de hélio. Depois que se bombeia hélio para o balão, de modo que ele contenha um total de $n_f = 40\\ \\mathrm{mol}$ de hélio, o balão tem raio $r = 1.5r_0$.",
+  "Determine o valor de $\\kappa$ para esse balão."
+ ],
+ "8": [
+  "Esta questão trata do alargamento de pulsos em fibras ópticas.\n\nConsidere uma fibra óptica cilíndrica na região $0 \\le r \\le a$ para $z > 0$ (ver diagrama). Há uma fonte de luz em $r = z = 0$ que emite ondas monocromáticas. O índice de refração $n(r)$ é uma função da distância radial ao eixo do cilindro.\n\nAo longo do trajeto de um raio, se o índice de refração em algum ponto é $n$ e o ângulo que o raio faz com a horizontal (eixo $z$) é $\\theta$, podemos usar a lei de Snell para concluir que\n$$n\\cos\\theta = \\tilde{\\beta}$$\né uma constante em todos os pontos ao longo do trajeto do raio.\n{{fig:fig8}}",
+  "Mostre que o trajeto percorrido por um raio satisfaz\n$$\\frac{d^2r}{dz^2} = \\frac{1}{2\\tilde{\\beta}^2}\\frac{d(n(r)^2)}{dr}.$$\nEssa é conhecida como equação do raio.",
+  "A fibra é caracterizada pela seguinte distribuição do índice de refração:\n$$n(r)^2 = n_1^2\\left[1 - 2\\Delta\\left(\\frac{r}{a}\\right)^2\\right], \\qquad 0 \\le r \\le a$$\nem que $\\Delta \\ll 1$ e $n_1$ são constantes.\n\nO índice de refração do meio fora da fibra óptica é uniforme, com o valor $n_2$ dado por\n$$n(r)^2 = n_2^2 = n_1^2(1 - 2\\Delta), \\qquad r > a.$$\n\nO ângulo inicial de lançamento $\\theta_1$ deve ser suficientemente pequeno para que o raio retorne ao eixo $z$.",
+  "Supondo que seja esse o caso, determine a equação do trajeto $r = r(z)$ percorrido pelo raio de luz, bem como a posição $z_1$ em que o raio retorna ao eixo $z$ pela primeira vez. Expresse suas respostas em termos de $n_1, \\Delta, a$ e $\\tilde{\\beta}$.",
+  "Se $\\theta_1 \\ll 1$, de modo que façamos a aproximação $\\cos\\theta_1 \\approx 1$, indique o valor de $z_1$.",
+  "Determine o valor máximo possível de $\\theta_1$, em termos de $\\Delta$.",
+  "Uma das características importantes de um guia de onda é a dispersão de pulsos, o alargamento temporal de um pulso de luz lançado no guia de onda. Isso se deve à diferença entre os tempos gastos por raios diferentes. Para calcular essa dispersão, calculamos o tempo que um raio leva para percorrer um dado comprimento do guia de onda.\n\nDefina $r_t$ como a distância radial máxima que o raio atinge em relação ao eixo $z$. Mostre que o tempo que o raio de luz leva para atingir pela primeira vez uma distância $r_t$ do eixo $z$ é dado por\n$$\\frac{1}{c}\\int_0^{r_t}\\frac{n(r)^2}{\\sqrt{n(r)^2 - \\tilde{\\beta}^2}}\\,dr$$\nem que $c$ é a velocidade da luz no vácuo.",
+  "Para o meio de fibra óptica descrito em (b):",
+  "Determine o tempo que um raio de luz leva para atingir pela primeira vez uma distância $r_t$ do eixo $z$, expressando sua resposta em termos de $a, n_1, \\tilde{\\beta}, \\Delta$ e $c$.",
+  "Calcule a diferença entre os tempos máximo e mínimo para que os raios percorram uma distância $z$ ao longo do eixo $z$, em termos de $n_1, \\Delta$ e $c$. Essa diferença de tempo $\\tau$ pode ser tomada como o tempo de dispersão do pulso.",
+  "Para avaliar a pequena dispersão obtida no item anterior, consideremos a dispersão de pulsos em um meio de fibra óptica cilíndrico com as mesmas dimensões físicas, mas com índice de refração homogêneo $n_1$, enquanto o exterior ainda é mantido com índice de refração $n_2$ que satisfaz $n_2^2 = n_1^2(1 - 2\\Delta)$.\n\nDetermine o tempo de dispersão do pulso ao longo de uma distância $z$ no eixo $z$ para essa configuração, em termos de $n_1, \\Delta$ e $c$.",
+  "**Constantes físicas fundamentais**\n\nA última página da prova contém uma tabela de constantes físicas que você pode consultar e usar:\n{{fig:fig8const}}"
+ ]
+}

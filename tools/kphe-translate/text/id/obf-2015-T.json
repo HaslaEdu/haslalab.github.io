@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Termistor adalah piranti yang resistansinya berubah terhadap suhu. Penerapannya mencakup rangkaian pengaman pada motor, serta perlindungan terhadap pembuangan kalor yang tidak efisien atau hubung singkat, antara lain. Piranti ini perlu dikalibrasi untuk menentukan nilai suhu dan resistansi. Gunakan ekspresi\n\n$$R = R_0 e^{B/T}$$\n\ndengan $R$ dinyatakan dalam ohm ($\\Omega$), $T$ dalam kelvin ($\\mathrm{K}$), dan $R_0$ dan $B$ adalah konstanta.",
+  "Berapakah jumlah pengukuran paling sedikit yang diperlukan untuk mengalibrasi termistor?",
+  "Dengan menganggap pengukuran-pengukuran ini telah dilakukan, bagaimana nilai $R_0$ dan $B$ dinyatakan dalam hasil pengukuran yang diandaikan itu?"
+ ],
+ "2": [
+  "Pada tahun 1973 grup musik Inggris Pink Floyd merilis album \"The dark side of the Moon\". Sampul album ini menampilkan fenomena dispersi cahaya putih yang datang pada sebuah prisma.\n{{fig:fig2}}",
+  "Jelaskan fenomena ini berdasarkan cepat rambat cahaya putih.",
+  "Dengan menganggap cahaya putih datang pada sudut $30^\\circ$ dan prisma memiliki sudut puncak $60^\\circ$, tentukan sudut keluar warna merah, bila indeks bias prisma untuk warna ini adalah $1.4$ dan prisma berada di udara.",
+  "**Data**\nBila perlu, dan kecuali dinyatakan lain, gunakan: kelajuan cahaya dalam vakum $= 3.0\\times 10^{8}\\ \\mathrm{m/s}$; percepatan gravitasi $g = 10\\ \\mathrm{m/s^2}$; $\\sin 30^\\circ = 0.5$; $\\cos 30^\\circ = 0.85$; $\\sin 60^\\circ = 0.85$; $\\cos 60^\\circ = 0.5$; $\\pi = 3$; $\\sqrt{2} = 1.4$; $\\sqrt{3} = 1.7$; $\\sqrt{5} = 2.2$; $\\sum_{n=0}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6} \\approx \\frac{N^3}{3}$"
+ ],
+ "3": [
+  "Sekitar tahun 1897, Joseph John Thomson mempelajari lucutan listrik dalam tabung sinar katode (jenis tabung yang sama dengan yang digunakan pada monitor dan pesawat televisi lama), yang di dalamnya terdapat campuran gas bertekanan rendah. Dari percobaannya, Thomson mengusulkan bahwa elektron-elektron tertanam dalam massa homogen (bermuatan positif), seperti buah plum dalam puding. Kemudian, Thomson mempostulatkan bahwa elektron-elektron terletak dalam cincin-cincin dan bergerak pada orbit mengelilingi bola positif. (teks diadaptasi: https://pt.wikipedia.org/wiki/ModelodeThomson)\n\nDengan menerapkan model Thomson pada atom hidrogen, dan menganggap bahwa atom dibentuk oleh muatan positif yang terdistribusi homogen dalam volume bola berjari-jari $R$, dengan elektron mengorbit di sekelilingnya, jawablah pertanyaan-pertanyaan berikut:",
+  "Berapakah medan listrik pada jarak $r$ ketika $r > R$?",
+  "Dengan menganggap bahwa medan total yang dihasilkan muatan-muatan pada jarak $r$ dari pusat adalah\n\n$$\\vec{E} = -\\frac{e}{4\\pi\\varepsilon_0 r^2}\\left(1 - \\frac{r^3}{R^3}\\right)\\hat{r}$$\n\ndan bahwa gaya yang bekerja padanya adalah\n\n$$\\vec{F} = -e\\vec{E}.$$\n\nAnggap elektron telah digeser sampai jarak $r$ dari pusat lalu dilepaskan. Tunjukkan bahwa dalam keadaan ini periode osilasi elektron, dinyatakan dalam variabel-variabel soal, diberikan oleh:\n\n$$T = \\frac{2\\pi R}{e}\\sqrt{4\\pi\\varepsilon_0 R m_e}$$"
+ ],
+ "4": [
+  "\"Lebih dari seratus tahun yang lalu, fisikawan Denmark Niels Bohr menerbitkan salah satu karya terpenting dalam fisika abad ke-20, On the Constitution of Atoms and Molecules, yang untuk pertama kalinya menyajikan model atom yang dibangun dari fakta-fakta eksperimen dan dari hipotesis Max Planck tentang kuantisasi energi\". (Teks diambil dari Revista Brasileira de Ensino de Física, v. 35, n. 4, p. 4301, 2013). Tinjau sebuah atom hidrogen dengan elektron bermassa $m$ dan bermuatan $e$ yang mengorbit proton pada lintasan lingkaran berjari-jari $R$, di bawah pengaruh gaya yang bersifat elektrostatik dan dengan potensial Coulomb yang diberikan oleh:\n\n$$V = -\\frac{kZe^2}{R}$$\n\ndengan $k$ adalah konstanta elektrostatik dan $Ze$ menyatakan muatan inti atom. Turunkan ekspresi energi total elektron."
+ ],
+ "5": [
+  "Metode Ruchardt dapat digunakan untuk menentukan koefisien Poisson $\\gamma = (c_P/c_V)$, yaitu perbandingan antara koefisien kalor jenis pada tekanan tetap dan pada volume tetap, dengan melibatkan proses adiabatik. Pada labu kaca yang berisi udara, dipasang sebuah bola logam kecil berjari-jari $a$ dan bermassa $m$ sehingga menutup rapat mulut labu. Pada posisi $x = 0$ bola berada dalam kesetimbangan dan labu kaca bervolume $V_0$. Ketika disimpangkan secara vertikal dari posisi setimbangnya, bola bergerak dan melakukan osilasi dalam gerak harmonik sederhana.\n{{fig:fig5}}\n\nDengan menganggap gesekan dapat diabaikan, tunjukkan bahwa periode osilasi dinyatakan dalam variabel-variabel soal diberikan oleh:\n\n$$T = \\frac{2}{a^2}\\sqrt{\\frac{mV_0}{\\gamma P}}$$"
+ ],
+ "6": [
+  "Selat Inggris adalah lengan laut dari Samudra Atlantik yang memisahkan pulau Britania Raya dari Prancis bagian utara. Saat ini selat itu merupakan salah satu tempat dengan lalu lintas kapal terpadat di dunia. Empat kapal tunda digunakan untuk membawa sebuah kapal pesiar samudra ke dermaga. Untuk itu, dilakukan manuver seperti digambarkan pada gambar di bawah. Setiap kapal tunda mengerjakan gaya $22500\\ \\mathrm{N}$ dalam arah yang ditunjukkan. Tentukan momen resultan terhadap titik $O$.\nAmbil gaya yang dikerjakan kapal tunda kedua, dalam bentuk vektor, sebagai:\n\n$$\\vec{F}_2 = (13.5\\,\\hat{\\imath} - 18\\,\\hat{\\jmath})\\ \\mathrm{kN}$$\n{{fig:fig6}}",
+  "**Data**\nBila perlu, dan kecuali dinyatakan lain, gunakan: kelajuan cahaya dalam vakum $= 3.0\\times 10^{8}\\ \\mathrm{m/s}$; percepatan gravitasi $g = 10\\ \\mathrm{m/s^2}$; $\\sin 30^\\circ = 0.5$; $\\cos 30^\\circ = 0.85$; $\\sin 60^\\circ = 0.85$; $\\cos 60^\\circ = 0.5$; $\\pi = 3$; $\\sqrt{2} = 1.4$; $\\sqrt{3} = 1.7$; $\\sqrt{5} = 2.2$; $\\sum_{n=0}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6} \\approx \\frac{N^3}{3}$"
+ ],
+ "7": [
+  "Pada tahun 1883, orang Prancis M. Leon Thevenin menyatakan teorema berikut:\n\n\"Setiap jaringan linear aktif dapat digantikan oleh satu sumber tegangan $V_{\\mathrm{th}}$ yang diseri dengan resistansi $R_{\\mathrm{th}}$\"\n{{fig:fig7a}}\n\nAmbil $V_{\\mathrm{th}}$ sebagai tegangan Thevenin yang diukur pada terminal A dan B rangkaian 2, dan $R_{\\mathrm{th}}$ sebagai resistansi antara terminal A dan B dengan semua sumber pada rangkaian 2.",
+  "Berdasarkan rangkaian di atas, tentukan ekspresi daya ($P_c$) pada resistor $R_C$, dinyatakan dalam variabel-variabel soal.",
+  "Grafik di bawah menyatakan $P_C$ terhadap $R_C$. Nyatakan secara analitis syarat agar nilai maksimum daya dalam rangkaian terjadi.\n{{fig:fig7b}}"
+ ],
+ "8": [
+  "Sebuah loop logam datar (dengan jarak konstan $h$ antarlilitan) dengan jumlah lilitan total $N$ ditempatkan dalam medan magnet seragam $\\vec{B} = \\vec{B}_0\\cos\\omega t$, tegak lurus bidang spiral, seperti ditunjukkan pada gambar. Tentukan gaya gerak listrik induksi pada spiral (antara titik A dan C). Anggap $N \\gg 1$.\n{{fig:fig8}}",
+  "**Data**\nBila perlu, dan kecuali dinyatakan lain, gunakan: kelajuan cahaya dalam vakum $= 3.0\\times 10^{8}\\ \\mathrm{m/s}$; percepatan gravitasi $g = 10\\ \\mathrm{m/s^2}$; $\\sin 30^\\circ = 0.5$; $\\cos 30^\\circ = 0.85$; $\\sin 60^\\circ = 0.85$; $\\cos 60^\\circ = 0.5$; $\\pi = 3$; $\\sqrt{2} = 1.4$; $\\sqrt{3} = 1.7$; $\\sqrt{5} = 2.2$; $\\sum_{n=0}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6} \\approx \\frac{N^3}{3}$"
+ ]
+}

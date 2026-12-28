@@ -1,0 +1,42 @@
+{
+ "1": [
+  "Vous disposez de $5$ blocs de dimensions $1$ mètre sur $1$ mètre et de $25\\ \\mathrm{mm}$ d'épaisseur. Jusqu'à quelle distance maximale du bord d'une table peut-on les empiler en porte-à-faux avant qu'ils ne basculent ?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Une colonne est formée de deux blocs de marbre, pesant chacun $15\\ \\mathrm{kN}$, posés l'un sur l'autre. Une corde à laquelle on applique une force $F$ est attachée au sommet (du bloc de marbre supérieur). Le coefficient de frottement entre le marbre et le sol est $\\mu_{M\\text{-}G} = 0.15$, tandis que le coefficient de frottement entre marbre et marbre est $u_{M\\text{-}M} = 0.20$. Quelle est la charge maximale $F_{\\max}$ que l'on peut appliquer ?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Une balance est solidement fixée à un coin. Une personne de masse $M$ se tient debout sur la balance. Le coin se trouve sur une rampe inclinée sans frottement qui fait un certain angle avec l'horizontale, comme le montre la figure. Le système glisse vers le bas de la rampe avec une accélération $a$. L'indication de la balance donne le poids apparent de la personne. Établissez une expression du poids apparent $W$ de la personne pendant la descente.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Un projectile est lancé depuis le sol avec une vitesse initiale $V_o$ sous un angle $\\theta$ au-dessus de l'horizontale. Montrez que la hauteur maximale $H$ est donnée par $H = \\frac{V_o^2\\sin^2\\theta}{2g}$, où $g$ est l'accélération de la chute libre.",
+  "Une fusée est lancée vers le haut et explose en trois fragments de même masse juste au moment où elle atteint le sommet de sa trajectoire. On observe que l'un des fragments tombe vers le bas en un temps $t_1$, comme le montre la Figure 4, tandis que les deux autres atteignent le sol un temps $t_2$ après l'explosion. Déterminez la hauteur $h(t_1, t_2)$ à laquelle la fragmentation se produit.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Expliquez les faits suivants :",
+  "Une plume et un morceau de métal ayant à peu près la même taille et la même forme tombent avec la même accélération sur la Lune, mais pas sur la Terre.",
+  "Les forces entre les molécules d'un gaz provoquent des écarts au comportement du gaz parfait, mais les forces entre les parois du récipient et les molécules n'en provoquent pas.",
+  "Le Soleil paraît elliptique lorsqu'il est sur le point de se coucher à l'horizon lointain.",
+  "Un moteur électrique dont les enroulements d'induit et d'inducteur sont en série ralentit davantage, lorsqu'on augmente la charge, qu'un moteur dans lequel ils sont en parallèle."
+ ],
+ "6": [
+  "Une bobine circulaire a un rayon intérieur $R_1$ et un rayon extérieur $R_2$. La longueur de la bobine est $L$.",
+  "Montrez que l'induction magnétique $B$ au centre, lorsque la bobine est parcourue par un courant $I$, est\n$$B = \\frac{\\mu_o nIL}{2}\\ln\\left[\\frac{a + \\sqrt{a^2 + b^2}}{1 + \\sqrt{1 + b^2}}\\right]$$\noù $a = R_2/R_1$, $b = L/2R_1$ et $n$ est le nombre de spires par mètre carré. [10 points]",
+  "Montrez que la longueur du fil est $2\\pi n(a^2 - 1)bR_1^3$."
+ ],
+ "7": [
+  "Un navire, dans un port calme, s'approchant d'une station radio côtière, reçoit un signal de $200\\ \\mathrm{MHz}$ provenant de l'antenne de la station. L'antenne de la station et l'antenne réceptrice du navire sont toutes deux situées à $20\\ \\mathrm{m}$ au-dessus de la surface de la mer. On entend une succession de maximums et de minimums dans le signal reçu sur le navire. À quelle distance de la station se trouve le navire la première fois que le signal passe par un minimum ? À quelle vitesse le navire se déplace-t-il si l'intervalle de temps entre le premier minimum et le suivant est de $50\\ \\mathrm{s}$ ?"
+ ],
+ "8": [
+  "Pour tenir compte de la taille finie des molécules et des forces d'attraction entre molécules, Van der Waals a imaginé une équation décrivant la loi des gaz pour les gaz « réels » $\\left(P + \\frac{a}{V^2}\\right)(V - b) = RT$, où $P$, $V$ et $T$ sont la pression, le volume et la température du gaz, et $R$ est la constante universelle des gaz parfaits.",
+  "Quelles sont les dimensions des constantes $a$ et $b$ ?",
+  "Montrez que la température et la pression du point critique sont données par\n$$T_c = \\frac{8a}{27Rb} \\quad\\text{and}\\quad P_c = \\frac{a}{27b^2}$$"
+ ],
+ "9": [
+  "Considérez un élément d'air oscillant, de section $A$ et d'épaisseur $\\Delta x$, dont le centre est écarté de sa position d'équilibre d'une distance $x$. On peut écrire la variation de pression de l'élément déplacé sous la forme $\\Delta p = -B\\frac{\\Delta V}{V}$, où $V = A\\Delta x$ et $B$ est le module de compressibilité. La variation de volume résulte des déplacements inégaux des deux faces de l'élément, qui diffèrent d'une quantité $\\Delta s$. En appliquant la loi du mouvement de Newton à l'élément, montrez que $\\rho v^2 = B$, où $v$ est la vitesse de l'élément et $\\rho$ est la masse volumique de l'élément.",
+  "On peut modéliser une étoile pulsante comme une étoile dont le rayon $R$ varie périodiquement dans le temps, effectuant des pulsations radiales longitudinales dans le mode fondamental d'onde stationnaire. Par analogie avec un tuyau ouvert à une extrémité, déterminez la période de pulsation $T$ en fonction du rayon et de la vitesse moyenne du son dans la matière de l'étoile. Pour des naines blanches composées d'une matière ayant un module de compressibilité de $1.33\\times 10^{22}\\ \\mathrm{Pa}$, une masse volumique de $10^{10}\\ \\mathrm{kg/m^3}$ et un rayon égal à $9.0\\times 10^{-3}$ rayon solaire, quelle est la période de pulsation approximative d'une telle étoile ?"
+ ],
+ "10": [
+  "Un photon d'énergie $E$ est diffusé par un électron libre immobile de masse au repos $M_o$. Montrez que l'énergie cinétique maximale de l'électron de recul est donnée par $K_{\\max} = \\frac{2E^2}{2E + M_o c^2}$."
+ ]
+}

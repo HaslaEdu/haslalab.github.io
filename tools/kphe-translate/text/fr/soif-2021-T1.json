@@ -1,0 +1,31 @@
+{
+ "1": [
+  "Un enfant de masse $m$ est assis sur une balançoire suspendue par une longue tige rigide de longueur $L$. Son père exerce une force horizontale $F(t) = f_0\\cos(\\omega t)$ qui excite la balançoire et fait décrire à l'enfant un mouvement oscillatoire. Considérez que l'accélération locale de la pesanteur est égale à $g$ et que la résistance de l'air peut être modélisée par une force de résistance de même direction que la vitesse de l'enfant et de sens opposé, d'intensité $F_{ar} = bv$.\n\nEn considérant que l'approximation des petites oscillations est valable, déterminez :",
+  "l'équation du mouvement pour l'angle d'inclinaison $\\theta(t)$ de la tige de la balançoire par rapport à la verticale.",
+  "la fréquence angulaire $\\omega$ qui conduit à l'amplitude maximale du mouvement de l'enfant ?"
+ ],
+ "2": [
+  "Un physicien va passer l'hiver isolé chez lui et va concevoir un système de chauffage pour assurer son confort. Le système vise à maintenir la température à l'intérieur d'une maison à $T_C = 278\\ \\mathrm{K}$, tandis que la température moyenne du milieu extérieur est $T_F = 263\\ \\mathrm{K}$. Le système dispose d'une cheminée qui peut servir de réservoir thermique à la température $T_Q = 600\\ \\mathrm{K}$. On cherche à transférer une quantité de chaleur $\\Delta Q$ à l'intérieur de la maison avec le plus faible coût énergétique possible.\n\nEn supposant que la chaleur peut être transférée de la cheminée aussi bien vers l'extérieur que vers l'intérieur de la maison, quelle est la plus petite quantité de chaleur $-\\Delta Q'$ qu'il faut prélever de la cheminée pour qu'il puisse injecter la chaleur $\\Delta Q$ à l'intérieur de la maison ?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Un objet situé sur l'axe optique d'un miroir concave, à une distance $p$ du miroir, a son image projetée sur un écran situé à une distance $L$ du miroir. À un certain instant, on remplit une partie de la surface réfléchissante du miroir avec un liquide d'indice de réfraction $n$, et l'image finale du système se situe maintenant à une distance $kp$ du miroir, où $k$ est un nombre réel positif. En considérant que la surface du liquide en contact avec l'air est plane et que l'épaisseur du volume qu'il occupe est négligeable devant $p$, répondez aux questions suivantes :",
+  "Quel est l'indice de réfraction $n$ du liquide en question ? Donnez votre réponse en fonction de $k$, $p$ et $L$.",
+  "Considérez qu'une lentille mince biconvexe a été placée à une distance $d$ devant l'écran, de sorte que l'image finale du système est de nouveau projetée sur celui-ci. En supposant que les deux surfaces de la lentille ont un rayon de courbure $R$, quel doit être l'indice de réfraction $n_l$ du matériau qui compose la lentille ? Donnez votre réponse en fonction de $k$, $p$, $L$, $d$ et $R$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Considérez un réservoir rempli d'un liquide de masse volumique $\\rho_l$ jusqu'à une hauteur $h$ et percé au fond d'un trou de rayon $r$. Le trou est bouché par un cône homogène, de rayon de base $R > r$, dont la partie immergée a une hauteur $H$ et dont la base plane est tournée vers le haut.\n\nRépondez aux questions suivantes.",
+  "Déterminez la masse volumique critique du cône, $\\rho_c$, pour laquelle il est sur le point de perdre le contact avec le fond du réservoir. Donnez votre réponse en fonction de $\\rho_l$, $R$, $r$, $H$ et $h$.",
+  "Supposez dans cette question que le niveau du liquide est maintenu fixe à $H = h$, c'est-à-dire que la base du cône est au même niveau que la surface libre du liquide. Esquissez le graphique du rapport entre la masse volumique critique $\\rho_c$ pour laquelle le cône perd le contact avec le fond du réservoir et la masse volumique du liquide, $\\frac{\\rho_c}{\\rho_l}$, en fonction du paramètre géométrique $k = r/R$, $k\\ \\epsilon\\ (0, 1)$. Commentez le résultat obtenu.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Considérez une distribution linéaire de $N \\gg 1$ charges électriques ponctuelles de valeurs alternées $+Q$ et $-Q$. Les charges sont réparties de telle sorte que la distance entre deux charges voisines est $a$, comme l'illustre la figure ci-dessous. Il s'agit d'un modèle unidimensionnel simplifié d'un cristal ionique, comme le sel de cuisine (NaCl).\n{{fig:fig5}}\n\nLa permittivité électrique du milieu est $\\varepsilon_0$. Répondez aux questions suivantes.",
+  "Calculez le potentiel électrique $V_{lat}$ créé en un site occupé par une charge $Q$ par toutes les autres charges.",
+  "Calculez l'énergie électrostatique par site, $U_E/N$, de la distribution de charges. Si vous ne parvenez pas à résoudre la question précédente, laissez votre réponse en fonction de $V_{lat}$."
+ ],
+ "6": [
+  "Considérez une particule de charge $q$ et de masse $m$ se déplaçant dans une région où règnent un champ magnétique $\\vec B = B\\hat z$ et un champ électrique $\\vec E = E\\hat y$. Le mouvement de la particule est limité au plan $xy$. Soient $\\vec r_0 = x(0)\\hat x + y(0)\\hat y$ la position initiale de la particule et $\\vec v_0 = v_x(0)\\hat x + v_y(0)\\hat y$ sa vitesse initiale, toutes deux prises à l'instant $t = 0$.",
+  "Déterminez un système d'équations que doivent satisfaire $v_x(t)$, $v_y(t)$ et leurs dérivées.",
+  "Trouvez la solution générale des équations du mouvement de la particule, $x(t)$ et $y(t)$. Votre réponse peut être exprimée en fonction de la fréquence cyclotron $\\omega_c = \\frac{qB}{m}$ et des conditions initiales.",
+  "En supposant que les conditions initiales sont $x(0) = 0$, $\\dot x(0) = \\frac{E}{B} - A$, $y(0) = 0$ et $\\dot y(0) = 0$, quelle doit être la valeur de $A$ pour que la trajectoire résultante de la particule soit une cycloïde ?¹\n\n¹ La cycloïde est la courbe correspondant à la trajectoire d'un point du bord d'un disque qui roule sans glisser sur un plan."
+ ]
+}

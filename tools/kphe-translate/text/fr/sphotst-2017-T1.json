@@ -1,0 +1,68 @@
+{
+ "1": [
+  "Une boule de billard, sphère dure de masse volumique uniforme, a pour masse $m$ et pour rayon $r$. Elle roule sans glisser sur une table de billard recouverte de feutre. La boule se dirige perpendiculairement vers le bord de la table et heurte le rebord en surplomb (voir **Fig 1.1** et **Fig 1.2**).\n\nDéterminez la hauteur $h$ du surplomb telle que la boule roule sans glisser immédiatement après la collision. Énoncez et expliquez toute hypothèse supplémentaire nécessaire.\n\n{On pourra noter que le moment d'inertie d'une coque sphérique mince de masse $M$ et de rayon $R$ par rapport à un axe passant par son centre est $\\frac{2}{3}MR^2$.}\n{{fig:fig1a}}\n{{fig:fig1b}}"
+ ],
+ "2": [
+  "Un objet ponctuel, de masse $m$, glisse sur une courbe parabolique sans frottement, dans un champ de pesanteur uniforme $g$. La courbe représentée sur la **Fig 2.1** a pour équation $y = \\frac{x^2}{L}$, où $L$ est une constante.\n{{fig:fig2}}",
+  "Établissez une expression de l'énergie totale $E_{\\mathrm{parabolic}}$ de l'objet ponctuel, en fonction uniquement de $x$ et de $\\dot{x}$, la dérivée temporelle de $x$.",
+  "Montrez que le mouvement de l'objet ponctuel n'est qu'**approximativement** harmonique simple, et trouvez la période $T_{\\mathrm{approx}}$.",
+  "Au lieu de la courbe parabolique sans frottement, nous voulons trouver la courbe tautochrone sans frottement, sur laquelle un objet ponctuel oscille avec la même période quel que soit le point d'où il est lâché (c'est-à-dire une période indépendante de l'amplitude, exactement comme pour un oscillateur harmonique simple).\n\nSoit $T_0$ cette période d'oscillation.\n\n(Note : le grec *tauto-* signifie « même » (par ex. tautologie), tandis que *chrone* signifie « temps » (par ex. chronologie).)",
+  "Définissez l'abscisse curviligne $s$ comme la variable donnant la distance le long de la courbe à partir de l'origine. Établissez une expression de l'énergie totale $E_{\\mathrm{tautochrone}}$ de l'objet ponctuel, écrite en fonction uniquement de $s$ et de $\\dot{s}$, la dérivée temporelle de $s$. {Indication : si vous êtes bloqué, une analyse dimensionnelle peut être utile et pourrait même vous rapporter quelques points !}",
+  "Déduisez-en les équations paramétriques définissant la courbe tautochrone, c'est-à-dire les expressions $x(\\theta), y(\\theta)$ où l'angle $\\theta$ est lié à la pente de la courbe, c'est-à-dire $\\tan\\theta = \\frac{dy}{dx}$."
+ ],
+ "3": [
+  "Une machine à bulles produit une bulle de savon sphérique de $5\\ \\mathrm{cm}$ de diamètre et de $0.5\\ \\mathrm{\\mu m}$ d'épaisseur, et augmente le potentiel électrique de la bulle de $+10\\ \\mathrm{V}$ pendant sa production. La bulle flotte quelque temps, puis s'effondre en une goutte.\n\nEstimez le potentiel électrique de la goutte. Énoncez et expliquez toute hypothèse supplémentaire nécessaire."
+ ],
+ "4": [
+  "Déterminez les conditions nécessaires et suffisantes pour que le détecteur du circuit de la **Fig 4.1** ne capte aucun signal (signal nul), pour une tension alternative d'amplitude maximale $V_0$ et de pulsation $\\omega$. Commentez votre réponse.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Le référentiel S’ se déplace à la vitesse $v$ par rapport au référentiel inertiel S, comme le montre la **Fig 5.1**. Les coordonnées dans S et S’ sont respectivement $(x, t)$ et $(x', t')$. La vitesse $v$ est dirigée suivant les $x$ positifs et est inférieure à la vitesse de la lumière $c$.\n\nÀ $t = t' = 0$, on a $x = x' = 0$, de sorte que les origines O et O’ des repères coïncident.\n{{fig:fig5}}\n\nUne source d'ondes est fixée à l'origine O du référentiel S. La source produit des ondes de fréquence $f$ et de vitesse $u$, telles que mesurées par Alice, une observatrice (au repos) dans le référentiel S.\n\nBob est un observateur (au repos) dans le référentiel S’.\n\nAlice remarque que la source d'ondes produit une impulsion en $(x_1, t_1) = (0, 0)$.",
+  "Quelles sont les coordonnées $(x_1', t_1')$ de cet événement selon Bob ?",
+  "Alice remarque l'impulsion suivante de la source en $(x_2, t_2) = (0, T)$.",
+  "Donnez une expression de $T$.",
+  "Quelles sont les coordonnées $(x_2', t_2')$ de cet événement selon Bob ?",
+  "Pour évaluer la fréquence de la source d'ondes depuis son référentiel, Bob peut calculer l'intervalle de temps entre les deux impulsions.",
+  "Quelle est la vitesse $u'$ de l'onde selon Bob ?",
+  "Montrez que la fréquence déterminée par Bob est\n\n$$f' = f\\cdot\\left(1 - \\frac{v}{u}\\right)\\cdot\\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2} \\qquad (5.1)$$",
+  "Expliquez comment obtenir, à partir de l'*Éqn 5.1*, l'expression du décalage Doppler relativiste pour les ondes électromagnétiques.",
+  "À quoi correspond la limite $c \\to \\infty$ de l'*Éqn 5.1* ?"
+ ],
+ "6": [
+  "Dans une phase superfluide, les particules se déplacent avec une viscosité nulle. Dans cette question, nous explorons un modèle théorique, dû à Lev Landau (prix Nobel de physique 1962), expliquant comment les forces de traînée peuvent être absentes dans un superfluide. L'idée fondamentale est que si les particules n'interagissent **pas**, alors il n'y a ni dissipation ni traînée.\n\nNous décrivons une analogie, pour vous aider à mieux comprendre ce qu'on vous demande d'imaginer. (Note : espérons que cela ne vous embrouille pas davantage !) Un neutron se propageant dans le vide quantique pourrait « interagir » avec le vide pour se désintégrer en un proton et un électron (et un neutrino). Pour une particule microscopique se déplaçant dans un fluide, supposez que l'interaction de la particule avec le fluide produit une quasi-particule, que vous devez traiter comme une particule ordinaire. (Note : le terme quasi-particule est utilisé pour indiquer que la « particule » produite est le résultat d'une excitation collective, de même que les phonons sont le résultat des vibrations du réseau dans un solide.)\n\nSoit une particule microscopique se déplaçant dans le fluide, de masse $M$, et de vitesses respectives $\\underline{\\boldsymbol{u}}$ et $\\underline{\\boldsymbol{v}}$ avant et après l'interaction avec le fluide. L'énergie et la quantité de mouvement de la quasi-particule produite sont notées respectivement $\\varepsilon$ et $\\underline{\\boldsymbol{p}}$. Notez que les grandeurs soulignées désignent des vecteurs.",
+  "Écrivez la ou les équations reliant les différentes grandeurs introduites ci-dessus, et justifiez leur validité.",
+  "Montrez que la ou les équations de la partie (a) ne peuvent être satisfaites que si\n\n$$u > \\min_p \\frac{\\varepsilon(p)}{p}$$\n\noù $u = |\\underline{\\boldsymbol{u}}|$ et $p = |\\underline{\\boldsymbol{p}}|$.",
+  "En considérant que la particule microscopique pourrait en fait être une particule du fluide, discutez comment obtenir un « critère de superfluidité » permettant de décider si un système est ou non dans la phase superfluide, à partir de la relation de dispersion des quasi-particules $\\varepsilon(p)$.",
+  "Appliquez ce critère à un système où les quasi-particules de masse $m$ obéissent :",
+  "au spectre de la particule libre $\\varepsilon = \\frac{p^2}{2m}$",
+  "au spectre dit de Bogolioubov $\\varepsilon = p\\sqrt{c^2 + \\frac{p^2}{4m^2}}$",
+  "au spectre de l'hélium 4 liquide à une température de $2.0\\ \\mathrm{K}$, représenté sur la **Fig 6.1**\n{{fig:fig6}}"
+ ],
+ "7": [
+  "On considère un gaz parfait monoatomique à deux dimensions d'espace, confiné dans une « boîte » d'aire $A$, comme le montre la **Fig 7.1**. Chaque atome a une masse $m$. Le nombre d'atomes du gaz est $N$, et la température du gaz est $T$.\n{{fig:fig7}}",
+  "Expliquez clairement pourquoi la probabilité infinitésimale $d^2P(v_x, v_y)$ pour qu'un atome ait une vitesse dans l'intervalle $([v_x, v_x + dv_x], [v_y, v_y + dv_y])$ est donnée par\n\n$$d^2P(v_x, v_y) = C\\exp\\left(-\\frac{m(v_x^2 + v_y^2)}{2k_BT}\\right)dv_x\\,dv_y$$",
+  "Et déterminez une expression de $C$. {Indication : vous pouvez utiliser l'identité $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$.}",
+  "Déduisez-en l'expression de la probabilité infinitésimale $dP_v$ pour qu'un atome ait une vitesse (en norme) comprise entre $v$ et $(v + dv)$.",
+  "Il est expérimentalement possible d'éliminer rapidement (en un intervalle de temps $\\tau$) toutes les particules de vitesse $v > \\sqrt{\\frac{2\\eta k_BT}{m}}$, sans affecter les autres particules.",
+  "Établissez une expression du nombre d'atomes $N'$ restant dans la boîte après ce processus, en fonction du paramètre $\\eta$.",
+  "Tracez l'allure du graphe représentant la variation de $\\frac{N'}{N}$ en fonction de $\\eta$.",
+  "Établissez une expression de l'énergie totale du gaz restant dans la boîte, en fonction de $m, N, T, \\eta$.",
+  "Le gaz se rethermalise après un temps $t \\gg \\tau$, et atteint une nouvelle température d'équilibre $T'$.",
+  "Expliquez qualitativement pourquoi un refroidissement se produit.",
+  "Établissez une expression de $T'$, et montrez que $T' \\le T$.",
+  "Tracez l'allure du graphe représentant la variation de $\\frac{T'}{T}$ en fonction de $\\eta$.",
+  "Dans le cadre de la mécanique statistique quantique, on définit la densité dans l'espace des phases\n\n$$\\rho = \\frac{N\\lambda^2}{A}$$\n\noù $\\lambda = \\frac{h}{\\sqrt{2\\pi mk_BT}}$ est la longueur d'onde thermique de de Broglie.",
+  "Établissez une expression de $\\rho'/\\rho$, le rapport de la densité dans l'espace des phases après le processus de refroidissement à la densité dans l'espace des phases avant le refroidissement.",
+  "Tracez l'allure du graphe représentant la variation de $\\frac{\\rho'}{\\rho}$ en fonction de $\\eta$.",
+  "Proposez les implications de la densité dans l'espace des phases pour une telle méthode de refroidissement."
+ ],
+ "8": [
+  "Un nuage d'atomes de rubidium 87, de masse atomique $m = 1.45\\times 10^{-25}\\ \\mathrm{kg}$, est confiné dans un piège laser monochromatique de pulsation $\\omega$. La température du gaz est $T$.",
+  "Par des arguments dimensionnels, proposez une expression du rayon quadratique moyen $\\langle R^2\\rangle$ du nuage atomique.",
+  "Les lasers de piégeage sont brusquement éteints à l'instant $t = 0$.",
+  "Expliquez pourquoi on s'attend à ce que $\\langle R^2\\rangle(t)$ évolue de façon spatialement isotrope, même en présence de la pesanteur dans la direction verticale.",
+  "Par des arguments dimensionnels, proposez une expression de l'évolution temporelle du rayon quadratique moyen du nuage, $\\langle R^2\\rangle(t) - \\langle R^2\\rangle(0)$.",
+  "Les résultats d'une telle expérience sont donnés dans le **Tab 8.1**.\n\n| $t\\ /\\ \\mathrm{ms}$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |\n|---|---|---|---|---|---|---|---|---|\n| $\\sqrt{\\langle R^2\\rangle}\\ /\\ \\mathrm{\\mu m}$ | $464$ | $528$ | $596$ | $670$ | $785$ | $869$ | $1010$ | $1105$ |\n\n**Tableau 8.1 :** Données expérimentales de mesures de temps de vol sur un nuage de rubidium",
+  "Tracez un graphe approprié et déterminez la température $T$."
+ ]
+}

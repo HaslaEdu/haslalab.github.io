@@ -1,0 +1,68 @@
+{
+ "1": [
+  "Eine Billardkugel, eine harte Kugel mit homogener Dichte, hat die Masse $m$ und den Radius $r$. Sie rollt ohne zu gleiten auf einem mit Filz bezogenen Billardtisch. Die Kugel bewegt sich direkt auf den Rand des Tisches zu und trifft auf die überhängende Bande (siehe **Fig. 1.1** und **Fig. 1.2**).\n\nBestimmen Sie die Höhe $h$ des Überhangs so, dass die Kugel unmittelbar nach dem Stoß ohne zu gleiten rollt. Nennen und erläutern Sie alle zusätzlich benötigten Annahmen.\n\n{Zur Information: Das Trägheitsmoment einer dünnen Kugelschale der Masse $M$ mit dem Radius $R$ bezüglich einer Achse durch ihren Mittelpunkt beträgt $\\frac{2}{3}MR^2$.}\n{{fig:fig1a}}\n{{fig:fig1b}}"
+ ],
+ "2": [
+  "Ein punktförmiger Körper der Masse $m$ gleitet in einem homogenen Schwerefeld $g$ auf einer reibungsfreien parabelförmigen Bahn. Die in **Fig. 2.1** gezeigte Kurve hat die Gleichung $y = \\frac{x^2}{L}$, wobei $L$ eine Konstante ist.\n{{fig:fig2}}",
+  "Leiten Sie einen Ausdruck für die Gesamtenergie $E_{\\mathrm{parabolic}}$ des punktförmigen Körpers her, der nur von $x$ und der Zeitableitung $\\dot{x}$ von $x$ abhängt.",
+  "Zeigen Sie, dass die Bewegung des punktförmigen Körpers nur **näherungsweise** harmonisch ist, und bestimmen Sie die Periodendauer $T_{\\mathrm{approx}}$.",
+  "Anstelle der reibungsfreien Parabelbahn suchen wir nun die reibungsfreie Tautochrone, also die Kurve, auf der ein punktförmiger Körper stets mit derselben Periodendauer schwingt, unabhängig davon, von wo er losgelassen wird (d. h. die Periodendauer ist unabhängig von der Amplitude, genau wie bei einem harmonischen Oszillator).\n\nDiese Periodendauer der Schwingung sei $T_0$.\n\n(Fußnote: Das griechische *tauto-* bedeutet „dasselbe“ (z. B. Tautologie), während *chrone* „Zeit“ bedeutet (z. B. Chronologie).)",
+  "Definieren Sie die Bogenlänge $s$ als die Variable, die den Abstand vom Ursprung entlang der Kurve angibt. Leiten Sie einen Ausdruck für die Gesamtenergie $E_{\\mathrm{tautochrone}}$ des punktförmigen Körpers her, der nur von $s$ und der Zeitableitung $\\dot{s}$ von $s$ abhängt. {Hinweis: Wenn Sie nicht weiterkommen, könnte eine Dimensionsanalyse hilfreich sein und Ihnen sogar einige Punkte einbringen!}",
+  "Leiten Sie daraus die Parametergleichungen der Tautochrone ab, d. h. die Ausdrücke $x(\\theta), y(\\theta)$, wobei der Winkel $\\theta$ mit der Steigung der Kurve zusammenhängt, nämlich über $\\tan\\theta = \\frac{dy}{dx}$."
+ ],
+ "3": [
+  "Eine Seifenblasenmaschine erzeugt eine kugelförmige Seifenblase mit einem Durchmesser von $5\\ \\mathrm{cm}$ und einer Wandstärke von $0.5\\ \\mathrm{\\mu m}$ und erhöht dabei während der Erzeugung das elektrische Potential der Blase um $+10\\ \\mathrm{V}$. Die Blase schwebt ein wenig umher und fällt dann zu einem Tropfen zusammen.\n\nSchätzen Sie das elektrische Potential des Tropfens ab. Nennen und erläutern Sie alle zusätzlich benötigten Annahmen."
+ ],
+ "4": [
+  "Bestimmen Sie die notwendigen und hinreichenden Bedingungen dafür, dass der Detektor im Schaltbild **Fig. 4.1** bei einer Wechselspannung mit der Scheitelamplitude $V_0$ und der Kreisfrequenz $\\omega$ kein Signal (null) anzeigt. Kommentieren Sie Ihre Antwort.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Das Bezugssystem S’ bewegt sich, wie in **Fig. 5.1** gezeigt, mit der Geschwindigkeit $v$ relativ zum Inertialsystem S. Die Koordinaten in S und S’ sind $(x, t)$ bzw. $(x', t')$. Die Geschwindigkeit $v$ zeigt in positive $x$-Richtung und ist kleiner als die Lichtgeschwindigkeit $c$.\n\nZur Zeit $t = t' = 0$ gilt $x = x' = 0$, sodass die Ursprünge O und O’ der beiden Koordinatensysteme zusammenfallen.\n{{fig:fig5}}\n\nIm Ursprung O des Systems S befindet sich eine fest angebrachte Wellenquelle. Die Quelle erzeugt Wellen der Frequenz $f$ mit der Geschwindigkeit $u$, gemessen von Alice, einer (ruhenden) Beobachterin im System S.\n\nBob ist ein (ruhender) Beobachter im System S’.\n\nAlice bemerkt, dass die Wellenquelle bei $(x_1, t_1) = (0, 0)$ einen Puls erzeugt.",
+  "Welche Koordinaten $(x_1', t_1')$ hat dieses Ereignis für Bob?",
+  "Alice bemerkt den nächsten Puls der Quelle bei $(x_2, t_2) = (0, T)$.",
+  "Geben Sie einen Ausdruck für $T$ an.",
+  "Welche Koordinaten $(x_2', t_2')$ hat dieses Ereignis für Bob?",
+  "Um die Frequenz der Wellenquelle von seinem Bezugssystem aus zu beurteilen, kann Bob das Zeitintervall zwischen den beiden Pulsen berechnen.",
+  "Welche Geschwindigkeit $u'$ hat die Welle für Bob?",
+  "Zeigen Sie, dass die von Bob bestimmte Frequenz\n\n$$f' = f\\cdot\\left(1 - \\frac{v}{u}\\right)\\cdot\\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2} \\qquad (5.1)$$\n\nbeträgt.",
+  "Erläutern Sie, wie man aus *Gl. 5.1* den Ausdruck für die relativistische Dopplerverschiebung elektromagnetischer Wellen erhält.",
+  "Welchem Fall entspricht der Grenzwert $c \\to \\infty$ von *Gl. 5.1*?"
+ ],
+ "6": [
+  "In einer suprafluiden Phase bewegen sich Teilchen ohne jede Viskosität (Viskosität null). In dieser Aufgabe untersuchen wir ein auf Lew Landau (Nobelpreis für Physik 1962) zurückgehendes theoretisches Modell dafür, wie Widerstandskräfte in einem Suprafluid fehlen können. Die grundlegende Einsicht ist: Wenn die Teilchen **nicht** wechselwirken, dann gibt es keine Dissipation und keinen Widerstand.\n\nWir beschreiben eine Analogie, um deutlicher zu machen, was Sie sich vorstellen sollen. (Fußnote: Hoffentlich verwirrt Sie das am Ende nicht noch mehr!) Ein Neutron, das sich durch das Quantenvakuum bewegt, könnte mit dem Vakuum „wechselwirken“ und dabei in ein Proton und ein Elektron (und ein Neutrino) zerfallen. Nehmen Sie für ein mikroskopisches Teilchen, das sich in einem Fluid bewegt, an, dass die Wechselwirkung des Teilchens mit dem Fluid ein Quasiteilchen erzeugt, das Sie wie ein gewöhnliches Teilchen behandeln sollen. (Fußnote: Der Begriff Quasiteilchen drückt aus, dass das erzeugte „Teilchen“ das Ergebnis einer kollektiven Anregung ist, ähnlich wie Phononen das Ergebnis von Gitterschwingungen in einem Festkörper sind.)\n\nDas mikroskopische Teilchen, das sich im Fluid bewegt, habe die Masse $M$ und vor bzw. nach der Wechselwirkung mit dem Fluid die Geschwindigkeit $\\underline{\\boldsymbol{u}}$ bzw. $\\underline{\\boldsymbol{v}}$. Energie und Impuls des erzeugten Quasiteilchens werden mit $\\varepsilon$ bzw. $\\underline{\\boldsymbol{p}}$ bezeichnet. Beachten Sie, dass die unterstrichenen Größen Vektoren sind.",
+  "Geben Sie die Gleichung(en) an, die die verschiedenen oben eingeführten Größen miteinander verknüpfen, und begründen Sie deren Gültigkeit.",
+  "Zeigen Sie, dass die Gleichung(en) aus Teil (a) nur erfüllt werden können, wenn\n\n$$u > \\min_p \\frac{\\varepsilon(p)}{p}$$\n\ngilt, wobei $u = |\\underline{\\boldsymbol{u}}|$ und $p = |\\underline{\\boldsymbol{p}}|$ ist.",
+  "Diskutieren Sie, ausgehend von der Überlegung, dass das mikroskopische Teilchen auch selbst ein Teilchen des Fluids sein könnte, wie man anhand der Quasiteilchen-Dispersion $\\varepsilon(p)$ ein „Suprafluiditätskriterium“ erhält, mit dem man entscheiden kann, ob sich ein System in der suprafluiden Phase befindet oder nicht.",
+  "Wenden Sie dieses Kriterium auf ein System an, in dem die Quasiteilchen der Masse $m$ Folgendem gehorchen:",
+  "dem Spektrum freier Teilchen $\\varepsilon = \\frac{p^2}{2m}$",
+  "dem sogenannten Bogoliubov-Spektrum $\\varepsilon = p\\sqrt{c^2 + \\frac{p^2}{4m^2}}$",
+  "dem in **Fig. 6.1** gezeigten Spektrum für flüssiges Helium-4 bei einer Temperatur von $2.0\\ \\mathrm{K}$\n{{fig:fig6}}"
+ ],
+ "7": [
+  "Betrachten Sie ein einatomiges ideales Gas in zwei Raumdimensionen, das in einem „Kasten“ der Fläche $A$ eingeschlossen ist, wie in **Fig. 7.1** gezeigt. Jedes Atom hat die Masse $m$. Die Anzahl der Atome im Gas ist $N$, und die Temperatur des Gases ist $T$.\n{{fig:fig7}}",
+  "Erläutern Sie klar, warum die infinitesimale Wahrscheinlichkeit $d^2P(v_x, v_y)$ dafür, dass die Geschwindigkeit eines Atoms im Bereich $([v_x, v_x + dv_x], [v_y, v_y + dv_y])$ liegt, durch\n\n$$d^2P(v_x, v_y) = C\\exp\\left(-\\frac{m(v_x^2 + v_y^2)}{2k_BT}\\right)dv_x\\,dv_y$$\n\ngegeben ist.",
+  "Bestimmen Sie außerdem einen Ausdruck für $C$. {Hinweis: Sie dürfen die Identität $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$ verwenden.}",
+  "Leiten Sie daraus den Ausdruck für die infinitesimale Wahrscheinlichkeit $dP_v$ ab, dass ein Atom einen Geschwindigkeitsbetrag zwischen $v$ und $(v + dv)$ hat.",
+  "Experimentell ist es möglich, schnell (innerhalb eines Zeitintervalls $\\tau$) alle Teilchen mit einem Geschwindigkeitsbetrag $v > \\sqrt{\\frac{2\\eta k_BT}{m}}$ zu entfernen, ohne die anderen Teilchen zu beeinflussen.",
+  "Leiten Sie einen Ausdruck für die Anzahl $N'$ der nach diesem Vorgang im Kasten verbliebenen Atome als Funktion des Parameters $\\eta$ her.",
+  "Skizzieren Sie einen Graphen, der den Verlauf von $\\frac{N'}{N}$ in Abhängigkeit von $\\eta$ zeigt.",
+  "Leiten Sie einen Ausdruck für die Gesamtenergie des im Kasten verbliebenen Gases her, ausgedrückt durch $m, N, T, \\eta$.",
+  "Nach einer Zeit $t \\gg \\tau$ thermalisiert das Gas wieder und erreicht eine neue Gleichgewichtstemperatur $T'$.",
+  "Erläutern Sie qualitativ, warum es zu einer Abkühlung kommt.",
+  "Leiten Sie einen Ausdruck für $T'$ her und zeigen Sie, dass $T' \\le T$ gilt.",
+  "Skizzieren Sie einen Graphen, der den Verlauf von $\\frac{T'}{T}$ in Abhängigkeit von $\\eta$ zeigt.",
+  "Im Rahmen der Quantenstatistik definieren wir die Phasenraumdichte\n\n$$\\rho = \\frac{N\\lambda^2}{A}$$\n\nwobei $\\lambda = \\frac{h}{\\sqrt{2\\pi mk_BT}}$ die thermische De-Broglie-Wellenlänge ist.",
+  "Leiten Sie einen Ausdruck für $\\rho'/\\rho$ her, das Verhältnis der Phasenraumdichte nach dem Kühlvorgang zur Phasenraumdichte vor der Kühlung.",
+  "Skizzieren Sie einen Graphen, der den Verlauf von $\\frac{\\rho'}{\\rho}$ in Abhängigkeit von $\\eta$ zeigt.",
+  "Überlegen Sie, welche Bedeutung die Phasenraumdichte für ein solches Kühlverfahren hat."
+ ],
+ "8": [
+  "Eine Wolke aus Rubidium-87-Atomen mit der Atommasse $m = 1.45\\times 10^{-25}\\ \\mathrm{kg}$ ist in einer monochromatischen Laserfalle mit der Kreisfrequenz $\\omega$ eingeschlossen. Die Temperatur des Gases ist $T$.",
+  "Schlagen Sie aufgrund von Dimensionsbetrachtungen einen Ausdruck für den mittleren quadratischen Radius $\\langle R^2\\rangle$ der Atomwolke vor.",
+  "Zur Zeit $t = 0$ werden die Fallenlaser schlagartig abgeschaltet.",
+  "Erläutern Sie, warum zu erwarten ist, dass sich $\\langle R^2\\rangle(t)$ räumlich isotrop entwickelt, selbst wenn in vertikaler Richtung die Schwerkraft wirkt.",
+  "Schlagen Sie aufgrund von Dimensionsbetrachtungen einen Ausdruck für die zeitliche Entwicklung des mittleren quadratischen Radius der Wolke, $\\langle R^2\\rangle(t) - \\langle R^2\\rangle(0)$, vor.",
+  "Die Ergebnisse eines solchen Experiments sind in **Tab. 8.1** gezeigt.\n\n| $t\\ /\\ \\mathrm{ms}$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |\n|---|---|---|---|---|---|---|---|---|\n| $\\sqrt{\\langle R^2\\rangle}\\ /\\ \\mathrm{\\mu m}$ | $464$ | $528$ | $596$ | $670$ | $785$ | $869$ | $1010$ | $1105$ |\n\n**Tabelle 8.1:** Messdaten aus Flugzeitmessungen an einer Rubidiumwolke",
+  "Zeichnen Sie einen geeigneten Graphen und bestimmen Sie die Temperatur $T$."
+ ]
+}

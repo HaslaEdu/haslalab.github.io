@@ -1,0 +1,18 @@
+{
+ "T2": [
+  "Le circuit électrique représenté sur la figure est constitué de trois condensateurs $C_1 = C_2 = C_3 = C$, de deux résistances identiques $R_1 = R_2 = R$, d'une source de tension continue $\\mathcal{E}$ de résistance interne nulle et d'un interrupteur $K$. Tant que l'interrupteur était ouvert, les condensateurs étaient déchargés.\n\nOn note $t$ le temps écoulé après la fermeture de l'interrupteur, $q_1$, $q_2$ et $q_3$ les charges des condensateurs et $I_1$, $I_2$ et $I_3$ les courants qui les traversent $(I = dq/dt)$, selon leurs numéros.\n\n{{fig:fig1}}",
+  "Trouvez les charges des condensateurs $q_{1_0}$, $q_{2_0}$ et $q_{3_0}$ pour $t\\to 0$.",
+  "Trouvez les charges des condensateurs $q_{1_\\infty}$, $q_{2_\\infty}$ et $q_{3_\\infty}$ pour $t\\to\\infty$.",
+  "Trouvez la quantité de chaleur $Q_0$ dégagée dans le système pendant le temps $t\\to 0$.",
+  "Trouvez la quantité de chaleur $Q_\\infty$ dégagée dans le système pendant le temps $t\\to\\infty$.",
+  "Trouvons maintenant la dépendance temporelle de la charge du premier condensateur $q_1(t)$.",
+  "À partir de la première loi de Kirchhoff écrite pour le nœud $A$, exprimez $I_2$ en fonction de $I_1$, $q_1$, $R$ et $C$.",
+  "À partir de la deuxième loi de Kirchhoff écrite pour la maille $ABCD$, exprimez $q_2$ en fonction de $I_1$, $q_1$, $R$ et $C$.\n\nTrouvez également $I_2$ en dérivant $q_2$ par rapport au temps. Exprimez la réponse en fonction de $\\frac{dI_1}{dt}$, $I_1$, $R$ et $C$.",
+  "En égalant les expressions de $I_2$ obtenues dans les parties A5 et A6, montrez que l'équation différentielle décrivant la dépendance $q_1(t)$ a la forme suivante\n$$\\alpha\\frac{d^2q_1}{dt^2} + \\beta\\frac{dq_1}{dt} + q_1 = 0.$$\nExprimez également $\\alpha$ et $\\beta$ en fonction de $R$ et $C$.",
+  "À partir de maintenant, considérez comme connu que la solution de cette équation différentielle doit être cherchée sous la forme\n$$q_1(t) = Ae^{\\lambda t},$$\noù $\\lambda$ ne dépend que de $R$ et $C$, et $A$ des conditions initiales.",
+  "Trouvez $\\lambda_1$ et $\\lambda_2$ satisfaisant l'équation obtenue dans la partie A7. Exprimez les réponses en fonction de $R$ et $C$. Prenez pour $\\lambda_1$ la plus grande des deux valeurs.",
+  "En réalité, la dépendance $q_1(t)$ est représentée par la somme des solutions trouvées\n$$q_1(t) = A_1e^{\\lambda_1 t} + A_2e^{\\lambda_2 t}$$",
+  "À partir des conditions initiales, trouvez $A_1$ et $A_2$. Exprimez les réponses en fonction de $C$ et $\\mathcal{E}$.",
+  "Trouvez les quantités de chaleur $Q_{R_1}$ et $Q_{R_2}$ dégagées dans les résistances pendant le temps $t\\to\\infty$. Exprimez les réponses en fonction de $C$ et $\\mathcal{E}$.\n\n*Remarque :* $\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "T2": [
+  "O circuito elétrico mostrado na figura é formado por três capacitores $C_1 = C_2 = C_3 = C$, dois resistores idênticos $R_1 = R_2 = R$, uma fonte de tensão contínua $\\mathcal{E}$ de resistência interna nula e uma chave $K$. Enquanto a chave estava aberta, os capacitores estavam descarregados.\n\nDenote por $t$ o tempo após o fechamento da chave, por $q_1$, $q_2$ e $q_3$ as cargas dos capacitores e por $I_1$, $I_2$ e $I_3$ as correntes neles $(I = dq/dt)$, de acordo com seus números.\n\n{{fig:fig1}}",
+  "Determine as cargas dos capacitores $q_{1_0}$, $q_{2_0}$ e $q_{3_0}$ para $t\\to 0$.",
+  "Determine as cargas dos capacitores $q_{1_\\infty}$, $q_{2_\\infty}$ e $q_{3_\\infty}$ para $t\\to\\infty$.",
+  "Determine a quantidade de calor $Q_0$ liberada no sistema durante o tempo $t\\to 0$.",
+  "Determine a quantidade de calor $Q_\\infty$ liberada no sistema durante o tempo $t\\to\\infty$.",
+  "Vamos agora determinar a dependência com o tempo da carga do primeiro capacitor $q_1(t)$.",
+  "A partir da primeira lei de Kirchhoff escrita para o nó $A$, expresse $I_2$ em função de $I_1$, $q_1$, $R$ e $C$.",
+  "A partir da segunda lei de Kirchhoff escrita para a malha $ABCD$, expresse $q_2$ em função de $I_1$, $q_1$, $R$ e $C$.\n\nDetermine também $I_2$ derivando $q_2$ em relação ao tempo. Expresse a resposta em função de $\\frac{dI_1}{dt}$, $I_1$, $R$ e $C$.",
+  "Igualando as expressões para $I_2$ obtidas nos itens A5 e A6, mostre que a equação diferencial que descreve a dependência $q_1(t)$ tem a seguinte forma\n$$\\alpha\\frac{d^2q_1}{dt^2} + \\beta\\frac{dq_1}{dt} + q_1 = 0.$$\nExpresse também $\\alpha$ e $\\beta$ em função de $R$ e $C$.",
+  "Daqui em diante, considere conhecido que a solução dessa equação diferencial deve ser procurada na forma\n$$q_1(t) = Ae^{\\lambda t},$$\nem que $\\lambda$ depende apenas de $R$ e $C$, e $A$, das condições iniciais.",
+  "Determine $\\lambda_1$ e $\\lambda_2$ que satisfazem a equação obtida no item A7. Expresse as respostas em função de $R$ e $C$. Tome o maior dos valores como $\\lambda_1$.",
+  "Na realidade, a dependência $q_1(t)$ é representada como a soma das soluções encontradas\n$$q_1(t) = A_1e^{\\lambda_1 t} + A_2e^{\\lambda_2 t}$$",
+  "A partir das condições iniciais, determine $A_1$ e $A_2$. Expresse as respostas em função de $C$ e $\\mathcal{E}$.",
+  "Determine as quantidades de calor $Q_{R_1}$ e $Q_{R_2}$ liberadas nos resistores durante o tempo $t\\to\\infty$. Expresse as respostas em função de $C$ e $\\mathcal{E}$.\n\n*Observação:* $\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$"
+ ]
+}

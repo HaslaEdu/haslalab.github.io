@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Bekanntlich ist der Wirkungsgrad das Verhältnis der vom Arbeitsmedium verrichteten Nutzarbeit zu der ihm zugeführten Wärmemenge. Vereinfacht gesagt gibt dieser Koeffizient an, wie effektiv die von einem Heizer kommende Wärme in Arbeit „umgewandelt“ wird.\n\nIn dieser Aufgabe wird ein Kreisprozess betrachtet, der mit einem idealen Gas durchgeführt wird und aus zwei Isobaren und zwei Isochoren besteht (siehe Abb. 1). Der Adiabatenexponent des Gases ist bekannt und gleich $\\gamma$. Dem Gas werde Wärme durch eine Kältemaschine entzogen, die nach einem umgekehrten Carnot-Prozess zwischen dem Gas und der Umgebung arbeitet. Es sei $A_{\\mathrm{g}}$ die Arbeit, die das Gas während eines oben beschriebenen Zyklus verrichtet, und $A_{\\mathrm{ref}}$ die Arbeit, die während eines Zyklus des Arbeitsgases am Arbeitsmedium der Kältemaschine verrichtet wird. Wärme wird dem Gas durch Wärmeaustausch mit der Umgebung zugeführt. In diesem Fall ist es natürlich, anstelle des Wirkungsgrads die „Effektivität“ $\\eta$ des Kreisprozesses einzuführen:\n$$\\eta = \\frac{A_{\\mathrm{g}}}{A_{\\mathrm{ref}}}.$$\n\nNehmen Sie an, dass die Änderung der Gastemperatur während eines Zyklus der Kältemaschine vernachlässigbar ist.\n{{fig:fig2}}",
+  "Drücken Sie die molaren Wärmekapazitäten des Gases bei einem isobaren Prozess, $C_P$, und bei einem isochoren Prozess, $C_V$, durch $R$ und $\\gamma$ aus.",
+  "Die maximale Temperatur im Kreisprozess sei gleich der Umgebungstemperatur $T$; bei der isochoren Abkühlung sinkt die Temperatur von $T$ auf $T - t_1$ und bei der isobaren Abkühlung von $T - t_1$ auf $T - t$.",
+  "Drücken Sie die Verhältnisse $p_2/p_1$ und $V_2/V_1$ (Bezeichnungen aus Abb. 1) durch $T$, $t_1$ und $t$ aus.",
+  "Die Stoffmenge des Gases sei $\\nu$.",
+  "Drücken Sie die Arbeit $A_{\\mathrm{g}}$ durch $\\nu$, $R$, $T$, $t_1$ und $t$ aus.",
+  "Für eine Kältemaschine ist die Leistungszahl $\\chi$ durch folgende Formel definiert:\n$$\\chi = \\frac{Q_-}{A_{\\mathrm{ref}}},$$\nwobei $Q_-$ die dem Gas während eines Zyklus entzogene Wärme ist.",
+  "Bestimmen Sie $\\chi$ zu dem Zeitpunkt, in dem die Gastemperatur $T - \\tau$ beträgt. Drücken Sie das Ergebnis durch $\\tau$ und $T$ aus.",
+  "Bestimmen Sie $A_{\\mathrm{ref}}$. Drücken Sie das Ergebnis durch $\\nu$, $R$, $\\gamma$, $T$, $t_1$ und $t$ aus.",
+  "Führen Sie die Bezeichnungen $y = t/T$ und $x = t_1/t$ ein.",
+  "Drücken Sie $\\eta$ für das beschriebene System durch $x$, $\\gamma$ und $y$ aus. Berechnen Sie den Wert für $\\gamma = 5/3$, $x = 0.5$, $y = 0.5$.",
+  "Untersuchen wir nun, welches maximale $\\eta$ bei verschiedenen Werten von $y$ und $x$ erreicht werden kann. Es sei bekannt, dass das beste $\\eta$ für $y \\ll 1$ erreicht wird.",
+  "Bestimmen Sie die Abhängigkeit $\\eta(x)$ für $y \\ll 1$. Drücken Sie das Ergebnis durch $\\gamma$ und $x$ aus.",
+  "Falls nötig, können Sie die Formel $\\ln(1 + \\xi) \\approx \\xi - \\xi^2/2$ für $\\xi \\ll 1$ verwenden.",
+  "Bestimmen Sie den Wert von $x$, bei dem die Effektivität $\\eta$ maximal ist. Drücken Sie das Ergebnis durch $\\gamma$ aus.",
+  "Bestimmen Sie die maximal mögliche Effektivität $\\eta_{max}$. Drücken Sie das Ergebnis durch $\\gamma$ aus. Berechnen Sie den Wert für $\\gamma = 5/3$."
+ ]
+}

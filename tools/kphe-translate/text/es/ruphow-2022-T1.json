@@ -1,0 +1,25 @@
+{
+ "T1": [
+  "**Parte A. Una placa cargada en un condensador.**\n\nA mitad de distancia entre las placas metálicas idénticas y sin carga de un condensador de placas paralelas, de área de placa $S$ y separación entre placas $d \\ll \\sqrt{S}$, hay una placa dieléctrica de la misma forma y de masa $m$, cargada uniformemente en su superficie con carga $q > 0$. Las placas del condensador están conectadas a una fuente de tensión continua $\\mathcal{E}$ con resistencia interna nula. Luego se suelta la placa. Mientras la placa se mueve, las placas del condensador permanecen fijas.\n\nDenote por $x$ el desplazamiento de la placa desde su posición inicial, por $q_1$ la carga de la placa izquierda del condensador y por $q_2$ la carga de la placa derecha del condensador.\n\n{{fig:fig1}}",
+  "Exprese las cargas de las placas del condensador $q_1(x)$ y $q_2(x)$ en función de $\\mathcal{E}$, $S$, $d$, $q$, $x$ y constantes físicas.",
+  "Exprese la fuerza de interacción electrostática $F(x)$ entre la placa y las placas del condensador en función de $\\mathcal{E}$, $S$, $d$, $q$, $x$ y constantes físicas.",
+  "Se puede mostrar que el desplazamiento de la placa $x(t)$ depende del tiempo de la siguiente manera\n$$x(t) = Ae^{at} + Be^{-at} + C,$$\ndonde $a$ depende solo de $\\mathcal{E}$, $S$, $d$, $q$ y $m$, mientras que $A$, $B$ y $C$ están determinadas por las condiciones iniciales.",
+  "Exprese $a$, $A$, $B$ y $C$ en función de $\\mathcal{E}$, $S$, $d$, $q$, $m$ y constantes físicas.",
+  "Exprese la rapidez de la placa $v^*$ en el momento en que choca con una placa del condensador en función de $\\mathcal{E}$, $S$, $d$, $q$, $m$ y constantes físicas.",
+  "**Parte B. Un condensador con dieléctrico**\n\nUn condensador de placas paralelas, de área de placa $S$ y separación entre placas $d \\ll \\sqrt{S}$, está lleno de un dieléctrico de constante dieléctrica $\\varepsilon$ y resistividad $\\rho$. El dieléctrico y las placas están en buen contacto eléctrico. Sea $V$ la diferencia de potencial entre las placas del condensador.\n\n{{fig:fig2}}",
+  "Halle las cargas $q$ en las placas metálicas del condensador. Exprese la respuesta en función de $V$, $S$, $d$, $\\varepsilon$ y constantes físicas.",
+  "Halle la corriente $I$ que circula por el dieléctrico. Exprese la respuesta en función de $V$, $S$, $d$, $\\rho$ y constantes físicas.",
+  "De los dos apartados anteriores se deduce que, en un circuito eléctrico, un condensador de este tipo es equivalente a cierta combinación de un resistor de resistencia $R$ y un condensador de capacidad $C$.",
+  "Halle $R$ y $C$, e indique cómo están conectados estos elementos (en serie o en paralelo).",
+  "Ahora el condensador compuesto se conecta a una fuente de tensión continua $\\mathcal{E}$ con resistencia interna $r$. En el momento inicial el condensador está descargado.",
+  "Halle la dependencia temporal de la corriente $I(t)$ que circula por la fuente. Exprese la respuesta en función de $\\mathcal{E}$, $r$, $R$, $C$ y $t$.",
+  "**Parte C. Un condensador con dos dieléctricos**\n\nUn condensador de placas paralelas con separación entre placas $d$ está lleno de dos dieléctricos. Uno tiene constante dieléctrica $\\varepsilon_1$, resistividad $\\rho_1$ y área de contacto con las placas $S_1$; el otro tiene constante dieléctrica $\\varepsilon_2$, resistividad $\\rho_2$ y área de contacto con las placas $S_2$. Ambos dieléctricos están en buen contacto eléctrico con las placas del condensador.",
+  "Halle la capacidad equivalente $C_0$ de este condensador. Exprese la respuesta en función de $S_1$, $S_2$, $\\varepsilon_1$, $\\varepsilon_2$, $d$ y constantes físicas.",
+  "Halle la resistencia equivalente $R_0$ de este condensador. Exprese la respuesta en función de $S_1$, $S_2$, $\\rho_1$, $\\rho_2$ y $d$.",
+  "Este condensador, en serie con un condensador de capacidad $C$, se conecta a una fuente de tensión continua $\\mathcal{E}$ con resistencia interna nula. Mientras el interruptor estuvo abierto, los condensadores estaban descargados. La tensión en el condensador compuesto se mide con un voltímetro ideal $V$.\n\n{{fig:fig3}}",
+  "Halle la carga $q_C(0)$ del condensador de capacidad $C$ inmediatamente después de cerrar el interruptor. Exprese la respuesta en función de $\\mathcal{E}$, $C$ y $C_0$.",
+  "Halle la lectura del voltímetro $V(t)$ en función del tiempo $t$ transcurrido desde el cierre del interruptor. Exprese la respuesta en función de $\\mathcal{E}$, $C$, $C_0$, $R_0$ y $t$.",
+  "¿Qué cantidad de calor $Q_{R_0}$ se libera en la resistencia $R_0$? Exprese la respuesta en función de $\\mathcal{E}$, $C$ y $C_0$.",
+  "*Nota:*\n$$\\int\\frac{dx}{ax+b} = \\frac{1}{a}\\ln(ax+b) + C$$\n$$\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$$"
+ ]
+}

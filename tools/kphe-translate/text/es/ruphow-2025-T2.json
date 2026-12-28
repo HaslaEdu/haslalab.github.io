@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Como es bien sabido, el rendimiento es el cociente entre el trabajo útil realizado por la sustancia de trabajo y la cantidad de calor que se le suministra. A grandes rasgos, este coeficiente muestra con qué eficacia el calor procedente de algún foco caliente se «convierte» en trabajo.\n\nEn este problema se considera un ciclo realizado con un gas ideal y formado por dos isobaras y dos isocoras (véase la Fig. 1). El índice adiabático del gas es conocido e igual a $\\gamma$. Supón que el calor se extrae del gas mediante un refrigerador que funciona según un ciclo de Carnot inverso entre el gas y el entorno. Sean $A_{\\mathrm{g}}$ el trabajo realizado por el gas durante un ciclo como el descrito y $A_{\\mathrm{ref}}$ el trabajo realizado sobre la sustancia de trabajo del refrigerador durante un ciclo del gas de trabajo. El calor se suministra al gas por intercambio térmico con el entorno. En este caso es natural introducir, en lugar del rendimiento, la «efectividad» $\\eta$ del ciclo:\n$$\\eta = \\frac{A_{\\mathrm{g}}}{A_{\\mathrm{ref}}}.$$\n\nSupón que la variación de la temperatura del gas durante un ciclo del refrigerador es despreciable.\n{{fig:fig2}}",
+  "Expresa las capacidades caloríficas molares del gas en un proceso isobárico, $C_P$, y en un proceso isocórico, $C_V$, en función de $R$ y $\\gamma$.",
+  "Sea la temperatura máxima del ciclo igual a la temperatura del entorno $T$; en el enfriamiento isocórico la temperatura disminuye de $T$ a $T - t_1$, y en el enfriamiento isobárico, de $T - t_1$ a $T - t$.",
+  "Expresa los cocientes $p_2/p_1$ y $V_2/V_1$ (con la notación de la Fig. 1) en función de $T$, $t_1$ y $t$.",
+  "Sea $\\nu$ la cantidad de gas.",
+  "Expresa el trabajo $A_{\\mathrm{g}}$ en función de $\\nu$, $R$, $T$, $t_1$ y $t$.",
+  "Para un refrigerador, el coeficiente de eficiencia frigorífica $\\chi$ se define mediante la fórmula:\n$$\\chi = \\frac{Q_-}{A_{\\mathrm{ref}}},$$\ndonde $Q_-$ es el calor extraído del gas durante un ciclo.",
+  "Halla $\\chi$ en el instante en que la temperatura del gas es $T - \\tau$. Expresa la respuesta en función de $\\tau$ y $T$.",
+  "Halla $A_{\\mathrm{ref}}$. Expresa la respuesta en función de $\\nu$, $R$, $\\gamma$, $T$, $t_1$ y $t$.",
+  "Introduce la notación $y = t/T$ y $x = t_1/t$.",
+  "Expresa $\\eta$ para el sistema descrito en función de $x$, $\\gamma$ e $y$. Calcula su valor para $\\gamma = 5/3$, $x = 0.5$, $y = 0.5$.",
+  "Analicemos ahora qué $\\eta$ máxima puede obtenerse para distintos valores de $y$ y $x$. Admite como dato que la mejor $\\eta$ se alcanza para $y \\ll 1$.",
+  "Halla la dependencia $\\eta(x)$ para $y \\ll 1$. Expresa la respuesta en función de $\\gamma$ y $x$.",
+  "Si es necesario, puedes usar la fórmula $\\ln(1 + \\xi) \\approx \\xi - \\xi^2/2$ para $\\xi \\ll 1$.",
+  "Halla el valor de $x$ para el cual la efectividad $\\eta$ es máxima. Expresa la respuesta en función de $\\gamma$.",
+  "Halla la máxima efectividad posible $\\eta_{max}$. Expresa la respuesta en función de $\\gamma$. Calcula su valor para $\\gamma = 5/3$."
+ ]
+}

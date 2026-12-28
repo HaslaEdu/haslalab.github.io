@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Ein punktförmiges Teilchen kann sich frei auf einem Kegel bewegen, wie er in der folgenden Abbildung gezeigt ist. Der Öffnungswinkel des Kegels ist $\\alpha$. Der Ort des Teilchens wird durch den Abstand $s$ zwischen der Kegelspitze und dem Teilchen sowie durch den Winkel $\\theta$ beschrieben, der als Winkel zwischen der Richtung $\\hat x$ und der Position des Teilchens bezüglich des Mittelpunkts eines horizontalen Kreises definiert ist (siehe die gestrichelte Linie in der Abbildung).\n{{fig:fig1}}\n\nBestimme für dieses physikalische System:",
+  "Die Komponenten des Ortsvektors $\\vec r = (x, y, z)$ in kartesischen Koordinaten in Abhängigkeit von $s$ und $\\theta$.",
+  "Die drei kartesischen Komponenten des Beschleunigungsvektors ($a_x$, $a_y$ und $a_z$) in Abhängigkeit von $s$, $\\theta$, $\\dot s$, $\\dot\\theta$, $\\ddot s$ und $\\ddot\\theta$."
+ ],
+ "2": [
+  "Im Folgenden stellen wir ein mechanisches Modell vor, um die Kräfte zu untersuchen, die an einem im statischen Gleichgewicht bleibenden System angreifen. Mikroskopische Einzelheiten berücksichtigen wir nicht.\n\nBetrachte einen starren würfelförmigen Block mit dem Gewicht $\\vec P = P(-\\hat j)$ und der Kantenlänge $2l$, der auf einer rauen, starren horizontalen Fläche ruht und auf den eine Kraft $\\vec F = F(\\hat i)$ ausgeübt wird, deren Betrag kleiner als die maximale Haftreibungskraft $\\mu_sN$ ist (siehe die Abbildung unten).\n{{fig:fig2a}}\n\nAbhängig von den Beträgen von $\\vec F$ und $\\vec P$ und vom Winkel $\\theta$ gibt es eine Reaktionskraft $\\vec R$, die in einem Punkt $x$, $0 \\leq x \\leq 2l$, der Kontaktfläche zwischen Unterlage und Block angreift und das Gleichgewicht des Systems gewährleistet. Die Kraft $\\vec F$ greife im Punkt $y$ mit $0 \\leq y \\leq 2l$ an.",
+  "Finde einen Ausdruck für x in Abhängigkeit von $F$, $P$, $l$ und $\\theta$.",
+  "Welches ist der gültige Bereich ($x_{min} \\leq x \\leq x_{max}$) für die Lage des Angriffspunkts der Kraft $R$? Untersuche die möglichen Werte, die die Kraft $F$ annehmen kann.",
+  "Nimm nun an, dass wir statt des vorigen Systems eine starre Vollkugel vom Radius $r$ auf einer rauen Fläche haben, die „nicht so starr“ ist, sich also verformen kann (siehe die Abbildung unten). Diese Situation kommt der Wirklichkeit näher.\n{{fig:fig2b}}\n\nIn dieser Situation greift die Reaktionskraft der Fläche, $\\vec R$, in einem Punkt des Bogens zwischen $\\phi = 0$ und $\\phi = \\phi_{max}$ an, abhängig von $F$, $P$ und $\\theta$. Betrachte die Situation, in der $\\vec R$ bei $\\phi_{max}$ angreift.",
+  "Finde eine Gleichung, die den Winkel $\\theta$ und die Verformung der Fläche, $d$, in Abhängigkeit von den Kräften $F$ und $P$ und dem Radius $r$ der Kugel verknüpft."
+ ],
+ "3": [
+  "Betrachte ein physikalisches System der Masse $m$, dessen innere Energie durch den Ausdruck\n$$U(T) = R\\frac{T_c}{e^{T_c/T} - 1}, \\qquad (1)$$\ngegeben ist, wobei $T_c$ eine charakteristische kritische Temperatur des Systems, $R$ die universelle Gaskonstante und $T$ seine Temperatur ist.",
+  "Berechne den Ausdruck für die spezifische Wärmekapazität des Materials $c(T)$ bei der Temperatur $T$.",
+  "Bestimme die Grenzwerte für $T \\ll T_c$ und $T \\gg T_c$.",
+  "Berechne die Wärmemenge, die dem System zugeführt werden muss, um es von der Temperatur $T_c$ auf die Temperatur $2T_c$ zu erwärmen. Nimm an, dass die Volumenänderung des Materials vernachlässigbar ist."
+ ],
+ "4": [
+  "Betrachte einen festen Körper der Masse $M$ auf einer rauen horizontalen Fläche OX mit der Reibungszahl $\\mu$, der durch eine Feder mit der Federkonstante $k$ mit einer Wand verbunden ist (siehe Abbildung).\n{{fig:fig4a}}\n\nDas gesamte System befindet sich in einem Aufzug, der sich vertikal bewegen kann. Der Aufzug bewege sich nach unten mit einer ebenfalls nach unten gerichteten Beschleunigung, deren Wert sich im Bezugssystem des Bodens mit der Zeit ändert. Der Wert der Aufzugsbeschleunigung ist eine „Rechteckpuls“-Funktion, wie in der Abbildung unten gezeigt.\n{{fig:fig4b}}\n\nDer angegebene Wert $T$ ist die Schwingungsdauer des Feder-Masse-Systems im Aufzug, und $g$ ist die Fallbeschleunigung. Die Position, in der die Feder nicht gedehnt ist, ist $x = 0$, und Haft- und Gleitreibungszahl können beide gleich $\\mu$ gesetzt werden. Anfangs ruht der Körper in der Position $A_0 > \\mu\\frac{Mg}{k}$.",
+  "Schreibe die Bewegungsgleichung des obigen Systems für einen beliebigen Zeitpunkt auf.",
+  "Untersuche die Energiebilanz des Systems und zeichne das $(x, v)$-Diagramm für die erste Schwingung.",
+  "Bestimme aus dem vorigen Diagramm die Abnahme der maximalen Auslenkung des Oszillators in positiver Richtung der $x$-Achse, $\\Delta A$, während einer Schwingung. Wie viel Zeit vergeht zwischen diesen ersten zwei maximalen Auslenkungen?"
+ ],
+ "5": [
+  "Glasfasern haben in den letzten Jahrzehnten die Welt der Telekommunikation revolutioniert. Ihre Funktionsweise beruht auf den Gesetzen der Reflexion und der Brechung, insbesondere auf dem Phänomen der inneren Totalreflexion. Die Abbildung unten zeigt das Schema einer Glasfaser, eines dünnen Fadens aus durchsichtigem Material, des sogenannten Kerns, durch den sich Licht unter vielen Totalreflexionen ausbreitet, da das Material, das die Faser „umhüllt“, der sogenannte Mantel, eine kleinere Brechzahl hat.\n{{fig:fig5}}\n\n**Daten:** $n_{ar} = 1.000$, $n_{nuc} = 1.4665$ und $n_{rev} = 1.460$.",
+  "Bestimme den größten Winkel $\\theta_{max}$ gegenüber der Achse, unter dem sich Licht im Kern ausbreiten kann, sodass beim Auftreffen auf den Mantel Totalreflexion eintritt. Bei welchem größten äußeren Einstrahlwinkel $\\alpha_{max}$ tritt diese Situation ein?",
+  "Alle Strahlen, die mit $0 \\leq \\alpha \\leq \\alpha_{max}$ auf den Eingang des Kerns fallen, breiten sich, im Kern eingeschlossen, entlang der Faser aus. Die Strahlen nehmen verschiedene Wege und brauchen daher verschiedene Zeiten, um das Austrittsende zu erreichen.",
+  "Die Lichtgeschwindigkeit im Vakuum beträgt $c = 2.998\\cdot 10^8\\ \\mathrm{m/s}$. Berechne die Weglängen $L_0$ und $L_{max}$, die das Licht in den Extremfällen ($\\alpha = 0$, $\\alpha = \\alpha_{max}$) zurücklegt, sowie die zugehörigen Laufzeiten $t_0$, $t_{max}$ für eine Faser der Länge $L = 1000\\ \\mathrm{m}$."
+ ]
+}

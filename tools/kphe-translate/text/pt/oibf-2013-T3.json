@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Uma molécula diatômica consiste em 2 átomos quimicamente ligados. O tratamento exato das ligações químicas exige a mecânica quântica, mas aproximações clássicas são úteis em muitas aplicações.\n\nUm modelo comum une os átomos por uma mola de constante $k$ e separação de equilíbrio $r_0$. Ele descreve as vibrações moleculares em baixas energias, mas falha para a quebra da ligação ou para vibrações de alta energia. Seu potencial de oscilador harmônico é:\n\n$$U(r) = \\frac{1}{2}k(r - r_0)^2$$\n\nAqui, $r$ é a separação instantânea entre os átomos. O módulo da força interatômica é:\n\n$$F(r) = -k(r - r_0)$$\n\nVibrações de alta energia (grande amplitude) podem, em vez disso, ser modeladas pelo potencial de Morse:\n\n$$U(r) = D_e\\left[1 - e^{-a(r - r_0)}\\right]^2$$\n\nAqui, $D_e$ e $a$ são constantes. Quando a separação interatômica tende ao infinito, a energia potencial tende a $D_e$.\n{{fig:fig1}}",
+  "Uma molécula diatômica tem massas atômicas $m_1$, $m_2$ e separação de equilíbrio $r_0$. Determine seu centro de massa em relação a $m_1$.",
+  "Trate a molécula como rígida e girando com velocidade angular $\\omega$ em torno de um eixo perpendicular à ligação que passa por seu centro de massa. Determine sua energia cinética de rotação em função de $m_1$, $m_2$, $r_0$ e $\\omega$.",
+  "Considere que a molécula vibra sem girar. Determine sua frequência angular de vibração em baixas energias $\\omega_0$.",
+  "A rotação aumenta a separação entre os átomos, efeito chamado de distorção centrífuga. Na ausência de vibração, determine a separação resultante $r_0'$ em função de $\\omega$, $\\omega_0$ e $r_0$.",
+  "Para pequenas amplitudes, o potencial de Morse se assemelha a um oscilador harmônico. Determine a constante de mola equivalente $k$ em função de $D_e$ e $a$.\n\nSugestão: $e^x \\approx 1 + x$ para $x$ muito pequeno."
+ ]
+}

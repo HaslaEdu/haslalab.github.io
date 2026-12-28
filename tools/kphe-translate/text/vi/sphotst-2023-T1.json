@@ -1,0 +1,67 @@
+{
+ "1": [
+  "Ta mô hình hóa va chạm của một vật ghép với một bức tường cứng thẳng đứng. Vật gồm một vỏ cầu khối lượng $m_1$ được nối bằng một thanh nằm ngang với tâm của một quả cầu bên trong có khối lượng $m_2$.\n\nThanh có khối lượng không đáng kể và độ cứng hiệu dụng $k$, sao cho độ lớn của lực hồi phục là $F = kx$ khi khoảng cách giữa tâm của hai khối lượng là $x$. Thanh không bị xoắn hay uốn, nhưng có thể nén và giãn khi các khối lượng dịch chuyển khỏi vị trí đồng tâm ban đầu của chúng.\n{{fig:fig1}}\n\nVật chuyển động với vận tốc nằm ngang không đổi $v_i$ thẳng về phía tường và va chạm với tường. Giả sử $m_1 > m_2$. Bỏ qua mọi lực theo phương thẳng đứng, và giả sử vật không quay. Giả sử mọi va chạm đều đàn hồi.",
+  "Thiết lập biểu thức của hệ số phục hồi $e \\equiv v_f/v_i$, trong đó $v_i$ và $v_f$ là tốc độ ban đầu và tốc độ cuối của khối tâm của vật.",
+  "Chứng minh rằng sau va chạm, các khối lượng $m_1$ và $m_2$ dao động điều hòa quanh khối tâm của chúng.",
+  "Tìm tần số góc $\\omega$ của dao động và khoảng cách lớn nhất $X$ giữa tâm của các khối lượng, theo $v_i$, $m_1$, $m_2$ và $k$."
+ ],
+ "2": [
+  "Bài này nói về sự phát xạ nhiệt electron. Xét hai bản song song rất lớn, mỗi bản có diện tích $A$, cách nhau một khoảng $d$. Các electron được phát ra với vận tốc ban đầu bằng không từ catôt nóng có điện thế $V = 0$, và được gia tốc qua khoảng trống đến anôt có điện thế $V = V_0$ như trong hình.\n{{fig:fig2}}\n\nCác electron đang chuyển động, gọi là điện tích không gian, tích tụ đến mức điện trường tại bề mặt catôt bằng không, với một dòng điện không đổi $I$ chạy giữa hai bản.\n\nGiả sử các bản lớn so với khoảng cách giữa chúng (tức là $A \\gg d^2$). Định nghĩa $x$ là khoảng cách tính từ catôt; khi đó mật độ điện tích¹ $\\rho$ và tốc độ của các electron chuyển động $v$ đều là hàm của $x$. Kí hiệu điện tích và khối lượng của electron lần lượt là $-q$ và $m$.\n\n¹ Nói cho rõ, ở đây là mật độ điện tích “trên một đơn vị thể tích”.",
+  "Tìm hệ thức giữa điện thế $V$ và tốc độ $v$ tại khoảng cách $x$ tính từ catôt.",
+  "Ở trạng thái dừng, dòng điện $I$ không phụ thuộc vào $x$. Chứng minh rằng $V$, với tư cách là hàm của $x$, tuân theo phương trình vi phân sau:\n$$\\frac{d^2V}{dx^2} + \\frac{I}{\\varepsilon_0 A}\\sqrt{\\frac{m}{2q}}\\,V^{-\\frac{1}{2}} = 0.$$",
+  "Từ đó tìm điện thế $V$ là hàm của $x$, theo $I, m, A, q$ và các hằng số cơ bản khác.",
+  "Tìm hệ thức giữa dòng điện ở trạng thái dừng $I$ và hiệu điện thế đặt vào $V_0$, theo kích thước hình học của các bản và các hằng số cơ bản."
+ ],
+ "3": [
+  "Một quan sát viên đứng yên, Alice, quan sát một proton $P_1$ trong một từ trường có cảm ứng từ $B_z = 1.0\\ \\mathrm{T}$ hướng theo chiều $+z$. $P_1$ chuyển động theo một đường tròn bán kính $R_1$ trong mặt phẳng $xy$ với tốc độ $v = 3.00 \\times 10^5\\ \\mathrm{m/s}$.",
+  "Cho biết $P_1$ chuyển động cùng chiều hay ngược chiều kim đồng hồ (khi nhìn từ trên xuống proton).",
+  "Tìm bán kính $R_1$ của đường tròn, và tìm thời gian để proton đi hết một vòng tròn.",
+  "So với Alice, một quan sát viên khác là Bob chuyển động với vận tốc không đổi $v_B = 1.00 \\times 10^4\\ \\mathrm{m/s}$ theo chiều $+x$.",
+  "Mô tả chuyển động của $P_1$ trong hệ quy chiếu của Bob kèm hình vẽ phác. Nhớ chỉ rõ hướng của các trục tọa độ.",
+  "Một proton khác $P_2$ đứng yên trong hệ quy chiếu của Alice, cách tâm của đường tròn mô tả ở trên một khoảng $1.00\\ \\mathrm{cm}$, mà ta giả sử là đủ xa để có thể bỏ qua tương tác giữa hai proton.",
+  "Mô tả chuyển động của $P_2$ trong hệ quy chiếu của Bob kèm hình vẽ phác. Nhớ chỉ rõ hướng của các trục tọa độ.",
+  "Bob quy chuyển động của $P_1$ và $P_2$ cho các trường điện từ trong hệ quy chiếu của mình. Điện trường tĩnh và từ trường tĩnh nào có thể gây ra chuyển động của cả hai proton như Bob quan sát được?",
+  "Một quan sát viên khác là Carol có vị trí đứng yên trong hệ quy chiếu của Alice và nhìn thấy $P_1$ đứng yên. Làm sao có thể như vậy?",
+  "Mô tả chuyển động của $P_2$ trong hệ quy chiếu của Carol kèm hình vẽ phác.",
+  "Carol quy chuyển động của $P_2$ cho các trường điện từ trong hệ quy chiếu của mình. Điện trường tĩnh và từ trường tĩnh nào có thể gây ra chuyển động của cả hai proton như Carol quan sát được?"
+ ],
+ "4": [
+  "Năng lượng do sóng điện từ truyền trong một đơn vị thời gian qua một đơn vị diện tích bề mặt được cho bởi vectơ Poynting\n$$\\mathbf{S} = \\frac{1}{\\mu_0}\\mathbf{E} \\times \\mathbf{B},$$\ntrong đó hướng của vectơ $\\mathbf{S}$ là hướng truyền năng lượng.",
+  "Chứng minh rằng mật độ khối của động lượng của sóng điện từ là\n$$\\mathbf{p}_V = \\frac{1}{c^2\\mu_0}\\mathbf{E} \\times \\mathbf{B},$$\ntrong đó $c$ là tốc độ ánh sáng.",
+  "Bây giờ ta xét một “nghịch lí” liên quan đến sự bảo toàn mômen động lượng. Hai vỏ trụ dài, đồng trục, như trong hình, đều có chiều dài $l$. Vỏ trong có bán kính $a$ và điện tích $+Q$ phân bố đều trên bề mặt của nó, còn vỏ ngoài có bán kính $b > a$ và điện tích $-Q$ phân bố đều trên bề mặt của nó.\n\nCác hình trụ được làm từ cùng một vật liệu, có khối lượng trên một đơn vị diện tích bằng $\\sigma$. Giữa chúng có một ống dây dài khác bán kính $R$ ($a < R < b$), cũng đồng trục với hai hình trụ. Ống dây có $n$ vòng trên một đơn vị chiều dài và mang dòng điện $I$.\n{{fig:fig4}}\n\nỐng dây được giữ cố định trong không gian, nhưng các vỏ trụ có thể quay tự do và độc lập với nhau quanh trục chung. Ban đầu, mọi phần của hệ đều đứng yên. Khi dòng điện trong ống dây được giảm dần về không, các hình trụ bắt đầu quay.",
+  "Tìm vận tốc góc cuối cùng của mỗi hình trụ, nêu độ lớn và chiều của chúng.",
+  "Vì không có ngoại lực nào tác dụng lên hệ, mômen động lượng toàn phần phải được bảo toàn. Phần mômen động lượng dôi ra đến từ đâu? Chứng minh câu trả lời của bạn bằng các phương trình."
+ ],
+ "5": [
+  "Ba phần tử mạch điện được nối vào một nút chung ở giữa theo dạng “hình sao”, như trong hình. Một phần tử là điện trở, một là cuộn cảm và một là tụ điện, nhưng không biết phần tử nào là phần tử nào.\n\nMột nhà vật lí mắc một nguồn điện xoay chiều có điện áp cố định $V_s$ vào một cặp đầu ra, đồng thời nối một vôn kế xoay chiều vào một trong các đầu ra (đầu kia của vôn kế luôn được nối cố định vào nút chung ở giữa). Người đó thu được các số chỉ sau:\n{{fig:fig5}}\n\n| Các đầu ra nối với nguồn xoay chiều | Đầu ra nối với vôn kế xoay chiều | Số chỉ vôn kế |\n| --- | --- | --- |\n| 1 & 2 | 1 | $20.8\\ \\mathrm{V}$ |\n| 1 & 2 | 2 | $15.6\\ \\mathrm{V}$ |\n| 1 & 3 | 1 | $24.0\\ \\mathrm{V}$ |\n| 1 & 3 | 3 | $10.0\\ \\mathrm{V}$ |\n| 2 & 3 | 2 | $58.5\\ \\mathrm{V}$ |\n| 2 & 3 | 3 | $32.5\\ \\mathrm{V}$ |",
+  "Xác định giá trị của $V_s$ (tức là số chỉ của vôn kế xoay chiều khi nó được mắc trực tiếp vào nguồn xoay chiều).",
+  "Xác định các khả năng có thể có của $Z_1$, $Z_2$, $Z_3$ (tức là phần tử nào là điện trở, cuộn cảm, tụ điện).",
+  "Bây giờ, một ampe kế xoay chiều cũng được mắc nối tiếp với nguồn xoay chiều. Tìm tỉ số các cường độ dòng điện $I_{12} : I_{13} : I_{23}$, trong đó $I_{ij}$ là số chỉ của ampe kế xoay chiều khi nguồn xoay chiều được nối với các đầu ra $i$ và $j$."
+ ],
+ "6": [
+  "Bài này nói về việc thiết lập các hệ thức nhiệt động lực học.",
+  "Xét một mol khí lí tưởng ở áp suất $P$, thể tích $V$ và nhiệt độ $T$. Kí hiệu nhiệt dung đẳng tích là $C_V$. Chứng minh rằng nhiệt dung $C$ được cho bởi\n$$C = C_V + \\frac{R}{1 + \\frac{V}{P}\\frac{dP}{dV}}.$$",
+  "Xét hai khí lí tưởng $A$ và $B$ được trộn với nhau. Có $n_1$ mol khí $A$ và $n_2$ mol khí $B$, và nhiệt dung mol đẳng tích của các khí $A$ và $B$ lần lượt là $c_{v1}$ và $c_{v2}$. Tìm hằng số đoạn nhiệt của hỗn hợp khí."
+ ],
+ "7": [
+  "Các bóng thám không bay lơ lửng ở độ cao lớn và cần chịu được nhiệt độ và áp suất rất thấp. Khi được bơm căng, lực căng hướng tâm hiệu dụng trên bề mặt của một quả bóng hình cầu bán kính $r$ là\n$$F_T = 16\\pi r_0\\kappa RT\\left(\\lambda - \\frac{1}{\\lambda^5}\\right),$$\ntrong đó $r_0$ là bán kính của quả bóng khi không có lực căng, $\\lambda \\equiv r/r_0$ là tỉ số phồng về kích thước, $\\kappa$ là hằng số có thứ nguyên nghịch đảo của diện tích, $R$ là hằng số khí lí tưởng, và $T$ là nhiệt độ của không khí.",
+  "Tìm độ chênh lệch áp suất $\\Delta p$ giữa không khí bên trong và bên ngoài quả bóng, biểu diễn đáp án theo $\\lambda, T, r_0$ và các hằng số khác.",
+  "Xác định độ chênh lệch áp suất cực đại $\\Delta p_m$ là hàm của $T$, và bán kính $r_m$, theo $r_0$, ứng với giá trị cực đại này.",
+  "Hằng số $\\kappa$ có thể được xác định từ lượng khí cần để bơm căng một quả bóng. Giả sử ở mặt đất, nhiệt độ là $T_0 = 290\\ \\mathrm{K}$ và áp suất là $p_0 = 1.01 \\times 10^5\\ \\mathrm{Pa}$.\n\nMột quả bóng chưa bị căng có bán kính $r_0$ chứa $n_i = 10\\ \\mathrm{mol}$ heli. Sau khi quả bóng được bơm thêm heli để chứa tổng cộng $n_f = 40\\ \\mathrm{mol}$ heli, quả bóng có bán kính $r = 1.5r_0$.",
+  "Xác định giá trị của $\\kappa$ đối với quả bóng này."
+ ],
+ "8": [
+  "Bài này nói về sự giãn xung trong sợi quang.\n\nXét một sợi quang hình trụ trong vùng $0 \\le r \\le a$ với $z > 0$, xem hình. Có một nguồn sáng tại $r = z = 0$ phát ra sóng đơn sắc. Chiết suất $n(r)$ là hàm của khoảng cách theo bán kính tính từ trục hình trụ.\n\nDọc theo đường đi của một tia sáng, nếu chiết suất tại một điểm nào đó là $n$ và góc mà tia sáng hợp với phương ngang (trục $z$) là $\\theta$, ta có thể dùng định luật Snell để kết luận rằng\n$$n\\cos\\theta = \\tilde{\\beta}$$\nlà hằng số tại mọi điểm dọc theo đường đi của tia sáng.\n{{fig:fig8}}",
+  "Chứng minh rằng đường đi của một tia sáng thỏa mãn\n$$\\frac{d^2r}{dz^2} = \\frac{1}{2\\tilde{\\beta}^2}\\frac{d(n(r)^2)}{dr}.$$\nPhương trình này được gọi là phương trình tia sáng.",
+  "Sợi quang được đặc trưng bởi phân bố chiết suất sau:\n$$n(r)^2 = n_1^2\\left[1 - 2\\Delta\\left(\\frac{r}{a}\\right)^2\\right], \\qquad 0 \\le r \\le a$$\ntrong đó $\\Delta \\ll 1$ và $n_1$ là các hằng số.\n\nChiết suất của môi trường bên ngoài sợi quang là đồng đều, có giá trị $n_2$ cho bởi\n$$n(r)^2 = n_2^2 = n_1^2(1 - 2\\Delta), \\qquad r > a.$$\n\nGóc phóng ban đầu $\\theta_1$ phải đủ nhỏ để tia sáng quay trở lại trục $z$.",
+  "Giả sử điều này xảy ra, tìm phương trình đường đi $r = r(z)$ của tia sáng, cũng như vị trí $z_1$ mà tia sáng quay trở lại trục $z$ lần đầu tiên. Biểu diễn đáp án theo $n_1, \\Delta, a$ và $\\tilde{\\beta}$.",
+  "Nếu $\\theta_1 \\ll 1$ sao cho ta dùng gần đúng $\\cos\\theta_1 \\approx 1$, hãy nêu giá trị của $z_1$.",
+  "Tìm giá trị lớn nhất có thể của $\\theta_1$, theo $\\Delta$.",
+  "Một trong những đặc trưng quan trọng của ống dẫn sóng là sự tán sắc xung, tức là sự giãn rộng theo thời gian của một xung ánh sáng được đưa vào ống dẫn sóng. Điều này là do sự khác nhau về thời gian đi của các tia sáng khác nhau. Để tính sự tán sắc này, ta tính thời gian để một tia sáng đi hết một chiều dài cho trước của ống dẫn sóng.\n\nĐịnh nghĩa khoảng cách theo bán kính lớn nhất mà tia sáng đạt tới tính từ trục $z$ là $r_t$. Chứng minh rằng thời gian để tia sáng lần đầu tiên đạt tới khoảng cách $r_t$ tính từ trục $z$ được cho bởi\n$$\\frac{1}{c}\\int_0^{r_t}\\frac{n(r)^2}{\\sqrt{n(r)^2 - \\tilde{\\beta}^2}}\\,dr$$\ntrong đó $c$ là tốc độ ánh sáng trong chân không.",
+  "Đối với môi trường sợi quang mô tả ở câu (b):",
+  "Tìm thời gian để một tia sáng lần đầu tiên đạt tới khoảng cách $r_t$ tính từ trục $z$, biểu diễn đáp án theo $a, n_1, \\tilde{\\beta}, \\Delta$ và $c$.",
+  "Tính hiệu giữa thời gian lớn nhất và thời gian nhỏ nhất để các tia sáng đi được khoảng cách $z$ dọc theo trục $z$, theo $n_1, \\Delta$ và $c$. Hiệu thời gian $\\tau$ này có thể được coi là thời gian tán sắc xung.",
+  "Để thấy rõ sự tán sắc nhỏ thu được ở phần trước, ta hãy xét sự tán sắc xung trong một môi trường sợi quang hình trụ có cùng kích thước vật lí nhưng có chiết suất đồng nhất $n_1$, trong khi bên ngoài vẫn giữ chiết suất $n_2$ thỏa mãn $n_2^2 = n_1^2(1 - 2\\Delta)$.\n\nTìm thời gian tán sắc xung trên khoảng cách $z$ dọc theo trục $z$ đối với hệ như vậy, theo $n_1, \\Delta$ và $c$.",
+  "**Các hằng số vật lí cơ bản**\n\nTrang cuối của đề thi có một bảng các hằng số vật lí mà bạn có thể tham khảo và sử dụng:\n{{fig:fig8const}}"
+ ]
+}

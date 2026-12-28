@@ -1,0 +1,33 @@
+{
+ "1": [
+  "Trên hình dưới đây, một ion heli bị ion hóa một lần, có êlectron ở trạng thái cơ bản, tức là $n = 1$, đứng yên tại vị trí O. Một nơtron có động năng $68.2\\ \\mathrm{eV}$ chuyển động từ bên trái về phía O và va chạm không đàn hồi với ion heli này. Nơtron bị tán xạ một góc $90^\\circ$ so với hướng chuyển động ban đầu của nó, tức là về phía trục '$-y$'. Ion heli sau va chạm bị kích thích và chuyển động như trên Hình 1. Lưu ý rằng khối lượng của ion heli bị ion hóa một lần gấp bốn lần khối lượng nơtron và các mức năng lượng của nguyên tử heli ion hóa được cho bởi $E_n = -\\frac{54.4}{n^2}\\ \\mathrm{eV}$ .\n{{fig:fig1}}",
+  "Tìm các giá trị được phép của động năng nơtron bị tán xạ và động năng của ion heli sau va chạm.",
+  "Nếu ion heli sau đó trở về trạng thái có mức năng lượng thấp hơn bằng cách phát bức xạ, hãy tìm bước sóng ngắn nhất và dài nhất của bức xạ phát ra. Trong phần này, giả sử động lượng của phôtôn phát ra không đáng kể.",
+  "Khi một nguyên tử phát ra một phôtôn trong sự chuyển từ trạng thái lượng tử có năng lượng $E_i$ sang trạng thái lượng tử có năng lượng $E_f$, năng lượng của phôtôn không đúng bằng $E_i - E_f$. Đó là vì nguyên tử phải giật lùi nên một phần năng lượng chuyển mức trở thành động năng giật lùi của nguyên tử. Hãy ước tính phần trăm của năng lượng chuyển mức $E_i - E_f$ trở thành động năng giật lùi của nguyên tử đối với trường hợp bước sóng ngắn nhất ở phần trước.",
+  "Hãy ước tính cả độ thay đổi tốc độ của ion heli do sự chuyển mức này."
+ ],
+ "2": [
+  "Một hạt khối lượng $100\\ \\mathrm{g}$ được thả từ độ cao lớn và rơi thẳng đứng xuống dưới. Lực cản không khí là $-kv$, trong đó $v$ là tốc độ của hạt và $k$ là một hằng số có giá trị $1.09\\times 10^{-2}\\ \\mathrm{kg\\ s^{-1}}$.",
+  "Vận tốc giới hạn của hạt trong khi rơi là bao nhiêu?",
+  "Hạt cần **bao nhiêu thời gian** để đạt $99\\%$ vận tốc giới hạn?",
+  "Hạt đã rơi được bao xa khi vận tốc của nó đạt $99\\%$ vận tốc giới hạn?"
+ ],
+ "3": [
+  "Nếu một hạt mang điện tích $q$, khối lượng $m$, có vận tốc $\\vec{v} = (v_x, v_y, 0)$ chuyển động trong từ trường $\\vec{B} = (0, 0, B_z)$ thì lực Lorentz $\\vec{F} = (F_x, F_y, 0)$ tác dụng lên hạt. Kết quả là hạt chuyển động trên một quỹ đạo tròn. Giả sử tình huống là phi tương đối tính và bức xạ không đáng kể.",
+  "Thiết lập biểu thức cho $T$, thời gian để hạt mang điện đi hết một vòng quỹ đạo, theo $m, q, B_z$.",
+  "Viết các biểu thức cho gia tốc của hạt theo các phương $x$, $y$ và $z$, tức là $a_x(t)$, $a_y(t)$, $a_z(t)$ theo $v_x(t)$, $v_y(t)$ và $T$.",
+  "Để tính quỹ đạo của hạt, ta có thể ước tính và tính vận tốc của hạt sau một bước thời gian ngắn $\\Delta t$. Với phương pháp 1, trong phép gần đúng bậc nhất, giả sử gia tốc theo các phương $x$ và $y$ không đổi trong khoảng thời gian ngắn này sao cho $v_x(t + \\Delta t) = v_x(t) + a_x(t)\\Delta t$ . Viết các phương trình cho phép tính $x(t + \\Delta t)$ và $y(t + \\Delta t)$ từ $x(t)$ và $y(t)$ theo $T$, $B_z, q, m$ & $\\Delta t$.",
+  "Thiết lập phương trình cho độ biến thiên động năng $\\Delta E_k$ sau thời gian $\\Delta t$ theo $T$, $B_z, q, m$ & $\\Delta t$.",
+  "Tính tỉ số $\\frac{E_k'}{E_{k_0}}$, trong đó $E_k'$ là động năng khi kết thúc một vòng quỹ đạo và $E_{k_0}$ là động năng ban đầu, nếu bước thời gian $\\Delta t$ là $0.01T$ .",
+  "Ta xét một cách khác để tính quỹ đạo, phương pháp 2. Ta vẫn giả sử gia tốc theo các phương x và y không đổi trong khoảng thời gian ngắn $\\Delta t$ này. Tuy nhiên với $t > 2\\Delta t$, trong tính toán, ta lấy gần đúng bằng cách dùng vận tốc trung bình từ thời điểm $t - \\Delta t$ đến thời điểm $t + \\Delta t$ khi tính lực Lorentz, và tính gia tốc tại thời điểm t như độ biến thiên của vận tốc trung bình từ khoảng $t - \\Delta t$ đến $t$ sang khoảng $t$ đến $t + \\Delta t$, tức là\n$$v_x(t) = \\frac{x(t + \\Delta t) - x(t - \\Delta t)}{2\\Delta t}$$\n$$a_x(t) = \\frac{\\frac{x(t + \\Delta t) - x(t)}{\\Delta t} - \\frac{x(t) - x(t - \\Delta t)}{\\Delta t}}{\\Delta t}$$\nTìm các phương trình để tính $x(t + \\Delta t)$ và $y(t + \\Delta t)$ từ $x(t)$, $x(t - \\Delta t)$ và $y(t)$, $y(t - \\Delta t)$ theo $B_z, q, m$ & $\\Delta t$.",
+  "Thiết lập phương trình cho độ biến thiên động năng $\\Delta E_k$ sau thời gian $\\Delta t$ theo $B_z$, $q$, $m$, $\\Delta t$, phát sinh do tính toán bằng phương pháp 2.",
+  "Vẽ phác một sơ đồ minh họa sự khác nhau giữa các quỹ đạo của hạt tính bằng phương pháp 1 và phương pháp 2. Minh họa cả sự khác nhau so với quỹ đạo thực."
+ ],
+ "4": [
+  "Một tên lửa có chiều dài riêng $600\\ \\mathrm{m}$ đang chuyển động thẳng ra xa Trái Đất với vận tốc không đổi. Một xung rađa được phát đi từ Trái Đất và bị phản xạ từ các gương phản xạ ở đầu sau và đầu trước của tên lửa. Xung rađa phản xạ thứ nhất được thu lại tại căn cứ $5.00$ phút sau khi phát và xung phản xạ thứ hai được thu $12.0\\ \\mu\\mathrm{s}$ sau đó.",
+  "Tính khoảng cách từ tên lửa đến Trái Đất tại thời điểm xung rađa đi ra chạm vào gương phản xạ ở đầu sau.",
+  "Tính vận tốc của tên lửa so với Trái Đất.",
+  "Tính khoảng thời gian giữa các lần phản xạ ở đầu sau và đầu trước của tên lửa đo trong hệ quy chiếu quán tính của tên lửa.",
+  "Giải thích tại sao khoảng thời gian giữa các lần phản xạ trong hai hệ quy chiếu (tức là hệ quy chiếu Trái Đất và hệ quy chiếu tên lửa) không liên hệ với nhau bằng công thức giãn thời gian."
+ ]
+}

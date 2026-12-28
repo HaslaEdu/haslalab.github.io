@@ -1,0 +1,33 @@
+{
+ "1": [
+  "In der Abbildung unten ruht ein einfach ionisiertes Heliumatom, dessen Elektron sich im Grundzustand befindet, d. h. $n = 1$, an der Position O. Ein Neutron mit der kinetischen Energie $68.2\\ \\mathrm{eV}$ bewegt sich von links auf O zu und stößt inelastisch mit dem einfach ionisierten Heliumatom. Das Neutron wird um einen Winkel von $90^\\circ$ gegenüber seiner ursprünglichen Bewegungsrichtung gestreut, d. h. in Richtung der „$-y$“-Achse. Das einfach ionisierte Heliumatom ist nach dem Stoß angeregt und bewegt sich wie in Abbildung 1 gezeigt. Beachten Sie, dass die Masse des einfach ionisierten Heliumatoms viermal so groß ist wie die Masse des Neutrons und dass die Energieniveaus im ionisierten Heliumatom durch $E_n = -\\frac{54.4}{n^2}\\ \\mathrm{eV}$ gegeben sind.\n{{fig:fig1}}",
+  "Bestimmen Sie die erlaubten Werte der kinetischen Energie des gestreuten Neutrons und der kinetischen Energie des einfach ionisierten Heliumatoms nach dem Stoß.",
+  "Bestimmen Sie die kürzeste und die längste Wellenlänge der emittierten Strahlung, wenn sich das einfach ionisierte Heliumatom anschließend durch Aussendung von Strahlung abregt. Nehmen Sie für diesen Teil an, dass der Impuls des emittierten Photons vernachlässigbar ist.",
+  "Wenn ein Atom bei einem Übergang vom Quantenzustand mit der Energie $E_i$ in den Quantenzustand mit der Energie $E_f$ ein Photon aussendet, ist die Energie des Photons nicht genau gleich $E_i - E_f$. Der Grund ist, dass das Atom einen Rückstoß erfahren muss und somit ein Teil der Übergangsenergie zur kinetischen Rückstoßenergie des Atoms wird. Schätzen Sie den Prozentsatz dieser Übergangsenergie $E_i - E_f$ ab, der im Fall der kürzesten Wellenlänge aus dem vorigen Teil zur kinetischen Rückstoßenergie des Atoms wird.",
+  "Schätzen Sie außerdem die Änderung der Geschwindigkeit des Heliumions infolge dieses Übergangs ab."
+ ],
+ "2": [
+  "Ein Teilchen der Masse $100\\ \\mathrm{g}$ wird aus großer Höhe fallen gelassen und fällt senkrecht nach unten. Die Luftwiderstandskraft ist $-kv$, wobei $v$ die Geschwindigkeit des Teilchens und $k$ eine Konstante mit dem Wert $1.09\\times 10^{-2}\\ \\mathrm{kg\\ s^{-1}}$ ist.",
+  "Wie groß ist die Endgeschwindigkeit des Teilchens beim Fall?",
+  "Wie **viel Zeit** benötigt das Teilchen, um $99\\%$ der Endgeschwindigkeit zu erreichen?",
+  "Welche Strecke ist das Teilchen gefallen, wenn seine Geschwindigkeit $99\\%$ der Endgeschwindigkeit erreicht?"
+ ],
+ "3": [
+  "Wenn sich ein geladenes Teilchen mit der Ladung $q$, der Masse $m$ und der Geschwindigkeit $\\vec{v} = (v_x, v_y, 0)$ in einem Magnetfeld $\\vec{B} = (0, 0, B_z)$ bewegt, wirkt auf das Teilchen eine Lorentzkraft $\\vec{F} = (F_x, F_y, 0)$. Infolgedessen bewegt sich das Teilchen auf einer Kreisbahn. Nehmen Sie an, dass die Situation nichtrelativistisch und die Strahlung vernachlässigbar ist.",
+  "Leiten Sie einen Ausdruck für $T$, die Zeit, die das geladene Teilchen für einen vollständigen Umlauf auf der Bahn benötigt, in Abhängigkeit von $m, q, B_z$ her.",
+  "Geben Sie Ausdrücke für die Beschleunigung des Teilchens in $x$-, $y$- und $z$-Richtung, d. h. $a_x(t)$, $a_y(t)$, $a_z(t)$, in Abhängigkeit von $v_x(t)$, $v_y(t)$ und $T$ an.",
+  "Um die Bahnkurve des Teilchens zu berechnen, kann man die Geschwindigkeit des Teilchens nach einem kurzen Zeitschritt $\\Delta t$ abschätzen und berechnen. Nehmen Sie bei Methode 1 in erster Näherung an, dass die Beschleunigungen in $x$- und $y$-Richtung während dieser kurzen Zeitspanne konstant sind, sodass $v_x(t + \\Delta t) = v_x(t) + a_x(t)\\Delta t$ gilt. Stellen Sie Gleichungen auf, mit denen sich $x(t + \\Delta t)$ und $y(t + \\Delta t)$ aus $x(t)$ und $y(t)$ in Abhängigkeit von $T$, $B_z, q, m$ und $\\Delta t$ berechnen lassen.",
+  "Leiten Sie eine Gleichung für die Änderung der kinetischen Energie $\\Delta E_k$ nach der Zeit $\\Delta t$ in Abhängigkeit von $T$, $B_z, q, m$ und $\\Delta t$ her.",
+  "Berechnen Sie das Verhältnis $\\frac{E_k'}{E_{k_0}}$, wobei $E_k'$ die kinetische Energie am Ende eines Umlaufs und $E_{k_0}$ die anfängliche kinetische Energie ist, wenn der Zeitschritt $\\Delta t$ $0.01T$ beträgt.",
+  "Betrachten wir nun eine andere Möglichkeit, die Bahnkurve zu berechnen, Methode 2. Wir nehmen weiterhin an, dass die Beschleunigungen in x- und y-Richtung während dieser kurzen Zeitspanne $\\Delta t$ konstant sind. Für $t > 2\\Delta t$ verwenden wir in unserer Rechnung jedoch als Näherung die mittlere Geschwindigkeit von der Zeit $t - \\Delta t$ bis zur Zeit $t + \\Delta t$, wenn wir die Lorentzkraft berechnen, und bestimmen die Beschleunigung zur Zeit t als Änderung der mittleren Geschwindigkeit von $t - \\Delta t$ bis $t$ und von $t$ bis $t + \\Delta t$, d. h.\n$$v_x(t) = \\frac{x(t + \\Delta t) - x(t - \\Delta t)}{2\\Delta t}$$\n$$a_x(t) = \\frac{\\frac{x(t + \\Delta t) - x(t)}{\\Delta t} - \\frac{x(t) - x(t - \\Delta t)}{\\Delta t}}{\\Delta t}$$\nErmitteln Sie Gleichungen, mit denen sich $x(t + \\Delta t)$ und $y(t + \\Delta t)$ aus $x(t)$, $x(t - \\Delta t)$ und $y(t)$, $y(t - \\Delta t)$ in Abhängigkeit von $B_z, q, m$ und $\\Delta t$ berechnen lassen.",
+  "Leiten Sie eine Gleichung in Abhängigkeit von $B_z$, $q$, $m$, $\\Delta t$ für die Änderung der kinetischen Energie $\\Delta E_k$ nach der Zeit $\\Delta t$ her, die durch die Berechnung mit Methode 2 entsteht.",
+  "Skizzieren Sie ein Diagramm, das den Unterschied zwischen den mit Methode 1 und Methode 2 berechneten Bahnkurven des Teilchens veranschaulicht. Veranschaulichen Sie auch den Unterschied zur tatsächlichen Bahnkurve."
+ ],
+ "4": [
+  "Eine Rakete mit der Eigenlänge $600\\ \\mathrm{m}$ bewegt sich mit konstanter Geschwindigkeit direkt von der Erde weg. Von der Erde wird ein Radarpuls ausgesandt, der an den Reflektoren am hinteren und am vorderen Ende der Rakete reflektiert wird. Der erste reflektierte Radarpuls wird $5.00$ Minuten nach der Aussendung an der Basis empfangen, und der zweite reflektierte Puls wird $12.0\\ \\mu\\mathrm{s}$ später empfangen.",
+  "Berechnen Sie den Abstand der Rakete von der Erde in dem Augenblick, in dem der ausgesandte Radarpuls den Reflektor am hinteren Ende trifft.",
+  "Berechnen Sie die Geschwindigkeit der Rakete relativ zur Erde.",
+  "Berechnen Sie das im Inertialsystem der Rakete gemessene Zeitintervall zwischen den Reflexionen am hinteren und am vorderen Ende der Rakete.",
+  "Erklären Sie, warum die Zeitintervalle zwischen den Reflexionen in den beiden Bezugssystemen (d. h. dem Erdsystem und dem Raketensystem) nicht durch die Formel für die Zeitdilatation zusammenhängen."
+ ]
+}

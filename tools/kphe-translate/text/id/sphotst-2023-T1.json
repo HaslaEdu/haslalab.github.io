@@ -1,0 +1,67 @@
+{
+ "1": [
+  "Kita memodelkan tumbukan suatu benda majemuk dengan dinding vertikal yang tegar. Benda itu terdiri atas kulit bola bermassa $m_1$ yang dihubungkan oleh batang horizontal ke pusat bola dalam bermassa $m_2$.\n\nBatang memiliki massa yang dapat diabaikan dan konstanta pegas efektif $k$, sehingga besar gaya pemulihnya adalah $F = kx$ ketika jarak antara pusat kedua massa adalah $x$. Batang tidak terpuntir atau melentur, tetapi dapat termampatkan dan meregang ketika kedua massa bergeser dari posisi awalnya yang konsentris.\n{{fig:fig1}}\n\nBenda bergerak dengan kecepatan horizontal konstan $v_i$ langsung menuju dinding, lalu menumbuknya. Misalkan $m_1 > m_2$. Abaikan semua gaya vertikal, dan anggap benda tidak berputar atau berotasi. Asumsikan bahwa semua tumbukan lenting.",
+  "Turunkan persamaan untuk koefisien restitusi $e \\equiv v_f/v_i$, dengan $v_i$ dan $v_f$ adalah kelajuan awal dan akhir pusat massa benda.",
+  "Tunjukkan bahwa setelah tumbukan, massa $m_1$ dan $m_2$ berosilasi terhadap pusat massanya dalam gerak harmonik sederhana.",
+  "Tentukan frekuensi sudut $\\omega$ osilasi dan jarak maksimum $X$ antara pusat kedua massa, dinyatakan dalam $v_i$, $m_1$, $m_2$, dan $k$."
+ ],
+ "2": [
+  "Soal ini membahas emisi termionik. Tinjau dua pelat sejajar yang sangat besar, masing-masing dengan luas $A$, terpisah sejauh $d$. Elektron dipancarkan dari keadaan diam dari katode panas pada potensial $V = 0$, dan dipercepat melintasi celah menuju anode pada potensial $V = V_0$ seperti ditunjukkan pada gambar.\n{{fig:fig2}}\n\nElektron-elektron yang bergerak, yang disebut muatan ruang, menumpuk hingga medan listrik di permukaan katode menjadi nol, dengan arus tunak $I$ mengalir di antara kedua pelat.\n\nMisalkan pelat berukuran besar dibandingkan jarak di antara keduanya (yakni $A \\gg d^2$). Dengan mendefinisikan $x$ sebagai jarak dari katode, rapat muatan¹ $\\rho$ dan kelajuan elektron yang bergerak $v$ keduanya merupakan fungsi dari $x$. Nyatakan muatan dan massa elektron berturut-turut sebagai $-q$ dan $m$.\n\n¹ Agar jelas, yang kami maksud adalah rapat muatan “per satuan volume”.",
+  "Tentukan hubungan antara potensial $V$ dan kelajuan $v$ pada jarak $x$ dari katode.",
+  "Pada keadaan tunak, arus $I$ tidak bergantung pada $x$. Tunjukkan bahwa $V$ memenuhi persamaan diferensial berikut sebagai fungsi dari $x$:\n$$\\frac{d^2V}{dx^2} + \\frac{I}{\\varepsilon_0 A}\\sqrt{\\frac{m}{2q}}\\,V^{-\\frac{1}{2}} = 0.$$",
+  "Dengan demikian, tentukan potensial $V$ sebagai fungsi dari $x$, dinyatakan dalam $I, m, A, q$, dan konstanta-konstanta fundamental lainnya.",
+  "Tentukan hubungan antara arus tunak $I$ dan beda potensial yang diberikan $V_0$, dinyatakan dalam geometri pelat dan konstanta-konstanta fundamental."
+ ],
+ "3": [
+  "Seorang pengamat diam, Alice, mengamati sebuah proton $P_1$ dalam medan magnet dengan rapat fluks $B_z = 1.0\\ \\mathrm{T}$ dalam arah $+z$. $P_1$ bergerak dalam lingkaran berjari-jari $R_1$ pada bidang $xy$ dengan kelajuan $v = 3.00 \\times 10^5\\ \\mathrm{m/s}$.",
+  "Nyatakan apakah $P_1$ bergerak searah atau berlawanan arah jarum jam (ketika proton dilihat dari atas).",
+  "Tentukan jari-jari $R_1$ lingkaran tersebut, dan tentukan waktu yang diperlukan proton untuk menempuh satu lingkaran penuh.",
+  "Relatif terhadap Alice, seorang pengamat lain, Bob, bergerak dengan kecepatan konstan $v_B = 1.00 \\times 10^4\\ \\mathrm{m/s}$ dalam arah $+x$.",
+  "Deskripsikan gerak $P_1$ dalam kerangka Bob dengan sebuah sketsa. Ingatlah untuk menunjukkan orientasi sumbu-sumbu Anda.",
+  "Sebuah proton lain $P_2$ diam dalam kerangka Alice, pada jarak $1.00\\ \\mathrm{cm}$ dari pusat lingkaran yang dijelaskan di atas, yang kita asumsikan cukup jauh sehingga interaksi antara kedua proton dapat diabaikan.",
+  "Deskripsikan gerak $P_2$ dalam kerangka Bob dengan sebuah sketsa. Ingatlah untuk menunjukkan orientasi sumbu-sumbu Anda.",
+  "Bob mengaitkan gerak $P_1$ dan $P_2$ dengan medan elektromagnetik dalam kerangkanya. Medan listrik dan medan magnet statis apakah yang dapat menghasilkan gerak kedua proton sebagaimana yang diamatinya?",
+  "Seorang pengamat lain, Carol, memiliki posisi yang diam dalam kerangka Alice dan melihat $P_1$ diam. Bagaimana hal ini mungkin terjadi?",
+  "Deskripsikan gerak $P_2$ dalam kerangka Carol dengan sebuah sketsa.",
+  "Carol mengaitkan gerak $P_2$ dengan medan elektromagnetik dalam kerangkanya. Medan listrik dan medan magnet statis apakah yang dapat menghasilkan gerak kedua proton sebagaimana yang diamatinya?"
+ ],
+ "4": [
+  "Energi yang dipindahkan oleh gelombang elektromagnetik per satuan waktu per satuan luas permukaan diberikan oleh vektor Poynting\n$$\\mathbf{S} = \\frac{1}{\\mu_0}\\mathbf{E} \\times \\mathbf{B},$$\ndengan arah vektor $\\mathbf{S}$ merupakan arah perpindahan energi.",
+  "Tunjukkan bahwa rapat volume momentum linear gelombang elektromagnetik adalah\n$$\\mathbf{p}_V = \\frac{1}{c^2\\mu_0}\\mathbf{E} \\times \\mathbf{B},$$\ndengan $c$ adalah kelajuan cahaya.",
+  "Sekarang kita tinjau sebuah “paradoks” mengenai kekekalan momentum sudut. Dua kulit silinder panjang yang koaksial, yang ditunjukkan pada gambar, keduanya memiliki panjang $l$. Silinder dalam memiliki jari-jari $a$ dan muatan listrik $+Q$ yang tersebar merata pada permukaannya, sedangkan silinder luar memiliki jari-jari $b > a$ dan muatan listrik $-Q$ yang tersebar merata pada permukaannya.\n\nKedua silinder terbuat dari bahan yang sama, dengan massa per satuan luas sebesar $\\sigma$. Di antara keduanya, terdapat solenoida panjang lain berjari-jari $R$ ($a < R < b$) yang juga koaksial dengan kedua silinder. Solenoida itu memiliki $n$ lilitan per satuan panjang dan dialiri arus listrik $I$.\n{{fig:fig4}}\n\nSolenoida ditahan tetap dalam ruang, tetapi kulit-kulit silinder dapat berotasi secara bebas dan independen terhadap sumbu bersamanya. Mula-mula, semua bagian sistem diam. Ketika arus dalam solenoida dikurangi secara bertahap hingga nol, silinder-silinder mulai berotasi.",
+  "Tentukan kecepatan sudut akhir masing-masing silinder, dengan menyebutkan besar dan arah putarnya.",
+  "Karena tidak ada gaya luar yang bekerja pada sistem, momentum sudut total seharusnya kekal. Dari manakah momentum sudut tambahan itu berasal? Dukung jawaban Anda dengan persamaan."
+ ],
+ "5": [
+  "Tiga elemen rangkaian dihubungkan ke sebuah simpul pusat dalam bentuk “bintang”, seperti ditunjukkan pada gambar. Salah satunya resistor, satu lagi induktor, dan satu lagi kapasitor, tetapi tidak diketahui yang mana masing-masingnya.\n\nSeorang fisikawan menghubungkan sumber AC dengan tegangan tetap $V_s$ pada sepasang terminal, dan pada saat yang sama menghubungkan voltmeter AC ke salah satu terminal (ujung lain voltmeter selalu tetap terhubung ke simpul pusat). Fisikawan itu memperoleh pembacaan berikut:\n{{fig:fig5}}\n\n| Terminal sumber AC | Terminal voltmeter AC | Pembacaan voltmeter |\n| --- | --- | --- |\n| 1 & 2 | 1 | $20.8\\ \\mathrm{V}$ |\n| 1 & 2 | 2 | $15.6\\ \\mathrm{V}$ |\n| 1 & 3 | 1 | $24.0\\ \\mathrm{V}$ |\n| 1 & 3 | 3 | $10.0\\ \\mathrm{V}$ |\n| 2 & 3 | 2 | $58.5\\ \\mathrm{V}$ |\n| 2 & 3 | 3 | $32.5\\ \\mathrm{V}$ |",
+  "Tentukan nilai $V_s$ (yakni pembacaan voltmeter AC ketika dihubungkan langsung ke sumber AC).",
+  "Tentukan kemungkinan identitas $Z_1$, $Z_2$, $Z_3$ (yakni manakah yang merupakan resistor, induktor, kapasitor).",
+  "Sekarang, sebuah amperemeter AC juga dihubungkan seri dengan sumber AC. Tentukan perbandingan arus $I_{12} : I_{13} : I_{23}$, dengan $I_{ij}$ menyatakan nilai pada amperemeter AC ketika sumber AC dihubungkan ke terminal $i$ dan $j$."
+ ],
+ "6": [
+  "Soal ini membahas penurunan identitas-identitas termodinamika.",
+  "Tinjau satu mol gas ideal pada tekanan $P$, volume $V$, dan temperatur $T$. Nyatakan kapasitas kalor pada volume tetap sebagai $C_V$. Tunjukkan bahwa kapasitas kalor $C$ diberikan oleh\n$$C = C_V + \\frac{R}{1 + \\frac{V}{P}\\frac{dP}{dV}}.$$",
+  "Tinjau dua gas ideal $A$ dan $B$ yang dicampur. Terdapat $n_1$ mol gas $A$ dan $n_2$ mol gas $B$, dan kapasitas kalor molar pada volume tetap gas $A$ dan $B$ berturut-turut adalah $c_{v1}$ dan $c_{v2}$. Tentukan konstanta adiabatik gas campuran tersebut."
+ ],
+ "7": [
+  "Balon cuaca melayang pada ketinggian yang tinggi dan harus tahan terhadap temperatur dan tekanan yang sangat rendah. Ketika digembungkan, tegangan radial efektif pada permukaan balon bola berjari-jari $r$ diberikan oleh\n$$F_T = 16\\pi r_0\\kappa RT\\left(\\lambda - \\frac{1}{\\lambda^5}\\right),$$\ndengan $r_0$ adalah jari-jari balon ketika tidak ada tegangan, $\\lambda \\equiv r/r_0$ adalah rasio pengembangan ukuran, $\\kappa$ adalah konstanta berdimensi kebalikan luas, $R$ adalah konstanta gas molar, dan $T$ adalah temperatur udara.",
+  "Tentukan perbedaan tekanan $\\Delta p$ antara udara di dalam dan di luar balon, dengan menyatakan jawaban Anda dalam $\\lambda, T, r_0$ dan konstanta-konstanta lainnya.",
+  "Tentukan perbedaan tekanan maksimum $\\Delta p_m$ sebagai fungsi dari $T$ serta jari-jari $r_m$, dinyatakan dalam $r_0$, yang mencapai nilai ini.",
+  "Konstanta $\\kappa$ dapat ditentukan dari jumlah gas yang diperlukan untuk menggembungkan balon. Misalkan di permukaan tanah, temperaturnya $T_0 = 290\\ \\mathrm{K}$ dan tekanannya $p_0 = 1.01 \\times 10^5\\ \\mathrm{Pa}$.\n\nSebuah balon yang tidak teregang berjari-jari $r_0$ berisi $n_i = 10\\ \\mathrm{mol}$ helium. Setelah balon dipompa dengan helium sehingga berisi total $n_f = 40\\ \\mathrm{mol}$ helium, balon memiliki jari-jari $r = 1.5r_0$.",
+  "Tentukan nilai $\\kappa$ untuk balon ini."
+ ],
+ "8": [
+  "Soal ini membahas pelebaran pulsa dalam serat optik.\n\nTinjau sebuah serat optik silinder pada daerah $0 \\le r \\le a$ untuk $z > 0$, lihat diagram. Terdapat sumber cahaya di $r = z = 0$ yang memancarkan gelombang monokromatik. Indeks bias $n(r)$ merupakan fungsi jarak radial dari sumbu silinder.\n\nSepanjang lintasan sinar, jika indeks bias di suatu titik adalah $n$ dan sudut yang dibentuk sinar terhadap horizontal (sumbu-$z$) adalah $\\theta$, kita dapat menggunakan Hukum Snell untuk menyimpulkan bahwa\n$$n\\cos\\theta = \\tilde{\\beta}$$\nadalah konstanta di semua titik sepanjang lintasan sinar.\n{{fig:fig8}}",
+  "Tunjukkan bahwa lintasan yang ditempuh sinar memenuhi\n$$\\frac{d^2r}{dz^2} = \\frac{1}{2\\tilde{\\beta}^2}\\frac{d(n(r)^2)}{dr}.$$\nPersamaan ini dikenal sebagai persamaan sinar.",
+  "Serat dicirikan oleh distribusi indeks bias berikut:\n$$n(r)^2 = n_1^2\\left[1 - 2\\Delta\\left(\\frac{r}{a}\\right)^2\\right], \\qquad 0 \\le r \\le a$$\ndengan $\\Delta \\ll 1$ dan $n_1$ adalah konstanta.\n\nIndeks bias medium di luar serat optik seragam, dengan nilai $n_2$ yang diberikan oleh\n$$n(r)^2 = n_2^2 = n_1^2(1 - 2\\Delta), \\qquad r > a.$$\n\nSudut proyeksi awal $\\theta_1$ harus cukup kecil agar sinar kembali ke sumbu-$z$.",
+  "Dengan asumsi demikian, tentukan persamaan lintasan $r = r(z)$ yang ditempuh sinar cahaya, serta posisi $z_1$ saat sinar pertama kali kembali ke sumbu-$z$. Nyatakan jawaban Anda dalam $n_1, \\Delta, a$, dan $\\tilde{\\beta}$.",
+  "Jika $\\theta_1 \\ll 1$ sehingga kita membuat aproksimasi $\\cos\\theta_1 \\approx 1$, nyatakan nilai $z_1$.",
+  "Tentukan nilai maksimum yang mungkin dari $\\theta_1$, dinyatakan dalam $\\Delta$.",
+  "Salah satu karakteristik penting pandu gelombang adalah dispersi pulsa, yaitu pelebaran dalam waktu dari pulsa cahaya yang dimasukkan ke pandu gelombang. Hal ini disebabkan oleh perbedaan waktu tempuh sinar-sinar yang berbeda. Untuk menghitung dispersi ini, kita menghitung waktu yang diperlukan sinar untuk menempuh panjang tertentu dari pandu gelombang.\n\nDefinisikan jarak radial maksimum yang dicapai sinar dari sumbu-$z$ sebagai $r_t$. Tunjukkan bahwa waktu yang diperlukan sinar cahaya untuk pertama kali mencapai jarak $r_t$ dari sumbu-$z$ diberikan oleh\n$$\\frac{1}{c}\\int_0^{r_t}\\frac{n(r)^2}{\\sqrt{n(r)^2 - \\tilde{\\beta}^2}}\\,dr$$\ndengan $c$ adalah kelajuan cahaya dalam vakum.",
+  "Untuk medium serat optik yang dijelaskan pada (b):",
+  "Tentukan waktu yang diperlukan sinar cahaya untuk pertama kali mencapai jarak $r_t$ dari sumbu-$z$, dengan menyatakan jawaban Anda dalam $a, n_1, \\tilde{\\beta}, \\Delta$, dan $c$.",
+  "Hitunglah selisih antara waktu maksimum dan minimum bagi sinar-sinar untuk menempuh jarak $z$ sepanjang sumbu-$z$, dinyatakan dalam $n_1, \\Delta$, dan $c$. Selisih waktu $\\tau$ ini dapat dianggap sebagai waktu dispersi pulsa.",
+  "Untuk mengapresiasi kecilnya dispersi pada bagian sebelumnya, mari kita tinjau dispersi pulsa dalam medium serat optik silinder dengan dimensi fisis yang sama tetapi dengan indeks bias homogen $n_1$, sedangkan bagian luarnya tetap memiliki indeks bias $n_2$ yang memenuhi $n_2^2 = n_1^2(1 - 2\\Delta)$.\n\nTentukan waktu dispersi pulsa untuk jarak $z$ sepanjang sumbu-$z$ bagi susunan semacam itu, dinyatakan dalam $n_1, \\Delta$, dan $c$.",
+  "**Konstanta Fisika Fundamental**\n\nHalaman terakhir naskah soal memuat tabel konstanta fisika yang boleh Anda rujuk dan gunakan:\n{{fig:fig8const}}"
+ ]
+}

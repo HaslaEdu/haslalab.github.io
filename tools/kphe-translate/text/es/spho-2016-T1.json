@@ -1,0 +1,51 @@
+{
+ "1": [
+  "Se va a enviar una nave espacial de la Tierra a Saturno. La transferencia de Hohmann es una maniobra que traslada la nave espacial desde la órbita de la Tierra alrededor del Sol (que se supone circular) hasta la órbita de Saturno alrededor del Sol (que también se supone circular). Esto se hace impulsando la nave espacial a una órbita elíptica cuyo perihelio y cuyo afelio tocan la órbita de la Tierra y la órbita de Saturno, respectivamente.\n{{fig:fig1}}",
+  "Suponiendo que la nave espacial viaja inicialmente con la velocidad de la Tierra alrededor del Sol, calcula el cambio de velocidad $\\Delta v$ para que la nave espacial pase de la órbita de la Tierra a la órbita elíptica. Ignora las fuerzas gravitatorias de la Tierra y de Saturno sobre la nave espacial. Usa en tu desarrollo las constantes siguientes (y sus símbolos correspondientes).\nVelocidad de la Tierra alrededor del Sol: $v_\\oplus = 2.97\\times 10^{4}\\ \\mathrm{m/s}$\nRadio orbital de la Tierra $r_\\oplus = 1.50\\times 10^{11}\\ \\mathrm{m}$\nRadio orbital de Saturno $r_{\\mathrm{Saturn}} = 1.43\\times 10^{12}\\ \\mathrm{m}$\nMasa del Sol $M_\\odot = 1.99\\times 10^{30}\\ \\mathrm{kg}$\nConstante gravitatoria $G = 6.67\\times 10^{-11}\\ \\mathrm{Nm^2/kg^2}$",
+  "Calcula el tiempo que tarda la nave espacial en viajar de la órbita de la Tierra a la órbita de Saturno.",
+  "La nave espacial Cassini no fue enviada a Saturno mediante una transferencia de Hohmann directa. En su lugar, primero fue enviada a Venus (mediante una transferencia de Hohmann), donde ganó velocidad, dos veces, usando asistencias gravitatorias de Venus. La primera asistencia gravitatoria de Venus cambió la velocidad de la nave y la trasladó a una órbita más excéntrica, de modo que la nave regresó al perihelio de su órbita después de que Venus hubiera completado su órbita dos veces, y en ese punto la nave recibió la segunda asistencia gravitatoria de Venus. Calcula el cambio de velocidad de la nave espacial durante la primera asistencia gravitatoria de Venus.\nRadio orbital de Venus $r_{\\mathrm{Venus}} = 1.08\\times 10^{11}\\ \\mathrm{m}$\nPeríodo orbital de Venus $T_{\\mathrm{Venus}} = 0.615$ años"
+ ],
+ "2": [
+  "Considera una rueda rígida con simetría axial, de masa $M$, momento de inercia $I$ respecto del eje de simetría $S$ y radio $R$, que se mueve en posición vertical sobre un plano horizontal. El coeficiente de rozamiento cinético entre la rueda y el plano es $\\mu_k$.",
+  "Inicialmente se hace girar la rueda alrededor de $S$ con velocidad angular constante $\\omega_0$ y luego se suelta. Desliza durante un tiempo $T_a$ y después rueda sin deslizar. Determina $T_a$ y la velocidad del centro de masas $v_a$ de la rueda cuando rueda.\n{{fig:fig2}}",
+  "La rueda tiene una velocidad horizontal inicial del centro de masas $v_0$, además de una velocidad angular inicial $\\omega_0$. Determina el tiempo $T_b$ en el que la rueda pasa a rodar sin deslizar y la velocidad del centro de masas $v_b$ de la rueda cuando rueda.\n{{fig:fig3}}",
+  "La rueda tiene una velocidad horizontal inicial del centro de masas $v_0$ y un giro inicial hacia atrás $-\\omega_0$. Determina los movimientos posibles de la rueda.\n{{fig:fig4}}"
+ ],
+ "3": [
+  "Una bobina circular de radio $a$ está conectada con un triángulo equilátero en su interior, como se muestra en la figura siguiente. Está rotulada la resistencia de cada tramo del alambre. Un campo magnético uniforme $B(t)$ apunta hacia dentro del papel, perpendicular al plano de la bobina. $B(t)$ disminuye con el tiempo a un ritmo constante $k$. Se da $2r_1 = 3r_2$. Halla $U_{AB}$, la diferencia de potencial entre los puntos A y B.\n{{fig:fig5}}"
+ ],
+ "4": [
+  "Se realizó un experimento para determinar el valor de la aceleración gravitatoria $g$ en la Tierra. Dos masas iguales de masa $M$ cuelgan en reposo de los extremos de una cuerda a cada lado de una polea ligera (véase la figura siguiente). Se coloca una masa $m = 0.01M$ sobre la masa del lado derecho. Después de que el lado más pesado haya descendido desde el reposo $h = 1\\ \\mathrm{m}$, se retira la masa pequeña $m$. El sistema sigue moviéndose durante el siguiente $1\\ \\mathrm{s}$, recorriendo una distancia de $H = 0.312\\ \\mathrm{m}$. Halla el valor de $g$.\n{{fig:fig6}}"
+ ],
+ "5": [
+  "Considera la siguiente desintegración\n$$^{228}\\mathrm{Th} \\to {}^{224}\\mathrm{Ra} + \\alpha$$\nLa energía disponible $Q$ viene dada por\n$$Q = (m_{Th} - m_{Ra} - m_\\alpha)c^2,$$\ndonde $m_{Th}$, $m_{Ra}$ y $m_\\alpha$ son las masas del Th-228, del Ra-224 y de la partícula alfa, respectivamente.",
+  "Calcula el porcentaje de $Q$ que se lleva la partícula alfa.",
+  "En la desintegración anterior, la partícula $\\alpha$ de mayor energía tiene una energía de $5.423\\ \\mathrm{MeV}$ y la siguiente energía más alta es $5.341\\ \\mathrm{MeV}$. Halla la energía del primer estado excitado del Ra-224."
+ ],
+ "6": [
+  "Sabemos que un arcoíris puede formarse cuando un rayo entra en una gota de agua y sale de ella después de sufrir una reflexión interna total. Podemos llamar a esto un arcoíris de «primer orden». La pregunta trata sobre la posibilidad de un arcoíris de orden «cero», en el que los rayos paralelos que inciden sobre una gota de lluvia esférica se refractan al entrar en la gota y luego salen directamente de nuevo al aire (sin reflexión interna total).",
+  "Dibuja un diagrama que represente esta situación en una gota de lluvia. Halla el ángulo de desviación en función del ángulo de incidencia $\\theta_i$ y del ángulo de refracción $\\theta_r$.",
+  "Demuestra que el arcoíris de orden «cero», en las condiciones anteriores, no puede existir.",
+  "En la siguiente parte de la pregunta, nos preguntamos si puede formarse un arcoíris (o «burbujarcoíris») por la dispersión de la luz en burbujas de aire en el agua. De nuevo, podemos considerar rayos paralelos (i) que entran en la burbuja y salen sin reflexión interna total y (ii) que entran y salen con una reflexión interna (supuesta) en la interfaz gas-líquido.\n\n[3 puntos]",
+  "Dibuja uno o varios diagramas que representen las dos situaciones en la burbuja. Halla el ángulo de desviación en cada caso.",
+  "Averigua si puede existir un arcoíris (o «burbujarcoíris») en cada caso."
+ ],
+ "7": [
+  "Dos cilindros huecos concéntricos infinitamente largos tienen radios $a$ y $4a$. Ambos cilindros son aislantes; el cilindro interior tiene una carga por unidad de longitud uniformemente distribuida de $+\\lambda$; el cilindro exterior tiene una carga por unidad de longitud uniformemente distribuida de $-\\lambda$.\nEl cilindro interior gira en sentido horario alrededor de su eje con velocidad angular $\\omega \\ll c/a$, donde $c$ es la velocidad de la luz. Supón que la permeabilidad del cilindro dieléctrico y del espacio entre los cilindros es la del vacío, $\\mu_0$.",
+  "Determina el campo eléctrico en todas las regiones.",
+  "Determina el campo magnético en todas las regiones.",
+  "Determina el vector de Poynting $S = \\frac{1}{\\mu_0}E\\times B$ en todas las regiones."
+ ],
+ "8": [
+  "Considera una nave espacial inicialmente en reposo en el sistema de referencia del laboratorio. En un instante dado, empieza a acelerar con aceleración propia constante $a$. Supón que el reloj del laboratorio ($t$) y el reloj de la nave ($t'$) están sincronizados de modo que esto ocurre cuando $t = t' = 0$.\n\n[Nota: La aceleración propia se define de modo que, en $t' + dt'$, la nave espacial se mueve con velocidad $a\\,dt'$ respecto del sistema de referencia en el que estaba en el instante $t'$.]",
+  "Determina la velocidad relativa de la nave espacial y el sistema de referencia del laboratorio en función de $t'$. Además, comprueba el límite de la velocidad relativa hallada cuando $at' \\ll c$ y coméntalo.",
+  "Halla la relación entre $t$ y $t'$ en una etapa posterior. Además, explora la relación para la condición $at' \\gg c$. Coméntala."
+ ],
+ "9": [
+  "Cuando se introduce un electrón en helio líquido, puede repeler isotrópicamente los átomos que lo rodean, formando así una superficie esférica cuyo interior no contiene nada más que el propio electrón. Esto se conoce como burbuja electrónica.\n\nLas componentes del vector de posición $\\vec{q} = (x, y, z)$ y del vector momento lineal $\\vec{p} = (p_x, p_y, p_z)$ de un electrón deben obedecer las relaciones de incertidumbre de Heisenberg $\\Delta q_i\\Delta p_i \\geqslant h/4\\pi$, donde $h$ es la constante de Planck.\n\nTen en cuenta que la incertidumbre de una variable $f$, denotada por $\\Delta f$, viene dada por\n$$\\Delta f = \\sqrt{\\overline{f^2} - \\overline{f}^2}$$\ndonde la barra superior denota el promedio (media) de la magnitud que está debajo.\n\nConsidera una burbuja electrónica en helio líquido con un radio de equilibrio $R$. El electrón, de masa $m$, se mueve libremente dentro de la burbuja con energía cinética $E_K$ y ejerce una presión $P_e$ sobre el lado interior de la interfaz burbuja-líquido. La presión que ejerce el helio líquido sobre el lado exterior de la interfaz es $P_{He}$. El líquido se mantiene a una temperatura constante cercana a $0\\ \\mathrm{K}$ y la tensión superficial $\\sigma$ viene dada por $3.75\\times 10^{-4}\\ \\mathrm{Nm^{-1}}$.",
+  "Halla una relación entre $P_{He}$, $P_e$ y $\\sigma$.",
+  "Halla una relación entre $E_K$ y $P_e$.",
+  "Sea $E_0$ el menor valor posible de $E_K$ compatible con las relaciones de incertidumbre de Heisenberg cuando el electrón está dentro de la burbuja de radio $R$. Estima $E_0$ en función de $R$.",
+  "Sea $R_e$ el radio de equilibrio de la burbuja cuando $E_K = E_0$ y $P_{He} = 0$. Obtén una expresión para $R_e$ y calcula su valor."
+ ]
+}

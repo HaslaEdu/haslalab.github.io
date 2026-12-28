@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Este problema estudia circuitos eléctricos que contienen un elemento no lineal cuya característica corriente–tensión se muestra en la Fig. 1.\n\nLa característica corriente–tensión del elemento no lineal consta de dos segmentos:\n1. $I = I_0 \\cdot (U/U_0)$ para $U \\le U_0$, donde $I_0 = 10\\ \\mathrm{mA}$ y $U_0 = 5\\ \\mathrm{V}$.\n2. $I = I_0 = \\mathrm{const}$ para $U \\ge U_0$.\n{{fig:fig2a}}",
+  "**Parte A. Circuito de corriente continua (3,0 puntos)**\n\nLa Fig. 2 muestra un circuito eléctrico formado por resistores de resistencias $R$, $2R$, $4R$, $6R$ y $8R$, una fuente ideal de tensión continua $\\mathcal{E}$ y el elemento no lineal descrito anteriormente. Esta parte del problema estudia cómo depende la corriente a través del elemento no lineal de la tensión de la fuente.\n{{fig:fig2b}}",
+  "Dado que, aparte del tramo del circuito entre los nodos $A$ y $B$, el circuito consta exclusivamente de fuentes de tensión continua y resistores, la dependencia de la corriente $I_{AB}$ que circula del nodo $A$ al nodo $B$ con la tensión $U_{AB} = \\varphi_A - \\varphi_B$ en este tramo del circuito puede escribirse en una forma que no depende del elemento conectado entre los nodos $A$ y $B$:\n$$I_{AB} = \\frac{\\mathcal{E}_0 - U_{AB}}{r_0}.$$\nDetermine $\\mathcal{E}_0$ y $r_0$. Exprese sus respuestas en función de $\\mathcal{E}$ y $R$.",
+  "Halle la corriente $I_{AB}$ en función de $\\mathcal{E}$. Exprese su respuesta en función de $\\mathcal{E}_0$, $r_0$, $R$, $U_0$ e $I_0$.",
+  "Halle la potencia $P_{\\mathrm{NE}}$ disipada en el elemento no lineal en función de $\\mathcal{E}$. Exprese su respuesta en función de $\\mathcal{E}$, $R$, $U_0$ e $I_0$.",
+  "Esboce una gráfica cualitativa de $P_{\\mathrm{NE}}(\\mathcal{E})$. Marque todos los puntos característicos en la gráfica y calcule los valores correspondientes.",
+  "**Parte B. Circuito eléctrico con un condensador (5,0 puntos)**\n\nLa figura muestra un circuito eléctrico formado por una fuente de tensión ideal $\\mathcal{E}$, un resistor $R = 500\\ \\Omega$, un condensador de capacidad $C = 100\\ \\mu\\mathrm{F}$ y el elemento no lineal, conectados en serie, junto con un interruptor $K$. Inicialmente el interruptor está abierto y el condensador está descargado. En el instante inicial $t = 0$ se cierra el interruptor.\n{{fig:fig2c}}\n\nSea $\\mathcal{E} = 6\\ \\mathrm{V}$ la fem de la fuente.",
+  "Halle la corriente $I_C(t)$ a través del condensador en función del tiempo $t$. Exprese su respuesta en función de $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ y $t$.",
+  "¿Qué cantidad de calor $Q_{\\mathrm{NE}}$ se libera en el elemento no lineal durante el tiempo que tarda en establecerse una corriente estacionaria? Exprese su respuesta en función de $\\mathcal{E}$, $R$, $U_0$, $I_0$ y $C$. Halle su valor numérico.",
+  "¿Después de qué tiempo $\\tau$ el calor liberado en el elemento no lineal alcanza el $80\\%$ de $Q_{\\mathrm{NE}}$? Exprese su respuesta en función de $R$, $U_0$, $I_0$ y $C$. Halle su valor numérico.",
+  "Ahora la fem de la fuente es $\\mathcal{E} = 12\\ \\mathrm{V}$.",
+  "Halle la corriente $I_C(t)$ a través del condensador en función del tiempo $t$. Exprese su respuesta en función de $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ y $t$.",
+  "¿Qué cantidad de calor $Q_{\\mathrm{NE}}$ se libera en el elemento no lineal durante el tiempo que tarda en establecerse una corriente estacionaria? Halle su valor numérico con una precisión de al menos $1\\%$."
+ ]
+}

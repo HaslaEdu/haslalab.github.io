@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Bài toán này nghiên cứu các mạch điện chứa một phần tử phi tuyến có đặc tuyến vôn – ampe cho trong Hình 1.\n\nĐặc tuyến vôn – ampe của phần tử phi tuyến gồm hai đoạn:\n1. $I = I_0 \\cdot (U/U_0)$ với $U \\le U_0$, trong đó $I_0 = 10\\ \\mathrm{mA}$ và $U_0 = 5\\ \\mathrm{V}$.\n2. $I = I_0 = \\mathrm{const}$ với $U \\ge U_0$.\n{{fig:fig2a}}",
+  "**Phần A. Mạch điện một chiều (3,0 điểm)**\n\nHình 2 vẽ một mạch điện gồm các điện trở có điện trở $R$, $2R$, $4R$, $6R$ và $8R$, một nguồn điện áp một chiều lí tưởng $\\mathcal{E}$ và phần tử phi tuyến đã mô tả ở trên. Phần này của bài toán nghiên cứu sự phụ thuộc của dòng điện qua phần tử phi tuyến vào điện áp của nguồn.\n{{fig:fig2b}}",
+  "Vì ngoài phần mạch nằm giữa hai nút $A$ và $B$, mạch chỉ gồm các nguồn điện áp một chiều và các điện trở, nên sự phụ thuộc của dòng điện $I_{AB}$ chạy từ nút $A$ đến nút $B$ vào điện áp $U_{AB} = \\varphi_A - \\varphi_B$ trên phần mạch này có thể được viết dưới một dạng không phụ thuộc vào phần tử mắc giữa hai nút $A$ và $B$:\n$$I_{AB} = \\frac{\\mathcal{E}_0 - U_{AB}}{r_0}.$$\nXác định $\\mathcal{E}_0$ và $r_0$. Biểu diễn các câu trả lời của bạn theo $\\mathcal{E}$ và $R$.",
+  "Tìm dòng điện $I_{AB}$ theo $\\mathcal{E}$. Biểu diễn câu trả lời của bạn theo $\\mathcal{E}_0$, $r_0$, $R$, $U_0$ và $I_0$.",
+  "Tìm công suất $P_{\\mathrm{NE}}$ tỏa ra trên phần tử phi tuyến theo $\\mathcal{E}$. Biểu diễn câu trả lời của bạn theo $\\mathcal{E}$, $R$, $U_0$ và $I_0$.",
+  "Vẽ phác đồ thị định tính của $P_{\\mathrm{NE}}(\\mathcal{E})$. Đánh dấu tất cả các điểm đặc trưng trên đồ thị và tính các giá trị tương ứng.",
+  "**Phần B. Mạch điện chứa tụ điện (5,0 điểm)**\n\nHình vẽ biểu diễn một mạch điện gồm một nguồn điện áp lí tưởng $\\mathcal{E}$, một điện trở $R = 500\\ \\Omega$, một tụ điện có điện dung $C = 100\\ \\mu\\mathrm{F}$ và phần tử phi tuyến, mắc nối tiếp với nhau, cùng với một khóa $K$. Ban đầu khóa mở và tụ điện không tích điện. Tại thời điểm ban đầu $t = 0$, khóa được đóng lại.\n{{fig:fig2c}}\n\nCho suất điện động của nguồn là $\\mathcal{E} = 6\\ \\mathrm{V}$.",
+  "Tìm dòng điện $I_C(t)$ qua tụ điện theo thời gian $t$. Biểu diễn câu trả lời của bạn theo $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ và $t$.",
+  "Nhiệt lượng $Q_{\\mathrm{NE}}$ tỏa ra trên phần tử phi tuyến trong thời gian cần thiết để dòng điện ổn định được thiết lập là bao nhiêu? Biểu diễn câu trả lời của bạn theo $\\mathcal{E}$, $R$, $U_0$, $I_0$ và $C$. Tìm giá trị bằng số của nó.",
+  "Sau thời gian $\\tau$ bằng bao nhiêu thì nhiệt lượng tỏa ra trên phần tử phi tuyến đạt $80\\%$ của $Q_{\\mathrm{NE}}$? Biểu diễn câu trả lời của bạn theo $R$, $U_0$, $I_0$ và $C$. Tìm giá trị bằng số của nó.",
+  "Bây giờ suất điện động của nguồn là $\\mathcal{E} = 12\\ \\mathrm{V}$.",
+  "Tìm dòng điện $I_C(t)$ qua tụ điện theo thời gian $t$. Biểu diễn câu trả lời của bạn theo $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ và $t$.",
+  "Nhiệt lượng $Q_{\\mathrm{NE}}$ tỏa ra trên phần tử phi tuyến trong thời gian cần thiết để dòng điện ổn định được thiết lập là bao nhiêu? Tìm giá trị bằng số của nó với độ chính xác không kém hơn $1\\%$."
+ ]
+}

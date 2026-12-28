@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Một phân tử lưỡng nguyên tử gồm 2 nguyên tử liên kết hoá học với nhau. Việc xử lí chính xác các liên kết hoá học đòi hỏi cơ học lượng tử, nhưng các phép gần đúng cổ điển vẫn hữu ích trong nhiều ứng dụng.\n\nMột mô hình thường dùng nối hai nguyên tử bằng một lò xo có độ cứng $k$ và khoảng cách cân bằng $r_0$. Nó mô tả dao động của phân tử ở năng lượng nhỏ nhưng không còn đúng khi liên kết bị đứt hoặc khi dao động có năng lượng cao. Thế năng dao động tử điều hoà của mô hình là:\n\n$$U(r) = \\frac{1}{2}k(r - r_0)^2$$\n\nỞ đây $r$ là khoảng cách tức thời giữa hai nguyên tử. Độ lớn của lực giữa hai nguyên tử là:\n\n$$F(r) = -k(r - r_0)$$\n\nCác dao động năng lượng cao (biên độ lớn) có thể được mô hình hoá bằng thế Morse:\n\n$$U(r) = D_e\\left[1 - e^{-a(r - r_0)}\\right]^2$$\n\nỞ đây $D_e$ và $a$ là các hằng số. Khi khoảng cách giữa hai nguyên tử tiến tới vô cùng, thế năng tiến tới $D_e$.\n{{fig:fig1}}",
+  "Một phân tử lưỡng nguyên tử có khối lượng các nguyên tử là $m_1$, $m_2$ và khoảng cách cân bằng $r_0$. Xác định khối tâm của nó so với $m_1$.",
+  "Coi phân tử là vật rắn quay với tốc độ góc $\\omega$ quanh trục vuông góc với liên kết và đi qua khối tâm của nó. Tìm động năng quay của nó theo $m_1$, $m_2$, $r_0$ và $\\omega$.",
+  "Cho phân tử không quay dao động. Tìm tần số góc dao động $\\omega_0$ của nó ở năng lượng nhỏ.",
+  "Sự quay làm tăng khoảng cách giữa hai nguyên tử, hiệu ứng này gọi là sự biến dạng li tâm. Khi không có dao động, tìm khoảng cách thu được $r_0'$ theo $\\omega$, $\\omega_0$ và $r_0$.",
+  "Ở biên độ nhỏ, thế Morse giống với thế của dao động tử điều hoà. Tìm độ cứng lò xo tương đương $k$ theo $D_e$ và $a$.\n\nGợi ý: $e^x \\approx 1 + x$ với $x$ rất nhỏ."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Une sphère pleine uniforme de masse $m$ et de rayon $r$ est initialement maintenue au repos, sans rotation, son centre étant à une certaine hauteur au-dessus d'un sol horizontal. Sur le sol se trouve un coin de masse $M$ dont la face inclinée fait un angle $\\alpha$ avec l'horizontale (Figure 1). On lâche la sphère, qui tombe en chute libre sur le coin. Juste avant la collision avec la face du coin, le centre de la sphère a la vitesse $v_0$. Considérez la sphère et le coin comme des solides parfaitement rigides. Négligez l'effet de la pesanteur pendant la collision.\n{{fig:fig1}}",
+  "Après la collision, le coin se déplace uniquement en translation sur le sol. Négligez le frottement. Supposez que la collision est parfaitement élastique.",
+  "Trouvez la vitesse du coin juste après la collision.",
+  "Pour quelle valeur de $\\alpha$ l'énergie cinétique acquise par le coin juste après la collision est-elle maximale ? Trouvez l'expression de cette énergie cinétique maximale.",
+  "Déterminez l'impulsion de la force exercée par le sol sur le coin pendant la collision.",
+  "Le coin est maintenu fixe. Le coefficient de frottement entre le coin et la sphère est $\\mu$. Calculez l'énergie cinétique de la sphère et l'angle entre sa direction de mouvement et la face du coin juste après la collision."
+ ],
+ "2": [
+  "Une mole d'un gaz parfait monoatomique décrit le cycle ABCDBEA représenté sur le diagramme $p - V$ (Figure 2). CD et BE sont des processus isochores, DB et EA sont des processus isobares. Dans les processus AB et BC, la pression $p$ et le volume $V$ sont liés par $p = \\alpha V^2$, où $\\alpha$ est une constante positive. Le volume du gaz est $V_1$ dans l'état A, $V_2$ dans l'état B et $V_3$ dans l'état C, tels que $V_2 = \\frac{1}{2}(V_1 + V_3)$. Le rapport de la température absolue la plus élevée à la température absolue la plus basse du gaz dans le cycle ABCDBEA est $n$.\n{{fig:fig2}}",
+  "Calculez le travail effectué dans le cycle ABEA en fonction de $V_1$, $n$ et $\\alpha$.",
+  "Trouvez le rendement du cycle ABCDBEA en fonction de $n$. Calculez sa valeur numérique pour $n = 3$."
+ ],
+ "3": [
+  "Un long solénoïde est constitué de spires planes jointives enroulées en une seule couche ; le nombre de spires est $N$ et l'aire délimitée par chaque spire est $S$. La longueur du solénoïde est $\\ell$ et la résistivité du matériau du fil est $\\rho$. Initialement, le solénoïde n'a pas de noyau.",
+  "Le solénoïde est relié à une source continue de force électromotrice $\\mathscr{E}$ et de résistance interne négligeable. Initialement, l'interrupteur K est ouvert (Figure 3). À l'instant $t = 0$, on ferme l'interrupteur K, et le courant $i$ dans le circuit augmente avec le temps comme le montre le graphe de la Figure 4. Après un certain temps, on peut considérer que le courant a atteint une valeur stationnaire.\n{{fig:fig3}}",
+  "Déterminez la valeur de l'aire $S_1$ et indiquez la signification des valeurs des aires $S_1$, $S_2$ sur la Figure 4.\n{{fig:fig4}}",
+  "Déterminez la norme du champ magnétique à l'intérieur du solénoïde, en fonction des paramètres du solénoïde et de $S_1$, lorsque le courant dans le circuit a atteint sa valeur stationnaire.",
+  "Le solénoïde possède maintenant un noyau ferromagnétique, et sa résistance est $R = 5\\ \\Omega$. La source continue a $\\mathscr{E} = 6\\ \\mathrm{V}$ et une résistance interne négligeable. Initialement, l'interrupteur K est ouvert ; l'origine des temps $t = 0$ est l'instant de fermeture de l'interrupteur K. En tirant le noyau de fer vers l'extérieur et en le poussant vers l'intérieur, on fait varier l'inductance du solénoïde selon $L = L_0(1 + \\alpha \\sin \\omega t)$ avec $L_0 = 0.2\\ \\mathrm{H}$ ; $\\alpha = 0.01$ ; $\\omega = 5\\ \\mathrm{rad/s}$. Écrivez l'expression du courant dans le circuit dans ce cas."
+ ],
+ "4": [
+  "Un coin optique est fait d'un matériau transparent homogène ; sa section droite est le triangle rectangle KPQ (Figure 5). Les plans KP et QP font entre eux un très petit angle $\\beta$. L'indice de réfraction du coin pour une lumière monochromatique de longueur d'onde $\\lambda = 0.6\\ \\mu\\mathrm{m}$ est $n = \\sqrt{3}$.\n{{fig:fig5}}",
+  "Le rayonnement monochromatique $\\lambda$ ci-dessus est émis par une source ponctuelle S située à une distance $H$ du plan PK du coin. On considère un faisceau étroit allant de la source S à la face inclinée du coin au point D avec un angle d'incidence $\\alpha = 60^\\circ$ ; l'épaisseur du coin en D est $e$. Après avoir traversé le coin, le faisceau tombe perpendiculairement sur l'écran M au point O. Le point O est également à une distance $H$ du plan PK du coin. Trouvez la plus petite épaisseur $e$ pour laquelle on obtient une frange brillante au point O.",
+  "On envoie un faisceau de la lumière monochromatique ci-dessus, de longueur d'onde $\\lambda$, sur la face QP du coin, presque perpendiculairement à QP. En observant les franges d'interférence sur la face du coin, on constate que la distance entre deux franges brillantes consécutives est $i = 0.10\\ \\mathrm{mm}$. Déterminez l'angle $\\beta$ du coin."
+ ],
+ "5": [
+  "Déterminez la constante diélectrique $\\varepsilon$ et le champ de claquage $E_t$ de la couche diélectrique située à l'intérieur d'un condensateur.\n\nOn dispose du matériel suivant :\n- Une boîte de résistances étalon à valeurs entières dans le domaine $1\\ \\Omega$ - $10\\ \\mathrm{M\\Omega}$ ;\n- 1 source de courant alternatif, $f = 50\\ \\mathrm{Hz}$, $U = 220\\ \\mathrm{V}$ ;\n- 1 ampèremètre à courant alternatif ;\n- 1 condensateur constitué de deux armatures métalliques d'aire $S$ séparées d'une distance $d$ ; l'espace entre les armatures est rempli d'une couche diélectrique homogène dont il faut déterminer la constante diélectrique $\\varepsilon$ et le champ de claquage $E_t$ ;\n- Les fils de connexion et interrupteurs nécessaires.\n\nTravail demandé :",
+  "Décrivez le montage expérimental et établissez les formules nécessaires.",
+  "Décrivez la procédure expérimentale, les tableaux nécessaires et la façon de déterminer $\\varepsilon$ et $E_t$."
+ ]
+}

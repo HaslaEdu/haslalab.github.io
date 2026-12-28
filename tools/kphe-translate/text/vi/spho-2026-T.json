@@ -1,0 +1,66 @@
+{
+ "1": [
+  "Một bánh xe bán kính $R$ quay cùng chiều kim đồng hồ với tốc độ góc không đổi $\\omega$ quanh một trục nằm ngang cố định. Bánh xe được đặt thẳng đứng, điểm thấp nhất chạm mặt đất. Một hạt nhỏ được thả ra từ một điểm trên chu vi bánh xe. Bán kính đến điểm thả hợp với phương ngang một góc $\\theta$ về phía trên như trên hình.\n{{fig:fig1}}",
+  "Chứng minh rằng độ cao cực đại mà hạt đạt được so với mặt đất là\n$$H = R + R\\sin\\theta + \\frac{\\omega^2 R^2 \\cos^2\\theta}{2g}.$$",
+  "Xác định góc phóng $\\theta_p$ để độ cao cực đại đạt được là lớn nhất.",
+  "Xác định điều kiện của $\\omega$ để không tồn tại góc phóng tối ưu $\\theta_p > 0$. Giải thích ý nghĩa vật lí của điều kiện này.",
+  "Một đoàn tàu bắt đầu từ trạng thái nghỉ tại một ga và phải đi quãng đường $L$ dọc theo một đường ray thẳng nằm ngang trước khi dừng lại ở một ga khác. Gia tốc lớn nhất là $a$, và gia tốc hãm lớn nhất là $-a$. Xác định thời gian nhỏ nhất cần thiết để tàu đi hết quãng đường $L$."
+ ],
+ "2": [
+  "Một vành tròn đồng chất khối lượng $M$ và bán kính $R$ ban đầu chuyển động theo phương ngang với tốc độ $u$, không quay, trên một mặt phẳng nhám nằm ngang. Hệ số ma sát trượt giữa vành và mặt phẳng là $\\mu_k$. Momen quán tính của vành đối với khối tâm của nó là $I = MR^2$. Ban đầu vành trượt trên mặt phẳng nhưng cuối cùng lăn không trượt.\n{{fig:fig2a}}",
+  "Chứng minh rằng tốc độ của khối tâm khi bắt đầu lăn thuần túy là $v = u/2$.",
+  "Xác định thời gian để vành hết trượt và quãng đường theo phương ngang mà khối tâm của nó đi được trong giai đoạn trượt.",
+  "Xác định độ biến thiên động năng toàn phần của vành và độ biến thiên momen động lượng của nó đối với khối tâm trong giai đoạn này.",
+  "Sau đó vành lăn không trượt về phía một bậc thẳng đứng đứng yên có độ cao $h$, trong đó $0 < h < R$. Vành va chạm không đàn hồi với góc trên $P$ của bậc. Va chạm xảy ra trong một khoảng thời gian tiếp xúc rất ngắn, và điểm tiếp xúc không trượt.\n{{fig:fig2b}}",
+  "Xác định momen động lượng của vành đối với $P$ ngay sau va chạm.",
+  "Từ đó xác định tốc độ góc $\\omega'$ của vành quanh khối tâm của nó ngay sau va chạm.",
+  "Xác định tốc độ nhỏ nhất của vành ngay trước va chạm cần thiết để nó leo lên được bậc."
+ ],
+ "3": [
+  "Mật độ điện tích khối được cho bởi\n$$\\rho(x, y, z) = \\begin{cases} 2\\alpha z, & |z| \\le L, \\\\ 0, & |z| > L, \\end{cases}$$\ntrong đó $\\alpha > 0$ và $L > 0$ là các hằng số.",
+  "Xác định điện trường $\\mathbf{E}$ ở mọi nơi trong không gian.",
+  "Xác định điện thế $V$ ở mọi nơi, lấy $V(0) = 0$. Giải thích tại sao giả thiết này hợp lệ.",
+  "Tính năng lượng tĩnh điện toàn phần tích trữ trên một đơn vị diện tích, trong đó diện tích được đo song song với mặt phẳng $xy$."
+ ],
+ "4": [
+  "Xét mạch điện sau. Một nguồn điện áp xoay chiều đặt điện áp $V_{\\mathrm{source}}(t) = V_a\\cos(\\omega t)$ vào đầu vào của mạng.\n{{fig:fig4}}",
+  "Gọi $V_n$ là biên độ điện áp phức tại nút thứ $n$, đo so với dây dẫn về chung. Chứng minh rằng\n$$V_{n+1} - (2 - \\omega^2 LC)V_n + V_{n-1} = 0.$$",
+  "Giả sử các biên độ điện áp thỏa mãn $V_n = V_a e^{in\\theta}$, trong đó $\\theta$ là số thực. Xác định tần số góc lớn nhất $\\omega_{\\mathrm{max}}$ để có thể có nghiệm như vậy.",
+  "Trở kháng đầu vào của mạng bán vô hạn được định nghĩa bởi $Z_{\\mathrm{in}} = V_0/I_0$, trong đó $I_0$ là dòng điện phức do nguồn cung cấp. Xác định $Z_{\\mathrm{in}}$ như một hàm của $\\omega$, $L$ và $C$."
+ ],
+ "5": [
+  "Một lượng cố định khí lí tưởng lưỡng nguyên tử gồm $n$ mol thực hiện một chu trình được biểu diễn bởi các điểm $A$, $B$ và $C$ trên đồ thị thể tích–nhiệt độ. Các trạng thái là $A = (V_0, T_0)$, $B = (V_0, 3T_0)$ và $C = (2V_0, 3T_0)$, trong đó mỗi cặp tọa độ được viết theo thứ tự $(V, T)$. Chu trình là $A \\to B \\to C \\to A$, và đường $C \\to A$ là một đường thẳng trên đồ thị. Các nhiệt dung mol là $C_P = \\frac{7}{2}R$ và $C_V = \\frac{5}{2}R$.\n{{fig:fig5}}",
+  "Tính nhiệt lượng truyền cho khí trong quá trình $A \\to B$.",
+  "Tính nhiệt lượng truyền cho khí trong quá trình $B \\to C$.",
+  "Chứng minh rằng áp suất dọc theo đường thẳng nối $A$ và $C$ là\n$$P = nRT_0\\left(\\frac{2}{V_0} - \\frac{1}{V}\\right).$$",
+  "Tính công do khí thực hiện trong quá trình $C \\to A$.",
+  "Xác định nhiệt lượng truyền cho khí trong quá trình $C \\to A$.",
+  "Từ đó tính hiệu suất nhiệt của chu trình, để đáp số dưới dạng chính xác."
+ ],
+ "6": [
+  "Một thanh đồng chất nằm ngang khối lượng $m$ đặt trên hai con lăn hình trụ nằm ngang giống hệt nhau có trục cách nhau $2L$. Các con lăn quay ngược chiều nhau sao cho lực ma sát tại con lăn trái hướng sang phải, còn lực ma sát tại con lăn phải hướng sang trái. Hệ số ma sát trượt giữa thanh và mỗi con lăn là $\\mu$. Khối tâm của thanh được dịch chuyển theo phương ngang một khoảng nhỏ $x$ sang phải so với trung điểm giữa hai con lăn.\n{{fig:fig6a}}",
+  "Chứng minh rằng khối tâm của thanh dao động điều hòa và xác định chu kì của nó.",
+  "Chiếc bàn đỡ các con lăn được rung theo phương ngang với cùng tần số như tìm được ở phần (i). Mô tả chuyển động của thanh.",
+  "Một quả cầu đặc đồng chất khối lượng $m$ và bán kính $r$ được đặt bên trong một hốc nửa hình tròn cố định bán kính $R$, trong đó $R > r$. Hốc nằm trong một mặt phẳng thẳng đứng. Quả cầu lăn không trượt dọc theo mặt trong. Nó được dịch chuyển nhẹ khỏi vị trí cân bằng thấp nhất rồi thả ra từ trạng thái nghỉ. Gọi $\\theta$ là độ lệch góc của nó so với vị trí thấp nhất.\n{{fig:fig6b}}",
+  "Chứng minh rằng động năng toàn phần của quả cầu là\n$$K = \\frac{7}{10}m(R-r)^2\\left(\\frac{d\\theta}{dt}\\right)^2.$$",
+  "Biết cơ năng được bảo toàn, hãy chứng minh rằng quả cầu dao động điều hòa với các độ lệch góc nhỏ và chu kì của nó là\n$$T = 2\\pi\\sqrt{\\frac{\\alpha(R-r)}{g}},$$\ntrong đó $\\alpha$ là một hằng số cần xác định."
+ ],
+ "8": [
+  "Một sợi dây mềm đồng chất khối lượng $M$ và chiều dài $L$ được gắn một đầu vào một trục thẳng đứng cố định. Một hạt khối lượng $m$ được gắn vào đầu kia. Dây quay trong một mặt phẳng nằm ngang với tốc độ góc không đổi $\\omega$, luôn thẳng và căng trong suốt quá trình chuyển động. Gọi $r$ là khoảng cách xuyên tâm từ trục quay. Khối lượng dài và tỉ số khối lượng được định nghĩa là\n$$\\mu = \\frac{M}{L}, \\qquad \\gamma = \\frac{m}{M}.$$\n{{fig:fig8}}",
+  "Chứng minh rằng lực căng của dây tại khoảng cách $r$ từ trục là\n$$T(r) = \\frac{\\mu\\omega^2}{2}\\left[(1+2\\gamma)L^2 - r^2\\right].$$",
+  "Một nhiễu động ngang nhỏ được tạo ra ở đầu dây gắn với trục. Nhiễu động truyền ra ngoài theo phương xuyên tâm dọc theo dây. Giả sử nhiễu động đủ nhỏ để phân bố lực căng khi cân bằng vẫn không đổi.",
+  "Tính thời gian để nhiễu động truyền từ $r = 0$ đến $r = L$.",
+  "Xác định vị trí xuyên tâm $r(t)$ của nhiễu động đang truyền như một hàm của thời gian. So sánh tính chất của nó khi $m = 0$ và khi $m > 0$."
+ ],
+ "9": [
+  "Một phôtôn có bước sóng ban đầu $\\lambda_0 = 1.70\\times 10^{-11}\\ \\mathrm{m}$ (giá trị nhớ lại, không chắc chắn) bị tán xạ Compton bởi một êlectron tự do ban đầu đứng yên. Độ biến thiên bước sóng được cho bởi\n$$\\Delta\\lambda = \\frac{h}{m_e c}(1-\\cos\\theta),$$\ntrong đó $\\theta$ là góc tán xạ. Các mức năng lượng của ion heli giống hiđrô, $\\mathrm{He}^+$, được cho bởi\n$$E_n = -\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},$$\ntrong đó $Z$ là số hiệu nguyên tử và $n$ là số lượng tử chính.",
+  "Xác định bước sóng cực đại $\\lambda_{\\mathrm{max}}$ của phôtôn bị tán xạ.",
+  "Xác định xem phôtôn bị tán xạ ở bước sóng cực đại có đủ năng lượng để ion hóa ion heli từ trạng thái cơ bản của nó không.",
+  "Một phôtôn kích thích ion heli từ trạng thái cơ bản lên $n = 2$. Xác định bước sóng của phôtôn phát ra khi ion trở về từ $n = 2$ xuống $n = 1$."
+ ],
+ "10": [
+  "Một hạt có khối lượng nghỉ $m$ ban đầu đứng yên trong hệ quy chiếu phòng thí nghiệm. Bắt đầu từ thời điểm $t = 0$, một lực không đổi độ lớn $F$ tác dụng lên hạt trong hệ quy chiếu phòng thí nghiệm.",
+  "Dùng động lượng tương đối tính, hãy thiết lập biểu thức cho vận tốc $v(t)$ của hạt. Tìm vận tốc trong các giới hạn $t \\ll mc/F$ và $t \\gg mc/F$.",
+  "Một hạt không bền chuyển động với tốc độ $v$ so với một người quan sát trong phòng thí nghiệm. Hạt phân rã thành hai phôtôn có năng lượng bằng nhau trong hệ quy chiếu phòng thí nghiệm, phát ra đối xứng qua hướng chuyển động ban đầu của nó. Góc giữa các hướng truyền của hai phôtôn là $\\theta$.\n{{fig:fig10}}\n\nChứng minh rằng\n$$\\theta = 2\\cos^{-1}\\left(\\frac{v}{c}\\right).$$"
+ ]
+}

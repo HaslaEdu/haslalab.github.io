@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Neste problema, você deve analisar a dinâmica do seguinte sistema: uma fita homogênea, flexível e inextensível, de densidade linear $\\lambda$, está enrolada em um cilindro rígido e homogêneo de paredes finas. Uma das extremidades da fita está fixada à superfície do cilindro, e a outra está presa a uma parede vertical. A massa total do sistema é $M$. A fita dá um número muito grande de voltas em torno do cilindro, e a espessura da camada de fita enrolada é desprezível em comparação com o raio do cilindro.\n\nInicialmente, o cilindro toca a parede no ponto em que a fita está presa. O cilindro é solto com velocidade inicial nula, e a fita começa a se desenrolar. Considere que a parte reta da fita nunca se descola da parede. Durante o movimento, a fita não desliza sobre o cilindro. A aceleração da gravidade é $g$. O atrito de deslizamento e quaisquer outras perdas de energia no sistema podem ser desprezados.\n\nEm todos os itens do problema, considere que o eixo do cilindro desce uma distância muitas vezes maior que o raio do cilindro. Além disso, salvo indicação em contrário, considere em todos os itens que as camadas de fita estão firmemente pressionadas umas contra as outras e que a fita não se desenrola completamente.\n{{fig:fig1}}",
+  "**Parte A. Movimento sem descolamento (6,7 pontos)**\n\nSuponha que, em certo instante, a massa do cilindro juntamente com a fita que resta em sua superfície tenha diminuído para $m$.",
+  "Considere nula a energia potencial $W_p$ do sistema no campo gravitacional da Terra na posição inicial. Encontre a dependência da energia potencial $W_p$ com a massa $m$. Expresse a resposta em termos de $M$, $\\lambda$, $g$ e $m$.",
+  "Seja $v$ a velocidade do eixo do cilindro.",
+  "Expresse a energia cinética $E_k$ do sistema em termos de $m$ e $v$ para $m \\gg \\lambda R$ (aqui, $R$ é o raio **desconhecido** do cilindro).",
+  "Obtenha a dependência da velocidade $v$ do eixo do cilindro com a massa $m$. Expresse a resposta em termos de $M$, $\\lambda$, $g$ e $m$.",
+  "Encontre a dependência da quantidade de movimento $p$ do sistema com a massa $m$. Expresse a resposta em termos de $M$, $\\lambda$, $g$ e $m$.",
+  "Sejam $a$ a aceleração do eixo do cilindro, $T_1$ a tração da fita no ponto em que ela está presa à parede e $T_O$ a tração da fita no ponto em que a parte vertical da fita toca o cilindro.",
+  "Encontre a dependência da aceleração $a$ do eixo do cilindro com a massa $m$. Expresse a resposta em termos de $g$, $M$ e $m$.",
+  "Encontre a dependência da tração $T_1$ da fita, no ponto em que ela está presa à parede vertical, com a massa $m$. Expresse a resposta em termos de $g$, $M$ e $m$.",
+  "Encontre a dependência da tração $T_O$ da fita, no ponto em que a parte vertical da fita toca o cilindro, com a massa $m$. Expresse a resposta em termos de $g$, $M$ e $m$.",
+  "**Parte B. Condição de descolamento (5,3 pontos)**\n\nOs resultados que você obteve na Parte $A$ são aplicáveis enquanto a fita não começa a se descolar da superfície do cilindro. Esta parte do problema é dedicada a encontrar a posição em que a fita começa a se descolar da superfície do cilindro. Salvo indicação em contrário, considere que a fita não se desenrola completamente.",
+  "Escreva a condição que relaciona a tração $T_O$, a velocidade $v$ e a densidade linear $\\lambda$ sob a qual a fita não se descola da superfície do cilindro. Considere que a tração da fita é constante ao longo de toda a primeira volta da fita em torno do cilindro. Considere também que $v^2 \\gg gR$.",
+  "Para que valor $m_c$ a fita começa a se descolar da superfície do cilindro? Expresse a resposta em termos de $M$.",
+  "Encontre os valores $T_1(m_c)$, $T_O(m_c)$ e $a(m_c)$. Expresse as respostas em termos de $M$ e $g$.",
+  "Encontre o valor $v(m_c)$. Expresse a resposta em termos de $M$, $g$ e $\\lambda$.",
+  "Que valores $v(m_c)$ pode assumir para um comprimento fixo $L$ da fita, se até esse instante a fita ainda não se desenrolou completamente? Expresse a resposta em termos de $g$ e $L$."
+ ]
+}

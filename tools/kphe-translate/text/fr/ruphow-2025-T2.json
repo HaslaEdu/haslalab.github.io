@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Comme on le sait, le rendement est le rapport du travail utile effectué par le fluide moteur à la quantité de chaleur qui lui est fournie. En simplifiant, ce coefficient montre avec quelle efficacité la chaleur provenant d'une source chaude est « convertie » en travail.\n\nCe problème considère un cycle décrit par un gaz parfait et constitué de deux isobares et de deux isochores (voir Fig. 1). L'exposant adiabatique du gaz est connu et vaut $\\gamma$. Supposez que la chaleur est extraite du gaz par une machine frigorifique fonctionnant selon un cycle de Carnot inverse entre le gaz et le milieu extérieur. Soit $A_{\\mathrm{g}}$ le travail effectué par le gaz au cours d'un cycle décrit ci-dessus, et $A_{\\mathrm{ref}}$ le travail effectué sur le fluide de la machine frigorifique pendant un cycle du gaz moteur. La chaleur est fournie au gaz par échange thermique avec le milieu extérieur. Dans ce cas, il est naturel d'introduire, au lieu du rendement, l'« efficacité » $\\eta$ du cycle :\n$$\\eta = \\frac{A_{\\mathrm{g}}}{A_{\\mathrm{ref}}}.$$\n\nSupposez que la variation de la température du gaz pendant un cycle de la machine frigorifique est négligeable.\n{{fig:fig2}}",
+  "Exprimez les capacités thermiques molaires du gaz dans une transformation isobare, $C_P$, et dans une transformation isochore, $C_V$, en fonction de $R$ et $\\gamma$.",
+  "Supposons que la température maximale du cycle soit égale à la température du milieu extérieur $T$ ; lors du refroidissement isochore, la température diminue de $T$ à $T - t_1$, et lors du refroidissement isobare, de $T - t_1$ à $T - t$.",
+  "Exprimez les rapports $p_2/p_1$ et $V_2/V_1$ (notations de la Fig. 1) en fonction de $T$, $t_1$ et $t$.",
+  "Soit $\\nu$ la quantité de matière du gaz.",
+  "Exprimez le travail $A_{\\mathrm{g}}$ en fonction de $\\nu$, $R$, $T$, $t_1$ et $t$.",
+  "Pour une machine frigorifique, le coefficient de performance $\\chi$ est défini par la formule :\n$$\\chi = \\frac{Q_-}{A_{\\mathrm{ref}}},$$\noù $Q_-$ est la chaleur extraite du gaz au cours d'un cycle.",
+  "Trouvez $\\chi$ au moment où la température du gaz est $T - \\tau$. Exprimez la réponse en fonction de $\\tau$ et $T$.",
+  "Trouvez $A_{\\mathrm{ref}}$. Exprimez la réponse en fonction de $\\nu$, $R$, $\\gamma$, $T$, $t_1$ et $t$.",
+  "Introduisons les notations $y = t/T$ et $x = t_1/t$.",
+  "Exprimez $\\eta$ pour le système décrit en fonction de $x$, $\\gamma$ et $y$. Calculez sa valeur pour $\\gamma = 5/3$, $x = 0.5$, $y = 0.5$.",
+  "Analysons maintenant la valeur maximale de $\\eta$ que l'on peut obtenir pour différentes valeurs de $y$ et $x$. Admettez que la meilleure valeur de $\\eta$ est atteinte pour $y \\ll 1$.",
+  "Trouvez la dépendance $\\eta(x)$ pour $y \\ll 1$. Exprimez la réponse en fonction de $\\gamma$ et $x$.",
+  "Si nécessaire, vous pouvez utiliser la formule $\\ln(1 + \\xi) \\approx \\xi - \\xi^2/2$ pour $\\xi \\ll 1$.",
+  "Trouvez la valeur de $x$ pour laquelle l'efficacité $\\eta$ est maximale. Exprimez la réponse en fonction de $\\gamma$.",
+  "Trouvez l'efficacité maximale possible $\\eta_{max}$. Exprimez la réponse en fonction de $\\gamma$. Calculez sa valeur pour $\\gamma = 5/3$."
+ ]
+}

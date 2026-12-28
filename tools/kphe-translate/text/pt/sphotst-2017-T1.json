@@ -1,0 +1,68 @@
+{
+ "1": [
+  "Uma bola de bilhar, uma esfera rígida de densidade uniforme, tem massa $m$ e raio $r$. Ela rola sem deslizar sobre uma mesa de bilhar forrada de feltro. A bola se move diretamente em direção à borda da mesa e atinge a saliência da borda (ver **Fig. 1.1** e **Fig. 1.2**).\n\nDetermine a altura $h$ da saliência para que a bola role sem deslizar imediatamente após a colisão. Enuncie e explique quaisquer hipóteses adicionais necessárias.\n\n{Pode ser útil saber que o momento de inércia de uma casca esférica fina de massa $M$ e raio $R$ em relação a um eixo que passa pelo seu centro é $\\frac{2}{3}MR^2$.}\n{{fig:fig1a}}\n{{fig:fig1b}}"
+ ],
+ "2": [
+  "Um objeto pontual, de massa $m$, desliza sobre uma curva parabólica sem atrito, em um campo gravitacional uniforme $g$. A curva mostrada na **Fig. 2.1** tem a equação $y = \\frac{x^2}{L}$, em que $L$ é uma constante.\n{{fig:fig2}}",
+  "Deduza uma expressão para a energia total $E_{\\mathrm{parabolic}}$ do objeto pontual, em função apenas de $x$ e de $\\dot{x}$, a derivada temporal de $x$.",
+  "Mostre que o movimento do objeto pontual é apenas **aproximadamente** harmônico simples e determine o período $T_{\\mathrm{approx}}$.",
+  "Em vez da curva parabólica sem atrito, queremos encontrar a curva tautócrona sem atrito, sobre a qual um objeto pontual oscilará com o mesmo período, independentemente do ponto de onde for solto (isto é, período independente da amplitude, exatamente como em um oscilador harmônico simples).\n\nSeja $T_0$ esse período de oscilação.\n\n(Nota de rodapé: O elemento grego *tauto-* significa “mesmo” (por exemplo, tautologia), enquanto *crono* significa “tempo” (por exemplo, cronologia).)",
+  "Defina o comprimento de arco $s$ como a variável que dá a distância ao longo da curva a partir da origem. Deduza uma expressão para a energia total $E_{\\mathrm{tautochrone}}$ do objeto pontual, escrita em função apenas de $s$ e de $\\dot{s}$, a derivada temporal de $s$. {Dica: Se você ficar sem saber como prosseguir, um pouco de análise dimensional pode ajudar e até render alguns pontos!}",
+  "Deduza as equações paramétricas que definem a curva tautócrona, isto é, as expressões $x(\\theta), y(\\theta)$, em que o ângulo $\\theta$ está relacionado à inclinação da curva, ou seja, $\\tan\\theta = \\frac{dy}{dx}$."
+ ],
+ "3": [
+  "Uma máquina de bolhas produz uma bolha de sabão esférica de $5\\ \\mathrm{cm}$ de diâmetro e espessura $0.5\\ \\mathrm{\\mu m}$, e aumenta o potencial elétrico da bolha em $+10\\ \\mathrm{V}$ enquanto ela é produzida. A bolha flutua um pouco pelo ar e colapsa, formando uma gota.\n\nEstime o potencial elétrico da gota. Enuncie e explique quaisquer hipóteses adicionais necessárias."
+ ],
+ "4": [
+  "Determine as condições necessárias e suficientes para que o detector no diagrama de circuito da **Fig. 4.1** capte sinal nulo, para uma tensão alternada com amplitude de pico $V_0$ e frequência angular $\\omega$. Comente sua resposta.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "O referencial S’ move-se com velocidade $v$ em relação ao referencial inercial S, como mostra a **Fig. 5.1**. As coordenadas em S e S’ são $(x, t)$ e $(x', t')$, respectivamente. A velocidade $v$ tem o sentido positivo de $x$ e é menor que a velocidade da luz $c$.\n\nEm $t = t' = 0$, temos $x = x' = 0$, de modo que as origens O e O’ dos sistemas de coordenadas coincidem.\n{{fig:fig5}}\n\nHá uma fonte de ondas fixa na origem O do referencial S. A fonte produz ondas de frequência $f$ e velocidade $u$, medidas por Alice, uma observadora (em repouso) no referencial S.\n\nBob é um observador (em repouso) no referencial S’.\n\nAlice percebe que a fonte de ondas produz um pulso em $(x_1, t_1) = (0, 0)$.",
+  "Quais são as coordenadas $(x_1', t_1')$ desse evento segundo Bob?",
+  "Alice percebe o pulso seguinte da fonte em $(x_2, t_2) = (0, T)$.",
+  "Escreva uma expressão para $T$.",
+  "Quais são as coordenadas $(x_2', t_2')$ desse evento segundo Bob?",
+  "Para avaliar a frequência da fonte de ondas a partir de seu referencial, Bob pode calcular o intervalo de tempo entre os dois pulsos.",
+  "Qual é a velocidade $u'$ da onda segundo Bob?",
+  "Mostre que a frequência determinada por Bob é\n\n$$f' = f\\cdot\\left(1 - \\frac{v}{u}\\right)\\cdot\\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2} \\qquad (5.1)$$",
+  "Explique como obter, a partir da *Eq. 5.1*, a expressão do efeito Doppler relativístico para ondas eletromagnéticas.",
+  "A que corresponde o limite $c \\to \\infty$ da *Eq. 5.1*?"
+ ],
+ "6": [
+  "Em uma fase superfluida, as partículas se movem com viscosidade nula. Nesta questão, exploramos um modelo teórico, devido a Lev Landau (Prêmio Nobel de Física de 1962), de como as forças de arrasto podem estar ausentes em um superfluido. A ideia básica é que, se as partículas **não** interagem, então não há dissipação nem arrasto.\n\nDescrevemos uma analogia para ajudar a esclarecer o que se pede que você imagine. (Nota de rodapé: Esperamos que isso não acabe confundindo você ainda mais!) Um nêutron que viaja pelo vácuo quântico pode “interagir” com o vácuo e decair em um próton e um elétron (e um neutrino). Para uma partícula microscópica que se desloca em um fluido, suponha que a interação da partícula com o fluido produza uma quasipartícula, que você deve tratar como uma partícula comum. (Nota de rodapé: O termo quasipartícula é usado para indicar que a “partícula” produzida é o resultado de uma excitação coletiva, de modo semelhante a como os fônons são o resultado de vibrações da rede em um sólido.)\n\nConsidere que a partícula microscópica que se desloca no fluido tenha massa $M$ e velocidades $\\underline{\\boldsymbol{u}}$ e $\\underline{\\boldsymbol{v}}$, respectivamente, antes e depois da interação com o fluido. Sejam $\\varepsilon$ e $\\underline{\\boldsymbol{p}}$, respectivamente, a energia e o momento linear da quasipartícula produzida. Note que as grandezas sublinhadas indicam vetores.",
+  "Escreva a(s) equação(ões) que relaciona(m) as várias grandezas introduzidas acima e justifique sua validade.",
+  "Mostre que a(s) equação(ões) do item (a) só pode(m) ser satisfeita(s) se\n\n$$u > \\min_p \\frac{\\varepsilon(p)}{p}$$\n\nem que $u = |\\underline{\\boldsymbol{u}}|$ e $p = |\\underline{\\boldsymbol{p}}|$.",
+  "Considerando que a partícula microscópica poderia, na verdade, ser uma partícula do fluido, discuta como obter um “critério de superfluidez” para decidir se um sistema está ou não na fase superfluida, com base na dispersão das quasipartículas $\\varepsilon(p)$.",
+  "Aplique esse critério a um sistema em que as quasipartículas de massa $m$ obedecem a:",
+  "o espectro de partícula livre $\\varepsilon = \\frac{p^2}{2m}$",
+  "o chamado espectro de Bogoliubov $\\varepsilon = p\\sqrt{c^2 + \\frac{p^2}{4m^2}}$",
+  "o espectro do hélio-4 líquido à temperatura de $2.0\\ \\mathrm{K}$, mostrado na **Fig. 6.1**\n{{fig:fig6}}"
+ ],
+ "7": [
+  "Considere um gás ideal monoatômico em duas dimensões espaciais, confinado em uma “caixa” de área $A$, como mostra a **Fig. 7.1**. Cada átomo tem massa $m$. O número de átomos do gás é $N$, e a temperatura do gás é $T$.\n{{fig:fig7}}",
+  "Explique claramente por que a probabilidade infinitesimal $d^2P(v_x, v_y)$ de um átomo ter a velocidade no intervalo $([v_x, v_x + dv_x], [v_y, v_y + dv_y])$ é dada por\n\n$$d^2P(v_x, v_y) = C\\exp\\left(-\\frac{m(v_x^2 + v_y^2)}{2k_BT}\\right)dv_x\\,dv_y$$",
+  "E determine uma expressão para $C$. {Dica: Você pode usar a identidade $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$.}",
+  "Deduza a expressão da probabilidade infinitesimal $dP_v$ de um átomo ter velocidade escalar entre $v$ e $(v + dv)$.",
+  "É experimentalmente possível remover rapidamente (dentro de um intervalo de tempo $\\tau$) todas as partículas com velocidade escalar $v > \\sqrt{\\frac{2\\eta k_BT}{m}}$, sem afetar as outras partículas.",
+  "Deduza uma expressão para o número de átomos $N'$ que restam na caixa após esse processo, em função do parâmetro $\\eta$.",
+  "Esboce um gráfico que mostre a variação de $\\frac{N'}{N}$ em função de $\\eta$.",
+  "Deduza uma expressão para a energia total do gás que resta na caixa, em termos de $m, N, T, \\eta$.",
+  "O gás se retermalizará após um tempo $t \\gg \\tau$ e atingirá uma nova temperatura de equilíbrio $T'$.",
+  "Explique qualitativamente por que ocorre o resfriamento.",
+  "Deduza uma expressão para $T'$ e mostre que $T' \\le T$.",
+  "Esboce um gráfico que mostre a variação de $\\frac{T'}{T}$ em função de $\\eta$.",
+  "No âmbito da mecânica estatística quântica, definimos a densidade no espaço de fases\n\n$$\\rho = \\frac{N\\lambda^2}{A}$$\n\nem que $\\lambda = \\frac{h}{\\sqrt{2\\pi mk_BT}}$ é o comprimento de onda térmico de de Broglie.",
+  "Deduza uma expressão para $\\rho'/\\rho$, a razão entre a densidade no espaço de fases após o processo de resfriamento e a densidade no espaço de fases antes do resfriamento.",
+  "Esboce um gráfico que mostre a variação de $\\frac{\\rho'}{\\rho}$ em função de $\\eta$.",
+  "Sugira as implicações da densidade no espaço de fases para tal esquema de resfriamento."
+ ],
+ "8": [
+  "Uma nuvem de átomos de rubídio-87, com massa atômica $m = 1.45\\times 10^{-25}\\ \\mathrm{kg}$, está confinada em uma armadilha de laser monocromático com frequência angular $\\omega$. A temperatura do gás é $T$.",
+  "Com base em argumentos dimensionais, sugira uma expressão para a média do quadrado do raio $\\langle R^2\\rangle$ da nuvem atômica.",
+  "Os lasers de aprisionamento são desligados abruptamente no instante $t = 0$.",
+  "Explique por que se espera que $\\langle R^2\\rangle(t)$ evolua de forma espacialmente isotrópica, mesmo na presença da gravidade na direção vertical.",
+  "Com base em argumentos dimensionais, sugira uma expressão para a evolução temporal da média do quadrado do raio da nuvem, $\\langle R^2\\rangle(t) - \\langle R^2\\rangle(0)$.",
+  "Os resultados de um experimento desse tipo são mostrados na **Tab. 8.1**.\n\n| $t\\ /\\ \\mathrm{ms}$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |\n|---|---|---|---|---|---|---|---|---|\n| $\\sqrt{\\langle R^2\\rangle}\\ /\\ \\mathrm{\\mu m}$ | $464$ | $528$ | $596$ | $670$ | $785$ | $869$ | $1010$ | $1105$ |\n\n**Tabela 8.1:** Dados experimentais de medições de tempo de voo em uma nuvem de rubídio",
+  "Trace um gráfico apropriado e determine a temperatura $T$."
+ ]
+}

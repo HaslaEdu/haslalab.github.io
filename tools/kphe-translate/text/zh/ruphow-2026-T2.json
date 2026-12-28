@@ -1,0 +1,21 @@
+{
+ "2": [
+  "由于存在耗散力，大多数物理系统都不是保守系统。摩擦力就是这类力的一个例子。本题考虑具有最简单的摩擦——黏性摩擦——的这类系统的例子。",
+  "**A部分　静止介质（4分）**\n\n质量为 $m$ 的质点在静止介质中运动，受到黏性摩擦力 $\\vec F_{\\mathrm{fr}} = -\\varepsilon m \\vec v$ 的作用，其中 $\\vec v$ 为质点的速度。自由落体加速度为 $\\vec g$；初始时质点位于原点，速度为 $\\vec v_0$。",
+  "求该质点的轨迹 $\\vec r(t)$。用 $\\vec v_0$、$\\vec g$、$\\varepsilon$ 以矢量形式表示答案，或者用矢量 $\\vec v_0$、$\\vec g$ 的分量，将矢量 $\\vec r(t)$ 在直角坐标系中的各分量表示为时间的函数。",
+  "以热的形式耗散的能量损失功率 $P(t)$ 如何随时间变化？用 $\\vec v_0$、$\\vec g$、$\\varepsilon$、$t$、$m$ 表示答案。",
+  "现在考虑质点在没有重力时的运动，但此时它受到一个大小恒定的旋转力 $F_x = F_0\\cos(\\omega t)$，$F_y = F_0\\sin(\\omega t)$ 的作用。",
+  "求从开始施加该力起经过很长时间 $t \\gg 1/\\varepsilon$ 后，以热的形式耗散的损失功率 $P$。用 $F_0$、$\\varepsilon$、$m$、$\\omega$ 表示答案。",
+  "**B部分　旋转介质（7分）**\n\n质量为 $m$ 的质点处于以角速度 $\\omega$ 绕竖直轴 $z$ 旋转的介质中；自由落体加速度为 $\\vec g = -g\\vec e_z$，摩擦力为 $\\vec F = -\\varepsilon m \\vec v_{\\mathrm{rel}}$，其中 $\\vec v_{\\mathrm{rel}}$ 为质点相对于介质的速度。初始时刻，质点静止于坐标为 $(x_0, y_0, z_0) = (r_0, 0, 0)$ 的点。\n{{fig:fig2}}",
+  "求函数关系 $z(t)$。用 $r_0$、$\\varepsilon$、$g$ 表示答案。",
+  "用 $x$、$y$、$\\dot x$、$\\dot y$、$\\varepsilon$ 和 $\\omega$ 表示 $\\ddot x$ 和 $\\ddot y$。",
+  "已知你所得到的方程具有如下形式的解：\n$$(x(t), y(t)) = \\left(Ae^{at}\\cos(\\Omega t + \\varphi_0), Ae^{at}\\sin(\\Omega t + \\varphi_0)\\right).$$\n对于任意的 $\\varphi_0$ 值，这些函数都是方程的解；特别地，当 $\\varphi_0 = 0$ 和 $\\varphi_0 = \\pi/2$ 时，得到\n$$(x_1(t), y_1(t)) = \\left(Ae^{at}\\cos(\\Omega t), Ae^{at}\\sin(\\Omega t)\\right),$$\n$$(x_2(t), y_2(t)) = \\left(-Ae^{at}\\sin(\\Omega t), Ae^{at}\\cos(\\Omega t)\\right).$$\n参数 $(a, \\Omega)$ 有两组可能的取值。",
+  "利用解 $(x_1, y_1)$，得出可以确定常量 $a$ 和 $\\Omega$ 可能取值的方程组。答案中还可以包含 $\\varepsilon$、$\\omega$。",
+  "求解你所得到的方程组，求出符合要求的两组值 $(a_1, \\Omega_1)$ 和 $(a_2, \\Omega_2)$，其中 $a_2 > a_1$。用 $\\varepsilon$、$\\omega$ 表示答案。",
+  "求这些量在 $\\varepsilon \\ll \\omega$ 和 $\\varepsilon \\gg \\omega$ 两种情形下的近似值。",
+  "下文将使用记号\n$$A\\vec r_{1i} = \\left(Ae^{a_i t}\\cos(\\Omega_i t), Ae^{a_i t}\\sin(\\Omega_i t)\\right),\\ A\\vec r_{2i} = \\left(-Ae^{a_i t}\\sin(\\Omega_i t), Ae^{a_i t}\\cos(\\Omega_i t)\\right).$$\n这里下标 $i$ 可以取两个值 $1, 2$，分别对应 $(a, \\Omega)$ 的两组可能取值。",
+  "该方程组的任意解具有如下形式：\n$$(x(t), y(t)) = A\\vec r_{11} + B\\vec r_{12} + C\\vec r_{21} + D\\vec r_{22}.$$\n利用本部分引言中给出的初始条件，用 $r_0$、$a_1$、$a_2$、$\\Omega_1$ 和 $\\Omega_2$ 表示 $A$、$B$、$C$ 和 $D$。",
+  "对于 $\\varepsilon \\ll \\omega$ 和 $\\varepsilon \\gg \\omega$ 两种情形，定性画出质点在 $xy$ 平面内的轨迹。",
+  "求当质点位于坐标为 $\\vec r = (x, y, z)$ 的点并以速度 $\\vec v = (v_x, v_y, v_z)$ 运动的时刻，以热的形式耗散的能量损失功率 $P$。"
+ ]
+}

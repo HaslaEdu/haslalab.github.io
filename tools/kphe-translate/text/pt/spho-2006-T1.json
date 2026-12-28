@@ -1,0 +1,41 @@
+{
+ "1": [
+  "O centro de gravidade de um béquer cilíndrico vazio, de massa $m$, raio $r$ e espessura de parede desprezível, está localizado a uma altura $h$ acima de sua base. Encontre, em termos dos parâmetros dados, a profundidade $x$ até a qual ele deve ser preenchido com um líquido de densidade $\\rho$ para que fique o mais estável possível. Encontre também a altura $y$ do centro de gravidade do béquer parcialmente cheio acima de sua base. Qual é a relação entre $x$ e $y$?"
+ ],
+ "2": [
+  "Uma corda leve sustenta uma massa de $100\\ \\mathrm{kg}$ em uma das extremidades e está enrolada em torno de uma barra cilíndrica horizontal, sendo $0.05$ o coeficiente de atrito estático $\\mu$ entre a corda e a barra.",
+  "Considerando uma porção infinitesimal da corda, mostre que a força na extremidade livre necessária para sustentar a massa depende exponencialmente do número de voltas da corda em contato com a barra.",
+  "Encontre o número mínimo de voltas necessário se o único contrapeso disponível tem massa $1\\ \\mathrm{kg}$."
+ ],
+ "3": [
+  "Uma gota de chuva cai através de uma nuvem de pequenas gotículas de água. Algumas das gotículas de água aderem à gota de chuva em queda, aumentando sua massa. Se a massa da gota em queda é proporcional à distância $x$ que ela percorre na nuvem, mostre que\n$$x\\frac{d^2x}{dt^2} + \\left(\\frac{dx}{dt}\\right)^2 = xg$$\nem que $g$ é a aceleração da gravidade e $t$ é o tempo de movimento. [5 pontos]\n\nDado que a constante de proporcionalidade da massa é $k = 2\\ \\mathrm{g\\ m^{-1}}$, encontre a massa da gota de chuva em $t = 0.5\\ \\mathrm{s}$. [9 pontos]"
+ ],
+ "4": [
+  "Um homem está de pé em uma longa pista plana de concreto acima da qual um gradiente vertical uniforme de temperatura resulta em um gradiente uniforme do índice de refração do ar, $n(x, y) = n_0(1 + \\alpha y)$, em que $|\\alpha| = 1.5\\times 10^{-6}\\ \\mathrm{m^{-1}}$. Em consequência, ele não consegue ver a pista ($y = 0$) além de certa distância $d$. Se seus olhos estão a $1.7\\ \\mathrm{m}$ acima da pista, encontre o valor de $d$. A temperatura aumenta ou diminui com o aumento da altura?"
+ ],
+ "5": [
+  "Duas placas condutoras paralelas, cada uma de área $A$ e com separação $d$, estão ligadas a uma fonte de tensão constante $V$. Permite-se que as placas se aproximem gradualmente uma da outra até que sua separação seja $\\frac{1}{3}d$. A fonte é então desconectada, e a separação das placas é lentamente restaurada ao valor $d$. Que diferença existe, se houver, entre as energias eletrostáticas inicial e final armazenadas nos capacitores?"
+ ],
+ "6": [
+  "Um avião voa com velocidade constante $V$ em relação ao ar e completa um percurso circular em um plano horizontal no tempo $T$ em um dia sem vento. Se houver um vento constante de velocidade $kV$ soprando em uma direção horizontal fixa, determine o aumento (ou a diminuição) do tempo necessário para o percurso, supondo $k \\ll 1$, em termos de $k$ e $T$."
+ ],
+ "7": [
+  "Um dínamo de bicicleta consiste em um pequeno ímã permanente fixado, pelo seu centro, ao eixo de uma das rodas da bicicleta, que tem raio $r$. O fluxo do ímã atravessa (por meio de um núcleo de ferro) uma bobina de autoindutância $L$, estando a bobina ligada a uma lâmpada de resistência $R$. O fluxo $\\Phi$ que atravessa a bobina pode ser aproximado por uma grandeza que varia senoidalmente, da forma $\\Phi_0\\cos(\\omega t)$.",
+  "Estabeleça as equações satisfeitas por $I_0$ e $\\epsilon$, se a corrente no circuito é $I_0\\cos(\\omega t + \\epsilon)$, e mostre que $\\tan\\epsilon = \\frac{Rr}{vL}$, em que $v$ é a velocidade da bicicleta na estrada.",
+  "Encontre como a potência $P$ fornecida à lâmpada varia com $v$ e mostre que ela não pode exceder $\\frac{R\\Phi_0^2}{2L^2}$."
+ ],
+ "8": [
+  "No modelo da gota líquida proposto por Weizsäcker, a massa do núcleo de número de massa $A$ e número atômico $Z$ é dada por\n$$M = Zm_p + (A - Z)m_n - a_1 A + a_2 A^{2/3} + a_3\\frac{(A - 2Z)^2}{A} + a_4\\frac{Z^2}{A^{1/3}}$$\nem que $m_p$ e $m_n$ são as massas do próton e do nêutron, respectivamente, e $a_i$ são constantes positivas.",
+  "Mostre que o nuclídeo de maior massa tem número atômico $Z$ dado por\n$$\\frac{Z}{A} = \\frac{m_n - m_p + 4a_3}{8a_3 + 2a_4 A^{2/3}}.$$",
+  "Suponha que o resultado em (i) possa ser aproximado por $Z = \\lambda A$ ($\\lambda \\approx 0.46$) e que a massa do nêutron seja igual à massa do próton.",
+  "Considerando a massa por núcleon, mostre que o núcleo com o valor máximo da massa por núcleon tem massa atômica dada por\n$$A_s \\approx \\frac{a_2}{2\\lambda^2 a_4}$$\n.",
+  "Mostre que o modelo prevê que, como o ferro é o elemento com a maior energia de ligação por partícula, a fissão espontânea em dois fragmentos iguais deve ocorrer para elementos com números de massa maiores que o do bromo.",
+  "Você pode usar as seguintes informações:\n\n| | |\n|---|---|\n| Número atômico do ferro | $26$ |\n| Massa atômica do ferro | $56$ |\n| Número atômico do bromo | $35$ |\n| Massa atômica do bromo | $79$ |"
+ ],
+ "9": [
+  "Um feixe de luz monocromática, cujo comprimento de onda e velocidade no vácuo são $\\lambda$ e $c$, respectivamente, é dividido em dois feixes separados, e cada um deles atravessa em seguida cubas idênticas de água de comprimento $L$. Se a água em uma das cubas está em repouso e a água na outra cuba se move com velocidade $\\nu$ ($\\ll c$) no sentido da luz, determine a diferença de fase em termos de $L$, $\\lambda$, $\\nu$, $c$ e $n$, em que $n$ é o índice de refração da água em repouso.\n{{fig:fig9}}"
+ ],
+ "10": [
+  "Um fóton de frequência $\\nu$ é espalhado de um ângulo de $90^\\circ$ após colidir com um elétron inicialmente em repouso. Mostre que sua frequência $\\nu'$ após o espalhamento é dada por\n$$\\nu' = \\frac{m_e c^2}{h\\nu + m_e c^2}\\nu.$$\nDetermine a energia cinética do elétron de recuo após o espalhamento se o fóton de raios X tem energia inicial de $50.0\\ \\mathrm{keV}$."
+ ]
+}

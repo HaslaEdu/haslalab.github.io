@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Im Jahr 1897 veröffentlichte der irische Physiker Joseph Larmor einen Artikel, der die Strahlung beschleunigter Ionen beschreibt. Obwohl die Teilchenphysik damals noch in den Kinderschuhen steckte, wurde die Larmor-Formel zur Untersuchung verschiedener Modelle verwendet. Die gesamte von einer beschleunigten Punktladung abgestrahlte Leistung wird üblicherweise geschrieben als\n\n$$P = \\frac{\\mu_0 q^2 a^2}{6\\pi c}$$\n\nwobei $q$ die elektrische Ladung, $a$ die Beschleunigung, $c$ die Lichtgeschwindigkeit im Vakuum und $\\mu_0$ die Permeabilität des Vakuums ist. Dies wird auch die nichtrelativistische Larmor-Formel genannt.\n\nWir untersuchen die abgestrahlte Leistung in drei Modellen: einem gleichmäßig beschleunigten Elektron, einem Elektron als harmonischem Oszillator und dem Wasserstoffatom. In jedem Modell werden nur die Energieverluste durch Strahlung betrachtet.",
+  "**Teil A. Elektron als gleichmäßig beschleunigtes Teilchen**\n\nBetrachten Sie ein Elektron der Masse $m$, das mit konstantem Betrag $a$ der Verzögerung von der Anfangsgeschwindigkeit $v_0$ bis zur Ruhe ($v = 0$) abgebremst wird. Beantworten Sie die Fragen unter der Annahme $v_0 \\ll c$, sodass die Larmor-Formel gilt.",
+  "Bestimmen Sie das Verhältnis der durch Strahlung verlorenen kinetischen Energie zur anfänglichen kinetischen Energie ($\\frac{\\Delta E}{E_0}$) in Abhängigkeit von $a$, $v_0$, $m$ und den nötigen Konstanten, die am Ende der Aufgabe aufgeführt sind.",
+  "Bestimmen Sie das Verhältnis $\\frac{\\Delta E}{E_0}$ für $v_0 = 5\\times 10^{4}\\ \\mathrm{m/s}$ und die insgesamt zurückgelegte Strecke $d = 15\\ \\mathrm{\\mathring{A}}$.",
+  "Welcher Bruchteil der Energie wird bei einem unter der Schwerkraft frei fallenden Elektron abgestrahlt, während es einen Zentimeter zurücklegt?",
+  "**Teil B. Elektron als harmonischer Oszillator**\n\nNun führe das Elektron eine harmonische Schwingung aus. Nehmen Sie an, dass die nichtrelativistische Larmor-Formel weiterhin gilt.",
+  "Drücken Sie die über eine Periode $T$ gemittelte abgestrahlte Leistung durch $\\omega$ (Schwingungsfrequenz) und $x_0$ (Amplitude) aus.",
+  "Hinweis:\nDer Mittelwert von $\\sin^2\\theta(t)$ über eine Periode $T$ ist $\\frac{1}{2}$, wobei $\\theta(t)$ von der Zeit abhängt.\n\nZur Zeit $t = 0$ beginnt das Elektron, sich mit der Geschwindigkeit $v = (4.030\\times 10^{4})\\cos[2\\pi(6.414\\times 10^{13})t]\\ \\mathrm{m/s}$ zu bewegen.",
+  "Wie groß ist nach dem vorigen Ausdruck die mittlere gesamte abgestrahlte Leistung?",
+  "**Teil C. Wasserstoffatom**\n\nIm Bohrschen Modell des Wasserstoffatoms umkreist ein nichtrelativistisches Elektron der Masse $m$ ein Proton mit dem Drehimpuls $L = \\hbar$ (Grundzustand).",
+  "Leiten Sie die Energie $E_0$ und den Bohrschen Radius $r_0$ des Grundzustands her.",
+  "Zeigen Sie, dass das Verhältnis des Bohrschen Radius $r_0$ zur Compton-Wellenlänge $\\lambda_c = \\frac{\\hbar}{m_e c}$ des Elektrons gleich $\\frac{1}{\\alpha} = 137$ ist, wobei $\\alpha$ die Feinstrukturkonstante ist.",
+  "Nehmen Sie an, dass die Strahlung in einem klassischen Modell des Wasserstoffatoms ohne stationäre Zustände auftritt. Beantworten Sie Folgendes.",
+  "Bestimmen Sie die gesamte abgestrahlte Leistung, wenn sich das Elektron auf einer Bahn mit dem Radius $r_0$ befindet, in Abhängigkeit von der Feinstrukturkonstante $\\alpha$.",
+  "Drücken Sie die pro Umlauf abgestrahlte Energie $\\Delta E$, geteilt durch die Energie $E_0$ des Grundzustands, durch $\\alpha$ aus und schätzen Sie den Wert ab.",
+  "**Konstanten**\n\nElektronenmasse: $m_e = 9.11\\times 10^{-31}\\ \\mathrm{kg}$\nElektronenladung: $e = 1.602\\times 10^{-19}\\ \\mathrm{C}$\nPermeabilität des Vakuums: $\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{N\\cdot A^{-2}}$\nLichtgeschwindigkeit im Vakuum: $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\nPlanck-Konstante: $h = 6.62\\times 10^{-34}\\ \\mathrm{J\\cdot s}$\n$\\hbar = \\frac{h}{2\\pi}$\nPermittivität des Vakuums: $\\epsilon_0 = 8.85\\times 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$\n$1\\ \\mathrm{\\mathring{A}} = 10^{-10}\\ \\mathrm{m}$"
+ ]
+}

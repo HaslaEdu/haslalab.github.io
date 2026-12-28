@@ -1,0 +1,67 @@
+{
+ "1": [
+  "Một sợi xích có khối lượng trên một đơn vị chiều dài đồng đều $\\lambda$.",
+  "Hai đầu sợi xích được gắn vào hai điểm ở cùng một độ cao, và nó treo tự do (không chạm đất) trong một trọng trường đều có cường độ $g$. Khoảng cách giữa hai điểm treo là $d$. Kí hiệu $T_0$ là lực căng của sợi xích tại điểm thấp nhất của nó.\n{{fig:fig1a}}",
+  "Về mặt định tính, giá trị của $T_0$ thay đổi thế nào khi giảm $d$, giả sử không có gì khác thay đổi và sợi xích vẫn treo tự do? (Không cần thảo luận hệ thức toán học giữa $d$ và $T_0$.)",
+  "Kí hiệu trục nằm ngang và trục thẳng đứng lần lượt là trục $x$ và trục $y$ (chiều hướng lên là chiều dương). Thiết lập phương trình vi phân bậc hai theo $y = y(x)$ mà hình dạng của sợi xích phải tuân theo.",
+  "Chứng minh rằng\n$$y = a\\cosh\\left(\\frac{x}{a}\\right) + b$$\nlà một nghiệm của phương trình vi phân thu được, với cách chọn gốc tọa độ thích hợp. Liên hệ các biến $a$ và $b$ với các tham số đã cho ở phần trước của bài.",
+  "Nhờ cơ chế xi phông, một sợi xích đủ dài có thể phóng lên thành một đài phun. Ta xét sợi xích có khối lượng trên một đơn vị chiều dài đồng đều $\\lambda$, ban đầu nằm trên một mặt ở trên cao, sau đó một đầu được thả cho rơi xuống đất. Hiện tượng này được bàn kĩ trong bài báo của J. S. Biggins và M. Warner, Proc. R. Soc. A 470, 20130689 (2014), mà câu hỏi này được phỏng theo.\n\nTrong phần này của bài toán, ta bắt đầu với một mô hình đơn giản của hiện tượng ở trạng thái dừng, khi sợi xích đang chuyển động với tốc độ $v$. Kí hiệu lực căng trong ba vùng là $T_T, T_C, T_F$, với độ cao từ sàn đến bàn là $h_1$ và độ cao vọt lên của đài phun là $h_2$ (xem hình và chú thích lấy từ Biggins và Warner).\n{{fig:fig1b}}",
+  "Gọi $r$ là bán kính cong địa phương của đoạn xích khi nó ở điểm cao nhất.",
+  "Bằng cách xét một đoạn vô cùng bé của phần xích cong, thiết lập phương trình liên hệ $T_C$ với $v$ và chứng minh rằng $T_C$ không phụ thuộc vào $r$. Có thể giả thiết rằng $v^2 \\gg gr$.",
+  "Mô tả ý nghĩa vật lí của giả thiết $v^2 \\gg gr$.",
+  "Bằng cách xét các nhánh chuyển động đi lên và đi xuống theo phương thẳng đứng, thiết lập hai phương trình riêng biệt liên hệ các lực căng khác nhau.",
+  "Bằng cách xét một đoạn xích vô cùng bé ngay khi nó rời khỏi bàn đi lên, thiết lập phương trình liên hệ $T_T$ với $v$.",
+  "Giả sử thêm rằng $T_F = 0$ vì sàn cung cấp toàn bộ lực cần thiết để làm sợi xích dừng lại. Thảo luận xem bạn có thể suy ra điều gì về $h_2$ và $v$ đối với mô hình này.",
+  "Trong phần tiếp theo của bài toán, ta sửa đổi mô hình một chút để cho phép mặt bàn tác dụng một lực tiếp xúc pháp tuyến $R = \\alpha T_C$ lên sợi xích khi nó rời khỏi bàn. Ta cũng giả sử $T_F = \\beta T_C \\geq 0$, sao cho sàn không nhất thiết cung cấp toàn bộ lực làm sợi xích dừng lại.",
+  "Thiết lập biểu thức của các tỉ số $h_2/h_1$ và $v^2/gh_1$ với sửa đổi này.",
+  "Từ các số liệu thực nghiệm dưới đây (lấy từ Biggins và Warner), hãy đề xuất các giá trị khả dĩ của $\\alpha, \\beta$.\n{{fig:fig1c}}\n\n[Ngoài lề: Biggins và Warner đã tiến hành các mô phỏng số khá thú vị với những chuỗi dài gồm các lò xo và vật nặng, trong đó ngoài việc mô phỏng bố trí thực tế, họ còn có một phiên bản mà mặt bàn được thay bằng một vùng không trọng lực, để sợi xích có thể “lơ lửng” mà không có khả năng xuất hiện lực tiếp xúc $R$.]",
+  "Trong phần cuối của bài toán, ta khảo sát hình dạng toán học của đài phun xích (chuyển động với tốc độ ở trạng thái dừng $v$).\n\nTrong trường hợp sợi xích treo ở câu (a), các biến $x$ và $y = y(x)$ mô tả hình dạng, và lực căng cũng có thể tìm được dưới dạng hàm $T = T(x)$.\n\nTrong trường hợp đài phun xích, bây giờ ta tham số hóa bằng $s$, khoảng cách (độ dài cung) dọc theo sợi xích, khi đó lực căng là $T = T(s)$ và hình dạng có thể được mô tả bằng góc giữa sợi xích và phương thẳng đứng $\\theta = \\theta(s)$.",
+  "Bằng cách xét các lực song song với sợi xích, chứng minh rằng\n$$\\frac{dT}{ds} = \\lambda g\\cos\\theta\\,.$$",
+  "Bằng cách xét các lực vuông góc với sợi xích, thiết lập một phương trình chứa các hàm $T(s)$ và $\\theta(s)$ cùng các đạo hàm bậc nhất của chúng.\n[**Gợi ý:** độ cong địa phương là $1/r = d\\theta/ds$.]",
+  "Trong trường hợp giới hạn $v = 0$, các phương trình này mô tả sợi xích treo tự do và có nghiệm là hàm cosin hypebolic đã cho ở phần cuối của câu (a). Thảo luận xem các nghiệm $\\theta(s)$ và $T(s)$ thay đổi thế nào khi $v \\neq 0$.\n(Đừng lo về các điều kiện biên. Chúng khá phức tạp và bạn có thể suy nghĩ thêm về điều này sau kì thi.)"
+ ],
+ "2": [
+  "Tiết diện của một lăng kính thủy tinh là một tam giác cân bị cắt bỏ phần đỉnh nhọn như trong hình, và đáy của nó được nhúng trong nước. Chiết suất của thủy tinh và của nước lần lượt là $n_g$ và $n_w$, với $n_g > n_w$.\n{{fig:fig2}}",
+  "Tìm các điều kiện ràng buộc đối với góc $\\theta$ để một tia sáng song song với mặt trên và mặt dưới của lăng kính bị phản xạ toàn phần ở đáy lăng kính.",
+  "Bây giờ lăng kính được nhấc hẳn ra khỏi nước và lau khô.",
+  "Thảo luận xem điều kiện ràng buộc đối với $\\theta$ tìm được ở phần trước có thay đổi không và thay đổi như thế nào.",
+  "Ảnh truyền qua của mũi tên AB có hướng như thế nào?",
+  "Ảnh truyền qua của mũi tên AB có hướng như thế nào khi lăng kính được quay một góc $\\phi$ quanh trục xác định bởi chùm tia tới, lần lượt với $\\phi = \\pi/2$ và $\\phi = \\pi$?"
+ ],
+ "3": [
+  "Phương trình van der Waals cho một chất khí là\n$$\\left(p + a\\frac{N^2}{V^2}\\right)(V - bN) = Nk_BT$$\ntrong đó $p, V, T$ lần lượt là áp suất, thể tích và nhiệt độ của khí. $N$ là số phân tử khí, và $k_B$ là hằng số Boltzmann. Các tham số $a, b$ có thể phụ thuộc vào loại khí và được giả thiết là dương.",
+  "Chứng minh rằng ở nhiệt độ không đổi, điều kiện $dp/dV$ bằng không cho các nghiệm thỏa mãn\n$$V - bN = \\left(\\frac{k_BT}{2Na}\\right)^{1/2}V^{3/2}\\,.$$\nNêu một giả thiết đã dùng về các nghiệm.",
+  "Bằng cách vẽ phác các đồ thị thích hợp, chứng tỏ rằng phương trình này có hoặc không, hoặc một, hoặc hai nghiệm.",
+  "Tìm biểu thức của $V = V_0$ và $T = T_0$ trong trường hợp chỉ có một nghiệm.",
+  "Vẽ phác một vài đường đẳng nhiệt trên giản đồ $p$-$V$ ở các nhiệt độ thấp hơn, bằng và cao hơn $T_0$."
+ ],
+ "4": [
+  "Một quả cầu dẫn điện tích điện có bán kính $r$ và mật độ điện tích mặt $\\sigma$.",
+  "Tìm năng lượng tĩnh điện $U$ của nó. Giải thích cẩn thận lập luận của bạn.",
+  "Bằng cách xét $U$ thay đổi thế nào theo $r$, với giả thiết điện tích tổng cộng trên quả cầu không đổi, thiết lập biểu thức của áp suất $p$ tác dụng lên bề mặt.",
+  "Độ bền kéo $T$ của một vật liệu có thể được xác định bằng cách chế tạo một tấm mỏng hình chữ nhật có bề dày đồng đều $\\delta$ và chiều rộng $L$, rồi kéo tấm đó theo phương vuông góc với chiều rộng và dọc theo mặt tấm. Khi đó $T$ có thể được định nghĩa là\n$$T = \\frac{F}{L\\delta}\\,,$$\ntrong đó $F$ là lực nhỏ nhất cần thiết để xé rời tấm.\n{{fig:fig4}}",
+  "Chứng minh rằng, đối với một vỏ cầu đồng đều bán kính $r$, áp suất cực đại $p^*$ liên hệ với độ bền kéo $T$ theo công thức\n$$p^* = \\frac{2T\\delta}{r}\\,.$$\nBạn cần xuất phát từ các nguyên lí cơ bản và xét một diện tích nhỏ trên bề mặt của một hình cầu.",
+  "Người ta chọn một kim loại để chế tạo một vỏ cầu mỏng có bề dày $\\delta = 1\\ \\mu\\mathrm{m}$ và bán kính $r = 0.5\\ \\mathrm{m}$ dùng làm tụ điện. Tìm độ bền kéo tối thiểu $T$ cần có để vỏ không bị vỡ trước khi nó phóng điện qua không khí xung quanh. Giả sử không khí bị đánh thủng ở cường độ điện trường $E_0 = 3\\ \\mathrm{MV/m}$.",
+  "Giả sử mục tiêu là tích trữ một lượng năng lượng tĩnh điện cho trước, và ta muốn tối ưu lượng kim loại sử dụng. Nên dùng một vỏ cầu lớn hay nhiều vỏ nhỏ hơn (giữ bề dày vỏ cố định trong cả hai trường hợp)? Giải thích rõ câu trả lời của bạn.\n[**Gợi ý:** xét riêng hai cơ chế vật lí khác nhau đặt ra các giới hạn cho việc tích trữ năng lượng.]"
+ ],
+ "5": [
+  "Bài này khảo sát cơ sở vật lí của định luật Planck cho bức xạ vật đen. Vật đen là vật hấp thụ mọi bức xạ tới nó. Ta mô hình hóa vật đen bằng một khí photon ở cân bằng nhiệt trong một hốc lớn có một lỗ rất nhỏ. Bức xạ phát ra từ lỗ sẽ đặc trưng cho một vật đen tuyệt đối.",
+  "**Các mode năng lượng của photon trong hốc.**",
+  "Trước hết xét một hốc một chiều, giới hạn bởi hai tấm dẫn (điện) song song cách nhau một khoảng $L$. Chứng minh rằng các mode năng lượng được phép trong hốc là\n$$\\varepsilon = \\frac{nhc}{2L}\\,,$$\ntrong đó $h$ là hằng số Planck, $c$ là tốc độ ánh sáng, và $n \\in \\mathbb{Z}^+$, tập hợp các số nguyên dương. Giải thích các lập luận vật lí được dùng để thiết lập biểu thức này.\n(Lưu ý: năng lượng của một mode là năng lượng cần cho một photon duy nhất trong mode đó, đo so với năng lượng chân không.)",
+  "Bây giờ xét tình huống tương tự trong hốc ba chiều, tức là một hình lập phương cạnh $L$. Thiết lập biểu thức của năng lượng được phép của mỗi mode $\\varepsilon = \\varepsilon(\\underline{n})$, trong đó $\\underline{n} = (n_1, n_2, n_3)$ là một bộ ba có thứ tự gồm các số nguyên dương dùng để đánh số mode.",
+  "**Số lấp đầy của một mode năng lượng cho trước.**\n\nVới mỗi mode năng lượng $\\underline{n}$, số photon trong mode là một số nguyên không âm, kí hiệu là $r \\in \\mathbb{Z}^+ \\cup \\{0\\}$. Mỗi photon thêm vào mode làm năng lượng tăng thêm $\\varepsilon(\\underline{n})$, do đó theo nhiệt động lực học thống kê, phân bố xác suất của số photon $r$ trong mode $\\underline{n}$ là\n$$P_{\\underline{n}}(r) = \\frac{1}{\\mathcal{Z}_{\\underline{n}}}e^{-r\\beta\\varepsilon(\\underline{n})}\\,,$$\ntrong đó $\\beta \\equiv 1/(k_BT)$ là nhiệt độ nghịch đảo, và hệ số chuẩn hóa\n$$\\mathcal{Z}_{\\underline{n}} = \\sum_{r=0}^{\\infty}e^{-r\\beta\\varepsilon(\\underline{n})} = \\frac{1}{1 - e^{-\\beta\\varepsilon(\\underline{n})}}$$\nđược gọi là hàm phân hoạch (tổng thống kê) của mode $\\underline{n}$.",
+  "Chứng minh rằng giá trị kì vọng của $r$ đối với mode $\\underline{n}$ là\n$$\\langle r\\rangle_{\\underline{n}} = -\\frac{1}{\\varepsilon(\\underline{n})}\\frac{d(\\log\\mathcal{Z}_{\\underline{n}})}{d\\beta}\\,.$$",
+  "Chứng minh rằng năng lượng toàn phần của các photon trong hình lập phương là\n$$U = 2\\sum_{n_1=0}^{\\infty}\\sum_{n_2=0}^{\\infty}\\sum_{n_3=0}^{\\infty}\\frac{\\varepsilon(\\underline{n})}{e^{\\beta\\varepsilon(\\underline{n})} - 1}\\,,$$\ntrong đó thừa số hai xuất phát từ hai mode độc lập ứng với mỗi $\\underline{n}$ (liên quan đến việc photon có spin 1).",
+  "**Giới hạn hốc lớn.**\n\nTrong giới hạn $L \\to \\infty$, phép lấy tổng chứa các đại lượng vô cùng bé và ta có\n$$U \\propto \\int_0^{\\infty}\\int_0^{\\infty}\\int_0^{\\infty}d\\epsilon_1\\,d\\epsilon_2\\,d\\epsilon_3\\,\\frac{\\varepsilon(\\underline{n})}{e^{\\beta\\varepsilon(\\underline{n})} - 1}\\,,$$\ntrong đó $\\epsilon_1, \\epsilon_2, \\epsilon_3$ là các biến liên tục nào đó có thứ nguyên năng lượng.",
+  "Chứng minh rằng\n$$\\frac{U}{L^3} = \\int_0^{\\infty}u_\\nu\\,d\\nu\\,,$$\ntrong đó $\\nu = \\epsilon/h$ là tần số của photon có năng lượng $\\epsilon$.",
+  "Độ chói phổ của bức xạ phát ra từ lỗ trên hốc là $B_\\nu = u_\\nu\\frac{c}{4\\pi}$, trong đó $c$ là tốc độ ánh sáng. Biểu thức của $B_\\nu$ mà bạn thu được (nếu làm đúng!) được gọi là định luật Planck.\n\nChứng minh rằng biểu thức bạn thu được phù hợp với định luật Rayleigh-Jeans ở tần số thấp\n$$B_\\nu = \\frac{2}{c^2}\\nu^2k_BT$$\nvà với gần đúng Wien ở tần số cao\n$$B_\\nu = \\frac{2h}{c^2}\\nu^3e^{-h\\nu/(k_BT)}\\,.$$"
+ ],
+ "6": [
+  "Thiết bị vẽ sơ lược dưới đây gồm hai khối giống hệt nhau nối với nhau, với điện thế $V_0$ được đặt vào so với đất như trong hình.\n\nMỗi khối gồm một cuộn dây dài có điện trở $R = 2\\ \\Omega$, được quấn với $n = 10^4$ vòng trên mỗi mét, và dọc theo trục của nó có một dây siêu dẫn. Mỗi dây siêu dẫn (kí hiệu $X$ và $Y$) có điện trở bằng không khi cảm ứng từ thấp hơn $B_0 = 10^{-2}\\ \\mathrm{T}$, nhưng có điện trở $S = 10\\ \\Omega$ khi bị một từ trường đủ lớn đưa sang trạng thái thường (không siêu dẫn).\n{{fig:fig6}}",
+  "Mô tả và giải thích thiết bị có thể hoạt động như một phần tử logic hai trạng thái bền như thế nào.",
+  "Tính các giới hạn của $V_0$."
+ ],
+ "7": [
+  "Một giáo viên vật lí liên sao chuyển động với vận tốc không đổi $v$ so với Trái Đất. Khi tên lửa của cô lướt sát qua lớp học trò của cô ở Trái Đất, cô phát tín hiệu để các em bắt đầu làm bài kiểm tra. Cô giáo muốn cả lớp có thời gian $T$ để hoàn thành bài kiểm tra.\n\nKhi nào cô nên gửi một chùm sáng trở lại Trái Đất để báo hiệu kết thúc bài kiểm tra?"
+ ]
+}

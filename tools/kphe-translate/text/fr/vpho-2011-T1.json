@@ -1,0 +1,31 @@
+{
+ "1": [
+  "Le corps 1 est une plaque mince, d'épaisseur uniforme et homogène, courbée en forme de gouttière constituant un quart de cylindre $AB$ ; il est rigide et court, d'axe $\\Delta$ et de rayon $R$, et il est attaché au point $O$ par des tiges rigides, minces et légères. Le corps 1 peut tourner sans frottement autour d'un axe fixe (confondu avec l'axe $\\Delta$) passant par le point $O$. Sur la Figure 1, $OA$ et $OB$ sont des tiges rigides de même longueur $R$ ; $OAB$ se trouve dans le plan perpendiculaire à l'axe $\\Delta$ qui contient le centre de masse $G$ du corps 1 ; $C$ est l'intersection de $OG$ avec la gouttière.\n{{fig:fig1}}",
+  "Trouvez la position du centre de masse $G$ du corps 1.",
+  "Le corps 1 est maintenu fixe, et on pose sur lui, le long d'une génératrice du corps 1, le corps 2, un cylindre creux homogène à paroi mince, de même longueur que le corps 1 et de rayon $r$ $(r < R)$. On écarte le corps 2 de sa position d'équilibre d'un petit angle $\\beta_0$ et on le lâche doucement.",
+  "Trouvez la période des petites oscillations du corps 2. Pendant les oscillations, le corps 2 roule toujours sans glisser sur le corps 1.",
+  "Soit $\\mu$ le coefficient de frottement statique entre le corps 1 et le corps 2. Trouvez la plus grande valeur de l'angle $\\beta_0$ pour laquelle le corps 2 ne glisse pas sur le corps 1 pendant l'oscillation harmonique.",
+  "On remplace le corps 2 par un petit corps 3. Le corps 3 se trouve dans le plan $OAB$. On écarte le corps 1 et le corps 3 de l'équilibre de sorte que $G$ et le corps 3 soient de part et d'autre du plan vertical contenant $\\Delta$, tous deux avec l'angle d'écart $\\alpha_0$ comme sur la Figure 2, puis on les lâche doucement. Négligez le frottement. Trouvez le temps le plus court au bout duquel le corps 3 atteint $C$.\n{{fig:fig2}}"
+ ],
+ "2": [
+  "Un récipient cylindrique contenant un gaz monoatomique, de longueur $L$ et d'aire de base $S$, se déplace dans une direction parallèle à son axe. La masse du gaz dans le récipient est $m$. À l'instant où le récipient se déplace avec l'accélération $a_0$ $(a_0 > 0)$, on commence à diminuer très lentement son accélération jusqu'à la valeur $\\dfrac{a_0}{2}$. Considérez le gaz comme un gaz parfait. Supposez qu'à chaque instant toutes les parties du gaz ont la même accélération et que la température est uniforme dans tout le gaz. Négligez la pesanteur.",
+  "Supposez que la température du gaz est toujours constante, égale à $T$, et que $\\dfrac{\\mu a_0 L}{RT} \\ll 1$, où $\\mu$ est la masse molaire du gaz et $R$ est la constante des gaz. Calculez :",
+  "La pression exercée par le gaz sur chacun des fonds du récipient lorsque l'accélération du récipient est $a$.",
+  "Le travail effectué par le gaz pendant cette diminution de l'accélération.",
+  "Supposez que le récipient est parfaitement isolé thermiquement et que la température du gaz varie très peu pendant que l'accélération diminue. La température initiale du gaz est $T$. Trouvez la variation de température du gaz au cours de ce processus."
+ ],
+ "3": [
+  "Un condensateur cylindrique a une longueur $L$, et les rayons de ses armatures sont $r$ et $R$. L'espace entre les armatures est rempli de deux couches diélectriques rigides de même épaisseur, de constantes diélectriques $\\varepsilon_1$ et $\\varepsilon_2$ (Figure 3). La couche diélectrique $\\varepsilon_1$ peut être retirée du condensateur. Le condensateur est relié aux bornes d'une source de tension constante $U$.\n{{fig:fig3}}\n\nÀ l'instant $t = 0$, on commence à retirer la couche diélectrique $\\varepsilon_1$ du condensateur à vitesse constante $v$. Supposez que le champ électrique n'existe que dans l'espace entre les armatures, et négligez tout frottement. Pour $0 < t < \\dfrac{L}{v}$ :",
+  "Écrivez la capacité du condensateur en fonction du temps $t$.",
+  "Calculez la force électrique exercée sur la couche diélectrique $\\varepsilon_1$ à l'instant $t$.",
+  "Déterminez l'intensité et le sens du courant à travers la source."
+ ],
+ "4": [
+  "Une lentille convergente concave-convexe en verre a pour indice de réfraction $n = 1.5$, comme sur la Figure 4. La face concave a pour rayon $R_1 = 5.5\\ \\mathrm{cm}$ et pour sommet $O_1$. La face convexe a pour rayon $R_2$ et pour sommet $O_2$. La distance est $O_1O_2 = 0.5\\ \\mathrm{cm}$. Une source ponctuelle $S$ est placée exactement au centre de la face concave et envoie un faisceau de grande ouverture sur la lentille.\n{{fig:fig4}}",
+  "On considère un faisceau conique issu de $S$ tombant sur la lentille, avec un angle $\\alpha = 15^\\circ$ entre la génératrice et l'axe du cône. Pour $R_2 = 3\\ \\mathrm{cm}$, déterminez les positions du premier et du dernier point de la bande formée par les intersections des droites portant les rayons sortant de la lentille avec l'axe principal.",
+  "Trouvez la valeur de $R_2$ pour laquelle le faisceau sortant de la lentille est un faisceau large de rayons concourants."
+ ],
+ "5": [
+  "Dans un atome d'hydrogène, l'électron se déplace initialement sur une orbite circulaire de rayon $r = 2.12\\times 10^{-10}\\ \\mathrm{m}$ autour du noyau sous l'effet de la force de Coulomb. On n'utilise que les lois de la physique classique pour étudier le mouvement de l'électron dans l'atome. Selon celles-ci, lorsque l'électron se déplace avec une accélération $a$, l'atome rayonne de l'énergie électromagnétique avec la puissance $P = \\dfrac{2ke^2}{3c^3}a^2$ (où $c = 3\\times 10^{8}\\ \\mathrm{m/s}$ ; $e = 1.6\\times 10^{-19}\\ \\mathrm{C}$ ; $k = 9\\times 10^{9}\\ \\mathrm{N\\,m^2/C^2}$). Considérez que l'accélération totale $a$ de l'électron est l'accélération centripète. Calculez le temps nécessaire pour que le rayon de l'orbite diminue jusqu'à $r_0 = 0.53\\times 10^{-10}\\ \\mathrm{m}$, et estimez combien de tours l'électron effectue pendant ce temps."
+ ]
+}

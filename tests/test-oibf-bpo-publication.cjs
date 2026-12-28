@@ -89,9 +89,13 @@ test('OIbF paper choices show Korean editions in Korean and source editions in E
   const slot = THEORY.oibf['2026'].f.T;
   const options = PaperLanguages.files(slot);
   assert.deepEqual(PaperLanguages.archiveChoices('oibf', 'ko', options), {ko: slot.ko.paper});
-  assert.deepEqual(PaperLanguages.archiveChoices('oibf', 'en', options), {en: slot.paper, es: options.es});
+  // English readers get the English and Spanish editions plus HaslaLab's translations, never the Korean one.
+  const {ko, ...others} = options;
+  assert.equal(others.en, slot.paper);
+  for (const lang of ['ar', 'bn', 'de', 'es', 'fr', 'hi', 'id', 'ja', 'pt', 'ru', 'vi', 'zh']) assert.ok(others[lang], lang);
+  assert.deepEqual(PaperLanguages.archiveChoices('oibf', 'en', options), others);
   assert.deepEqual(PaperLanguages.bundle([slot], 'ko', 'oibf').papers, {ko: [slot.ko.paper]});
-  assert.deepEqual(PaperLanguages.bundle([slot], 'en', 'oibf').papers, {en: [slot.paper], es: [options.es]});
+  assert.deepEqual(PaperLanguages.bundle([slot], 'en', 'oibf').papers, Object.fromEntries(Object.entries(others).map(([lang, file]) => [lang, [file]])));
   assert.deepEqual(PaperLanguages.bundle([{paper: options.es}], 'ko', 'oibf').papers, {});
   const historic = THEORY.oibf['2007'].f.T1.supplements;
   assert.match(PaperLanguages.supplements(historic, 'ko')[0].url, /_KO\.pdf$/);

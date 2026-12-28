@@ -1,0 +1,33 @@
+{
+ "1": [
+  "Sur un plan incliné d'un angle $\\alpha$ par rapport à l'horizontale, on place un coin d'angle $\\beta$ et de masse $m_1$, ainsi qu'une sphère pleine homogène de masse $m_2$ et de rayon $R$ (Figure 1). On lâche le système, et l'on ne considère que les processus pendant lesquels le coin glisse encore sur le plan incliné. L'accélération de la chute libre est $g$.\n{{fig:fig1}}",
+  "On considère $\\alpha = \\beta$, $m_1 \\gg m_2$. Déterminez l'accélération de la sphère par rapport au coin pendant que la sphère se déplace encore sur le coin, dans les cas suivants :",
+  "Tout frottement est négligé.",
+  "La sphère roule sans glisser sur le coin et le coin glisse sans frottement sur le plan incliné. Le frottement de roulement est négligé.",
+  "On considère $\\beta = 2\\alpha = 60^{\\circ}$, $m_1 = m_2$. Pendant le mouvement de la sphère et du coin, la sphère roule sans glisser sur le coin et le coin glisse sans frottement sur le plan incliné. Déterminez l'accélération du coin pendant que la sphère roule encore sur le coin.",
+  "Après que la sphère a quitté le coin, on retient la sphère tandis que le coin glisse dans une région de coefficient de frottement $\\mu = k.s$, où $s$ est la distance parcourue par le coin depuis qu'il est entré complètement dans cette région et $k$ est une constante positive. Après avoir parcouru une distance $s$ égale à $S_0$, le coin s'arrête. Calculez le temps $\\tau$ que met le coin pour parcourir la distance $S_0$."
+ ],
+ "2": [
+  "Une mole d'un gaz parfait diatomique décrit le cycle $ABCDA$ sur le diagramme $p$-$V$, constitué du processus adiabatique $AB$, du processus isotherme $BC$, du processus isotherme $DA$ et du processus $CD$ dans lequel la pression est proportionnelle au volume (Figure 2). La température absolue dans le processus $DA$ est le double de la température absolue dans le processus $BC$. On donne $p_C = 4\\cdot 10^5\\ \\mathrm{N/m^2}$, $V_C = V_A = 5\\ \\mathrm{dm^3}$.\n{{fig:fig2}}",
+  "Déterminez les paramètres d'état $p_A$, $p_B$, $V_B$, $V_D$, $p_D$.",
+  "Soit $E$ le point d'intersection des courbes $AB$ et $CD$. Calculez le travail du cycle $EBCE$."
+ ],
+ "3": [
+  "Supposons qu'il existe dans l'espace un champ magnétique à symétrie cylindrique autour de l'axe de symétrie $\\Delta$. L'induction magnétique en un point situé à la distance $r$ de l'axe $\\Delta$ est presque parallèle à l'axe $\\Delta$ et a pour norme $B(r) = \\dfrac{A}{r^n}$ ($n = \\dfrac{2}{3}$ et $A$ est une constante positive).\n\nUne particule de masse $m$ et de charge $q$ ($q > 0$) se déplace dans un plan perpendiculaire à l'axe $\\Delta$. Négligez toutes les forces autres que la force magnétique. Initialement, la particule a un mouvement uniforme sur une orbite circulaire de rayon $R$ dont le centre $O$ se trouve sur l'axe $\\Delta$.",
+  "Déterminez la vitesse linéaire et la vitesse angulaire de la particule.",
+  "Pendant qu'elle se déplace uniformément sur l'orbite circulaire de rayon $R$ ci-dessus, la particule subit pendant un temps court une force extérieure, qui la déplace d'une petite distance $x_0$ suivant la direction radiale ($x_0 \\ll R$). Ensuite, la particule oscille périodiquement suivant la direction radiale passant par la particule. Trouvez la période de cette oscillation.",
+  "Supposez qu'initialement la particule se trouve en un point $M$ dont la distance à l'axe $\\Delta$ est $R_1$, et qu'elle a une vitesse dirigée radialement en s'éloignant de l'axe. Au cours du mouvement, la distance maximale de la particule à l'axe $\\Delta$ est $R_2$. Calculez la vitesse initiale de la particule."
+ ],
+ "4": [
+  "Une source lumineuse ponctuelle se trouve à l'intérieur d'un liquide, à une distance $H$ de la surface du liquide. Une personne place son œil dans l'air au-dessus de la surface du liquide pour observer l'image de la source lumineuse.",
+  "Supposez que le liquide est homogène et a un indice de réfraction $n = 1.5$. Calculez la distance de l'image de la source lumineuse à la surface du liquide dans les cas suivants :",
+  "L'œil regarde la source lumineuse suivant la direction perpendiculaire à la surface du liquide.",
+  "L'œil regarde la source lumineuse suivant une direction faisant un angle $\\alpha = 60^{\\circ}$ avec la surface du liquide.",
+  "Supposez que l'indice de réfraction du liquide ne varie que dans la direction perpendiculaire à la surface du liquide selon $n = \\sqrt{2 + \\dfrac{y}{H}}$, où $y$ est la distance du point considéré à la surface du liquide. Un rayon lumineux issu de la source sort de la surface du liquide et parvient à l'œil suivant une direction faisant un angle $\\alpha = 60^{\\circ}$ avec la surface du liquide. À quelle distance horizontale de la source lumineuse ce rayon sort-il du liquide ?"
+ ],
+ "5": [
+  "Sur une voiture située à une distance $s$ d'un observateur, on place une source sonore de fréquence constante $f_0 = 600\\ \\mathrm{Hz}$. On fait avancer la voiture avec une accélération uniforme $a = 3\\ \\mathrm{m/s^2}$ vers l'observateur. Un récepteur sonore est placé à la position de l'observateur. La fréquence sonore reçue en fonction du temps $t$ compté à partir du moment où la voiture se met en mouvement (pris comme origine des temps, $t = 0$) est donnée dans le tableau suivant :\n\n| $t\\ (\\mathrm{s})$ | $3$ | $6$ | $9$ | $12$ | $15$ |\n|---|---|---|---|---|---|\n| $f\\ (\\mathrm{Hz})$ | $608$ | $626$ | $645$ | $666$ | $690$ |",
+  "Supposez que, pendant le temps que met le son pour aller de la voiture à l'observateur, la vitesse de la voiture varie de façon négligeable. À l'aide du tableau de données ci-dessus, déterminez la vitesse du son $v_a$.",
+  "Sans négliger la variation de la vitesse de la voiture pendant le temps que met le son pour aller de la voiture à l'observateur, utilisez le tableau de données ci-dessus pour déterminer la vitesse du son $v_a$ et la distance initiale $s$."
+ ]
+}

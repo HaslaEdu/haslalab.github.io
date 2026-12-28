@@ -1,0 +1,61 @@
+{
+ "1": [
+  "Sebuah proyektil ditembakkan ke atas sepanjang lereng dengan sudut kemiringan $\\beta$ terhadap sumbu $x$ dengan kecepatan awal $v_0$ dan sudut $\\theta$ terhadap sumbu $x$, dengan $\\theta > \\beta$. Lereng dan proyektil keduanya bermula di titik asal. Nyatakan semua jawaban dalam $v_0, \\beta, \\theta$ dan $g$.\n{{fig:fig1}}",
+  "Tentukan waktu yang diperlukan proyektil untuk mendarat kembali di lereng.",
+  "Tentukan jarak yang telah ditempuhnya ke atas sepanjang lereng.",
+  "Buktikan bahwa untuk jarak maksimum, $-\\cot 2\\theta = \\tan\\beta$."
+ ],
+ "2": [
+  "Seorang pria berada di dalam elevator yang ditahan oleh tali pada sebuah katrol. Ujung lain tali itu ditarik oleh pria di dalam elevator tersebut. Pria dan elevator mempunyai massa total $M$. Lihat gambar di bawah.\n{{fig:fig2a}}",
+  "Tentukan gaya minimum yang perlu dikerjakan pria itu untuk bergerak ke atas.",
+  "Misalkan elevator bergerak setinggi $h$ ke atas. Dengan meninjau perubahan energi potensial gravitasi, berikan komentar tentang kekekalan energi.",
+  "Saya mempunyai sebuah yo-yo (lihat gambar) dengan momen inersia $I = bMR^2$ terhadap sumbu pusatnya. Koefisien gesekannya adalah $\\mu$.\n{{fig:fig2b}}\n[Gambar: tali ditarik horizontal dari jari-jari dalam $r$, \"ditarik dengan kelajuan konstan $u$ / ditarik dengan $T$\"; jari-jari luar $R$; \"Massa $M$, Momen Inersia $\\beta MR^2$\"; koefisien gesekan $\\mu$ dengan lantai.]",
+  "Jika saya menarik tali dengan kelajuan konstan $u$, tentukan kecepatan pusat massa, dengan anggapan tidak ada slip.",
+  "Sekarang, saya menarik tali dengan gaya tegang konstan $T$. Tunjukkan bahwa syarat agar gesekan mengarah ke kiri adalah $r < bR$, masih dengan anggapan tidak ada slip.",
+  "Tinjau sekarang keadaan ketika terjadi slip. Berapakah $T$ minimum yang diperlukan agar gesekan mengarah ke kiri?",
+  "Tinjau limit $r \\to bR$, dan jelaskan mengapa jawaban Anda masuk akal."
+ ],
+ "3": [
+  "Sebuah momen dipol magnetik $\\mu$ membentuk sudut $\\theta$ dengan sumbu $x$, dan ditempatkan dalam medan magnet konstan seragam $\\mathbf{B} = B\\hat{\\mathbf{i}}$. Misalkan dipol itu mempunyai momen inersia $I$ terhadap sumbu $z$.\n{{fig:fig3}}",
+  "Sebutkan sumbu rotasi dipol.",
+  "Tentukan torsi pada dipol magnetik, sebagai vektor dalam koordinat Kartesius.",
+  "Tentukan usaha yang dilakukan torsi ketika dipol berotasi dari $\\theta_{\\mathrm{i}} = \\frac{\\pi}{4}\\ \\mathrm{rad}$ ke $\\theta_{\\mathrm{f}} = 0\\ \\mathrm{rad}$, dan tentukan perubahan energi potensialnya.",
+  "Tunjukkan bahwa untuk $\\theta$ kecil, gerak dipol adalah harmonik sederhana, dan peroleh ungkapan untuk periode osilasinya.",
+  "Misalkan $\\mathbf{B}$ sekarang berubah terhadap posisi $y$ (bertambah dengan bertambahnya komponen $\\hat{\\mathbf{j}}$). Sebutkan apakah akan ada gaya total dan torsi total pada dipol."
+ ],
+ "4": [
+  "Diketahui suatu gaya sentral sedemikian rupa sehingga $F(r) = m\\left(\\ddot{r} - r\\dot{\\theta}^2\\right)$, dengan menggunakan substitusi $u = \\frac{1}{r}$, buktikan persamaan Binet $F(u) = -\\frac{L^2u^2}{m}\\left(\\frac{\\mathrm{d}^2u}{\\mathrm{d}\\theta^2} + u\\right)$, dengan $L$ adalah momentum sudut.",
+  "Sebuah planet mengalami gaya sentral dari Matahari dan bergerak pada orbit lingkaran berjari-jari $a$, seperti pada gambar di bawah:\n{{fig:fig4}}\n\nJika $F(r) = -Cr^n$, dengan $C$ suatu konstanta, tentukan nilai $n$."
+ ],
+ "5": [
+  "Tentukan hambatan efektif antara terminal-terminal rangkaian di bawah.\n{{fig:fig5a}}",
+  "Tinjau rangkaian RL di bawah dengan hambatan $R$, induktansi $L$, dan baterai dengan ggl $E$. Sakelar mula-mula berada pada posisi $A$. $I_0$ adalah arus awal yang melalui rangkaian, dan $I_0 < \\frac{E}{R}$. Pada waktu $t = 0$, sakelar dipindahkan ke posisi $B$. Tunjukkan bahwa arus baru dalam rangkaian pada waktu $\\Delta t$ setelah sakelar dipindahkan diberikan oleh $\\left(I_0 - \\frac{E}{R}\\right)\\exp\\left(-\\frac{R}{L}\\Delta t\\right) + \\frac{E}{R}$.\n{{fig:fig5b}}",
+  "Sakelar kemudian dipindahkan kembali ke posisi $A$. Tentukan arus baru dalam rangkaian pada selang waktu $\\Delta t$ berikutnya setelah sakelar dipindahkan kembali.",
+  "Sakelar dipindahkan bolak-balik antara $A$ dan $B$ dengan selang waktu teratur $\\Delta t$. Tentukan arus keadaan tunak pada $t \\to \\infty$."
+ ],
+ "6": [
+  "Tinjau sebuah kubus dengan indeks bias $n = 1.33$. Cahaya masuk dari permukaan atas kubus di pusatnya, dengan sudut $45^\\circ$. Tentukan apakah cahaya akan keluar melalui muka samping, dan jika ya, tentukan sudut keluarnya.",
+  "Tinjau pelat datar dengan $n$ yang bertambah secara linear terhadap ketebalan, dari $n = 1$ di bagian atas hingga $n = 2$ di bagian bawah. Pelat itu dikelilingi ruang hampa. Jika cahaya masuk dengan sudut $45^\\circ$, buatlah sketsa lintasan cahaya dalam medium. Pada sudut berapa cahaya keluar?",
+  "Buktikan bahwa syarat interferensi konstruktif sistem pada gambar di bawah ini adalah $\\frac{2t}{\\cos x}\\left(n - \\sin x\\sin y\\right) = \\left(m + \\frac{1}{2}\\right)\\lambda$.\n{{fig:fig6}}",
+  "Dengan menggunakan nilai numerik $n = 1.33, t = 875\\ \\mathrm{nm}$ dan $y = 45^\\circ$, panjang gelombang manakah dalam spektrum cahaya tampak yang akan mengalami interferensi konstruktif?"
+ ],
+ "7": [
+  "Tinjau diagram $P-V$ siklus Brayton berikut, yang terdiri atas dua proses isobarik dan dua proses adiabatik:\n{{fig:fig7a}}\n\nDiketahui bahwa $P_2 = 3P_1$, $V_2 = 2V_1$, dan gasnya monoatomik (sehingga $\\gamma = \\frac{5}{3}$).",
+  "Tunjukkan bahwa efisiensi termodinamika siklus Brayton adalah $\\eta = 1 - \\left(\\frac{P_2}{P_1}\\right)^{\\frac{1}{\\gamma}-1}$, dan hitung nilai numeriknya dalam skenario ini.",
+  "Sebuah siklus Carnot seperti ditunjukkan pada gambar di bawah berjalan dengan nilai tekanan dan volume yang sama.\n{{fig:fig7b}}\n\nTentukan efisiensi termodinamika siklus Carnot ini.",
+  "Anda seharusnya mendapati bahwa efisiensi siklus Brayton lebih tinggi daripada efisiensi siklus Carnot. Jelaskan mengapa siklus Brayton dapat lebih efisien daripada siklus Carnot dalam kasus ini."
+ ],
+ "8": [
+  "Dua spesies radioaktif $A$ dan $B$ mempunyai jumlah awal yang sama. Setelah 10 menit, $N_A = 100N_B$. Jika diketahui dua kali umur rata-rata $A$ sama dengan tiga kali umur rata-rata $B$, tentukan umur rata-rata $B$.",
+  "Buktikan bahwa panjang gelombang de Broglie sebuah partikel dengan massa diam $m$ dan energi kinetik $K$ dapat ditulis sebagai $\\lambda = \\frac{hc}{\\sqrt{K(K+qmc^2)}}$, dengan $q$ suatu konstanta yang harus ditentukan.",
+  "Panjang gelombang Compton didefinisikan sebagai $\\lambda_{\\mathrm{c}} = \\frac{h}{mc}$. Untuk sebuah partikel yang energi kinetiknya 3 kali energi diamnya, tentukan nilai $\\frac{\\lambda}{\\lambda_{\\mathrm{c}}}$."
+ ],
+ "9": [
+  "Tuliskan transformasi Lorentz untuk vektor-4 $(\\omega, c\\mathbf{k})$, dengan $|\\mathbf{k}| = \\frac{\\omega}{c}$ adalah vektor gelombang/bilangan gelombang vektor dari gelombang itu.",
+  "Buktikan bahwa besaran $\\mathbf{k}\\cdot\\mathbf{r} - \\omega t$ invarian Lorentz, dengan $\\mathbf{r}$ adalah posisi.",
+  "Sebuah cermin tipis bergerak dengan kelajuan relativistik $v$ ke kanan, dan dihujani sinar-sinar cahaya yang bergerak ke kiri. Semua sinar cahaya datang secara normal pada cermin.\n{{fig:fig9}}",
+  "Frekuensi foton yang datang adalah $\\omega_{\\mathrm{i}}$ ketika diukur dalam kerangka laboratorium. Tentukan frekuensi sudut foton yang dipantulkan $\\omega_{\\mathrm{r}}$ dalam kerangka laboratorium. Anda boleh menggunakan $\\beta = \\frac{v}{c}$ untuk menyederhanakan jawaban Anda.\n\nYa, $\\omega$ di sini didefinisikan sebagai frekuensi, bukan frekuensi sudut. Notasi yang aneh.",
+  "Tentukan energi satu foton yang dipantulkan.",
+  "Fluks energi rata-rata foton yang datang adalah $P_{\\mathrm{i}}$. Tentukan fluks energi rata-rata yang dipantulkan $P_{\\mathrm{r}}$."
+ ]
+}

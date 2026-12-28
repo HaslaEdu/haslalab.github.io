@@ -1,0 +1,21 @@
+{
+ "2": [
+  "Kebanyakan sistem fisis tidak konservatif karena adanya gaya disipatif. Gesekan adalah contoh gaya semacam itu. Dalam soal ini kita meninjau contoh-contoh sistem seperti itu dengan kasus gesekan yang paling sederhana, yaitu gesekan viskos.",
+  "**Bagian A. Medium diam (4 poin)**\n\nSebuah partikel bermassa $m$ bergerak dalam medium yang diam, dan padanya bekerja gaya gesek viskos $\\vec F_{\\mathrm{fr}} = -\\varepsilon m \\vec v$, dengan $\\vec v$ adalah kecepatan partikel. Percepatan jatuh bebas adalah $\\vec g$; mula-mula partikel berada di titik asal dan mempunyai kecepatan $\\vec v_0$.",
+  "Tentukan lintasan $\\vec r(t)$ partikel ini. Nyatakan jawabannya dalam bentuk vektor dalam $\\vec v_0$, $\\vec g$, $\\varepsilon$, atau nyatakan komponen-komponen vektor $\\vec r(t)$ dalam sistem koordinat Kartesius sebagai fungsi waktu dalam komponen-komponen vektor $\\vec v_0$, $\\vec g$.",
+  "Bagaimana daya kehilangan energi $P(t)$, yang terdisipasi sebagai kalor, bergantung pada waktu? Nyatakan jawabannya dalam $\\vec v_0$, $\\vec g$, $\\varepsilon$, $t$, $m$.",
+  "Sekarang tinjau gerak partikel tanpa gravitasi, tetapi kini padanya bekerja gaya berputar dengan besar konstan $F_x = F_0\\cos(\\omega t)$, $F_y = F_0\\sin(\\omega t)$.",
+  "Tentukan daya kehilangan $P$ yang terdisipasi sebagai kalor setelah waktu yang lama $t \\gg 1/\\varepsilon$ sejak gaya mulai dikerjakan. Nyatakan jawabannya dalam $F_0$, $\\varepsilon$, $m$, $\\omega$.",
+  "**Bagian B. Medium berputar (7 poin)**\n\nSebuah partikel bermassa $m$ berada dalam medium yang berputar dengan kecepatan sudut $\\omega$ terhadap sumbu vertikal $z$; percepatan jatuh bebas adalah $\\vec g = -g\\vec e_z$, gaya geseknya adalah $\\vec F = -\\varepsilon m \\vec v_{\\mathrm{rel}}$, dengan $\\vec v_{\\mathrm{rel}}$ adalah kecepatan partikel relatif terhadap medium. Pada saat awal partikel diam di titik dengan koordinat $(x_0, y_0, z_0) = (r_0, 0, 0)$.\n{{fig:fig2}}",
+  "Tentukan kebergantungan $z(t)$. Nyatakan jawabannya dalam $r_0$, $\\varepsilon$, $g$.",
+  "Nyatakan $\\ddot x$ dan $\\ddot y$ dalam $x$, $y$, $\\dot x$, $\\dot y$, $\\varepsilon$, dan $\\omega$.",
+  "Diketahui bahwa persamaan yang telah Anda peroleh mempunyai solusi berbentuk\n$$(x(t), y(t)) = \\left(Ae^{at}\\cos(\\Omega t + \\varphi_0), Ae^{at}\\sin(\\Omega t + \\varphi_0)\\right).$$\nFungsi-fungsi ini merupakan solusi untuk nilai $\\varphi_0$ sembarang; khususnya, untuk $\\varphi_0 = 0$ dan $\\varphi_0 = \\pi/2$ kita peroleh\n$$(x_1(t), y_1(t)) = \\left(Ae^{at}\\cos(\\Omega t), Ae^{at}\\sin(\\Omega t)\\right),$$\n$$(x_2(t), y_2(t)) = \\left(-Ae^{at}\\sin(\\Omega t), Ae^{at}\\cos(\\Omega t)\\right).$$\nTerdapat dua pasangan nilai parameter $(a, \\Omega)$ yang mungkin.",
+  "Dengan menggunakan solusi $(x_1, y_1)$, peroleh sistem persamaan yang dapat digunakan untuk menentukan nilai konstanta $a$ dan $\\Omega$ yang mungkin. Jawabannya juga boleh memuat $\\varepsilon$, $\\omega$.",
+  "Selesaikan sistem persamaan yang telah Anda peroleh dan tentukan pasangan nilai yang sesuai $(a_1, \\Omega_1)$ dan $(a_2, \\Omega_2)$, dengan $a_2 > a_1$. Nyatakan jawabannya dalam $\\varepsilon$, $\\omega$.",
+  "Tentukan nilai hampiran besaran-besaran ini untuk kasus $\\varepsilon \\ll \\omega$ dan $\\varepsilon \\gg \\omega$.",
+  "Selanjutnya kita akan menggunakan notasi\n$$A\\vec r_{1i} = \\left(Ae^{a_i t}\\cos(\\Omega_i t), Ae^{a_i t}\\sin(\\Omega_i t)\\right),\\ A\\vec r_{2i} = \\left(-Ae^{a_i t}\\sin(\\Omega_i t), Ae^{a_i t}\\cos(\\Omega_i t)\\right).$$\nDi sini indeks $i$ dapat mengambil dua nilai $1, 2$, yang bersesuaian dengan dua nilai $(a, \\Omega)$ yang mungkin.",
+  "Solusi sembarang sistem persamaan tersebut berbentuk\n$$(x(t), y(t)) = A\\vec r_{11} + B\\vec r_{12} + C\\vec r_{21} + D\\vec r_{22}.$$\nDengan menggunakan syarat awal yang diberikan pada pengantar bagian ini, nyatakan $A$, $B$, $C$, dan $D$ dalam $r_0$, $a_1$, $a_2$, $\\Omega_1$, dan $\\Omega_2$.",
+  "Buatlah sketsa kualitatif lintasan partikel pada bidang $xy$ untuk kasus $\\varepsilon \\ll \\omega$ dan $\\varepsilon \\gg \\omega$.",
+  "Tentukan daya kehilangan energi $P$ yang terdisipasi sebagai kalor pada saat partikel berada di titik dengan koordinat $\\vec r = (x, y, z)$ dan bergerak dengan kecepatan $\\vec v = (v_x, v_y, v_z)$."
+ ]
+}

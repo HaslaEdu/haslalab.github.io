@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Uma barra rígida e homogênea $AB$, de seção transversal constante, massa $M$ e comprimento $AB = L$, tem um pequeno corpo de massa $m = M/4$ preso em sua extremidade $B$. A barra é mantida na horizontal, suspensa por dois fios leves e inextensíveis $O_1A$ e $O_2B$ (ver a figura). O ângulo entre o fio $O_1A$ e a vertical é $\\alpha_0$.\n{{fig:fig1}}",
+  "Calcule a tração $T_0$ no fio $O_1A$.",
+  "O fio $O_2B$ é cortado. Calcule a tração $T$ no fio $O_1A$ e a aceleração angular da barra imediatamente após o corte."
+ ],
+ "2": [
+  "Uma esfera de gelo à temperatura $t_0 = 0^\\circ\\mathrm{C}$ é introduzida profundamente em um grande lago cuja água está à temperatura uniforme $t_1 = 20^\\circ\\mathrm{C}$ e ali mantida em repouso. Devido à troca de calor, a esfera derrete gradualmente. Suponha que a troca de calor entre a água do lago e a esfera de gelo se deva apenas à condução térmica. A condutividade térmica da água é $k = 0.6\\ \\mathrm{J\\,s^{-1}\\,m^{-1}\\,K^{-1}}$; o calor latente de fusão do gelo é $\\lambda = 334\\times 10^{3}\\ \\mathrm{J\\,kg^{-1}}$; a densidade do gelo é $\\rho = 920\\ \\mathrm{kg\\,m^{-3}}$; o calor transferido através de uma área $S$ perpendicular à direção de propagação do calor em um tempo $dt$ é $dQ = -kS\\dfrac{dT}{dx}dt$, em que $\\dfrac{dT}{dx}$ é a variação da temperatura por unidade de comprimento ao longo da direção de propagação do calor.\n\nA partir do instante em que a esfera de gelo tem raio $R_0 = 1.5\\ \\mathrm{cm}$, determine:",
+  "O tempo para que a esfera derreta completamente.",
+  "O tempo para que o raio da esfera se reduza à metade."
+ ],
+ "3": [
+  "Um sistema de coordenadas $Oxyz$ tem seu eixo $Oz$ apontando verticalmente para cima. Na região $z \\le 0$ há um campo magnético uniforme com vetor indução $\\vec{B} = (0, B, 0)$. Inicialmente, na região $z > 0$ (onde não há campo), há uma espira circular supercondutora, rígida e fina, de raio $R$ e autoindutância $L$, percorrida por uma corrente constante $I_0$. A espira é então levada para a região $z < 0$ e ali suspensa por um fio fino não condutor. Quando a espira está em equilíbrio estável no campo, o ângulo entre o vetor $\\vec{B}$ e sua projeção no plano da espira é $\\alpha$.",
+  "Esboce o gráfico de $\\sin\\alpha$ em função de $B$.",
+  "Sejam $R = 8\\ \\mathrm{cm}$, $L = 10\\ \\mathrm{mH}$, $B = 0.5\\ \\mathrm{T}$ e $I_0 = 2\\ \\mathrm{A}$. Calcule o trabalho realizado pela força magnética até que $1/3$ da área da espira tenha sido lentamente puxado para fora da região do campo."
+ ],
+ "4": [
+  "Um raio de luz branca incide sobre uma face lateral de um prisma triangular equilátero com ângulo de incidência $i = 45^\\circ$. Devido à dispersão, os raios monocromáticos emergem da segunda face lateral do prisma com diferentes ângulos de desvio em relação ao raio branco. O índice de refração do prisma varia muito lentamente dos raios vermelhos aos violeta; o índice de refração para a luz amarela é $n_v = 1.653$.",
+  "Calcule o ângulo de desvio $D_v$ do raio amarelo após emergir do prisma.",
+  "Dois raios monocromáticos que emergem do prisma formam entre si um pequeno ângulo $\\Delta i'$. Determine a diferença $\\Delta n$ entre os índices de refração do prisma para esses dois raios. Calcule $\\Delta n$ para $\\Delta i' = 2^\\circ$."
+ ],
+ "5": [
+  "Em uma nuvem espessa de vapor de água de densidade uniforme, uma gota de água esférica de raio muito pequeno (tratada como partícula pontual) cai a partir do repouso (velocidade inicial $0$). À medida que ela se move através da nuvem, sua massa aumenta porque a água da nuvem adere a ela. Suponha que a taxa de aumento da massa da gota seja proporcional à área da superfície da gota e à sua velocidade, com coeficiente de proporcionalidade $k$. A gota permanece sempre esférica. A aceleração da gravidade é $g$, a densidade da água $\\rho$ é constante e a resistência do ar é desprezada. Após um tempo suficientemente longo, a gota ainda está na nuvem e se move com aceleração constante. Durante esse movimento com aceleração constante, determine a massa e a velocidade da gota em função do tempo de queda."
+ ],
+ "6": [
+  "A velocidade da luz em um líquido em repouso é $c/n$, em que $c$ é a velocidade da luz no vácuo e $n$ é o índice de refração do líquido. Verifica-se que a velocidade da luz $u$ (em relação ao laboratório) em um líquido que escoa com velocidade $v$ (em relação ao laboratório) pode ser escrita como\n$$u = \\frac{c}{n} + kv$$\nem que $k$ é chamado de coeficiente de arrastamento.",
+  "Em 1851, Fizeau realizou o experimento com água corrente ($n = 4/3$) e mediu $k = 0.44$. Usando a fórmula relativística de adição de velocidades, determine o valor de $k$.",
+  "Se for usada uma fonte de luz monocromática de comprimento de onda $\\lambda$ e o índice de refração do líquido depender do comprimento de onda segundo $n(\\lambda) = a + \\dfrac{b}{\\lambda^2}$ ($a$ e $b$ são coeficientes que dependem do líquido), qual será o coeficiente $k$?\n\nConsidere $v \\ll c$ e $(1 + x)^\\gamma \\approx 1 + \\gamma x$ para $|x| \\ll 1$."
+ ],
+ "7": [
+  "Em um tubo cilíndrico de pequeno diâmetro, um gás escoa em regime estacionário ao longo de linhas de corrente paralelas ao eixo do tubo. A velocidade do escoamento diminui do eixo em direção à parede devido ao atrito interno entre as camadas. A velocidade é máxima no eixo e igual a $0$ junto à parede. A força de atrito interno entre duas camadas de gás adjacentes é $f_{ms} = \\eta A\\dfrac{dv}{dr}$, em que $A$ é a área de contato entre as duas camadas, $\\dfrac{dv}{dr}$ é a variação da velocidade por unidade de comprimento na direção perpendicular ao escoamento e $\\eta$ é a viscosidade, cujo valor depende do diâmetro molecular $d$ e da temperatura $T$ do gás segundo\n$$\\eta = \\frac{2}{3d^2}\\left(\\frac{mk_BT}{\\pi^3}\\right)^{1/2}$$\nem que $m$ é a massa de uma molécula do gás e $k_B$ é a constante de Boltzmann.\n\nSão fornecidos os seguintes equipamentos:\n- um cilindro de nitrogênio com pressão de saída constante;\n- 1 válvula para variar a vazão do gás;\n- 1 tubo capilar cilíndrico de comprimento $L$ e raio $R$;\n- 1 medidor de vazão de gás;\n- 1 manômetro de água em forma de U;\n- um termômetro para medir a temperatura ambiente, e os tubos e conexões necessários.\n\nTarefas:",
+  "Deduza uma fórmula para a vazão do gás através do tubo em termos das dimensões do tubo, da diferença de pressão entre as extremidades do tubo e da viscosidade do gás.",
+  "Proponha um método experimental: desenhe o esquema da montagem experimental e descreva o procedimento para determinar o diâmetro de uma molécula de nitrogênio."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "1": [
+  "Ein Raumfahrzeug soll von der Erde zum Saturn geschickt werden. Der Hohmann-Transfer ist ein Manöver, das das Raumfahrzeug von der (als kreisförmig angenommenen) Umlaufbahn der Erde um die Sonne auf die (ebenfalls als kreisförmig angenommene) Umlaufbahn des Saturns um die Sonne überführt. Dazu wird das Raumfahrzeug auf eine elliptische Bahn gebracht, deren Perihel die Erdbahn und deren Aphel die Saturnbahn berührt.\n{{fig:fig1}}",
+  "Nehmen Sie an, dass sich das Raumfahrzeug anfangs mit der Geschwindigkeit der Erde um die Sonne bewegt, und berechnen Sie die Geschwindigkeitsänderung $\\Delta v$, die das Raumfahrzeug für den Übergang von der Erdbahn auf die elliptische Bahn benötigt. Vernachlässigen Sie die Gravitationskräfte von Erde und Saturn auf das Raumfahrzeug. Verwenden Sie in Ihrer Rechnung die folgenden Konstanten (und die zugehörigen Symbole).\nGeschwindigkeit der Erde um die Sonne: $v_\\oplus = 2.97\\times 10^{4}\\ \\mathrm{m/s}$\nBahnradius der Erde $r_\\oplus = 1.50\\times 10^{11}\\ \\mathrm{m}$\nBahnradius des Saturns $r_{\\mathrm{Saturn}} = 1.43\\times 10^{12}\\ \\mathrm{m}$\nMasse der Sonne $M_\\odot = 1.99\\times 10^{30}\\ \\mathrm{kg}$\nGravitationskonstante $G = 6.67\\times 10^{-11}\\ \\mathrm{Nm^2/kg^2}$",
+  "Berechnen Sie die Zeit, die das Raumfahrzeug für den Flug von der Erdbahn zur Saturnbahn benötigt.",
+  "Die Raumsonde Cassini wurde nicht durch einen direkten Hohmann-Transfer zum Saturn geschickt. Stattdessen wurde sie zuerst (über einen Hohmann-Transfer) zur Venus geschickt, wo sie zweimal durch Vorbeischwungmanöver (Gravity-Assist) an der Venus Geschwindigkeit gewann. Das erste Vorbeischwungmanöver an der Venus änderte die Geschwindigkeit der Raumsonde und brachte sie auf eine exzentrischere Bahn, sodass die Raumsonde zu ihrem Perihel zurückkehrte, nachdem die Venus ihre Bahn zweimal durchlaufen hatte, und dort das zweite Vorbeischwungmanöver an der Venus erfolgte. Berechnen Sie die Geschwindigkeitsänderung der Raumsonde während des ersten Vorbeischwungmanövers an der Venus.\nBahnradius der Venus $r_{\\mathrm{Venus}} = 1.08\\times 10^{11}\\ \\mathrm{m}$\nUmlaufdauer der Venus $T_{\\mathrm{Venus}} = 0.615$ Jahre"
+ ],
+ "2": [
+  "Betrachten Sie ein starres axialsymmetrisches Rad mit der Masse $M$, dem Trägheitsmoment $I$ bezüglich der Symmetrieachse $S$ und dem Radius $R$, das sich in aufrechter Lage auf einer horizontalen Ebene bewegt. Die Gleitreibungszahl zwischen dem Rad und der Ebene beträgt $\\mu_k$.",
+  "Das Rad wird anfangs um $S$ mit konstanter Winkelgeschwindigkeit $\\omega_0$ in Drehung versetzt und dann losgelassen. Es rutscht für eine Zeit $T_a$ und rollt dann, ohne zu rutschen. Bestimmen Sie $T_a$ und die Schwerpunktgeschwindigkeit $v_a$ des rollenden Rades.\n{{fig:fig2}}",
+  "Das Rad hat zusätzlich zu einer anfänglichen Winkelgeschwindigkeit $\\omega_0$ eine anfängliche horizontale Schwerpunktgeschwindigkeit $v_0$. Bestimmen Sie die Zeit $T_b$, zu der das Rad ohne Rutschen rollt, und die Schwerpunktgeschwindigkeit $v_b$ des rollenden Rades.\n{{fig:fig3}}",
+  "Das Rad hat eine anfängliche horizontale Schwerpunktgeschwindigkeit $v_0$ und einen anfänglichen Rückwärtsdrall $-\\omega_0$. Bestimmen Sie die möglichen Bewegungen des Rades.\n{{fig:fig4}}"
+ ],
+ "3": [
+  "Eine kreisförmige Spule mit dem Radius $a$ ist im Inneren mit einem gleichseitigen Dreieck verbunden, wie in der Abbildung unten gezeigt. Der Widerstand jedes Drahtabschnitts ist angegeben. Ein homogenes Magnetfeld $B(t)$ zeigt in die Papierebene hinein, senkrecht zur Ebene der Spule. $B(t)$ nimmt mit der Zeit mit konstanter Rate $k$ ab. Es gilt $2r_1 = 3r_2$. Bestimmen Sie $U_{AB}$, die Potentialdifferenz zwischen den Punkten A und B.\n{{fig:fig5}}"
+ ],
+ "4": [
+  "Zur Bestimmung des Wertes der Fallbeschleunigung $g$ auf der Erde wurde ein Experiment durchgeführt. Zwei gleiche Massen $M$ hängen in Ruhe an den Enden eines Fadens auf beiden Seiten einer leichten Rolle (siehe Abbildung unten). Auf die Masse auf der rechten Seite wird eine Masse $m = 0.01M$ gelegt. Nachdem sich die schwerere Seite aus der Ruhe um $h = 1\\ \\mathrm{m}$ nach unten bewegt hat, wird die kleine Masse $m$ entfernt. Das System bewegt sich während der nächsten $1\\ \\mathrm{s}$ weiter und legt dabei eine Strecke von $H = 0.312\\ \\mathrm{m}$ zurück. Bestimmen Sie den Wert von $g$.\n{{fig:fig6}}"
+ ],
+ "5": [
+  "Betrachten Sie den folgenden Zerfall\n$$^{228}\\mathrm{Th} \\to {}^{224}\\mathrm{Ra} + \\alpha$$\nDie verfügbare Energie $Q$ ist gegeben durch\n$$Q = (m_{Th} - m_{Ra} - m_\\alpha)c^2,$$\nwobei $m_{Th}$, $m_{Ra}$ und $m_\\alpha$ die Massen von Th-228, Ra-224 bzw. des Alphateilchens sind.",
+  "Berechnen Sie den Prozentsatz von $Q$, den das Alphateilchen trägt.",
+  "Beim obigen Zerfall hat das $\\alpha$-Teilchen mit der höchsten Energie die Energie $5.423\\ \\mathrm{MeV}$, und die nächsthöchste Energie beträgt $5.341\\ \\mathrm{MeV}$. Bestimmen Sie die Energie des ersten angeregten Zustands von Ra-224."
+ ],
+ "6": [
+  "Wir wissen, dass ein Regenbogen durch einen Strahl entstehen kann, der in einen Wassertropfen eintritt und ihn nach einer Totalreflexion wieder verlässt. Wir können dies einen Regenbogen „erster Ordnung“ nennen. Es geht nun um die Möglichkeit eines Regenbogens „nullter“ Ordnung, bei dem parallele Strahlen, die auf einen kugelförmigen Regentropfen treffen, in den Tropfen hinein und dann direkt wieder in die Luft hinaus gebrochen werden (ohne Totalreflexion).",
+  "Skizzieren Sie eine solche Situation in einem Regentropfen. Bestimmen Sie den Ablenkwinkel in Abhängigkeit vom Einfallswinkel $\\theta_i$ und vom Brechungswinkel $\\theta_r$.",
+  "Zeigen Sie, dass der Regenbogen „nullter“ Ordnung unter den obigen Bedingungen nicht existieren kann.",
+  "Im folgenden Teil der Aufgabe fragen wir, ob ein Regenbogen (oder „Blasenbogen“) durch die Streuung von Licht an Luftblasen in Wasser entstehen kann. Wieder können wir parallele Strahlen betrachten, die (i) in die Blase eintreten und sie ohne Totalreflexion verlassen und (ii) mit einer (angenommenen) inneren Reflexion an der Grenzfläche Gas–Flüssigkeit ein- und austreten.\n\n[3 Punkte]",
+  "Skizzieren Sie die beiden Situationen in der Blase in einem oder mehreren Diagrammen. Bestimmen Sie in jedem Fall den Ablenkwinkel.",
+  "Ermitteln Sie, ob in den einzelnen Fällen ein Regenbogen (oder „Blasenbogen“) existieren kann."
+ ],
+ "7": [
+  "Zwei unendlich lange konzentrische Hohlzylinder haben die Radien $a$ und $4a$. Beide Zylinder sind Isolatoren; der innere Zylinder hat eine gleichmäßig verteilte Ladung pro Länge von $+\\lambda$, der äußere Zylinder eine gleichmäßig verteilte Ladung pro Länge von $-\\lambda$.\nDer innere Zylinder rotiert im Uhrzeigersinn um seine Achse mit einer Winkelgeschwindigkeit $\\omega \\ll c/a$, wobei $c$ die Lichtgeschwindigkeit ist. Nehmen Sie an, dass die Permeabilität des dielektrischen Zylinders und des Raums zwischen den Zylindern gleich der des freien Raums, $\\mu_0$, ist.",
+  "Bestimmen Sie das elektrische Feld in allen Bereichen.",
+  "Bestimmen Sie das Magnetfeld in allen Bereichen.",
+  "Bestimmen Sie den Poynting-Vektor $S = \\frac{1}{\\mu_0}E\\times B$ in allen Bereichen."
+ ],
+ "8": [
+  "Betrachten Sie ein Raumschiff, das anfangs im Laborsystem ruht. Zu einem bestimmten Zeitpunkt beginnt es, mit konstanter Eigenbeschleunigung $a$ zu beschleunigen. Nehmen Sie an, dass die Laboruhr ($t$) und die Raumschiffuhr ($t'$) so synchronisiert sind, dass dies bei $t = t' = 0$ geschieht.\n\n[Hinweis: Die Eigenbeschleunigung ist so definiert, dass sich das Raumschiff zur Zeit $t' + dt'$ mit der Geschwindigkeit $a\\,dt'$ relativ zu dem Bezugssystem bewegt, in dem es sich zur Zeit $t'$ befand.]",
+  "Bestimmen Sie die Relativgeschwindigkeit zwischen Raumschiff und Laborsystem in Abhängigkeit von $t'$. Prüfen Sie außerdem den Grenzfall der gefundenen Relativgeschwindigkeit für $at' \\ll c$ und kommentieren Sie ihn.",
+  "Bestimmen Sie die Beziehung zwischen $t$ und $t'$ zu späteren Zeiten. Untersuchen Sie die Beziehung außerdem für die Bedingung $at' \\gg c$. Kommentieren Sie das Ergebnis."
+ ],
+ "9": [
+  "Wenn ein Elektron in flüssiges Helium eingebracht wird, kann es die Atome um sich herum isotrop abstoßen und so eine kugelförmige Oberfläche bilden, in deren Innerem sich nichts außer dem Elektron selbst befindet. Dies wird als Elektronenblase bezeichnet.\n\nDie Komponenten des Ortsvektors $\\vec{q} = (x, y, z)$ und des Impulsvektors $\\vec{p} = (p_x, p_y, p_z)$ eines Elektrons müssen die Heisenbergschen Unschärferelationen $\\Delta q_i\\Delta p_i \\geqslant h/4\\pi$ erfüllen, wobei $h$ die Planck-Konstante ist.\n\nBeachten Sie, dass die mit $\\Delta f$ bezeichnete Unschärfe einer Variablen $f$ gegeben ist durch\n$$\\Delta f = \\sqrt{\\overline{f^2} - \\overline{f}^2}$$\nwobei der Überstrich den Mittelwert der darunter stehenden Größe bezeichnet.\n\nBetrachten Sie eine Elektronenblase in flüssigem Helium mit dem Gleichgewichtsradius $R$. Das Elektron der Masse $m$ bewegt sich im Inneren der Blase frei mit der kinetischen Energie $E_K$ und übt auf die Innenseite der Grenzfläche Blase–Flüssigkeit einen Druck $P_e$ aus. Der vom flüssigen Helium auf die Außenseite der Grenzfläche ausgeübte Druck ist $P_{He}$. Die Flüssigkeit wird auf einer konstanten Temperatur nahe $0\\ \\mathrm{K}$ gehalten, und die Oberflächenspannung $\\sigma$ beträgt $3.75\\times 10^{-4}\\ \\mathrm{Nm^{-1}}$.",
+  "Bestimmen Sie eine Beziehung zwischen $P_{He}$, $P_e$ und $\\sigma$.",
+  "Bestimmen Sie eine Beziehung zwischen $E_K$ und $P_e$.",
+  "Es sei $E_0$ der kleinstmögliche Wert von $E_K$, der mit den Heisenbergschen Unschärferelationen vereinbar ist, wenn sich das Elektron in der Blase vom Radius $R$ befindet. Schätzen Sie $E_0$ als Funktion von $R$ ab.",
+  "Es sei $R_e$ der Gleichgewichtsradius der Blase für $E_K = E_0$ und $P_{He} = 0$. Ermitteln Sie einen Ausdruck für $R_e$ und berechnen Sie seinen Wert."
+ ]
+}

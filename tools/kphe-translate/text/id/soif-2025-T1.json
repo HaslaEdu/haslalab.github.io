@@ -1,0 +1,39 @@
+{
+ "1": [
+  "Tiga massa $m_1 = m_2 = m_3 = m$ dihubungkan dalam satu garis lurus oleh empat pegas identik dengan konstanta pegas $k$. Ujung pegas paling kiri dan pegas paling kanan terpasang tetap pada dua dinding, seperti ditunjukkan pada gambar di bawah. Benda-benda hanya bebas bergerak dalam arah horizontal.\n{{fig:fig1}}\n\nMisalkan $x_1$, $x_2$ dan $x_3$ berturut-turut adalah posisi masing-masing massa, yang diukur dari posisi kesetimbangan sistem $(x_1, x_2, x_3) = (0, 0, 0)$, yaitu ketika pegas-pegas berada pada panjang alaminya. Kerjakan apa yang diminta pada butir-butir berikut.",
+  "Tentukan persamaan-persamaan diferensial yang menggambarkan perubahan $x_1$, $x_2$ dan $x_3$ terhadap waktu.",
+  "Tentukan energi elastis $U$ yang tersimpan dalam sistem untuk konfigurasi ketika massa-massa berada pada posisi sembarang $x_1$, $x_2$ dan $x_3$.",
+  "Sembarang osilasi massa-massa itu mungkin tidak memiliki frekuensi yang terdefinisi dengan baik, tetapi selalu dapat dinyatakan sebagai superposisi tiga modus osilasi dengan frekuensi sudut yang berbeda, yaitu $\\omega_1 \\leq \\omega_2 \\leq \\omega_3$. Frekuensi-frekuensi sudut ini dapat dituliskan dengan mudah dalam $\\omega_0 = \\sqrt{\\frac{k}{m}}$.",
+  "Tentukan nilai $\\omega_1$, $\\omega_2$ dan $\\omega_3$ dinyatakan dalam $\\omega_0$."
+ ],
+ "2": [
+  "Sebuah satelit bermassa $m$ mula-mula berada pada orbit lingkaran $C_1$, berjari-jari $R$, mengelilingi Bumi. Dalam soal ini, kita akan membahas cara memindahkan satelit dari keadaan awal ini ke orbit lingkaran baru $C_2$, berjari-jari $2R$. Misalkan massa Bumi adalah $M$. Dengan meninjau orbit awal satelit, jawablah butir-butir berikut.",
+  "Tentukan kelajuan orbit $v$ satelit pada orbit $C_1$.",
+  "Tentukan energi $E$ satelit pada orbit $C_1$. Ambil acuan nol energi potensial gravitasi di tak hingga.",
+  "Untuk melakukan perpindahan orbit yang diinginkan, tersedia dua penambahan kecepatan impulsif yang mampu menghasilkan perubahan $\\Delta\\vec v$ selama selang waktu yang jauh lebih singkat daripada periode revolusi satelit. Impuls pertama membuat satelit meninggalkan orbit lingkaran asalnya dan kemudian menempuh orbit elips $E$.\n\nSelanjutnya, pada saat tertentu, impuls kedua dinyalakan untuk memindahkan satelit dari orbit transfer elips ke orbit lingkaran baru yang diinginkan, $C_2$. Anggap impuls-impuls selalu terjadi dalam arah tangensial terhadap lintasan dan sedemikian rupa sehingga konsumsi bahan bakar sekecil mungkin.",
+  "Tentukan setengah sumbu panjang, $a$, dari orbit $E$.",
+  "Tentukan energi $E$ satelit pada orbit $E$.",
+  "Tentukan penambahan kecepatan $\\Delta v_1$ dari impuls pertama.",
+  "Tentukan penambahan kecepatan $\\Delta v_2$ dari impuls kedua."
+ ],
+ "3": [
+  "Dalam soal ini, kita akan menganalisis model sederhana penukar kalor antarfluida. Penukar ini terdiri atas pelat logam sangat tipis dengan tebal $w$, lebar $L$ dan semi-tak hingga pada sumbu $\\hat x$. Di atas pelat logam mengalir lapisan tipis air panas, dan di bawahnya lapisan tipis air dingin. Kedua aliran memiliki kecepatan konstan $\\vec v = v\\hat x$, dan ketebalan kecil $h$.\n\nJika air panas memasuki penukar (di $x = 0$) pada suhu $T_1^0$, dan air dingin pada suhu $T_2^0$, efek penukar adalah menghantarkan kalor antara kedua fluida dan membawanya ke kesetimbangan termal sepanjang sumbu $x$. Dalam soal ini, kita akan mempelajari fenomena ini dan ketergantungan suhu setiap fluida pada koordinat $x$.\n{{fig:fig3}}\n\nKita anggap lapisan-lapisan air berada dalam kesetimbangan hidrodinamika dan cukup tipis sehingga suhunya hanya bergantung pada koordinat $x$ (dan tidak pada $y$). Dengan demikian, misalkan $T_1(x)$ adalah suhu permukaan atas pelat, dan $T_2(x)$ suhu permukaan bawah pelat. Misalkan pula $k$ adalah konduktivitas termal logam, $\\rho$ massa jenis air, dan $c$ kapasitas kalornya.\n\nDengan menganggap aliran tunak, kerjakan apa yang diminta pada butir-butir berikut.",
+  "Tentukan nilai $T_1(x) + T_2(x)$ dinyatakan dalam $T_1^0$ dan $T_2^0$.",
+  "Tentukan ekspresi untuk beda suhu antara kedua fluida\n$$\\theta(x) = T_1(x) - T_2(x)$$\nsebagai fungsi koordinat $x$.",
+  "Tentukan $T_1(x)$ dan $T_2(x)$ sebagai fungsi data yang diberikan dalam soal."
+ ],
+ "4": [
+  "Tinjau percobaan interferensi yang digambarkan pada Gambar 2. Dalam peralatan percobaan terdapat sebuah sumber cahaya titik di titik $F$, dua cermin yang sedikit miring terhadap arah vertikal dan berengsel di titik $E$, serta sebuah layar vertikal di $T$. Pada layar, kita akan mengamati pola interferensi dalam intensitas cahaya $I(y)$. Dalam soal ini, kita akan mempelajari fenomena ini dan fungsi $I(y)$.\n{{fig:fig4}}\n\nAnggap cermin-cermin miring sebesar sudut $\\theta$, jarak antara sumber $F$ dan titik $E$ adalah $L$, jarak antara $F$ dan layar $T$ juga $L$, dan panjang gelombang cahaya yang dipancarkan sumber adalah $\\lambda$. Kita anggap $y \\ll L$, dan sudut $\\theta$ cukup kecil sehingga pemantulan berulang cahaya pada cermin-cermin dapat diabaikan.\n\nSetiap kali diminta ekspresi intensitas $I(y)$, berikan sebagai jawaban sebuah fungsi dengan intensitas maksimum yang teramati sama dengan $I_{max}$.",
+  "Dengan menganggap sumber cahaya terhalang sebagian seperti pada Gambar 2, sehingga cahaya dari sumber $F$ hanya dapat mencapai layar melalui satu pemantulan pada cermin, carilah intensitas cahaya pada layar $I(y)$ sebagai fungsi $y$.",
+  "Sekarang, singkirkan penghalang pada sumber cahaya $F$, sehingga cahaya dapat mencapai layar baik dengan maupun tanpa pemantulan pada cermin. Carilah $I(y)$.",
+  "Untuk keadaan tanpa penghalang pada butir **b.**, hitunglah untuk nilai-nilai $y$ berapakah intensitas $I(y)$ maksimum dan minimum, dan nilai intensitas di titik-titik ini. Buat juga sketsa grafik $I(y)$."
+ ],
+ "5": [
+  "Pelangi muncul karena tetes-tetes hujan menghamburkan cahaya, terutama ke arah-arah tertentu. Efek pemfokusan ini menghasilkan langit yang lebih terang di daerah tertentu, dan kecerahan inilah yang kita sebut pelangi. Warna-warna pelangi disebabkan oleh perbedaan indeks bias air untuk panjang gelombang yang berbeda.\n\n**Bagian I - Pelangi primer (6,0 poin)**\n\nTinjau sebuah sinar cahaya yang datang pada permukaan tetes hujan, yang membentuk sudut sembarang $\\phi$ dengan horizontal. Misalkan indeks bias air sama dengan $\\frac{4}{3}$ dan tetes-tetes hujan berbentuk bola sempurna. Sinar cahaya dibiaskan dan membentuk sudut $\\beta$ dengan arah radial tetes, seperti ditunjukkan pada gambar berikut.\n{{fig:fig5}}\n\nSudut bias, $\\beta$, akan bergantung pada indeks bias khusus untuk setiap warna. Gambar di atas menunjukkan kasus ketika sinar bias, setelah mengalami pemantulan internal total pada permukaan belakang tetes, akhirnya mengalami pembiasan kedua dan keluar lagi dari tetes ke udara.",
+  "Tunjukkan bahwa persamaan yang menghubungkan sudut $\\phi$ dan $\\beta$ adalah\n$$\\phi = 2\\beta - \\arcsin\\left(\\frac{4}{3}\\sin\\beta\\right)$$\nPerhatikan bahwa $\\beta$ tidak dapat lebih besar daripada $\\arcsin\\frac{3}{4}$, karena hal itu akan menghasilkan nilai sinus lebih besar daripada 1. Nilai $\\beta$ ini menghasilkan sudut kritis untuk antarmuka udara/air.",
+  "Dari persamaan ini kita dapat melihat bahwa sudut $\\phi$ memiliki maksimum untuk nilai tertentu $\\beta_{\\phi_{max}}$. Carilah sudut ini dan nilai $\\phi_{max}$ yang bersesuaian.",
+  "**Bagian II. Pelangi sekunder (4,0 poin)**\n\nPelangi kedua dapat terbentuk dari dua pemantulan internal total di dalam tetes, sebelum sinar mengalami pembiasan kedua. Hasilnya adalah pelangi terbalik, yaitu dengan urutan warna yang berlawanan. Fakta ini dijelaskan oleh fungsi $\\phi(\\beta)$ yang kini memiliki minimum di $\\beta_{\\phi_{min}}$.",
+  "Carilah ekspresi baru untuk $\\phi(\\beta)$, serta $\\beta_{min}$ dan $\\phi(\\beta_{min})$.",
+  "Berapakah deviasi sudut total sinar bias terhadap sinar datang?"
+ ]
+}

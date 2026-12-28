@@ -1,0 +1,10 @@
+{
+ "1": [
+  "Os livros Discworld, de Terry Pratchett, se passam em um planeta com a forma incomum de um disco plano.\n{{fig:fig1}}\n\nDiz-se que o planeta repousa sobre quatro grandes elefantes que viajam pelo espaço em cima de uma enorme tartaruga. Esses detalhes não são importantes aqui.\n\nDesejamos explorar o campo gravitacional de um planeta plano, usando a semelhança entre a lei da gravitação universal de Newton e a lei de Coulomb:\n$\\vec{F}_{\\mathrm{g}} = -G\\frac{m_1 m_2}{r^2}\\hat{e}_r$ (gravitação)\n$\\vec{F}_{\\mathrm{e}} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}\\hat{e}_r$ (Coulomb)\n\nem que $\\hat{e}_r$ denota um vetor unitário.\n(Dado: raio da Terra, $R_T = 6.4\\times 10^{6}\\ \\mathrm{m}$)",
+  "Pela lei de Gauss, o fluxo do campo elétrico através de uma superfície fechada é\n$$\\Phi_{\\mathrm{e}} = \\frac{q}{\\varepsilon_0}.$$\nem que $q$ é a carga envolvida pela superfície.\nEscreva a lei de Gauss correspondente para o campo gravitacional.",
+  "Use o teorema de Gauss para determinar o campo gravitacional fora de um planeta em forma de disco, perto de sua superfície e longe de suas bordas. Sua espessura é muito menor que seu raio e pode ser desprezada. Use $\\mu$ para a densidade superficial de massa (massa por unidade de área).",
+  "Inclua agora a espessura $d$ do Discworld. Sua densidade é igual à densidade da Terra, $\\rho_T$, e sua aceleração gravitacional na superfície $g_D$ é igual ao $g$ da Terra. Relacione a espessura do Discworld com o raio da Terra.",
+  "Um furo atravessa toda a espessura do Discworld, como na figura 2. Supondo densidade uniforme dentro do planeta, use a lei de Gauss para mostrar que, em um furo perpendicular à superfície, o campo tem a forma $\\vec{g} = g(z)\\,\\hat{e}_z$, em que\n$$g(z) = -\\frac{2g_D}{d}z,$$\n$z$ é a distância vertical a partir do plano médio do planeta e $g_D$ é o módulo da aceleração gravitacional na superfície.\n{{fig:fig2}}",
+  "Mostre que um objeto solto na borda do poço realiza uma oscilação harmônica. Determine o período."
+ ]
+}

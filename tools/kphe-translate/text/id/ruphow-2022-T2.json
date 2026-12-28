@@ -1,0 +1,18 @@
+{
+ "T2": [
+  "Rangkaian listrik yang ditunjukkan pada gambar terdiri atas tiga kapasitor $C_1 = C_2 = C_3 = C$, dua resistor identik $R_1 = R_2 = R$, sumber tegangan searah $\\mathcal{E}$ dengan hambatan dalam nol, dan sakelar $K$. Selama sakelar terbuka, kapasitor-kapasitor tidak bermuatan.\n\nMisalkan $t$ adalah waktu setelah sakelar ditutup, $q_1$, $q_2$ dan $q_3$ muatan kapasitor-kapasitor dan $I_1$, $I_2$ dan $I_3$ arus di dalamnya $(I = dq/dt)$, sesuai dengan nomornya.\n\n{{fig:fig1}}",
+  "Tentukan muatan kapasitor $q_{1_0}$, $q_{2_0}$ dan $q_{3_0}$ pada $t\\to 0$.",
+  "Tentukan muatan kapasitor $q_{1_\\infty}$, $q_{2_\\infty}$ dan $q_{3_\\infty}$ pada $t\\to\\infty$.",
+  "Tentukan jumlah kalor $Q_0$ yang dilepaskan dalam sistem selama waktu $t\\to 0$.",
+  "Tentukan jumlah kalor $Q_\\infty$ yang dilepaskan dalam sistem selama waktu $t\\to\\infty$.",
+  "Sekarang mari kita tentukan ketergantungan muatan kapasitor pertama terhadap waktu $q_1(t)$.",
+  "Dari hukum pertama Kirchhoff yang ditulis untuk simpul $A$, nyatakan $I_2$ dalam $I_1$, $q_1$, $R$ dan $C$.",
+  "Dari hukum kedua Kirchhoff yang ditulis untuk loop $ABCD$, nyatakan $q_2$ dalam $I_1$, $q_1$, $R$ dan $C$.\n\nTentukan juga $I_2$ dengan menurunkan $q_2$ terhadap waktu. Nyatakan jawaban dalam $\\frac{dI_1}{dt}$, $I_1$, $R$ dan $C$.",
+  "Dengan menyamakan ekspresi untuk $I_2$ yang diperoleh pada bagian A5 dan A6, tunjukkan bahwa persamaan diferensial yang menggambarkan ketergantungan $q_1(t)$ berbentuk sebagai berikut\n$$\\alpha\\frac{d^2q_1}{dt^2} + \\beta\\frac{dq_1}{dt} + q_1 = 0.$$\nNyatakan juga $\\alpha$ dan $\\beta$ dalam $R$ dan $C$.",
+  "Mulai sekarang, anggap telah diketahui bahwa solusi persamaan diferensial ini harus dicari dalam bentuk\n$$q_1(t) = Ae^{\\lambda t},$$\ndengan $\\lambda$ hanya bergantung pada $R$ dan $C$, dan $A$ pada syarat awal.",
+  "Tentukan $\\lambda_1$ dan $\\lambda_2$ yang memenuhi persamaan yang diperoleh pada bagian A7. Nyatakan jawaban dalam $R$ dan $C$. Ambil nilai yang lebih besar sebagai $\\lambda_1$.",
+  "Sebenarnya, ketergantungan $q_1(t)$ dinyatakan sebagai jumlah solusi-solusi yang diperoleh\n$$q_1(t) = A_1e^{\\lambda_1 t} + A_2e^{\\lambda_2 t}$$",
+  "Dari syarat awal, tentukan $A_1$ dan $A_2$. Nyatakan jawaban dalam $C$ dan $\\mathcal{E}$.",
+  "Tentukan jumlah kalor $Q_{R_1}$ dan $Q_{R_2}$ yang dilepaskan pada resistor-resistor selama waktu $t\\to\\infty$. Nyatakan jawaban dalam $C$ dan $\\mathcal{E}$.\n\n*Catatan:* $\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$"
+ ]
+}

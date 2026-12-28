@@ -1,0 +1,33 @@
+{
+ "1": [
+  "Sur la figure ci-dessous, un ion hélium une fois ionisé, dont l'électron est dans son état fondamental, c'est-à-dire $n = 1$, est au repos à la position O. Un neutron d'énergie cinétique $68.2\\ \\mathrm{eV}$ se déplace depuis la gauche vers O et entre en collision inélastique avec l'hélium une fois ionisé. Le neutron est diffusé à un angle de $90^\\circ$ par rapport à sa direction de mouvement initiale, c'est-à-dire vers l'axe « $-y$ ». Après la collision, l'hélium une fois ionisé est excité et se déplace comme le montre la Figure 1. On notera que la masse de l'hélium une fois ionisé est quatre fois celle du neutron et que les niveaux d'énergie de l'atome d'hélium ionisé sont donnés par $E_n = -\\frac{54.4}{n^2}\\ \\mathrm{eV}$ .\n{{fig:fig1}}",
+  "Trouvez les valeurs permises de l'énergie cinétique du neutron diffusé et de l'énergie cinétique de l'hélium une fois ionisé après la collision.",
+  "Si l'hélium une fois ionisé se désexcite ensuite en émettant un rayonnement, trouvez la plus courte et la plus grande longueur d'onde du rayonnement émis. Pour cette partie, supposez que la quantité de mouvement du photon émis est négligeable.",
+  "Lorsqu'un atome émet un photon lors d'une transition de l'état quantique d'énergie $E_i$ à l'état quantique d'énergie $E_f$, l'énergie du photon n'est pas exactement égale à $E_i - E_f$. En effet, l'atome doit reculer, et une partie de l'énergie de transition devient donc l'énergie cinétique de recul de l'atome. Estimez le pourcentage de cette énergie de transition, $E_i - E_f$, qui devient l'énergie cinétique de recul de l'atome, dans le cas de la plus courte longueur d'onde de la partie précédente.",
+  "Estimez aussi la variation de la vitesse de l'ion hélium due à cette transition."
+ ],
+ "2": [
+  "Une particule de masse $100\\ \\mathrm{g}$ est lâchée d'une grande hauteur et tombe verticalement vers le bas. La force due à la résistance de l'air est $-kv$, où $v$ est la vitesse de la particule et $k$ est une constante valant $1.09\\times 10^{-2}\\ \\mathrm{kg\\ s^{-1}}$.",
+  "Quelle est la vitesse limite de la particule pendant la chute ?",
+  "Combien de **temps** faut-il à la particule pour atteindre $99\\%$ de la vitesse limite ?",
+  "De quelle hauteur la particule est-elle tombée lorsque sa vitesse atteint $99\\%$ de la vitesse limite ?"
+ ],
+ "3": [
+  "Si une particule chargée de charge $q$ et de masse $m$, ayant une vitesse $\\vec{v} = (v_x, v_y, 0)$, se déplace dans un champ magnétique $\\vec{B} = (0, 0, B_z)$, une force de Lorentz $\\vec{F} = (F_x, F_y, 0)$ agit sur la particule. La particule décrit alors une orbite circulaire. Supposez que la situation est non relativiste et que le rayonnement est négligeable.",
+  "Établissez une expression de $T$, le temps mis par la particule chargée pour effectuer un tour complet de l'orbite, en fonction de $m, q, B_z$.",
+  "Écrivez les expressions de l'accélération de la particule dans les directions $x$, $y$ et $z$, c'est-à-dire $a_x(t)$, $a_y(t)$, $a_z(t)$, en fonction de $v_x(t)$, $v_y(t)$ et $T$.",
+  "Pour calculer la trajectoire de la particule, on peut estimer et calculer la vitesse de la particule après un petit pas de temps $\\Delta t$. Pour la méthode 1, en première approximation, supposez que l'accélération dans les directions $x$ et $y$ est constante pendant ce court intervalle de temps, de sorte que $v_x(t + \\Delta t) = v_x(t) + a_x(t)\\Delta t$ . Écrivez les équations permettant de calculer $x(t + \\Delta t)$ et $y(t + \\Delta t)$ à partir de $x(t)$ et $y(t)$ en fonction de $T$, $B_z, q, m$ et $\\Delta t$.",
+  "Établissez une équation donnant la variation d'énergie cinétique $\\Delta E_k$ après un temps $\\Delta t$ en fonction de $T$, $B_z, q, m$ et $\\Delta t$.",
+  "Calculez le rapport $\\frac{E_k'}{E_{k_0}}$, où $E_k'$ est l'énergie cinétique à la fin d'une orbite et $E_{k_0}$ est l'énergie cinétique initiale, si le pas de temps $\\Delta t$ est $0.01T$ .",
+  "Considérons une autre façon de calculer la trajectoire, la méthode 2. Nous supposons toujours que l'accélération dans les directions x et y est constante pendant ce court intervalle de temps $\\Delta t$. Cependant, pour $t > 2\\Delta t$, dans notre calcul, nous ferons l'approximation consistant à utiliser la vitesse moyenne entre l'instant $t - \\Delta t$ et l'instant $t + \\Delta t$ pour calculer la force de Lorentz, et à déterminer l'accélération à l'instant t comme la variation de la vitesse moyenne entre l'intervalle de $t - \\Delta t$ à $t$ et l'intervalle de $t$ à $t + \\Delta t$, c'est-à-dire\n$$v_x(t) = \\frac{x(t + \\Delta t) - x(t - \\Delta t)}{2\\Delta t}$$\n$$a_x(t) = \\frac{\\frac{x(t + \\Delta t) - x(t)}{\\Delta t} - \\frac{x(t) - x(t - \\Delta t)}{\\Delta t}}{\\Delta t}$$\nObtenez les équations permettant de calculer $x(t + \\Delta t)$ et $y(t + \\Delta t)$ à partir de $x(t)$, $x(t - \\Delta t)$ et $y(t)$, $y(t - \\Delta t)$ en fonction de $B_z, q, m$ et $\\Delta t$.",
+  "Établissez une équation donnant la variation d'énergie cinétique $\\Delta E_k$ après un temps $\\Delta t$, introduite par le calcul selon la méthode 2, en fonction de $B_z$, $q$, $m$, $\\Delta t$.",
+  "Faites un schéma illustrant la différence entre les trajectoires de la particule calculées par la méthode 1 et par la méthode 2. Illustrez aussi la différence avec la trajectoire réelle."
+ ],
+ "4": [
+  "Une fusée de longueur propre $600\\ \\mathrm{m}$ s'éloigne en ligne droite de la Terre à une vitesse uniforme. Une impulsion radar est émise depuis la Terre et se réfléchit sur les réflecteurs situés à l'arrière et à l'avant de la fusée. La première impulsion radar réfléchie est reçue en retour à la base $5.00$ minutes après l'émission, et la seconde impulsion réfléchie est reçue $12.0\\ \\mu\\mathrm{s}$ plus tard.",
+  "Calculez la distance entre la fusée et la Terre à l'instant où l'impulsion radar émise atteint le réflecteur arrière.",
+  "Calculez la vitesse de la fusée par rapport à la Terre.",
+  "Calculez l'intervalle de temps entre les réflexions à l'arrière et à l'avant de la fusée, mesuré dans le référentiel inertiel de la fusée.",
+  "Expliquez pourquoi les intervalles de temps entre les réflexions dans les deux référentiels (c'est-à-dire celui de la Terre et celui de la fusée) ne sont pas reliés par la formule de dilatation du temps."
+ ]
+}

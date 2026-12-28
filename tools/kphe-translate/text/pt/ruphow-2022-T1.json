@@ -1,0 +1,25 @@
+{
+ "T1": [
+  "**Parte A. Uma placa carregada em um capacitor.**\n\nNo meio do espaço entre as placas metálicas idênticas e descarregadas de um capacitor de placas paralelas, com área das placas $S$ e distância entre as placas $d \\ll \\sqrt{S}$, encontra-se uma placa dielétrica de mesma forma e de massa $m$, uniformemente carregada em sua superfície com carga $q > 0$. As placas do capacitor são ligadas a uma fonte de tensão contínua $\\mathcal{E}$ de resistência interna nula. Em seguida, a placa é solta. Enquanto a placa se move, as placas do capacitor permanecem fixas.\n\nDenote por $x$ o deslocamento da placa em relação à sua posição inicial, por $q_1$ a carga da placa esquerda do capacitor e por $q_2$ a carga da placa direita do capacitor.\n\n{{fig:fig1}}",
+  "Expresse as cargas das placas do capacitor $q_1(x)$ e $q_2(x)$ em função de $\\mathcal{E}$, $S$, $d$, $q$, $x$ e constantes físicas.",
+  "Expresse a força de interação eletrostática $F(x)$ entre a placa e as placas do capacitor em função de $\\mathcal{E}$, $S$, $d$, $q$, $x$ e constantes físicas.",
+  "Pode-se mostrar que o deslocamento da placa $x(t)$ depende do tempo da seguinte forma\n$$x(t) = Ae^{at} + Be^{-at} + C,$$\nem que $a$ depende apenas de $\\mathcal{E}$, $S$, $d$, $q$ e $m$, enquanto $A$, $B$ e $C$ são determinados pelas condições iniciais.",
+  "Expresse $a$, $A$, $B$ e $C$ em função de $\\mathcal{E}$, $S$, $d$, $q$, $m$ e constantes físicas.",
+  "Expresse a velocidade da placa $v^*$ no instante em que ela atinge uma placa do capacitor em função de $\\mathcal{E}$, $S$, $d$, $q$, $m$ e constantes físicas.",
+  "**Parte B. Um capacitor com dielétrico**\n\nUm capacitor de placas paralelas, com área das placas $S$ e distância entre as placas $d \\ll \\sqrt{S}$, está preenchido com um dielétrico de constante dielétrica $\\varepsilon$ e resistividade $\\rho$. O dielétrico e as placas estão em bom contato elétrico. Seja $V$ a diferença de potencial entre as placas do capacitor.\n\n{{fig:fig2}}",
+  "Determine as cargas $q$ nas placas metálicas do capacitor. Expresse a resposta em função de $V$, $S$, $d$, $\\varepsilon$ e constantes físicas.",
+  "Determine a corrente $I$ que passa pelo dielétrico. Expresse a resposta em função de $V$, $S$, $d$, $\\rho$ e constantes físicas.",
+  "Dos dois itens anteriores decorre que, em um circuito elétrico, esse capacitor é equivalente a certa combinação de um resistor de resistência $R$ e um capacitor de capacitância $C$.",
+  "Determine $R$ e $C$ e indique como esses elementos estão ligados (em série ou em paralelo).",
+  "Agora o capacitor composto é ligado a uma fonte de tensão contínua $\\mathcal{E}$ de resistência interna $r$. No instante inicial, o capacitor está descarregado.",
+  "Determine a dependência com o tempo da corrente $I(t)$ que passa pela fonte. Expresse a resposta em função de $\\mathcal{E}$, $r$, $R$, $C$ e $t$.",
+  "**Parte C. Um capacitor com dois dielétricos**\n\nUm capacitor de placas paralelas com distância entre as placas $d$ está preenchido com dois dielétricos. Um deles tem constante dielétrica $\\varepsilon_1$, resistividade $\\rho_1$ e área de contato com as placas $S_1$; o outro tem constante dielétrica $\\varepsilon_2$, resistividade $\\rho_2$ e área de contato com as placas $S_2$. Os dois dielétricos estão em bom contato elétrico com as placas do capacitor.",
+  "Determine a capacitância equivalente $C_0$ desse capacitor. Expresse a resposta em função de $S_1$, $S_2$, $\\varepsilon_1$, $\\varepsilon_2$, $d$ e constantes físicas.",
+  "Determine a resistência equivalente $R_0$ desse capacitor. Expresse a resposta em função de $S_1$, $S_2$, $\\rho_1$, $\\rho_2$ e $d$.",
+  "Esse capacitor, em série com um capacitor de capacitância $C$, é ligado a uma fonte de tensão contínua $\\mathcal{E}$ de resistência interna nula. Enquanto a chave estava aberta, os capacitores estavam descarregados. A tensão no capacitor composto é medida por um voltímetro ideal $V$.\n\n{{fig:fig3}}",
+  "Determine a carga $q_C(0)$ do capacitor de capacitância $C$ imediatamente após o fechamento da chave. Expresse a resposta em função de $\\mathcal{E}$, $C$ e $C_0$.",
+  "Determine a leitura do voltímetro $V(t)$ em função do tempo $t$ após o fechamento da chave. Expresse a resposta em função de $\\mathcal{E}$, $C$, $C_0$, $R_0$ e $t$.",
+  "Que quantidade de calor $Q_{R_0}$ é liberada na resistência $R_0$? Expresse a resposta em função de $\\mathcal{E}$, $C$ e $C_0$.",
+  "*Observação:*\n$$\\int\\frac{dx}{ax+b} = \\frac{1}{a}\\ln(ax+b) + C$$\n$$\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$$"
+ ]
+}

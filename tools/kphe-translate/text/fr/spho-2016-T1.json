@@ -1,0 +1,51 @@
+{
+ "1": [
+  "On veut envoyer un vaisseau spatial de la Terre vers Saturne. Le transfert de Hohmann est une manœuvre qui fait passer le vaisseau spatial de l'orbite de la Terre autour du Soleil (supposée circulaire) à l'orbite de Saturne autour du Soleil (supposée elle aussi circulaire). Pour cela, on place le vaisseau sur une orbite elliptique dont le périhélie et l'aphélie touchent respectivement l'orbite de la Terre et l'orbite de Saturne.\n{{fig:fig1}}",
+  "En supposant que le vaisseau spatial se déplace initialement à la vitesse de la Terre autour du Soleil, calculez la variation de vitesse $\\Delta v$ nécessaire pour que le vaisseau passe de l'orbite de la Terre à l'orbite elliptique. Négligez les forces gravitationnelles exercées par la Terre et par Saturne sur le vaisseau. Utilisez les constantes ci-dessous (et leurs symboles) dans votre résolution.\nVitesse de la Terre autour du Soleil : $v_\\oplus = 2.97\\times 10^{4}\\ \\mathrm{m/s}$\nRayon de l'orbite de la Terre $r_\\oplus = 1.50\\times 10^{11}\\ \\mathrm{m}$\nRayon de l'orbite de Saturne $r_{\\mathrm{Saturn}} = 1.43\\times 10^{12}\\ \\mathrm{m}$\nMasse du Soleil $M_\\odot = 1.99\\times 10^{30}\\ \\mathrm{kg}$\nConstante de gravitation $G = 6.67\\times 10^{-11}\\ \\mathrm{Nm^2/kg^2}$",
+  "Calculez le temps que met le vaisseau spatial pour aller de l'orbite de la Terre à l'orbite de Saturne.",
+  "Le vaisseau spatial Cassini n'a pas été envoyé vers Saturne par un transfert de Hohmann direct. Il a d'abord été envoyé vers Vénus (par un transfert de Hohmann), où il a gagné de la vitesse, à deux reprises, par assistance gravitationnelle de Vénus. La première assistance gravitationnelle de Vénus a modifié la vitesse du vaisseau et l'a fait passer sur une orbite plus excentrique, de telle sorte que le vaisseau est revenu au périhélie de son orbite après que Vénus eut parcouru deux fois son orbite ; le vaisseau a bénéficié en ce point de la seconde assistance gravitationnelle de Vénus. Calculez la variation de vitesse du vaisseau lors de la première assistance gravitationnelle de Vénus.\nRayon de l'orbite de Vénus $r_{\\mathrm{Venus}} = 1.08\\times 10^{11}\\ \\mathrm{m}$\nPériode orbitale de Vénus $T_{\\mathrm{Venus}} = 0.615$ ans"
+ ],
+ "2": [
+  "Considérez une roue rigide à symétrie axiale, de masse $M$, de moment d'inertie $I$ par rapport à l'axe de symétrie $S$ et de rayon $R$, se déplaçant en position verticale sur un plan horizontal. Le coefficient de frottement cinétique entre la roue et le plan est $\\mu_k$.",
+  "On fait d'abord tourner la roue autour de $S$ avec une vitesse angulaire constante $\\omega_0$, puis on la lâche. Elle glisse pendant un temps $T_a$, puis roule sans glisser. Déterminez $T_a$ et la vitesse $v_a$ du centre de masse de la roue qui roule.\n{{fig:fig2}}",
+  "La roue a une vitesse horizontale initiale $v_0$ de son centre de masse en plus d'une vitesse angulaire initiale $\\omega_0$. Déterminez l'instant $T_b$ à partir duquel la roue roule sans glisser et la vitesse $v_b$ du centre de masse de la roue qui roule.\n{{fig:fig3}}",
+  "La roue a une vitesse horizontale initiale $v_0$ de son centre de masse et une rotation initiale rétrograde $-\\omega_0$. Déterminez les mouvements possibles de la roue.\n{{fig:fig4}}"
+ ],
+ "3": [
+  "Une spire circulaire de rayon $a$ est reliée à un triangle équilatéral situé à l'intérieur, comme le montre la figure ci-dessous. La résistance de chaque portion du fil est indiquée. Un champ magnétique uniforme $B(t)$ est dirigé vers l'intérieur de la feuille, perpendiculairement au plan de la spire. $B(t)$ diminue avec le temps à un taux constant $k$. On donne $2r_1 = 3r_2$. Trouvez $U_{AB}$, la différence de potentiel entre les points A et B.\n{{fig:fig5}}"
+ ],
+ "4": [
+  "On a réalisé une expérience pour déterminer la valeur de l'accélération de la pesanteur $g$ sur la Terre. Deux masses égales, de masse $M$, sont suspendues au repos aux extrémités d'une ficelle, de part et d'autre d'une poulie légère (voir la figure ci-dessous). On place une masse $m = 0.01M$ sur la masse de droite. Après que le côté le plus lourd est descendu de $h = 1\\ \\mathrm{m}$ à partir du repos, on retire la petite masse $m$. Le système continue à se déplacer pendant la durée suivante de $1\\ \\mathrm{s}$, parcourant une distance $H = 0.312\\ \\mathrm{m}$. Trouvez la valeur de $g$.\n{{fig:fig6}}"
+ ],
+ "5": [
+  "Considérez la désintégration suivante\n$$^{228}\\mathrm{Th} \\to {}^{224}\\mathrm{Ra} + \\alpha$$\nL'énergie disponible $Q$ est donnée par\n$$Q = (m_{Th} - m_{Ra} - m_\\alpha)c^2,$$\noù $m_{Th}$, $m_{Ra}$ et $m_\\alpha$ sont respectivement les masses du Th-228, du Ra-224 et de la particule alpha.",
+  "Calculez le pourcentage de $Q$ emporté par la particule alpha.",
+  "Dans la désintégration ci-dessus, la particule $\\alpha$ de plus haute énergie a une énergie de $5.423\\ \\mathrm{MeV}$ et l'énergie immédiatement inférieure est $5.341\\ \\mathrm{MeV}$. Trouvez l'énergie du premier état excité du Ra-224."
+ ],
+ "6": [
+  "On sait qu'un arc-en-ciel peut être formé par un rayon qui entre dans une gouttelette d'eau et en ressort après avoir subi une réflexion totale interne. On peut l'appeler arc-en-ciel « du premier ordre ». La question porte sur la possibilité d'un arc-en-ciel d'ordre « zéro », dans lequel des rayons parallèles arrivant sur une goutte de pluie sphérique sont réfractés dans la goutte puis ressortent directement dans l'air (sans réflexion totale interne).",
+  "Faites un schéma représentant une telle situation dans une goutte de pluie. Trouvez l'angle de déviation en fonction de l'angle d'incidence $\\theta_i$ et de l'angle de réfraction $\\theta_r$.",
+  "Montrez que l'arc-en-ciel d'ordre « zéro », dans les conditions ci-dessus, ne peut pas exister.",
+  "Dans la partie suivante de la question, on se demande si un arc-en-ciel (ou « arc-en-bulle ») peut être formé par la diffusion de la lumière dans des bulles d'air dans l'eau. Là encore, on peut considérer des rayons parallèles (i) entrant dans la bulle et en sortant sans réflexion totale interne et (ii) entrant et sortant avec une réflexion interne (supposée) à l'interface gaz-liquide.\n\n[3 points]",
+  "Faites un ou plusieurs schémas représentant les deux situations dans la bulle. Trouvez l'angle de déviation dans chaque cas.",
+  "Déterminez si un arc-en-ciel (ou « arc-en-bulle ») peut exister dans chaque cas."
+ ],
+ "7": [
+  "Deux cylindres creux concentriques infiniment longs ont pour rayons $a$ et $4a$. Les deux cylindres sont isolants ; le cylindre intérieur a une charge par unité de longueur $+\\lambda$ uniformément répartie ; le cylindre extérieur a une charge par unité de longueur $-\\lambda$ uniformément répartie.\nLe cylindre intérieur tourne dans le sens des aiguilles d'une montre autour de son axe avec une vitesse angulaire $\\omega \\ll c/a$, où $c$ est la vitesse de la lumière. Supposez que la perméabilité du cylindre diélectrique et de l'espace entre les cylindres est celle du vide, $\\mu_0$.",
+  "Déterminez le champ électrique dans toutes les régions.",
+  "Déterminez le champ magnétique dans toutes les régions",
+  "Déterminez le vecteur de Poynting $S = \\frac{1}{\\mu_0}E\\times B$ dans toutes les régions."
+ ],
+ "8": [
+  "Considérez un vaisseau spatial initialement au repos dans le référentiel du laboratoire. À un instant donné, il commence à accélérer avec une accélération propre constante $a$. Supposez que l'horloge du laboratoire ($t$) et celle du vaisseau ($t'$) sont synchronisées de telle sorte que cela se produise quand $t = t' = 0$.\n\n[Remarque : l'accélération propre est définie de telle sorte qu'à $t' + dt'$, le vaisseau se déplace à la vitesse $a\\,dt'$ par rapport au référentiel dans lequel il se trouvait à l'instant $t'$.]",
+  "Déterminez la vitesse relative du vaisseau et du référentiel du laboratoire en fonction de $t'$. Vérifiez aussi la limite de la vitesse relative trouvée lorsque $at' \\ll c$ et commentez.",
+  "Trouvez la relation entre $t$ et $t'$ à un stade ultérieur. Étudiez aussi cette relation dans la condition $at' \\gg c$. Commentez."
+ ],
+ "9": [
+  "Lorsqu'un électron est introduit dans l'hélium liquide, il peut repousser de façon isotrope les atomes qui l'entourent, formant ainsi une surface sphérique à l'intérieur de laquelle il n'y a rien d'autre que l'électron lui-même. C'est ce qu'on appelle une bulle électronique.\n\nLes composantes du vecteur position $\\vec{q} = (x, y, z)$ et du vecteur quantité de mouvement $\\vec{p} = (p_x, p_y, p_z)$ d'un électron doivent obéir aux relations d'incertitude de Heisenberg $\\Delta q_i\\Delta p_i \\geqslant h/4\\pi$, où $h$ est la constante de Planck.\n\nNotez que l'incertitude d'une variable $f$, notée $\\Delta f$, est donnée par\n$$\\Delta f = \\sqrt{\\overline{f^2} - \\overline{f}^2}$$\noù la barre supérieure désigne la moyenne de la grandeur placée en dessous.\n\nConsidérez une bulle électronique dans l'hélium liquide, de rayon d'équilibre $R$. L'électron, de masse $m$, se déplace librement à l'intérieur de la bulle avec une énergie cinétique $E_K$ et exerce une pression $P_e$ sur la face intérieure de l'interface bulle-liquide. La pression exercée par l'hélium liquide sur la face extérieure de l'interface est $P_{He}$. Le liquide est maintenu à une température constante proche de $0\\ \\mathrm{K}$ et la tension superficielle $\\sigma$ vaut $3.75\\times 10^{-4}\\ \\mathrm{Nm^{-1}}$.",
+  "Trouvez une relation entre $P_{He}$, $P_e$ et $\\sigma$.",
+  "Trouvez une relation entre $E_K$ et $P_e$.",
+  "Soit $E_0$ la plus petite valeur possible de $E_K$ compatible avec les relations d'incertitude de Heisenberg lorsque l'électron se trouve à l'intérieur de la bulle de rayon $R$. Estimez $E_0$ en fonction de $R$.",
+  "Soit $R_e$ le rayon d'équilibre de la bulle lorsque $E_K = E_0$ et $P_{He} = 0$. Établissez une expression de $R_e$ et calculez sa valeur."
+ ]
+}

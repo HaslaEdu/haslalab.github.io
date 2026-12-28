@@ -1,0 +1,21 @@
+{
+ "1": [
+  "En este problema se te pide analizar la dinámica del siguiente sistema: una cinta homogénea, flexible e inextensible, de densidad lineal $\\lambda$, está enrollada en un cilindro rígido, homogéneo y de pared delgada. Un extremo de la cinta está fijado a la superficie del cilindro y el otro está sujeto a una pared vertical. La masa total del sistema es $M$. La cinta da un número muy grande de vueltas alrededor del cilindro, y el espesor de la capa de cinta enrollada es despreciable comparado con el radio del cilindro.\n\nInicialmente el cilindro toca la pared en el punto donde está sujeta la cinta. El cilindro se suelta con velocidad inicial nula y la cinta empieza a desenrollarse. Supón que la parte recta de la cinta nunca se separa de la pared. Durante el movimiento la cinta no desliza sobre el cilindro. La aceleración de caída libre es $g$. El rozamiento de deslizamiento y cualquier otra pérdida de energía en el sistema pueden despreciarse.\n\nEn todos los apartados del problema, supón que el eje del cilindro desciende una distancia muchas veces mayor que el radio del cilindro. Además, salvo que se indique lo contrario, supón en todos los apartados que las capas de cinta están fuertemente apretadas unas contra otras y que la cinta no se desenrolla por completo.\n{{fig:fig1}}",
+  "**Parte A. Movimiento sin separación (6,7 puntos)**\n\nSupón que en cierto instante la masa del cilindro junto con la cinta que queda sobre su superficie ha disminuido hasta $m$.",
+  "Toma como nula la energía potencial $W_p$ del sistema en el campo gravitatorio terrestre en la posición inicial. Halla la dependencia de la energía potencial $W_p$ respecto de la masa $m$. Expresa la respuesta en función de $M$, $\\lambda$, $g$ y $m$.",
+  "Sea $v$ la velocidad del eje del cilindro.",
+  "Expresa la energía cinética $E_k$ del sistema en función de $m$ y $v$ para $m \\gg \\lambda R$ (aquí $R$ es el radio **desconocido** del cilindro).",
+  "Obtén la dependencia de la velocidad $v$ del eje del cilindro respecto de la masa $m$. Expresa la respuesta en función de $M$, $\\lambda$, $g$ y $m$.",
+  "Halla la dependencia del momento lineal $p$ del sistema respecto de la masa $m$. Expresa la respuesta en función de $M$, $\\lambda$, $g$ y $m$.",
+  "Sean $a$ la aceleración del eje del cilindro, $T_1$ la tensión de la cinta en el punto donde está sujeta a la pared y $T_O$ la tensión de la cinta en el punto donde la parte vertical de la cinta toca el cilindro.",
+  "Halla la dependencia de la aceleración $a$ del eje del cilindro respecto de la masa $m$. Expresa la respuesta en función de $g$, $M$ y $m$.",
+  "Halla la dependencia respecto de la masa $m$ de la tensión $T_1$ de la cinta en el punto donde está sujeta a la pared vertical. Expresa la respuesta en función de $g$, $M$ y $m$.",
+  "Halla la dependencia respecto de la masa $m$ de la tensión $T_O$ de la cinta en el punto donde la parte vertical de la cinta toca el cilindro. Expresa la respuesta en función de $g$, $M$ y $m$.",
+  "**Parte B. Condición de separación (5,3 puntos)**\n\nLos resultados que has obtenido en la Parte $A$ son aplicables mientras la cinta no empiece a separarse de la superficie del cilindro. Esta parte del problema está dedicada a hallar la posición en la que la cinta empieza a separarse de la superficie del cilindro. Salvo que se indique lo contrario, supón que la cinta no se desenrolla por completo.",
+  "Escribe la condición que relaciona la tensión $T_O$, la velocidad $v$ y la densidad lineal $\\lambda$ para la cual la cinta no se separa de la superficie del cilindro. Supón que la tensión de la cinta es constante a lo largo de toda la primera vuelta de la cinta alrededor del cilindro. Supón también que $v^2 \\gg gR$.",
+  "¿Para qué valor $m_c$ empieza la cinta a separarse de la superficie del cilindro? Expresa la respuesta en función de $M$.",
+  "Halla los valores $T_1(m_c)$, $T_O(m_c)$ y $a(m_c)$. Expresa las respuestas en función de $M$ y $g$.",
+  "Halla el valor $v(m_c)$. Expresa la respuesta en función de $M$, $g$ y $\\lambda$.",
+  "¿Qué valores puede tomar $v(m_c)$ para una longitud fija $L$ de la cinta, si en ese instante la cinta aún no se ha desenrollado por completo? Expresa la respuesta en función de $g$ y $L$."
+ ]
+}

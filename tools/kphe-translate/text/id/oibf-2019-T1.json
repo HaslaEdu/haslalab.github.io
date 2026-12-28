@@ -1,0 +1,15 @@
+{
+ "1": [
+  "Konduksi termal adalah perpindahan energi dalam antara dua titik di dalam gas ketika terdapat perbedaan suhu $\\Delta T$. Jika arus kalor $\\frac{\\Delta Q}{\\Delta t}$ adalah kalor yang dipindahkan dalam selang waktu $\\Delta t$ dalam satu arah, arus itu didefinisikan oleh:\n\n$$\\frac{\\Delta Q}{\\Delta t} = H = -\\kappa A\\frac{\\Delta T}{\\Delta x}$$\n\nDi sini $\\kappa$ adalah koefisien konduktivitas termal, dan $A$ adalah luas penampang yang tegak lurus arah aliran kalor.\n\nJarak bebas rata-rata $\\lambda$ adalah jarak rata-rata yang ditempuh sebuah molekul sebelum bertumbukan dengan molekul lain.\n\nKita menggunakan model sederhana untuk menentukan konduktivitas termal gas. Anggap molekul-molekul berbentuk bola berjari-jari $r$, yang bergerak dalam satu arah dengan kelajuan rata-rata $v$; misalkan $n_0$ jumlah molekul per satuan volume.",
+  "Modelkan luas tumbukan efektif dan tunjukkan bahwa jarak bebas rata-rata diberikan oleh\n\n$$\\lambda = \\frac{1}{4\\pi r^2 n_0}$$\n\nIni memberikan luas maksimum yang di dalamnya sebuah molekul dapat bertumbukan.",
+  "Petunjuk: tentukan berapa banyak molekul yang ditumbuk oleh satu molekul ketika bergerak selama waktu tertentu.",
+  "Teori kinetik gas memprediksi energi dalam gas monoatomik sebagai:\n\n$$E_c = N c_v T = \\frac{3}{2} N k_B T$$\n\ndengan $N$ jumlah partikel (molekul), $c_v$ kalor jenis pada volume konstan, $k_B$ konstanta Boltzmann dan $T$ suhu gas.",
+  "Berapa banyak energi yang harus diberikan kepada setiap molekul untuk menaikkan suhu gas sebesar $1\\ \\mathrm{K}$?",
+  "Tentukan energi rata-rata yang diperoleh atau dilepaskan sebuah molekul di antara tumbukan-tumbukan yang berurutan dalam gradien suhu $\\Delta T/\\Delta x$ sepanjang $x$.",
+  "Gunakan hasil sebelumnya untuk menyatakan energi yang dipindahkan per satuan waktu dan luas, jika terdapat $n_0$ partikel per satuan volume dengan kelajuan rata-rata $v$.",
+  "Teori kinetik juga memprediksi kelajuan rata-rata molekul dalam gas sebagai:\n\n$$v = \\sqrt{\\frac{8k_B T}{\\pi M}}$$",
+  "Gunakan hasil-hasil sebelumnya untuk menentukan konduktivitas termal gas sebagai fungsi suhunya.",
+  "Sebuah percobaan yang mengukur konduktivitas termal argon, yang berperilaku sebagai gas ideal, memberikan kurva-kurva berikut:\n{{fig:fig1}}\n\nTiga daerah dengan perilaku berbeda dikenali pada Gambar 1:\n\na. Ketika jarak bebas rata-rata sebanding dengan dimensi wadah ($\\lambda \\sim L$), konduktivitas termal tidak lagi bergantung pada $\\lambda$ karena tumbukan dengan dinding. Inilah prinsip kerja pengukur Pirani, yang menghubungkan tekanan dengan konduktivitas termal gas pada aliran kalor konstan.\nb. Ketika jarak bebas rata-rata jauh lebih kecil daripada dimensi wadah ($\\lambda \\ll L$), konduktivitas termal mengikuti hubungan-hubungan yang diturunkan di atas.\nc. Ketika jarak bebas rata-rata jauh melebihi ukuran wadah ($\\lambda \\gg L$), konduktivitas termal tidak lagi bergantung pada jarak bebas rata-rata, dan perpindahan kalor secara radiasi menjadi lebih penting.",
+  "Pasangkan setiap daerah pada gambar dengan perilaku-perilaku tersebut."
+ ]
+}

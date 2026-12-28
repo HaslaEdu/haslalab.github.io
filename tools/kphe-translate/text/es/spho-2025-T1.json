@@ -1,0 +1,61 @@
+{
+ "1": [
+  "Se dispara un proyectil hacia arriba por una pendiente de ángulo de inclinación $\\beta$ respecto del eje $x$, con velocidad inicial $v_0$ y formando un ángulo $\\theta$ con el eje $x$, donde $\\theta > \\beta$. Tanto la pendiente como el proyectil parten del origen. Expresa todas las respuestas en función de $v_0, \\beta, \\theta$ y $g$.\n{{fig:fig1}}",
+  "Halla el tiempo que tarda el proyectil en volver a caer sobre la pendiente.",
+  "Halla la distancia que ha recorrido pendiente arriba.",
+  "Demuestra que, para la distancia máxima, $-\\cot 2\\theta = \\tan\\beta$."
+ ],
+ "2": [
+  "Un hombre está en un ascensor sostenido por una cuerda que pasa por una polea. El hombre que está en el ascensor tira del otro extremo de la cuerda. El hombre y el ascensor tienen una masa total $M$. Consulta la figura siguiente.\n{{fig:fig2a}}",
+  "Halla la fuerza mínima que debe aplicar el hombre para moverse hacia arriba.",
+  "Supón que el ascensor sube una altura $h$. Considerando el cambio de la energía potencial gravitatoria, comenta la conservación de la energía.",
+  "Tengo un yoyó (véase la figura) de momento de inercia $I = bMR^2$ respecto de su eje central. El coeficiente de rozamiento es $\\mu$.\n{{fig:fig2b}}\n[Figura: se tira de la cuerda horizontalmente desde el radio interior $r$, «tirar con velocidad constante $u$ / tirar con $T$»; radio exterior $R$; «Masa $M$, Momento de inercia $\\beta MR^2$»; coeficiente de rozamiento $\\mu$ con el suelo.]",
+  "Si tiro de la cuerda con velocidad constante $u$, halla la velocidad del centro de masas, suponiendo que no hay deslizamiento.",
+  "Ahora tiro de la cuerda con tensión constante $T$. Demuestra que la condición para que el rozamiento apunte hacia la izquierda es $r < bR$, suponiendo todavía que no hay deslizamiento.",
+  "Considera que ahora hay deslizamiento. ¿Cuál es la $T$ mínima necesaria para que el rozamiento apunte hacia la izquierda?",
+  "Considera el límite $r \\to bR$ y explica por qué tu respuesta tiene sentido."
+ ],
+ "3": [
+  "Un momento dipolar magnético $\\mu$ forma un ángulo $\\theta$ con el eje $x$ y está colocado en un campo magnético uniforme y constante $\\mathbf{B} = B\\hat{\\mathbf{i}}$. Supón que tiene un momento de inercia $I$ respecto del eje $z$.\n{{fig:fig3}}",
+  "Indica el eje de rotación del dipolo.",
+  "Halla el momento de fuerza sobre el dipolo magnético, como vector en coordenadas cartesianas.",
+  "Halla el trabajo realizado por el momento de fuerza cuando el dipolo gira de $\\theta_{\\mathrm{i}} = \\frac{\\pi}{4}\\ \\mathrm{rad}$ a $\\theta_{\\mathrm{f}} = 0\\ \\mathrm{rad}$, y halla el cambio de la energía potencial.",
+  "Demuestra que, para $\\theta$ pequeño, el movimiento del dipolo es armónico simple y obtén una expresión para el período de las oscilaciones.",
+  "Supón que ahora $\\mathbf{B}$ varía con la posición $y$ (aumenta al aumentar la componente $\\hat{\\mathbf{j}}$). Indica si habrá una fuerza neta y un momento de fuerza neto sobre el dipolo."
+ ],
+ "4": [
+  "Dado que una fuerza central es tal que $F(r) = m\\left(\\ddot{r} - r\\dot{\\theta}^2\\right)$, usando la sustitución $u = \\frac{1}{r}$, demuestra la ecuación de Binet $F(u) = -\\frac{L^2u^2}{m}\\left(\\frac{\\mathrm{d}^2u}{\\mathrm{d}\\theta^2} + u\\right)$, donde $L$ es el momento angular.",
+  "Un planeta experimenta una fuerza central del Sol y se mueve en una órbita circular de radio $a$, como se indica en la figura siguiente:\n{{fig:fig4}}\n\nSi $F(r) = -Cr^n$, donde $C$ es una constante, halla el valor de $n$."
+ ],
+ "5": [
+  "Halla la resistencia efectiva entre los terminales del circuito siguiente.\n{{fig:fig5a}}",
+  "Considera el circuito RL siguiente con resistencia $R$, inductancia $L$ y una batería de fem $E$. El interruptor está inicialmente en la posición $A$. $I_0$ es la corriente inicial que pasa por el circuito, e $I_0 < \\frac{E}{R}$. En el instante $t = 0$, el interruptor se cambia a la posición $B$. Demuestra que la nueva corriente en el circuito un tiempo $\\Delta t$ después de cambiar el interruptor viene dada por $\\left(I_0 - \\frac{E}{R}\\right)\\exp\\left(-\\frac{R}{L}\\Delta t\\right) + \\frac{E}{R}$.\n{{fig:fig5b}}",
+  "Luego el interruptor se cambia de nuevo a la posición $A$. Halla la nueva corriente en el circuito cuando ha transcurrido otro tiempo $\\Delta t$ después de devolver el interruptor a esa posición.",
+  "El interruptor se cambia alternativamente entre $A$ y $B$ a intervalos de tiempo regulares de $\\Delta t$. Halla la corriente en régimen estacionario para $t \\to \\infty$."
+ ],
+ "6": [
+  "Considera un cubo de índice de refracción $n = 1.33$. La luz entra por el centro de la superficie superior del cubo, con un ángulo de $45^\\circ$. Determina si la luz saldrá por las caras laterales y, si es así, determina el ángulo con el que sale.",
+  "Considera una placa plana en la que $n$ aumenta linealmente con el espesor, desde $n = 1$ en la parte superior hasta $n = 2$ en la parte inferior. La placa está rodeada de vacío. Si la luz entra con un ángulo de $45^\\circ$, dibuja la trayectoria de la luz en el medio. ¿Con qué ángulo sale?",
+  "Demuestra que la condición de interferencia constructiva de este sistema de la figura siguiente es $\\frac{2t}{\\cos x}\\left(n - \\sin x\\sin y\\right) = \\left(m + \\frac{1}{2}\\right)\\lambda$.\n{{fig:fig6}}",
+  "Usando los valores numéricos $n = 1.33, t = 875\\ \\mathrm{nm}$ e $y = 45^\\circ$, ¿qué longitudes de onda del espectro de luz visible tendrán interferencia constructiva?"
+ ],
+ "7": [
+  "Considera el siguiente diagrama $P-V$ del ciclo Brayton, formado por dos procesos isobáricos y dos procesos adiabáticos:\n{{fig:fig7a}}\n\nSe da que $P_2 = 3P_1$, $V_2 = 2V_1$ y que el gas es monoatómico (por tanto, $\\gamma = \\frac{5}{3}$).",
+  "Demuestra que el rendimiento termodinámico del ciclo Brayton es $\\eta = 1 - \\left(\\frac{P_2}{P_1}\\right)^{\\frac{1}{\\gamma}-1}$ y calcula su valor numérico en este caso.",
+  "Un ciclo de Carnot como el que se muestra en la figura siguiente funciona con los mismos valores de presión y volumen.\n{{fig:fig7b}}\n\nHalla el rendimiento termodinámico de este ciclo de Carnot.",
+  "Deberías haber encontrado que el rendimiento del ciclo Brayton es mayor que el del ciclo de Carnot. Explica por qué el ciclo Brayton puede ser más eficiente que el ciclo de Carnot en este caso."
+ ],
+ "8": [
+  "Dos especies radiactivas $A$ y $B$ tienen la misma cantidad inicial. Después de 10 minutos, $N_A = 100N_B$. Dado que el doble de la vida media de $A$ es igual al triple de la vida media de $B$, halla la vida media de $B$.",
+  "Demuestra que la longitud de onda de de Broglie de una partícula de masa en reposo $m$ y energía cinética $K$ puede escribirse como $\\lambda = \\frac{hc}{\\sqrt{K(K+qmc^2)}}$, donde $q$ es una constante que debe determinarse.",
+  "La longitud de onda de Compton se define como $\\lambda_{\\mathrm{c}} = \\frac{h}{mc}$. Para una partícula cuya energía cinética es 3 veces su energía en reposo, halla el valor de $\\frac{\\lambda}{\\lambda_{\\mathrm{c}}}$."
+ ],
+ "9": [
+  "Enuncia la transformación de Lorentz del 4-vector $(\\omega, c\\mathbf{k})$, donde $|\\mathbf{k}| = \\frac{\\omega}{c}$ es el vector de onda/número de onda vectorial de la onda.",
+  "Demuestra que la magnitud $\\mathbf{k}\\cdot\\mathbf{r} - \\omega t$ es invariante de Lorentz, donde $\\mathbf{r}$ es la posición.",
+  "Un espejo delgado se mueve con velocidad relativista $v$ hacia la derecha y es bombardeado por rayos de luz que van hacia la izquierda. Todos los rayos de luz inciden normalmente sobre el espejo.\n{{fig:fig9}}",
+  "La frecuencia de los fotones entrantes es $\\omega_{\\mathrm{i}}$ medida en el sistema de referencia del laboratorio. Halla la frecuencia angular de los fotones reflejados $\\omega_{\\mathrm{r}}$ en el sistema de referencia del laboratorio. Puedes usar $\\beta = \\frac{v}{c}$ para simplificar tu respuesta.\n\nSí, aquí $\\omega$ se define como frecuencia, no como frecuencia angular. Extraña notación.",
+  "Halla la energía de un fotón reflejado.",
+  "El flujo de energía medio entrante de fotones es $P_{\\mathrm{i}}$. Halla el flujo de energía medio reflejado $P_{\\mathrm{r}}$."
+ ]
+}

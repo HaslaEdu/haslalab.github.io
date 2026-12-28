@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Dans ce problème, on vous demande d'analyser la dynamique du système suivant : un ruban homogène, souple et inextensible, de masse linéique $\\lambda$, est enroulé sur un cylindre rigide, homogène, à paroi mince. Une extrémité du ruban est fixée à la surface du cylindre et l'autre est attachée à un mur vertical. La masse totale du système est $M$. Le ruban fait un très grand nombre de tours autour du cylindre, et l'épaisseur de la couche de ruban enroulée est négligeable devant le rayon du cylindre.\n\nInitialement, le cylindre touche le mur au point où le ruban est attaché. On lâche le cylindre sans vitesse initiale, et le ruban commence à se dérouler. Supposez que la partie rectiligne du ruban ne se décolle jamais du mur. Pendant le mouvement, le ruban ne glisse pas sur le cylindre. L'accélération de la chute libre est $g$. Le frottement de glissement et toute autre perte d'énergie dans le système peuvent être négligés.\n\nDans toutes les parties du problème, supposez que l'axe du cylindre descend d'une distance très supérieure au rayon du cylindre. De plus, sauf indication contraire, supposez dans toutes les parties que les couches de ruban sont étroitement serrées les unes contre les autres et que le ruban ne se déroule pas complètement.\n{{fig:fig1}}",
+  "**Partie A. Mouvement sans décollement (6,7 points)**\n\nSupposez qu'à un certain moment la masse du cylindre et du ruban restant sur sa surface a diminué jusqu'à $m$.",
+  "Prenez l'énergie potentielle $W_p$ du système dans le champ de pesanteur terrestre égale à zéro dans la position initiale. Trouvez l'énergie potentielle $W_p$ en fonction de la masse $m$. Exprimez la réponse en fonction de $M$, $\\lambda$, $g$ et $m$.",
+  "Soit $v$ la vitesse de l'axe du cylindre.",
+  "Exprimez l'énergie cinétique $E_k$ du système en fonction de $m$ et $v$ pour $m \\gg \\lambda R$ (ici, $R$ est le rayon **inconnu** du cylindre).",
+  "Établissez la dépendance de la vitesse $v$ de l'axe du cylindre par rapport à la masse $m$. Exprimez la réponse en fonction de $M$, $\\lambda$, $g$ et $m$.",
+  "Trouvez la dépendance de la quantité de mouvement $p$ du système par rapport à la masse $m$. Exprimez la réponse en fonction de $M$, $\\lambda$, $g$ et $m$.",
+  "Soit $a$ l'accélération de l'axe du cylindre, $T_1$ la tension du ruban au point où il est attaché au mur, et $T_O$ la tension du ruban au point où la partie verticale du ruban touche le cylindre.",
+  "Trouvez la dépendance de l'accélération $a$ de l'axe du cylindre par rapport à la masse $m$. Exprimez la réponse en fonction de $g$, $M$ et $m$.",
+  "Trouvez la dépendance, par rapport à la masse $m$, de la tension $T_1$ du ruban au point où il est attaché au mur vertical. Exprimez la réponse en fonction de $g$, $M$ et $m$.",
+  "Trouvez la dépendance, par rapport à la masse $m$, de la tension $T_O$ du ruban au point où la partie verticale du ruban touche le cylindre. Exprimez la réponse en fonction de $g$, $M$ et $m$.",
+  "**Partie B. Condition de décollement (5,3 points)**\n\nLes résultats que vous avez obtenus dans la partie $A$ sont valables tant que le ruban ne commence pas à se décoller de la surface du cylindre. Cette partie du problème est consacrée à la recherche de la position à laquelle le ruban commence à se décoller de la surface du cylindre. Sauf indication contraire, supposez que le ruban ne se déroule pas complètement.",
+  "Écrivez la condition reliant la tension $T_O$, la vitesse $v$ et la masse linéique $\\lambda$ pour laquelle le ruban ne se décolle pas de la surface du cylindre. Supposez que la tension du ruban est constante sur tout le premier tour du ruban autour du cylindre. Supposez aussi que $v^2 \\gg gR$.",
+  "Pour quelle valeur $m_c$ le ruban commence-t-il à se décoller de la surface du cylindre ? Exprimez la réponse en fonction de $M$.",
+  "Trouvez les valeurs $T_1(m_c)$, $T_O(m_c)$ et $a(m_c)$. Exprimez les réponses en fonction de $M$ et $g$.",
+  "Trouvez la valeur $v(m_c)$. Exprimez la réponse en fonction de $M$, $g$ et $\\lambda$.",
+  "Quelles valeurs $v(m_c)$ peut-elle prendre pour une longueur fixée $L$ du ruban si, à ce moment, le ruban ne s'est pas encore complètement déroulé ? Exprimez la réponse en fonction de $g$ et $L$."
+ ]
+}

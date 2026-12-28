@@ -1,0 +1,66 @@
+{
+ "1": [
+  "Une roue de rayon $R$ tourne dans le sens des aiguilles d'une montre à une vitesse angulaire constante $\\omega$ autour d'un axe horizontal fixe. La roue est disposée verticalement, son point le plus bas touchant le sol. Une petite particule est libérée d'un point de la circonférence. Le rayon aboutissant au point de libération fait un angle $\\theta$ au-dessus de l'horizontale, comme le montre la figure.\n{{fig:fig1}}",
+  "Montrez que la hauteur maximale atteinte par la particule au-dessus du sol est\n$$H = R + R\\sin\\theta + \\frac{\\omega^2 R^2 \\cos^2\\theta}{2g}.$$",
+  "Déterminez l'angle de lancement $\\theta_p$ pour lequel la hauteur maximale atteinte est la plus grande.",
+  "Déterminez la condition sur $\\omega$ pour laquelle il n'existe pas d'angle de lancement optimal $\\theta_p > 0$. Expliquez la signification physique de cette condition.",
+  "Un train part du repos dans une gare et doit parcourir une distance $L$ sur une voie rectiligne horizontale avant de s'arrêter dans une autre gare. L'accélération maximale est $a$, et la décélération maximale est $-a$. Déterminez le temps minimal nécessaire au train pour parcourir la distance $L$."
+ ],
+ "2": [
+  "Un cerceau homogène de masse $M$ et de rayon $R$ se déplace initialement horizontalement à la vitesse $u$, sans tourner, sur une surface horizontale rugueuse. Le coefficient de frottement cinétique entre le cerceau et la surface est $\\mu_k$. Le moment d'inertie du cerceau par rapport à son centre de masse est $I = MR^2$. Le cerceau glisse d'abord sur la surface mais finit par rouler sans glisser.\n{{fig:fig2a}}",
+  "Montrez que la vitesse du centre de masse au début du roulement pur est $v = u/2$.",
+  "Déterminez le temps au bout duquel le cerceau cesse de glisser et la distance horizontale parcourue par son centre de masse pendant la phase de glissement.",
+  "Déterminez les variations de l'énergie cinétique totale du cerceau et de son moment cinétique par rapport au centre de masse pendant cette phase.",
+  "Le cerceau roule ensuite sans glisser vers une marche verticale fixe de hauteur $h$, où $0 < h < R$. Le cerceau entre en collision inélastique avec l'arête supérieure $P$ de la marche. La collision a lieu pendant une très courte durée de contact, et le point de contact ne glisse pas.\n{{fig:fig2b}}",
+  "Déterminez le moment cinétique du cerceau par rapport à $P$ immédiatement après la collision.",
+  "Déterminez alors la vitesse angulaire $\\omega'$ du cerceau autour de son centre de masse immédiatement après le choc.",
+  "Déterminez la vitesse minimale que doit avoir le cerceau immédiatement avant le choc pour monter sur la marche."
+ ],
+ "3": [
+  "La densité volumique de charge est donnée par\n$$\\rho(x, y, z) = \\begin{cases} 2\\alpha z, & |z| \\le L, \\\\ 0, & |z| > L, \\end{cases}$$\noù $\\alpha > 0$ et $L > 0$ sont des constantes.",
+  "Déterminez le champ électrique $\\mathbf{E}$ en tout point de l'espace.",
+  "Déterminez le potentiel électrique $V$ en tout point, en prenant $V(0) = 0$. Expliquez pourquoi cette hypothèse est valable.",
+  "Calculez l'énergie électrostatique totale emmagasinée par unité d'aire, l'aire étant mesurée parallèlement au plan $xy$."
+ ],
+ "4": [
+  "Considérez le circuit suivant. Une source de tension alternative applique une tension $V_{\\mathrm{source}}(t) = V_a\\cos(\\omega t)$ à l'entrée du réseau.\n{{fig:fig4}}",
+  "Soit $V_n$ l'amplitude complexe de la tension au $n$-ième nœud, mesurée par rapport au conducteur de retour commun. Montrez que\n$$V_{n+1} - (2 - \\omega^2 LC)V_n + V_{n-1} = 0.$$",
+  "Supposez que les amplitudes de tension vérifient $V_n = V_a e^{in\\theta}$, où $\\theta$ est réel. Déterminez la pulsation maximale $\\omega_{\\mathrm{max}}$ pour laquelle une telle solution est possible.",
+  "L'impédance d'entrée du réseau semi-infini est définie par $Z_{\\mathrm{in}} = V_0/I_0$, où $I_0$ est le courant complexe fourni par la source. Déterminez $Z_{\\mathrm{in}}$ en fonction de $\\omega$, $L$ et $C$."
+ ],
+ "5": [
+  "Une quantité fixe d'un gaz parfait diatomique contenant $n$ moles subit une transformation cyclique représentée par les points $A$, $B$ et $C$ sur un graphe volume–température. Les états sont $A = (V_0, T_0)$, $B = (V_0, 3T_0)$ et $C = (2V_0, 3T_0)$, chaque couple de coordonnées étant écrit dans l'ordre $(V, T)$. Le cycle est $A \\to B \\to C \\to A$, et le trajet $C \\to A$ est une ligne droite sur le graphe. Les capacités thermiques molaires sont $C_P = \\frac{7}{2}R$ et $C_V = \\frac{5}{2}R$.\n{{fig:fig5}}",
+  "Calculez la chaleur transférée au gaz au cours de $A \\to B$.",
+  "Calculez la chaleur transférée au gaz au cours de $B \\to C$.",
+  "Montrez que la pression le long de la droite reliant $A$ et $C$ est\n$$P = nRT_0\\left(\\frac{2}{V_0} - \\frac{1}{V}\\right).$$",
+  "Calculez le travail effectué par le gaz au cours de $C \\to A$.",
+  "Déterminez la chaleur transférée au gaz au cours de $C \\to A$.",
+  "Calculez alors le rendement thermique du cycle, en laissant votre réponse sous forme exacte."
+ ],
+ "6": [
+  "Une tige horizontale homogène de masse $m$ repose sur deux rouleaux cylindriques horizontaux identiques dont les axes sont distants de $2L$. Les rouleaux tournent en sens opposés, de sorte que le frottement au niveau du rouleau gauche agit vers la droite, tandis que le frottement au niveau du rouleau droit agit vers la gauche. Le coefficient de frottement cinétique entre la tige et chaque rouleau est $\\mu$. Le centre de masse de la tige est déplacé horizontalement d'une petite distance $x$ vers la droite par rapport au milieu entre les rouleaux.\n{{fig:fig6a}}",
+  "Montrez que le centre de masse de la tige effectue un mouvement harmonique simple, et déterminez sa période.",
+  "On secoue horizontalement la table supportant les rouleaux à la même fréquence que celle trouvée dans la partie (i). Décrivez le mouvement de la tige.",
+  "Une sphère pleine homogène de masse $m$ et de rayon $r$ est placée à l'intérieur d'une cavité semi-circulaire fixe de rayon $R$, où $R > r$. La cavité se trouve dans un plan vertical. La sphère roule sans glisser le long de la surface intérieure. On l'écarte légèrement de sa position d'équilibre la plus basse et on la lâche sans vitesse initiale. Soit $\\theta$ son déplacement angulaire par rapport à la position la plus basse.\n{{fig:fig6b}}",
+  "Montrez que l'énergie cinétique totale de la sphère est\n$$K = \\frac{7}{10}m(R-r)^2\\left(\\frac{d\\theta}{dt}\\right)^2.$$",
+  "Sachant que l'énergie mécanique est conservée, montrez que la sphère effectue un mouvement harmonique simple pour de petits déplacements angulaires et que sa période est\n$$T = 2\\pi\\sqrt{\\frac{\\alpha(R-r)}{g}},$$\noù $\\alpha$ est une constante à déterminer."
+ ],
+ "8": [
+  "Une corde souple homogène de masse $M$ et de longueur $L$ est attachée par une extrémité à un axe vertical fixe. Une particule de masse $m$ est attachée à l'autre extrémité. La corde tourne dans un plan horizontal à une vitesse angulaire constante $\\omega$, en restant droite et tendue pendant tout son mouvement. Soit $r$ la distance radiale à l'axe de rotation. La masse linéique et le rapport des masses sont définis par\n$$\\mu = \\frac{M}{L}, \\qquad \\gamma = \\frac{m}{M}.$$\n{{fig:fig8}}",
+  "Montrez que la tension de la corde à une distance $r$ de l'axe est\n$$T(r) = \\frac{\\mu\\omega^2}{2}\\left[(1+2\\gamma)L^2 - r^2\\right].$$",
+  "On crée une petite perturbation transversale à l'extrémité de la corde attachée à l'axe. La perturbation se propage radialement vers l'extérieur le long de la corde. Supposez que la perturbation est suffisamment petite pour que la répartition d'équilibre de la tension reste inchangée.",
+  "Calculez le temps que met la perturbation pour aller de $r = 0$ à $r = L$.",
+  "Déterminez la position radiale $r(t)$ de la perturbation qui se propage en fonction du temps. Comparez son comportement pour $m = 0$ et $m > 0$."
+ ],
+ "9": [
+  "Un photon de longueur d'onde initiale $\\lambda_0 = 1.70\\times 10^{-11}\\ \\mathrm{m}$ (valeur citée de mémoire, incertaine) subit une diffusion Compton par un électron libre initialement au repos. La variation de longueur d'onde est donnée par\n$$\\Delta\\lambda = \\frac{h}{m_e c}(1-\\cos\\theta),$$\noù $\\theta$ est l'angle de diffusion. Les niveaux d'énergie d'un ion hélium hydrogénoïde, $\\mathrm{He}^+$, sont donnés par\n$$E_n = -\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},$$\noù $Z$ est le numéro atomique et $n$ est le nombre quantique principal.",
+  "Déterminez la longueur d'onde maximale $\\lambda_{\\mathrm{max}}$ du photon diffusé.",
+  "Déterminez si le photon diffusé, à sa longueur d'onde maximale, a une énergie suffisante pour ioniser l'ion hélium à partir de son état fondamental.",
+  "Un photon excite l'ion hélium de son état fondamental à $n = 2$. Déterminez la longueur d'onde du photon émis lorsque l'ion revient de $n = 2$ à $n = 1$."
+ ],
+ "10": [
+  "Une particule de masse au repos $m$ est initialement au repos dans le référentiel du laboratoire. À partir de l'instant $t = 0$, une force constante d'intensité $F$ agit sur la particule dans le référentiel du laboratoire.",
+  "À l'aide de la quantité de mouvement relativiste, établissez une expression de la vitesse $v(t)$ de la particule. Trouvez la vitesse dans les limites $t \\ll mc/F$ et $t \\gg mc/F$.",
+  "Une particule instable se déplace à la vitesse $v$ par rapport à un observateur du laboratoire. La particule se désintègre en deux photons d'énergies égales dans le référentiel du laboratoire, émis symétriquement par rapport à sa direction de mouvement initiale. L'angle entre les directions de propagation des deux photons est $\\theta$.\n{{fig:fig10}}\n\nMontrez que\n$$\\theta = 2\\cos^{-1}\\left(\\frac{v}{c}\\right).$$"
+ ]
+}

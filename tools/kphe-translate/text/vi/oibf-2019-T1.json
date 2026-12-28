@@ -1,0 +1,15 @@
+{
+ "1": [
+  "Dẫn nhiệt là sự truyền nội năng giữa hai điểm trong một chất khí khi có độ chênh lệch nhiệt độ $\\Delta T$. Nếu dòng nhiệt $\\frac{\\Delta Q}{\\Delta t}$ là nhiệt lượng truyền trong khoảng thời gian $\\Delta t$ theo một phương, nó được xác định bởi:\n\n$$\\frac{\\Delta Q}{\\Delta t} = H = -\\kappa A\\frac{\\Delta T}{\\Delta x}$$\n\nỞ đây $\\kappa$ là hệ số dẫn nhiệt, và $A$ là diện tích tiết diện vuông góc với phương truyền nhiệt.\n\nQuãng đường tự do trung bình $\\lambda$ là khoảng cách trung bình mà một phân tử đi được trước khi va chạm với một phân tử khác.\n\nTa dùng một mô hình đơn giản hoá để tìm độ dẫn nhiệt của một chất khí. Giả sử các phân tử hình cầu bán kính $r$, chuyển động theo một phương với tốc độ trung bình $v$; gọi $n_0$ là số phân tử trên một đơn vị thể tích.",
+  "Hãy mô hình hoá một diện tích va chạm hiệu dụng và chứng tỏ rằng quãng đường tự do trung bình được cho bởi\n\n$$\\lambda = \\frac{1}{4\\pi r^2 n_0}$$\n\nĐiều này cho biết diện tích lớn nhất mà trong đó một phân tử có thể va chạm.",
+  "Gợi ý: tìm xem một phân tử va chạm với bao nhiêu phân tử khi chuyển động trong một khoảng thời gian cho trước.",
+  "Thuyết động học chất khí tiên đoán nội năng của khí đơn nguyên tử là:\n\n$$E_c = N c_v T = \\frac{3}{2} N k_B T$$\n\ntrong đó $N$ là số hạt (phân tử), $c_v$ là nhiệt dung riêng đẳng tích, $k_B$ là hằng số Boltzmann và $T$ là nhiệt độ của khí.",
+  "Phải cung cấp bao nhiêu năng lượng cho mỗi phân tử để nhiệt độ của khí tăng thêm $1\\ \\mathrm{K}$?",
+  "Tìm năng lượng trung bình mà một phân tử nhận được hoặc mất đi giữa hai va chạm liên tiếp trong một gradien nhiệt độ $\\Delta T/\\Delta x$ dọc theo $x$.",
+  "Dùng kết quả trên để biểu diễn năng lượng truyền đi trên một đơn vị thời gian và một đơn vị diện tích, cho biết có $n_0$ hạt trên một đơn vị thể tích với tốc độ trung bình $v$.",
+  "Thuyết động học cũng tiên đoán tốc độ trung bình của phân tử trong chất khí là:\n\n$$v = \\sqrt{\\frac{8k_B T}{\\pi M}}$$",
+  "Dùng các kết quả trên để tìm độ dẫn nhiệt của khí theo nhiệt độ của nó.",
+  "Một thí nghiệm đo độ dẫn nhiệt của agon, được coi như khí lí tưởng, cho các đường cong sau:\n{{fig:fig1}}\n\nTrong Hình 1 có thể nhận ra ba vùng có tính chất khác nhau:\n\na. Khi quãng đường tự do trung bình có cùng cỡ với kích thước bình chứa ($\\lambda \\sim L$), độ dẫn nhiệt không còn phụ thuộc vào $\\lambda$ do các va chạm với thành bình. Đây là nguyên lí hoạt động của áp kế Pirani, loại áp kế liên hệ áp suất với độ dẫn nhiệt của khí khi dòng nhiệt không đổi.\nb. Khi quãng đường tự do trung bình nhỏ hơn rất nhiều so với kích thước bình chứa ($\\lambda \\ll L$), độ dẫn nhiệt tuân theo các hệ thức đã lập ở trên.\nc. Khi quãng đường tự do trung bình lớn hơn rất nhiều so với kích thước bình chứa ($\\lambda \\gg L$), độ dẫn nhiệt không còn phụ thuộc vào quãng đường tự do trung bình, và sự truyền nhiệt bằng bức xạ trở nên quan trọng hơn.",
+  "Hãy ghép mỗi vùng trong hình với các tính chất này."
+ ]
+}

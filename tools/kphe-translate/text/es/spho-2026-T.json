@@ -1,0 +1,66 @@
+{
+ "1": [
+  "Una rueda de radio $R$ gira en sentido horario con velocidad angular constante $\\omega$ alrededor de un eje horizontal fijo. La rueda está colocada verticalmente, con su punto más bajo tocando el suelo. Una partícula pequeña se suelta desde un punto de la circunferencia. El radio hasta el punto de liberación forma un ángulo $\\theta$ por encima de la horizontal, como se muestra.\n{{fig:fig1}}",
+  "Demuestra que la altura máxima que alcanza la partícula sobre el suelo es\n$$H = R + R\\sin\\theta + \\frac{\\omega^2 R^2 \\cos^2\\theta}{2g}.$$",
+  "Determina el ángulo de lanzamiento $\\theta_p$ para el cual la altura máxima alcanzada es la mayor.",
+  "Determina la condición sobre $\\omega$ para la cual no existe un ángulo de lanzamiento óptimo $\\theta_p > 0$. Explica el significado físico de esta condición.",
+  "Un tren parte del reposo en una estación y debe recorrer una distancia $L$ a lo largo de una vía horizontal recta antes de detenerse en otra estación. La aceleración máxima es $a$ y la deceleración máxima es $-a$. Determina el tiempo mínimo necesario para que el tren recorra la distancia $L$."
+ ],
+ "2": [
+  "Un aro homogéneo de masa $M$ y radio $R$ se mueve inicialmente en horizontal con velocidad $u$, sin girar, sobre una superficie horizontal rugosa. El coeficiente de rozamiento cinético entre el aro y la superficie es $\\mu_k$. El momento de inercia del aro respecto de su centro de masas es $I = MR^2$. El aro inicialmente desliza sobre la superficie, pero al final rueda sin deslizar.\n{{fig:fig2a}}",
+  "Demuestra que la velocidad del centro de masas cuando comienza la rodadura pura es $v = u/2$.",
+  "Determina el tiempo que tarda el aro en dejar de deslizar y la distancia horizontal que recorre su centro de masas durante la fase de deslizamiento.",
+  "Determina los cambios de la energía cinética total del aro y de su momento angular respecto del centro de masas durante esta fase.",
+  "A continuación, el aro rueda sin deslizar hacia un escalón vertical en reposo de altura $h$, donde $0 < h < R$. El aro choca inelásticamente con la esquina superior $P$ del escalón. La colisión ocurre durante un período de contacto muy breve, y el punto de contacto no desliza.\n{{fig:fig2b}}",
+  "Determina el momento angular del aro respecto de $P$ inmediatamente después de la colisión.",
+  "A partir de ello, determina la velocidad angular $\\omega'$ del aro alrededor de su centro de masas inmediatamente después del impacto.",
+  "Determina la velocidad mínima que debe tener el aro inmediatamente antes del impacto para subir al escalón."
+ ],
+ "3": [
+  "La densidad volumétrica de carga viene dada por\n$$\\rho(x, y, z) = \\begin{cases} 2\\alpha z, & |z| \\le L, \\\\ 0, & |z| > L, \\end{cases}$$\ndonde $\\alpha > 0$ y $L > 0$ son constantes.",
+  "Determina el campo eléctrico $\\mathbf{E}$ en todo el espacio.",
+  "Determina el potencial eléctrico $V$ en todo el espacio, tomando $V(0) = 0$. Explica por qué esta suposición es válida.",
+  "Calcula la energía electrostática total almacenada por unidad de área, donde el área se mide paralelamente al plano $xy$."
+ ],
+ "4": [
+  "Considera el siguiente circuito. Una fuente de tensión alterna aplica una tensión $V_{\\mathrm{source}}(t) = V_a\\cos(\\omega t)$ en la entrada de la red.\n{{fig:fig4}}",
+  "Sea $V_n$ la amplitud compleja de la tensión en el $n$-ésimo nudo, medida respecto del conductor de retorno común. Demuestra que\n$$V_{n+1} - (2 - \\omega^2 LC)V_n + V_{n-1} = 0.$$",
+  "Supón que las amplitudes de tensión satisfacen $V_n = V_a e^{in\\theta}$, donde $\\theta$ es real. Determina la frecuencia angular máxima $\\omega_{\\mathrm{max}}$ para la que es posible una solución de este tipo.",
+  "La impedancia de entrada de la red semiinfinita se define como $Z_{\\mathrm{in}} = V_0/I_0$, donde $I_0$ es la corriente compleja suministrada por la fuente. Determina $Z_{\\mathrm{in}}$ en función de $\\omega$, $L$ y $C$."
+ ],
+ "5": [
+  "Una cantidad fija de un gas ideal diatómico que contiene $n$ moles experimenta un proceso cíclico representado por los puntos $A$, $B$ y $C$ en una gráfica volumen-temperatura. Los estados son $A = (V_0, T_0)$, $B = (V_0, 3T_0)$ y $C = (2V_0, 3T_0)$, donde cada par de coordenadas se escribe en el orden $(V, T)$. El ciclo es $A \\to B \\to C \\to A$, y el camino $C \\to A$ es una línea recta en la gráfica. Las capacidades caloríficas molares son $C_P = \\frac{7}{2}R$ y $C_V = \\frac{5}{2}R$.\n{{fig:fig5}}",
+  "Calcula el calor transferido al gas durante $A \\to B$.",
+  "Calcula el calor transferido al gas durante $B \\to C$.",
+  "Demuestra que la presión a lo largo de la línea recta que une $A$ y $C$ es\n$$P = nRT_0\\left(\\frac{2}{V_0} - \\frac{1}{V}\\right).$$",
+  "Calcula el trabajo realizado por el gas durante $C \\to A$.",
+  "Determina el calor transferido al gas durante $C \\to A$.",
+  "A partir de ello, calcula el rendimiento térmico del ciclo, dejando tu respuesta en forma exacta."
+ ],
+ "6": [
+  "Una varilla horizontal homogénea de masa $m$ descansa sobre dos rodillos cilíndricos horizontales idénticos cuyos ejes están separados una distancia $2L$. Los rodillos giran en sentidos opuestos, de modo que el rozamiento en el rodillo izquierdo actúa hacia la derecha, mientras que el rozamiento en el rodillo derecho actúa hacia la izquierda. El coeficiente de rozamiento cinético entre la varilla y cada rodillo es $\\mu$. El centro de masas de la varilla se desplaza horizontalmente una distancia pequeña $x$ hacia la derecha del punto medio entre los rodillos.\n{{fig:fig6a}}",
+  "Demuestra que el centro de masas de la varilla realiza un movimiento armónico simple y determina su período.",
+  "La mesa que sostiene los rodillos se sacude horizontalmente con la misma frecuencia hallada en el apartado (i). Describe el movimiento de la varilla.",
+  "Una esfera maciza homogénea de masa $m$ y radio $r$ se coloca dentro de una cavidad semicircular fija de radio $R$, donde $R > r$. La cavidad está en un plano vertical. La esfera rueda sin deslizar por la superficie interior. Se desplaza ligeramente de su posición de equilibrio más baja y se suelta desde el reposo. Sea $\\theta$ su desplazamiento angular respecto de la posición más baja.\n{{fig:fig6b}}",
+  "Demuestra que la energía cinética total de la esfera es\n$$K = \\frac{7}{10}m(R-r)^2\\left(\\frac{d\\theta}{dt}\\right)^2.$$",
+  "Dado que la energía mecánica se conserva, demuestra que la esfera realiza un movimiento armónico simple para desplazamientos angulares pequeños y que su período es\n$$T = 2\\pi\\sqrt{\\frac{\\alpha(R-r)}{g}},$$\ndonde $\\alpha$ es una constante que debe determinarse."
+ ],
+ "8": [
+  "Una cuerda flexible homogénea de masa $M$ y longitud $L$ está sujeta por un extremo a un eje vertical fijo. Una partícula de masa $m$ está sujeta al otro extremo. La cuerda gira en un plano horizontal con velocidad angular constante $\\omega$, permaneciendo recta y tensa durante todo su movimiento. Sea $r$ la distancia radial al eje de rotación. La densidad lineal de masa y el cociente de masas se definen como\n$$\\mu = \\frac{M}{L}, \\qquad \\gamma = \\frac{m}{M}.$$\n{{fig:fig8}}",
+  "Demuestra que la tensión en la cuerda a una distancia $r$ del eje es\n$$T(r) = \\frac{\\mu\\omega^2}{2}\\left[(1+2\\gamma)L^2 - r^2\\right].$$",
+  "Se genera una pequeña perturbación transversal en el extremo de la cuerda sujeto al eje. La perturbación se propaga radialmente hacia fuera a lo largo de la cuerda. Supón que la perturbación es lo bastante pequeña para que la distribución de tensión de equilibrio no cambie.",
+  "Calcula el tiempo que tarda la perturbación en propagarse de $r = 0$ a $r = L$.",
+  "Determina la posición radial $r(t)$ de la perturbación que se propaga en función del tiempo. Compara su comportamiento para $m = 0$ y $m > 0$."
+ ],
+ "9": [
+  "Un fotón de longitud de onda inicial $\\lambda_0 = 1.70\\times 10^{-11}\\ \\mathrm{m}$ (valor recordado, incierto) experimenta dispersión Compton por un electrón libre inicialmente en reposo. El cambio de longitud de onda viene dado por\n$$\\Delta\\lambda = \\frac{h}{m_e c}(1-\\cos\\theta),$$\ndonde $\\theta$ es el ángulo de dispersión. Los niveles de energía de un ion de helio hidrogenoide, $\\mathrm{He}^+$, vienen dados por\n$$E_n = -\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},$$\ndonde $Z$ es el número atómico y $n$ es el número cuántico principal.",
+  "Determina la longitud de onda máxima $\\lambda_{\\mathrm{max}}$ del fotón dispersado.",
+  "Determina si el fotón dispersado, con su longitud de onda máxima, tiene energía suficiente para ionizar el ion de helio desde su estado fundamental.",
+  "Un fotón excita el ion de helio de su estado fundamental a $n = 2$. Determina la longitud de onda del fotón emitido cuando el ion regresa de $n = 2$ a $n = 1$."
+ ],
+ "10": [
+  "Una partícula de masa en reposo $m$ está inicialmente en reposo en el sistema de referencia del laboratorio. A partir del instante $t = 0$, una fuerza constante de módulo $F$ actúa sobre la partícula en el sistema de referencia del laboratorio.",
+  "Usando el momento lineal relativista, deduce una expresión para la velocidad $v(t)$ de la partícula. Halla la velocidad en los límites $t \\ll mc/F$ y $t \\gg mc/F$.",
+  "Una partícula inestable se mueve con velocidad $v$ respecto de un observador del laboratorio. La partícula se desintegra en dos fotones de energías iguales en el sistema de referencia del laboratorio, emitidos simétricamente respecto de su dirección original de movimiento. El ángulo entre las direcciones de propagación de los dos fotones es $\\theta$.\n{{fig:fig10}}\n\nDemuestra que\n$$\\theta = 2\\cos^{-1}\\left(\\frac{v}{c}\\right).$$"
+ ]
+}

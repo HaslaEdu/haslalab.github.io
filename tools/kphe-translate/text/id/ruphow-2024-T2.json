@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Soal ini mempelajari rangkaian listrik yang memuat elemen nonlinear dengan karakteristik arus–tegangan yang ditunjukkan pada Gbr. 1.\n\nKarakteristik arus–tegangan elemen nonlinear terdiri atas dua segmen:\n1. $I = I_0 \\cdot (U/U_0)$ untuk $U \\le U_0$, dengan $I_0 = 10\\ \\mathrm{mA}$ dan $U_0 = 5\\ \\mathrm{V}$.\n2. $I = I_0 = \\mathrm{const}$ untuk $U \\ge U_0$.\n{{fig:fig2a}}",
+  "**Bagian A. Rangkaian arus searah (3,0 poin)**\n\nGbr. 2 menunjukkan rangkaian listrik yang terdiri atas resistor-resistor berhambatan $R$, $2R$, $4R$, $6R$ dan $8R$, sumber tegangan searah ideal $\\mathcal{E}$ dan elemen nonlinear yang diuraikan di atas. Bagian soal ini mempelajari bagaimana arus melalui elemen nonlinear bergantung pada tegangan sumber.\n{{fig:fig2b}}",
+  "Karena, selain bagian rangkaian antara simpul $A$ dan $B$, rangkaian seluruhnya terdiri atas sumber tegangan searah dan resistor, ketergantungan arus $I_{AB}$ yang mengalir dari simpul $A$ ke simpul $B$ terhadap tegangan $U_{AB} = \\varphi_A - \\varphi_B$ pada bagian rangkaian ini dapat ditulis dalam bentuk yang tidak bergantung pada elemen yang dihubungkan antara simpul $A$ dan $B$:\n$$I_{AB} = \\frac{\\mathcal{E}_0 - U_{AB}}{r_0}.$$\nTentukan $\\mathcal{E}_0$ dan $r_0$. Nyatakan jawaban Anda dalam $\\mathcal{E}$ dan $R$.",
+  "Tentukan arus $I_{AB}$ sebagai fungsi $\\mathcal{E}$. Nyatakan jawaban Anda dalam $\\mathcal{E}_0$, $r_0$, $R$, $U_0$ dan $I_0$.",
+  "Tentukan daya $P_{\\mathrm{NE}}$ yang terdisipasi pada elemen nonlinear sebagai fungsi $\\mathcal{E}$. Nyatakan jawaban Anda dalam $\\mathcal{E}$, $R$, $U_0$ dan $I_0$.",
+  "Buatlah sketsa grafik kualitatif $P_{\\mathrm{NE}}(\\mathcal{E})$. Tandai semua titik khas pada grafik dan hitunglah nilai-nilai yang bersesuaian.",
+  "**Bagian B. Rangkaian listrik yang memuat kapasitor (5,0 poin)**\n\nGambar menunjukkan rangkaian listrik yang terdiri atas sumber tegangan ideal $\\mathcal{E}$, resistor $R = 500\\ \\Omega$, kapasitor berkapasitansi $C = 100\\ \\mu\\mathrm{F}$ dan elemen nonlinear, yang terhubung seri, bersama dengan sakelar $K$. Mula-mula sakelar terbuka dan kapasitor tidak bermuatan. Pada saat awal $t = 0$ sakelar ditutup.\n{{fig:fig2c}}\n\nMisalkan ggl sumber adalah $\\mathcal{E} = 6\\ \\mathrm{V}$.",
+  "Tentukan arus $I_C(t)$ melalui kapasitor sebagai fungsi waktu $t$. Nyatakan jawaban Anda dalam $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ dan $t$.",
+  "Berapakah jumlah kalor $Q_{\\mathrm{NE}}$ yang dilepaskan pada elemen nonlinear selama waktu yang diperlukan sampai tercapai arus tunak? Nyatakan jawaban Anda dalam $\\mathcal{E}$, $R$, $U_0$, $I_0$ dan $C$. Tentukan nilai numeriknya.",
+  "Setelah waktu $\\tau$ berapakah kalor yang dilepaskan pada elemen nonlinear mencapai $80\\%$ dari $Q_{\\mathrm{NE}}$? Nyatakan jawaban Anda dalam $R$, $U_0$, $I_0$ dan $C$. Tentukan nilai numeriknya.",
+  "Sekarang ggl sumber adalah $\\mathcal{E} = 12\\ \\mathrm{V}$.",
+  "Tentukan arus $I_C(t)$ melalui kapasitor sebagai fungsi waktu $t$. Nyatakan jawaban Anda dalam $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ dan $t$.",
+  "Berapakah jumlah kalor $Q_{\\mathrm{NE}}$ yang dilepaskan pada elemen nonlinear selama waktu yang diperlukan sampai tercapai arus tunak? Tentukan nilai numeriknya dengan ketelitian sekurang-kurangnya $1\\%$."
+ ]
+}

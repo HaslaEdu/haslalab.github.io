@@ -1,0 +1,33 @@
+{
+ "1": [
+  "En la figura siguiente, un ion de helio una vez ionizado, con el electrón en su estado fundamental, es decir, $n = 1$, está en reposo en la posición O. Un neutrón de energía cinética $68.2\\ \\mathrm{eV}$ se mueve desde la izquierda hacia O y choca inelásticamente con el helio una vez ionizado. El neutrón se dispersa con un ángulo de $90^\\circ$ respecto de su dirección original de movimiento, es decir, hacia el eje '$-y$'. Después de la colisión, el helio una vez ionizado queda excitado y se mueve como se muestra en la Figura 1. Puede tenerse en cuenta que la masa del helio una vez ionizado es cuatro veces la masa del neutrón y que los niveles de energía del átomo de helio ionizado vienen dados por $E_n = -\\frac{54.4}{n^2}\\ \\mathrm{eV}$ .\n{{fig:fig1}}",
+  "Halla los valores permitidos de la energía cinética del neutrón dispersado y de la energía cinética del helio una vez ionizado después de la colisión.",
+  "Si el helio una vez ionizado se desexcita posteriormente emitiendo radiación, halla las longitudes de onda más corta y más larga de la radiación emitida. En este apartado, supón que el momento lineal del fotón emitido es despreciable.",
+  "Cuando un átomo emite un fotón en una transición del estado cuántico de energía $E_i$ al estado cuántico de energía $E_f$, la energía del fotón no es exactamente igual a $E_i - E_f$. Esto se debe a que el átomo debe retroceder y, por tanto, parte de la energía de la transición se convierte en energía cinética de retroceso del átomo. Estima el porcentaje de esta energía de transición, $E_i - E_f$, que se convierte en energía cinética del átomo que retrocede para el caso de la longitud de onda más corta del apartado anterior.",
+  "Estima también el cambio de velocidad del ion de helio debido a esta transición."
+ ],
+ "2": [
+  "Una partícula de masa $100\\ \\mathrm{g}$ se deja caer desde una gran altura y cae verticalmente hacia abajo. La fuerza debida a la resistencia del aire es $-kv$, donde $v$ es la velocidad de la partícula y $k$ es una constante cuyo valor es $1.09\\times 10^{-2}\\ \\mathrm{kg\\ s^{-1}}$.",
+  "¿Cuál es la velocidad terminal de la partícula durante la caída?",
+  "¿**Cuánto tiempo** tarda la partícula en alcanzar el $99\\%$ de la velocidad terminal?",
+  "¿Qué distancia ha caído la partícula cuando su velocidad alcanza el $99\\%$ de la velocidad terminal?"
+ ],
+ "3": [
+  "Si una partícula cargada, de carga $q$ y masa $m$, con velocidad $\\vec{v} = (v_x, v_y, 0)$, se desplaza en un campo magnético $\\vec{B} = (0, 0, B_z)$, entonces actúa sobre la partícula una fuerza de Lorentz $\\vec{F} = (F_x, F_y, 0)$. Como resultado, la partícula se mueve en una órbita circular. Supón una situación no relativista y que la radiación es despreciable.",
+  "Deduce una expresión para $T$, el tiempo que tarda la partícula cargada en dar una vuelta completa en la órbita, en función de $m, q, B_z$.",
+  "Escribe expresiones para la aceleración de la partícula en las direcciones $x$, $y$ y $z$, es decir, $a_x(t)$, $a_y(t)$, $a_z(t)$, en función de $v_x(t)$, $v_y(t)$ y $T$.",
+  "Para calcular la trayectoria de la partícula, se puede estimar y calcular la velocidad de la partícula después de un paso de tiempo corto $\\Delta t$. Para el método 1, en primera aproximación, supón que la aceleración en las direcciones $x$ e $y$ es constante durante este breve período de tiempo, de modo que $v_x(t + \\Delta t) = v_x(t) + a_x(t)\\Delta t$ . Escribe ecuaciones que permitan calcular $x(t + \\Delta t)$ e $y(t + \\Delta t)$ a partir de $x(t)$ e $y(t)$ en función de $T$, $B_z, q, m$ y $\\Delta t$.",
+  "Deduce una ecuación para la variación de la energía cinética $\\Delta E_k$ después de un tiempo $\\Delta t$ en función de $T$, $B_z, q, m$ y $\\Delta t$.",
+  "Calcula el cociente $\\frac{E_k'}{E_{k_0}}$, donde $E_k'$ es la energía cinética al final de una órbita y $E_{k_0}$ es la energía cinética inicial, si el paso de tiempo $\\Delta t$ es $0.01T$ .",
+  "Consideremos otra forma de calcular la trayectoria, el método 2. Seguimos suponiendo que la aceleración en las direcciones x e y es constante durante este breve período de tiempo $\\Delta t$. Sin embargo, para $t > 2\\Delta t$, en nuestro cálculo haremos la aproximación de usar la velocidad media desde el instante $t - \\Delta t$ hasta el instante $t + \\Delta t$ al calcular la fuerza de Lorentz, y obtendremos la aceleración en el instante t como el cambio de la velocidad media de $t - \\Delta t$ a $t$ y de $t$ a $t + \\Delta t$. Es decir,\n$$v_x(t) = \\frac{x(t + \\Delta t) - x(t - \\Delta t)}{2\\Delta t}$$\n$$a_x(t) = \\frac{\\frac{x(t + \\Delta t) - x(t)}{\\Delta t} - \\frac{x(t) - x(t - \\Delta t)}{\\Delta t}}{\\Delta t}$$\nObtén ecuaciones para calcular $x(t + \\Delta t)$ e $y(t + \\Delta t)$ a partir de $x(t)$, $x(t - \\Delta t)$ e $y(t)$, $y(t - \\Delta t)$ en función de $B_z, q, m$ y $\\Delta t$.",
+  "Deduce una ecuación para la variación de la energía cinética $\\Delta E_k$ después de un tiempo $\\Delta t$, en función de $B_z$, $q$, $m$, $\\Delta t$, que se introduce al calcular con el método 2.",
+  "Dibuja un diagrama que ilustre la diferencia entre las trayectorias de la partícula calculadas con el método 1 y con el método 2. Ilustra también la diferencia respecto de la trayectoria real."
+ ],
+ "4": [
+  "Un cohete de longitud propia $600\\ \\mathrm{m}$ se aleja directamente de la Tierra con velocidad uniforme. Desde la Tierra se envía un pulso de radar, que se refleja en los reflectores situados en el extremo trasero y en el extremo delantero del cohete. El primer pulso de radar reflejado se recibe de vuelta en la base $5.00$ minutos después de la emisión, y el segundo pulso reflejado se recibe $12.0\\ \\mu\\mathrm{s}$ más tarde.",
+  "Calcula la distancia del cohete a la Tierra en el instante en que el pulso de radar saliente llega al reflector del extremo trasero.",
+  "Calcula la velocidad del cohete respecto de la Tierra.",
+  "Calcula el intervalo de tiempo entre las reflexiones en el extremo trasero y en el extremo delantero del cohete, medido en el sistema de referencia inercial del cohete.",
+  "Explica por qué los intervalos de tiempo entre las reflexiones en los dos sistemas de referencia (es decir, el de la Tierra y el del cohete) no están relacionados por la fórmula de la dilatación del tiempo."
+ ]
+}

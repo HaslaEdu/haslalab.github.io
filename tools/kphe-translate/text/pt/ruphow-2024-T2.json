@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Este problema estuda circuitos elétricos que contêm um elemento não linear cuja curva característica corrente–tensão é mostrada na Fig. 1.\n\nA curva característica corrente–tensão do elemento não linear é formada por dois trechos:\n1. $I = I_0 \\cdot (U/U_0)$ para $U \\le U_0$, em que $I_0 = 10\\ \\mathrm{mA}$ e $U_0 = 5\\ \\mathrm{V}$.\n2. $I = I_0 = \\mathrm{const}$ para $U \\ge U_0$.\n{{fig:fig2a}}",
+  "**Parte A. Circuito de corrente contínua (3,0 pontos)**\n\nA Fig. 2 mostra um circuito elétrico formado por resistores de resistências $R$, $2R$, $4R$, $6R$ e $8R$, uma fonte ideal de tensão contínua $\\mathcal{E}$ e o elemento não linear descrito acima. Esta parte do problema estuda como a corrente no elemento não linear depende da tensão da fonte.\n{{fig:fig2b}}",
+  "Como, com exceção da parte do circuito entre os nós $A$ e $B$, o circuito é formado inteiramente por fontes de tensão contínua e resistores, a dependência da corrente $I_{AB}$ que passa do nó $A$ para o nó $B$ com a tensão $U_{AB} = \\varphi_A - \\varphi_B$ nessa parte do circuito pode ser escrita em uma forma que não depende do elemento ligado entre os nós $A$ e $B$:\n$$I_{AB} = \\frac{\\mathcal{E}_0 - U_{AB}}{r_0}.$$\nDetermine $\\mathcal{E}_0$ e $r_0$. Expresse as respostas em função de $\\mathcal{E}$ e $R$.",
+  "Determine a corrente $I_{AB}$ em função de $\\mathcal{E}$. Expresse a resposta em função de $\\mathcal{E}_0$, $r_0$, $R$, $U_0$ e $I_0$.",
+  "Determine a potência $P_{\\mathrm{NE}}$ dissipada no elemento não linear em função de $\\mathcal{E}$. Expresse a resposta em função de $\\mathcal{E}$, $R$, $U_0$ e $I_0$.",
+  "Esboce um gráfico qualitativo de $P_{\\mathrm{NE}}(\\mathcal{E})$. Marque todos os pontos característicos no gráfico e calcule os valores correspondentes.",
+  "**Parte B. Circuito elétrico com capacitor (5,0 pontos)**\n\nA figura mostra um circuito elétrico formado por uma fonte de tensão ideal $\\mathcal{E}$, um resistor $R = 500\\ \\Omega$, um capacitor de capacitância $C = 100\\ \\mu\\mathrm{F}$ e o elemento não linear, ligados em série, além de uma chave $K$. Inicialmente, a chave está aberta e o capacitor está descarregado. No instante inicial $t = 0$, a chave é fechada.\n{{fig:fig2c}}\n\nSeja $\\mathcal{E} = 6\\ \\mathrm{V}$ a fem da fonte.",
+  "Determine a corrente $I_C(t)$ no capacitor em função do tempo $t$. Expresse a resposta em função de $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ e $t$.",
+  "Que quantidade de calor $Q_{\\mathrm{NE}}$ é liberada no elemento não linear durante o tempo necessário para que se estabeleça uma corrente estacionária? Expresse a resposta em função de $\\mathcal{E}$, $R$, $U_0$, $I_0$ e $C$. Determine seu valor numérico.",
+  "Após quanto tempo $\\tau$ o calor liberado no elemento não linear atinge $80\\%$ de $Q_{\\mathrm{NE}}$? Expresse a resposta em função de $R$, $U_0$, $I_0$ e $C$. Determine seu valor numérico.",
+  "Agora a fem da fonte é $\\mathcal{E} = 12\\ \\mathrm{V}$.",
+  "Determine a corrente $I_C(t)$ no capacitor em função do tempo $t$. Expresse a resposta em função de $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ e $t$.",
+  "Que quantidade de calor $Q_{\\mathrm{NE}}$ é liberada no elemento não linear durante o tempo necessário para que se estabeleça uma corrente estacionária? Determine seu valor numérico com precisão de pelo menos $1\\%$."
+ ]
+}

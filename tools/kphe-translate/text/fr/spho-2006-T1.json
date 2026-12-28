@@ -1,0 +1,41 @@
+{
+ "1": [
+  "Le centre de gravité d'un bécher cylindrique vide de masse $m$, de rayon $r$ et d'épaisseur de paroi négligeable est situé à une hauteur $h$ au-dessus de sa base. Trouvez, en fonction des paramètres donnés, la hauteur $x$ jusqu'à laquelle il faut le remplir d'un liquide de masse volumique $\\rho$ pour le rendre aussi stable que possible. Trouvez aussi la hauteur $y$, au-dessus de sa base, du centre de gravité du bécher partiellement rempli. Quelle est la relation entre $x$ et $y$ ?"
+ ],
+ "2": [
+  "Une corde légère porte une masse de $100\\ \\mathrm{kg}$ à une extrémité et est enroulée autour d'une barre cylindrique horizontale, le coefficient de frottement statique $\\mu$ entre la corde et la barre étant $0.05$.",
+  "En considérant une portion infinitésimale de la corde, montrez que la force à exercer sur l'extrémité libre pour soutenir la masse dépend exponentiellement du nombre de tours de corde en contact avec la barre.",
+  "Trouvez le nombre minimal de tours nécessaire si le seul contrepoids disponible a une masse de $1\\ \\mathrm{kg}$."
+ ],
+ "3": [
+  "Une goutte de pluie tombe à travers un nuage de petites gouttelettes d'eau. Certaines des gouttelettes adhèrent à la goutte de pluie qui tombe et augmentent sa masse. Si la masse de la goutte qui tombe est proportionnelle à la distance $x$ qu'elle parcourt dans le nuage, montrez que\n$$x\\frac{d^2x}{dt^2} + \\left(\\frac{dx}{dt}\\right)^2 = xg$$\noù $g$ est l'accélération de la chute libre et $t$ la durée du mouvement. [5 points]\n\nSachant que la constante de proportionnalité pour la masse est $k = 2\\ \\mathrm{g\\ m^{-1}}$, trouvez la masse de la goutte de pluie à $t = 0.5\\ \\mathrm{s}$. [9 points]"
+ ],
+ "4": [
+  "Un homme se tient sur une longue piste plane en béton au-dessus de laquelle un gradient vertical uniforme de température entraîne un gradient uniforme de l'indice de réfraction de l'air, $n(x, y) = n_0(1 + \\alpha y)$, où $|\\alpha| = 1.5\\times 10^{-6}\\ \\mathrm{m^{-1}}$. De ce fait, il ne peut pas voir la piste ($y = 0$) au-delà d'une certaine distance $d$. Si ses yeux sont à $1.7\\ \\mathrm{m}$ au-dessus de la piste, trouvez la valeur de $d$. La température augmente-t-elle ou diminue-t-elle lorsque la hauteur augmente ?"
+ ],
+ "5": [
+  "Deux plaques conductrices parallèles, chacune d'aire $A$ et distantes de $d$, sont reliées à une source de tension constante $V$. On laisse les plaques se rapprocher progressivement jusqu'à ce que leur distance soit $\\frac{1}{3}d$. On débranche alors la source et on ramène lentement la distance des plaques à la valeur $d$. Quelle différence y a-t-il, le cas échéant, entre les énergies électrostatiques initiale et finale emmagasinées dans les condensateurs ?"
+ ],
+ "6": [
+  "Un avion vole à une vitesse constante $V$ par rapport à l'air et effectue un parcours circulaire horizontal en un temps $T$ par une journée sans vent. S'il souffle un vent régulier de vitesse $kV$ dans une direction horizontale fixe, déterminez l'augmentation (ou la diminution) du temps nécessaire pour effectuer le parcours, en supposant $k \\ll 1$, en fonction de $k$ et $T$."
+ ],
+ "7": [
+  "Une dynamo de bicyclette se compose d'un petit aimant permanent fixé en son centre à l'axe de l'une des roues de la bicyclette, laquelle a un rayon $r$. Le flux de l'aimant traverse (par l'intermédiaire d'une culasse en fer) une bobine d'inductance propre $L$, la bobine étant reliée à une lampe de résistance $R$. Le flux $\\Phi$ traversant la bobine peut être assimilé à une grandeur variant sinusoïdalement, de la forme $\\Phi_0\\cos(\\omega t)$.",
+  "Établissez les équations vérifiées par $I_0$ et $\\epsilon$, si le courant dans le circuit est $I_0\\cos(\\omega t + \\epsilon)$, et montrez que $\\tan\\epsilon = \\frac{Rr}{vL}$, où $v$ est la vitesse de la bicyclette sur la route.",
+  "Trouvez comment la puissance $P$ fournie à la lampe varie avec $v$, et montrez qu'elle ne peut pas dépasser $\\frac{R\\Phi_0^2}{2L^2}$."
+ ],
+ "8": [
+  "Dans le modèle de la goutte liquide proposé par Weizsäcker, la masse du noyau de nombre de masse $A$ et de numéro atomique $Z$ est donnée par\n$$M = Zm_p + (A - Z)m_n - a_1 A + a_2 A^{2/3} + a_3\\frac{(A - 2Z)^2}{A} + a_4\\frac{Z^2}{A^{1/3}}$$\noù $m_p$ et $m_n$ sont respectivement les masses du proton et du neutron et où les $a_i$ sont des constantes positives.",
+  "Montrez que le nucléide de plus grande masse a un numéro atomique $Z$ donné par\n$$\\frac{Z}{A} = \\frac{m_n - m_p + 4a_3}{8a_3 + 2a_4 A^{2/3}}.$$",
+  "Supposez que le résultat de (i) puisse être approché par $Z = \\lambda A$ ($\\lambda \\approx 0.46$) et que la masse du neutron soit égale à celle du proton.",
+  "En considérant la masse par nucléon, montrez que le noyau dont la masse par nucléon est maximale a une masse atomique donnée par\n$$A_s \\approx \\frac{a_2}{2\\lambda^2 a_4}$$\n.",
+  "Montrez que le modèle prévoit que, puisque le fer est l'élément ayant la plus grande énergie de liaison par particule, la fission spontanée en deux fragments égaux devrait se produire pour les éléments de nombre de masse supérieur à celui du brome.",
+  "Vous pourrez utiliser les informations suivantes :\n\n| | |\n|---|---|\n| Numéro atomique du fer | $26$ |\n| Masse atomique du fer | $56$ |\n| Numéro atomique du brome | $35$ |\n| Masse atomique du brome | $79$ |"
+ ],
+ "9": [
+  "Un faisceau de lumière monochromatique, dont la longueur d'onde et la vitesse dans le vide sont respectivement $\\lambda$ et $c$, est divisé en deux faisceaux distincts, et l'on fait passer chacun d'eux à travers des cuves d'eau identiques de longueur $L$. Si l'eau de l'une des cuves est immobile et que l'eau de l'autre se déplace à la vitesse $\\nu$ ($\\ll c$) dans le sens de la lumière, déterminez la différence de phase en fonction de $L$, $\\lambda$, $\\nu$, $c$ et $n$, où $n$ est l'indice de réfraction de l'eau immobile.\n{{fig:fig9}}"
+ ],
+ "10": [
+  "Un photon de fréquence $\\nu$ est diffusé d'un angle de $90^\\circ$ après être entré en collision avec un électron initialement au repos. Montrez que sa fréquence $\\nu'$ après la diffusion est donnée par\n$$\\nu' = \\frac{m_e c^2}{h\\nu + m_e c^2}\\nu.$$\nDéterminez l'énergie cinétique de l'électron de recul après la diffusion si le photon X a une énergie initiale de $50.0\\ \\mathrm{keV}$."
+ ]
+}

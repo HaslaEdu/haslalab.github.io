@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Ponsel pintar telah ada di mana-mana, dengan kegunaan yang jauh melampaui tujuan awalnya, termasuk untuk pengajaran fisika. Daya pemrosesan dan sensor bawaannya menjadikannya laboratorium jinjing yang mengukur percepatan, kecepatan sudut, medan magnet, tingkat cahaya, tekanan dan lain-lain.\n\nDua sensor yang umum adalah akselerometer dan giroskop. Keduanya bersumbu tiga: tiga sensor mengukur komponen-komponen yang saling tegak lurus dalam kerangka koordinat yang tetap terhadap perangkat (Gambar 1), dengan $z$ tegak lurus layar.\n{{fig:fig1}}",
+  "**Bagian 1: Sensor percepatan. (4 poin)**\n\nMeskipun namanya demikian, akselerometer mikroskopik sebenarnya mengukur gaya per satuan massa, sehingga seharusnya disebut pengukur medan (atau sensor gaya).\n\nModel sederhana menggunakan massa uji $m$ yang dipasang pada pegas berkonstanta $k$. Percepatan menggesernya. Teknik piezoelektrik, piezoresistif atau kapasitif mengukur pergeseran ini dan dengan demikian percepatannya. Tinjau sensor kapasitif yang disederhanakan pada Gambar 2: sebuah keping logam persegi bermassa dapat diabaikan dan seluas $A$ dipasang pada massa uji, sejajar dengan keping tetap yang identik, membentuk kapasitansi $C_X$. Jarak antara keduanya adalah $d$ ketika pegas tidak mengerjakan gaya. Sumbu sensor adalah arah gerak yang mungkin bagi massa uji (di sini arah pegas). Abaikan gaya elektrostatik di seluruh soal ini.\n{{fig:fig2}}",
+  "Pertahankan sumbu sensor horizontal. Tentukan pergeseran $s$ keping kiri ketika perangkat dipercepat secara tetap ke kanan sebesar $a$. Ambil pergeseran ke kanan sebagai positif.",
+  "Misalkan $C_0$ adalah $C_X$ pada $s = 0$.",
+  "Nyatakan $C_X$ sebagai fungsi linear percepatan untuk $s \\ll d$. [Petunjuk: Untuk $u \\ll 1$, $(1 + u)^n \\approx 1 + nu$.]",
+  "Hubungkan $C_X$ secara paralel dengan kapasitor tetap $C_0$. Pasangan kapasitor yang terisolasi itu dimuati sehingga tegangannya $V_0$ ketika $s = 0$.",
+  "Tunjukkan bahwa tegangan $V_S$ kira-kira linear terhadap percepatan sensor:\n\n$$V_S = V_0(1 + \\beta a)$$\n\ndan tentukan $\\beta$ dalam parameter-parameter akselerometer.",
+  "**Bagian 2: Prinsip ekuivalensi. (1.8 poin)**\n\nPrinsip ekuivalensi Einstein menyatakan bahwa pengamat yang terisolasi tidak dapat membedakan medan gravitasi dari kerangka noninersial (yang dipercepat). Letakkan akselerometer di lantai lift dengan $z$ vertikal ke atas.\n\nTentukan besar $a$ yang ditunjukkan dalam setiap kasus:",
+  "Lift diam relatif terhadap Bumi.",
+  "Lift jatuh bebas.",
+  "Lift naik dengan percepatan $a'$.",
+  "**Bagian 3: Bandul fisis (4.2 poin)**\n\nSebuah batang dengan panjang $L$ dan massa $M$ berayun bebas pada bidang vertikal terhadap poros di salah satu ujungnya. Sebuah ponsel pintar di ujung lainnya mempunyai $y$ yang mengarah ke poros, $z$ sejajar sumbu poros dan $x$ tegak lurus batang. Perlakukan ponsel bermassa $m$ sebagai titik pada jarak $L$. Misalkan momen inersia totalnya $I$. Gunakan koordinat tetap $(x', y')$ yang berpusat di poros, dengan $x'$ horizontal (Gambar 3).\n\nPonsel mengukur percepatan $a_x$, $a_y$, $a_z$ dan kecepatan sudut $\\omega_x$, $\\omega_y$, $\\omega_z$. Di sini $a_z = 0$, $\\omega_x = 0$ dan $\\omega_y = 0$ selalu berlaku, apa pun syarat awalnya.",
+  "Tentukan posisi ponsel pintar dalam $(x', y')$ dari parameter bandul ($M$, $L$, $m$, $I$) dan pembacaan sesaat ($a_x$, $a_y$, $\\omega_z$).\n{{fig:fig3}}"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "1": [
+  "Um projétil é lançado para cima ao longo de uma rampa com ângulo de inclinação $\\beta$ em relação ao eixo $x$, com velocidade inicial $v_0$ e ângulo $\\theta$ em relação ao eixo $x$, em que $\\theta > \\beta$. A rampa e o projétil começam ambos na origem. Expresse todas as respostas em termos de $v_0, \\beta, \\theta$ e $g$.\n{{fig:fig1}}",
+  "Encontre o tempo que o projétil leva para cair de volta sobre a rampa.",
+  "Encontre a distância que ele percorreu rampa acima.",
+  "Prove que, para a distância máxima, $-\\cot 2\\theta = \\tan\\beta$."
+ ],
+ "2": [
+  "Um homem está em um elevador sustentado por uma corda que passa por uma polia. A outra ponta da corda está sendo puxada pelo homem que está no elevador. O homem e o elevador têm massa total $M$. Consulte a figura abaixo.\n{{fig:fig2a}}",
+  "Encontre a força mínima que o homem precisa aplicar para se mover para cima.",
+  "Digamos que o elevador suba uma altura $h$. Considerando a variação da energia potencial gravitacional, comente sobre a conservação da energia.",
+  "Tenho um ioiô (veja a figura) de momento de inércia $I = bMR^2$ em relação ao seu eixo central. O coeficiente de atrito é $\\mu$.\n{{fig:fig2b}}\n[Figura: o fio é puxado horizontalmente a partir do raio interno $r$, \"puxar com velocidade constante $u$ / puxar com $T$\"; raio externo $R$; \"Massa $M$, Momento de inércia $\\beta MR^2$\"; coeficiente de atrito $\\mu$ com o piso.]",
+  "Se eu puxar o fio com velocidade constante $u$, encontre a velocidade do CM, supondo que não haja deslizamento.",
+  "Agora, puxo o fio com tração constante $T$. Mostre que a condição para que o atrito aponte para a esquerda é $r < bR$, ainda supondo que não haja deslizamento.",
+  "Considere agora que há deslizamento. Qual é o $T$ mínimo necessário para que o atrito aponte para a esquerda?",
+  "Considere o limite $r \\to bR$ e explique por que sua resposta faz sentido."
+ ],
+ "3": [
+  "Um momento de dipolo magnético $\\mu$ forma um ângulo $\\theta$ com o eixo $x$ e é colocado em um campo magnético uniforme e constante $\\mathbf{B} = B\\hat{\\mathbf{i}}$. Suponha que ele tenha momento de inércia $I$ em relação ao eixo $z$.\n{{fig:fig3}}",
+  "Indique o eixo de rotação do dipolo.",
+  "Encontre o torque sobre o dipolo magnético, como um vetor em coordenadas cartesianas.",
+  "Encontre o trabalho realizado pelo torque quando o dipolo gira de $\\theta_{\\mathrm{i}} = \\frac{\\pi}{4}\\ \\mathrm{rad}$ a $\\theta_{\\mathrm{f}} = 0\\ \\mathrm{rad}$ e encontre a variação da energia potencial.",
+  "Mostre que, para $\\theta$ pequeno, o movimento do dipolo é harmônico simples e obtenha uma expressão para o período das oscilações.",
+  "Suponha agora que $\\mathbf{B}$ varie com a posição $y$ (aumentando com o aumento da componente $\\hat{\\mathbf{j}}$). Indique se haverá uma força resultante e um torque resultante sobre o dipolo."
+ ],
+ "4": [
+  "Dado que uma força central é tal que $F(r) = m\\left(\\ddot{r} - r\\dot{\\theta}^2\\right)$, usando a substituição $u = \\frac{1}{r}$, prove a equação de Binet $F(u) = -\\frac{L^2u^2}{m}\\left(\\frac{\\mathrm{d}^2u}{\\mathrm{d}\\theta^2} + u\\right)$, em que $L$ é o momento angular.",
+  "Um planeta sofre uma força central do Sol e se move em uma órbita circular de raio $a$, conforme a figura abaixo:\n{{fig:fig4}}\n\nSe $F(r) = -Cr^n$, em que $C$ é uma constante, encontre o valor de $n$."
+ ],
+ "5": [
+  "Encontre a resistência equivalente entre os terminais do circuito abaixo.\n{{fig:fig5a}}",
+  "Considere o circuito RL abaixo, com resistência $R$, indutância $L$ e uma bateria de fem $E$. A chave está inicialmente na posição $A$. $I_0$ é a corrente inicial no circuito, e $I_0 < \\frac{E}{R}$. No instante $t = 0$, a chave é virada para a posição $B$. Mostre que a nova corrente no circuito, um tempo $\\Delta t$ após a mudança da chave, é dada por $\\left(I_0 - \\frac{E}{R}\\right)\\exp\\left(-\\frac{R}{L}\\Delta t\\right) + \\frac{E}{R}$.\n{{fig:fig5b}}",
+  "A chave é então virada de volta para a posição $A$. Encontre a nova corrente no circuito outro intervalo de tempo $\\Delta t$ depois de a chave ser virada de volta.",
+  "A chave é alternada entre $A$ e $B$ em intervalos de tempo regulares $\\Delta t$. Encontre a corrente em regime estacionário em $t \\to \\infty$."
+ ],
+ "6": [
+  "Considere um cubo de índice de refração $n = 1.33$. A luz entra pela superfície superior do cubo, em seu centro, em um ângulo de $45^\\circ$. Determine se a luz sairá pelas faces laterais e, em caso afirmativo, determine o ângulo em que ela sai.",
+  "Considere uma placa plana com $n$ aumentando linearmente com a espessura, de $n = 1$ no topo a $n = 2$ na base. A placa está cercada por vácuo. Se a luz entra em um ângulo de $45^\\circ$, esboce o caminho da luz no meio. Em que ângulo ela sai?",
+  "Prove que a condição para interferência construtiva do sistema da figura abaixo é $\\frac{2t}{\\cos x}\\left(n - \\sin x\\sin y\\right) = \\left(m + \\frac{1}{2}\\right)\\lambda$.\n{{fig:fig6}}",
+  "Usando os valores numéricos $n = 1.33, t = 875\\ \\mathrm{nm}$ e $y = 45^\\circ$, quais comprimentos de onda do espectro da luz visível terão interferência construtiva?"
+ ],
+ "7": [
+  "Considere o seguinte diagrama $P-V$ do ciclo Brayton, composto por dois processos isobáricos e dois processos adiabáticos:\n{{fig:fig7a}}\n\nÉ dado que $P_2 = 3P_1$, $V_2 = 2V_1$ e que o gás é monoatômico (portanto, $\\gamma = \\frac{5}{3}$).",
+  "Mostre que o rendimento termodinâmico do ciclo Brayton é $\\eta = 1 - \\left(\\frac{P_2}{P_1}\\right)^{\\frac{1}{\\gamma}-1}$ e calcule seu valor numérico neste cenário.",
+  "Um ciclo de Carnot, como mostra a figura abaixo, opera com os mesmos valores de pressão e volume.\n{{fig:fig7b}}\n\nEncontre o rendimento termodinâmico desse ciclo de Carnot.",
+  "Você deve ter constatado que o rendimento do ciclo Brayton foi maior que o do ciclo de Carnot. Explique por que o ciclo Brayton pode ter rendimento maior que o ciclo de Carnot neste caso."
+ ],
+ "8": [
+  "Duas espécies radioativas $A$ e $B$ têm a mesma quantidade inicial. Após 10 minutos, $N_A = 100N_B$. Dado que o dobro da vida média de $A$ é igual ao triplo da vida média de $B$, encontre a vida média de $B$.",
+  "Prove que o comprimento de onda de de Broglie de uma partícula de massa de repouso $m$ e energia cinética $K$ pode ser escrito como $\\lambda = \\frac{hc}{\\sqrt{K(K+qmc^2)}}$, em que $q$ é uma constante a ser determinada.",
+  "O comprimento de onda Compton é definido como $\\lambda_{\\mathrm{c}} = \\frac{h}{mc}$. Para uma partícula cuja energia cinética é 3 vezes sua energia de repouso, encontre o valor de $\\frac{\\lambda}{\\lambda_{\\mathrm{c}}}$."
+ ],
+ "9": [
+  "Enuncie a transformação de Lorentz do 4-vetor $(\\omega, c\\mathbf{k})$, em que $|\\mathbf{k}| = \\frac{\\omega}{c}$ é o vetor de onda/número de onda vetorial da onda.",
+  "Prove que a grandeza $\\mathbf{k}\\cdot\\mathbf{r} - \\omega t$ é invariante de Lorentz, em que $\\mathbf{r}$ é a posição.",
+  "Um espelho fino move-se com velocidade relativística $v$ para a direita e é bombardeado por raios de luz que vão para a esquerda. Todos os raios de luz incidem normalmente no espelho.\n{{fig:fig9}}",
+  "A frequência dos fótons incidentes é $\\omega_{\\mathrm{i}}$ quando medida no referencial do laboratório. Encontre a frequência angular dos fótons refletidos $\\omega_{\\mathrm{r}}$ no referencial do laboratório. Você pode usar $\\beta = \\frac{v}{c}$ para simplificar sua resposta.\n\nSim, aqui $\\omega$ é definido como frequência, não como frequência angular. Notação estranha.",
+  "Encontre a energia de um fóton refletido.",
+  "O fluxo médio de energia incidente dos fótons é $P_{\\mathrm{i}}$. Encontre o fluxo médio de energia refletida $P_{\\mathrm{r}}$."
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "I": [
+  "Um sistema mecânico consiste em um corpo rígido M e dois suportes idênticos. O corpo M, de massa $m$, é um cone duplo formado por dois cones maciços uniformes idênticos, cuja base comum é um círculo de raio $R$; a distância entre os dois vértices é $AB = 2l$. Cada suporte é um bloco retangular de altura $H$ e massa $m$. Despreze todo atrito.\n{{fig:fig1a}}\n{{fig:fig1b}}\n{{fig:fig1c}}",
+  "Os dois suportes são colocados muito próximos um do outro sobre um plano horizontal liso, de modo que suas arestas PP' e QQ' fiquem paralelas entre si. O corpo M é solto suavemente sobre os dois suportes de duas maneiras. Suponha que, durante o movimento, os corpos não girem e que o eixo AB do corpo M permaneça sempre paralelo ao plano horizontal.",
+  "O eixo AB é perpendicular às arestas PP' e QQ' dos dois suportes, como na Figura 1a. Determine o módulo da velocidade do corpo M no instante em que ele começa a deixar os dois suportes.",
+  "O eixo AB é paralelo às arestas PP' e QQ' dos dois suportes, como na Figura 1b. Determine o módulo da velocidade do corpo M imediatamente antes de atingir o plano horizontal.",
+  "Os dois suportes são colocados de modo que P' e Q' coincidam em O e que suas arestas OP e OQ formem entre si o ângulo $POQ = 2\\beta$. As extremidades P e Q dos dois suportes são erguidas igualmente até que o plano (POQ) forme um ângulo $\\gamma$ com a horizontal e, em seguida, são mantidas fixas (Figura 1c). Observa-se que o corpo M se move em linha reta com velocidade constante e que, durante o movimento, a base comum dos dois cones está sempre no plano vertical que contém a bissetriz do ângulo POQ. Determine a relação entre os ângulos $\\beta$ e $\\gamma$."
+ ],
+ "II": [
+  "Certa quantidade de um gás real diatômico que obedece à equação de estado $P = \\frac{nRT}{V} - \\frac{n^2a}{V^2}$ expande-se do estado 1 ($P_0$, $V_0$) ao estado 2 ($P_0/2$, $2V_0$), como mostra o diagrama PV da Figura 2. Em um processo adiabático reversível, o gás obedece à equação $TV^{R/C_V} = \\mathrm{const}$; suponha que a capacidade térmica molar a volume constante seja $C_V = \\frac{5}{2}R$. São dados $P_0 = 0.2\\ \\mathrm{MPa}$, $V_0 = 25\\ \\mathrm{L}$, $R = 8.31\\ \\mathrm{J/(mol\\,K)}$, $a = 1\\ \\mathrm{J\\,m^3/mol^2}$, $n = 1\\ \\mathrm{mol}$.\n{{fig:fig2}}",
+  "Determine a temperatura máxima do gás no processo 1–2.",
+  "A energia interna desse gás obedece aproximadamente a $U = nC_VT - \\frac{n^2\\alpha}{V}$, em que $\\alpha$ é uma constante. Aplicando a primeira lei a um processo adiabático reversível infinitesimal, determine $\\alpha$.",
+  "A partir do estado 2 ($P_0/2$, $2V_0$), o gás é comprimido isobaricamente até o estado 3 ($P_0/2$, $V_0$) e, em seguida, sua pressão é aumentada isocoricamente, de modo que ele retorna ao estado 1 ($P_0$, $V_0$). Calcule o rendimento do ciclo.",
+  "Se o gás considerado fosse um gás ideal diatômico ($a = 0$), qual seria o rendimento desse ciclo?"
+ ],
+ "III": [
+  "Duas regiões do espaço I e II são separadas pelo plano P (na coordenada $x = 0$); nelas há campos magnéticos uniformes $\\vec B_1$ e $\\vec B_2$ com direções e sentidos como na Figura 3 e módulos $B_1$ e $B_2 = kB_1$ ($k > 2$), respectivamente.\n\nEm certo instante, um pequeno corpo de massa $M$ com carga positiva $q$ é lançado da origem 0 com velocidade inicial $\\vec v_0$ no sentido positivo do eixo 0x. Despreze o efeito da gravidade.\n{{fig:fig3}}",
+  "Esboce a trajetória do corpo nessa região do espaço. Determine o módulo da velocidade média do corpo $\\left(\\vec v_{TB} = \\frac{\\Delta \\vec r}{\\Delta t}\\right)$ em um intervalo de tempo suficientemente longo, em termos de $v_0$ e $k$.",
+  "Após um tempo suficientemente longo, outro pequeno corpo, de massa $m$ e carga $q' = -q$, é lançado da origem 0 com momento linear inicial $\\vec{p}' = -M\\vec v_0$. As trajetórias dos dois corpos se interceptam em A. Os tempos gastos pelos dois corpos para se moverem de 0 até A são iguais. Determine a razão $\\frac{m}{M}$ em termos de $k$."
+ ],
+ "IV": [
+  "A teoria de Bohr do átomo de hidrogênio e dos íons hidrogenoides ($\\mathrm{He^+}$, $\\mathrm{Li^{++}}$,...) baseia-se nos seguintes postulados:\n\n– O elétron, de carga $-e$ ($e = 1.602\\times 10^{-19}\\ \\mathrm{C}$) e massa $m_e$ ($m_e = 9.1094\\times 10^{-31}\\ \\mathrm{kg}$), move-se no átomo em órbitas circulares de raio $r$ em torno de um núcleo de carga $+Ze$ sob a ação da força atrativa de Coulomb\n$$F = k\\frac{Ze^2}{r^2}$$\n($k = 8.987552\\times 10^{9}\\ \\mathrm{Nm^2/C^2}$, $Z = 1$ para o átomo de hidrogênio, $Z \\ge 2$ para os outros íons). As órbitas circulares permitidas do elétron devem ser órbitas estacionárias que satisfaçam a condição de quantização\n$$L_n = m_e v_n r_n = n\\frac{h}{2\\pi};\\ n = 1, 2, 3, \\ldots$$\n($h = 6.62607\\times 10^{-34}\\ \\mathrm{Js}$ é a constante de Planck).\n\n– Quando o elétron se move na $n$-ésima órbita estacionária, o átomo não absorve nem emite ondas eletromagnéticas e tem uma energia definida $E_n$. O átomo absorve ou emite ondas eletromagnéticas somente quando passa de um estado estacionário para outro. A frequência da radiação quando o átomo passa do estado estacionário de energia $E_n$ para um estado estacionário de energia mais baixa $E_m$ é dada por\n$$f_{nm} = \\frac{E_n - E_m}{h} = \\frac{c}{\\lambda_{nm}};\\ n > m \\ge 1$$\n($\\lambda_{nm}$ é o comprimento de onda da radiação, $c = 299792458\\ \\mathrm{m/s}$ é a velocidade da luz no vácuo).",
+  "Calcule o raio da órbita $r_n$ e a energia $E_n$ do elétron.",
+  "Sabendo que o tempo de vida do primeiro estado excitado é $10^{-8}\\ \\mathrm{s}$, calcule o número de revoluções que o elétron realiza em torno do núcleo do átomo de hidrogênio nesse estado.",
+  "Quando o átomo passa do estado estacionário de energia $E_n$ para um estado estacionário de energia mais baixa $E_m$, ele emite um fóton de comprimento de onda $\\lambda_{nm}$ que satisfaz\n$$\\frac{1}{\\lambda_{nm}} = RZ^2\\left(\\frac{1}{m^2} - \\frac{1}{n^2}\\right),$$\nem que $R$ é chamada de constante de Rydberg teórica. Determine a expressão de $R$ e calcule seu valor.",
+  "Nos cálculos teóricos acima, supõe-se que o núcleo seja suficientemente pesado em comparação com o elétron para que sua massa seja considerada infinita. Na realidade, as massas do núcleo de hidrogênio e do núcleo de hélio são $m_H \\approx 1836m_e$ e $m_{He} \\approx 7298.33m_e$, respectivamente.",
+  "Determine a expressão exata e calcule o valor da constante de Rydberg $R_H$ do átomo de hidrogênio.",
+  "Calcule a constante de Rydberg $R_{He}$ para o íon $\\mathrm{He^+}$.",
+  "Calcule a diferença entre o comprimento de onda da linha espectral da transição $3 \\to 2$ do hidrogênio e o comprimento de onda da linha espectral da transição $6 \\to 4$ do íon $\\mathrm{He^+}$."
+ ],
+ "V": [
+  "Um tubo de raios X que opera com tensão $U$ emite fótons cujo menor comprimento de onda é $\\lambda_0 = 0.1250\\ \\mathrm{nm}$.",
+  "Determine a tensão de operação do tubo. Despreze a energia cinética dos elétrons ao deixarem o cátodo.",
+  "Um fóton de comprimento de onda $\\lambda_0$ é espalhado por um elétron livre que se move com velocidade constante. Após a colisão, o sistema consiste em um elétron em repouso e um fóton espalhado. O ângulo de espalhamento é $\\theta = 60^\\circ$. Calcule:",
+  "O comprimento de onda do fóton espalhado.",
+  "O comprimento de onda de de Broglie do elétron antes da colisão.",
+  "Dados: a massa de repouso do elétron $m_e = 9.1\\times 10^{-31}\\ \\mathrm{kg}$, a constante de Planck $h = 6.626\\times 10^{-34}\\ \\mathrm{Js}$, a velocidade da luz $c \\approx 3\\times 10^{8}\\ \\mathrm{m/s}$."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Sebuah partikel titik bebas bergerak sepanjang kerucut seperti yang ditunjukkan pada gambar berikut. Sudut bukaan kerucut adalah $\\alpha$. Posisi partikel dinyatakan dengan jarak $s$ antara puncak kerucut dan partikel, dan dengan sudut $\\theta$, yang didefinisikan sebagai sudut antara arah $\\hat x$ dan posisi partikel terhadap pusat sebuah lingkaran horizontal (lihat garis putus-putus pada gambar).\n{{fig:fig1}}\n\nUntuk sistem fisis ini, tentukan:",
+  "Komponen-komponen vektor posisi $\\vec r = (x, y, z)$, dalam koordinat Cartesius, dinyatakan dalam $s$ dan $\\theta$.",
+  "Ketiga komponen, dalam koordinat Cartesius, dari vektor percepatan ($a_x$, $a_y$ dan $a_z$), dinyatakan dalam $s$, $\\theta$, $\\dot s$, $\\dot\\theta$, $\\ddot s$ dan $\\ddot\\theta$."
+ ],
+ "2": [
+  "Berikut ini kami sajikan sebuah model mekanis untuk mempelajari gaya-gaya yang dikerjakan pada sistem yang mempertahankan kesetimbangan statis. Kita tidak akan memperhitungkan rincian mikroskopis.\n\nTinjau sebuah balok kubus tegar dengan berat $\\vec P = P(-\\hat j)$ dan panjang sisi $2l$, yang terletak diam pada permukaan horizontal yang kasar dan tegar, dan dikenai gaya $\\vec F = F(\\hat i)$ yang besarnya lebih kecil daripada gaya gesekan statik maksimum $\\mu_sN$ (lihat gambar di bawah).\n{{fig:fig2a}}\n\nBergantung pada besar $\\vec F$, $\\vec P$ dan pada sudut $\\theta$, terdapat gaya reaksi $\\vec R$ yang bekerja di titik $x$, $0 \\leq x \\leq 2l$, pada kontak antara permukaan dan balok, yang menjamin kesetimbangan sistem. Anggap gaya $\\vec F$ dikerjakan di titik $y$ sedemikian rupa sehingga $0 \\leq y \\leq 2l$.",
+  "Carilah ekspresi untuk x dinyatakan dalam $F$, $P$, $l$ dan $\\theta$.",
+  "Berapakah rentang yang sah ($x_{min} \\leq x \\leq x_{max}$) untuk posisi titik tangkap gaya $R$? Analisislah nilai-nilai yang mungkin bagi gaya $F$.",
+  "Sekarang misalkan bahwa, sebagai ganti sistem sebelumnya, kita memiliki bola pejal tegar berjari-jari $r$ pada permukaan kasar yang “tidak begitu tegar”, yaitu dapat mengalami deformasi (lihat gambar di bawah). Keadaan ini lebih mendekati kenyataan.\n{{fig:fig2b}}\n\nDalam keadaan ini, gaya reaksi permukaan, $\\vec R$, bekerja di suatu titik pada busur antara $\\phi = 0$ dan $\\phi = \\phi_{max}$, bergantung pada $F$, $P$ dan $\\theta$. Tinjau keadaan ketika $\\vec R$ bekerja di $\\phi_{max}$.",
+  "Carilah persamaan yang menghubungkan sudut $\\theta$ dan deformasi permukaan, $d$, dinyatakan dalam gaya $F$ dan $P$ serta jari-jari bola $r$."
+ ],
+ "3": [
+  "Tinjau sebuah sistem fisis bermassa $m$ yang energi dalamnya diberikan oleh ekspresi\n$$U(T) = R\\frac{T_c}{e^{T_c/T} - 1}, \\qquad (1)$$\ndengan $T_c$ adalah suhu kritis karakteristik sistem, $R$ adalah konstanta gas universal dan $T$ suhunya.",
+  "Hitunglah ekspresi kalor jenis bahan $c(T)$ pada suhu $T$.",
+  "Tentukan nilai-nilai batas ketika $T \\ll T_c$ dan $T \\gg T_c$.",
+  "Hitunglah jumlah kalor yang harus diberikan kepada sistem untuk memanaskannya dari suhu $T_c$ sampai suhu $2T_c$. Anggap perubahan volume bahan dapat diabaikan."
+ ],
+ "4": [
+  "Tinjau sebuah benda padat bermassa $M$ pada permukaan horizontal kasar OX, dengan koefisien gesekan $\\mu$, yang terhubung ke dinding melalui pegas dengan konstanta pegas $k$ (lihat gambar).\n{{fig:fig4a}}\n\nSeluruh sistem berada di dalam lift yang dapat bergerak vertikal. Anggap lift bergerak ke bawah dengan percepatan yang juga ke bawah, yang nilainya berubah terhadap waktu menurut kerangka acuan tanah. Nilai percepatan lift merupakan fungsi “pulsa persegi” seperti ditunjukkan pada gambar di bawah.\n{{fig:fig4b}}\n\nNilai $T$ yang ditunjukkan adalah periode osilasi sistem massa-pegas yang berada di dalam lift dan $g$ adalah percepatan gravitasi. Posisi pegas tanpa pertambahan panjang adalah $x = 0$, dan koefisien gesekan statik dan kinetik dapat dianggap sama dengan $\\mu$. Mula-mula benda diam di posisi $A_0 > \\mu\\frac{Mg}{k}$.",
+  "Tuliskan persamaan gerak sistem tersebut untuk sembarang waktu.",
+  "Analisislah neraca energi sistem dan gambarlah grafik $(x, v)$ untuk osilasi pertama.",
+  "Dari grafik sebelumnya, carilah pengurangan simpangan maksimum osilator dalam arah positif sumbu $x$, $\\Delta A$, selama satu osilasi. Berapa lama waktu yang berlalu antara dua simpangan maksimum pertama ini?"
+ ],
+ "5": [
+  "Serat optik telah merevolusi dunia telekomunikasi dalam beberapa dasawarsa terakhir. Cara kerjanya didasarkan pada hukum pemantulan dan pembiasan, khususnya pada fenomena pemantulan internal total. Gambar di bawah menunjukkan skema serat optik, yaitu seutas benang tipis dari bahan transparan, yang disebut inti, yang di dalamnya merambat cahaya yang mengalami banyak pemantulan total, karena bahan yang “membungkus” serat, yang disebut selubung, memiliki indeks bias yang lebih kecil.\n{{fig:fig5}}\n\n**Data:** $n_{ar} = 1.000$, $n_{nuc} = 1.4665$ dan $n_{rev} = 1.460$.",
+  "Tentukan sudut maksimum terhadap sumbu, $\\theta_{max}$, yang memungkinkan cahaya merambat di dalam inti sehingga terjadi pemantulan total ketika mencapai selubung. Pada sudut penyinaran luar maksimum $\\alpha_{max}$ berapakah keadaan ini terjadi?",
+  "Semua sinar yang datang pada pintu masuk inti dengan $0 \\leq \\alpha \\leq \\alpha_{max}$ akan merambat sepanjang serat, terkurung di dalam inti. Sinar-sinar tersebut menempuh lintasan yang berbeda dan karena itu memerlukan waktu yang berbeda untuk mencapai ujung keluar.",
+  "Diketahui kelajuan cahaya dalam vakum adalah $c = 2.998\\cdot 10^8\\ \\mathrm{m/s}$, hitunglah panjang lintasan $L_0$ dan $L_{max}$ yang ditempuh cahaya dalam kasus-kasus ekstrem ($\\alpha = 0$, $\\alpha = \\alpha_{max}$), serta waktu tempuh yang bersesuaian, $t_0$, $t_{max}$, untuk serat sepanjang $L = 1000\\ \\mathrm{m}$."
+ ]
+}

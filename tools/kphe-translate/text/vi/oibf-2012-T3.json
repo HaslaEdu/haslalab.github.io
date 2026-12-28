@@ -1,0 +1,12 @@
+{
+ "3": [
+  "Dragster là những chiếc xe dài thi đấu trong các cuộc đua gia tốc, đạt tốc độ cao trong vài giây trên các đường đua thẳng, ngắn. Bức ảnh đánh dấu khối tâm bằng một vòng tròn trắng và cho thấy các thông số hình học cần dùng dưới đây.\n{{fig:fig1}}\n\nMặc dù quan trọng trong thực tế, các cánh khí động học phía trước và phía sau được bỏ qua để đơn giản. Giả sử các bánh dẫn động luôn lăn không trượt.\n\nMa sát giữa đường đua và các bánh dẫn động (bánh sau) đẩy xe đi. Vì vậy, để có gia tốc lớn nhất, lực ma sát này phải lớn nhất có thể.",
+  "Vẽ phác chiếc dragster và chỉ ra các ngoại lực tác dụng khi xe tăng tốc.",
+  "Bỏ qua mọi lực cản trừ ma sát với đường đua; lấy hệ số ma sát $\\mu = 0.90$ và gia tốc trọng trường $g = 9.8\\ \\mathrm{m/s^2}$, lập biểu thức gia tốc lớn nhất $a_{\\mathrm{max}}$ của xe và tính giá trị của nó.\n\nSự phân bố lực, tức là các hệ thức giữa $b_1$, $b_2$ và $h$, có ý nghĩa quyết định để đạt được gia tốc lớn nhất.",
+  "Xác định hệ thức giữa $b_2$ và $h$ để có gia tốc lớn nhất mà xe không bị bốc đầu, nghĩa là cả bốn bánh luôn tiếp xúc với mặt đất trong suốt quá trình.",
+  "Với chiều dài đường đua $L = 400\\ \\mathrm{m}$, lập biểu thức và tính tốc độ cuối $V_f$ và thời gian chạy $T_f$. Giả sử gia tốc luôn đạt giá trị lớn nhất trong suốt quá trình.",
+  "Sau đoạn đường tăng tốc, khi đang có tốc độ lớn nhất $V_f$, chiếc dragster bung một chiếc dù² để hãm. Lực cản của dù là:\n\n$$F_R = \\frac{1}{2}\\rho S C_D v^2$$\n\nỞ đây $v$ là tốc độ của dragster, $\\rho = 1.2\\ \\mathrm{kg/m^3}$ là khối lượng riêng của không khí, $S = 3.0\\ \\mathrm{m^2}$ là diện tích dù đón luồng khí và $C_D = 1.2$ là hệ số hình dạng được coi là không phụ thuộc vào tốc độ.",
+  "Với khối lượng dragster $M = 1.5\\times 10^{3}\\ \\mathrm{kg}$, bỏ qua mọi ma sát khác, hãy tìm thời gian $T_p$ từ lúc bung dù đến khi tốc độ giảm $50\\%$, còn $V_p = V_f/2$.\n\nGợi ý: $$\\int_{x_1}^{x_2}\\frac{dx}{x^2} = \\frac{1}{x_1} - \\frac{1}{x_2}$$",
+  "¹ \"Classical Mechanics. A Modern Perspective\", V. Barger & M. Olsson. McGraw-Hill. 1994\n\n² Thông thường người ta dùng hai chiếc dù song song; để đơn giản, giả sử chỉ có một chiếc."
+ ]
+}

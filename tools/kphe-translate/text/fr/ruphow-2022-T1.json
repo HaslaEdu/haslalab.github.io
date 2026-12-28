@@ -1,0 +1,25 @@
+{
+ "T1": [
+  "**Partie A. Une plaque chargée dans un condensateur.**\n\nÀ mi-distance des plaques métalliques identiques et non chargées d'un condensateur plan, dont les plaques ont une aire $S$ et sont distantes de $d \\ll \\sqrt{S}$, se trouve une plaque diélectrique de même forme et de masse $m$, uniformément chargée en surface avec une charge $q > 0$. Les plaques du condensateur sont reliées à une source de tension continue $\\mathcal{E}$ de résistance interne nulle. On lâche ensuite la plaque. Pendant le mouvement de la plaque, les plaques du condensateur restent fixes.\n\nOn note $x$ le déplacement de la plaque par rapport à sa position initiale, $q_1$ la charge de la plaque gauche du condensateur et $q_2$ la charge de la plaque droite du condensateur.\n\n{{fig:fig1}}",
+  "Exprimez les charges des plaques du condensateur $q_1(x)$ et $q_2(x)$ en fonction de $\\mathcal{E}$, $S$, $d$, $q$, $x$ et des constantes physiques.",
+  "Exprimez la force d'interaction électrostatique $F(x)$ entre la plaque et les plaques du condensateur en fonction de $\\mathcal{E}$, $S$, $d$, $q$, $x$ et des constantes physiques.",
+  "On peut montrer que le déplacement de la plaque $x(t)$ dépend du temps de la façon suivante\n$$x(t) = Ae^{at} + Be^{-at} + C,$$\noù $a$ ne dépend que de $\\mathcal{E}$, $S$, $d$, $q$ et $m$, tandis que $A$, $B$ et $C$ sont déterminés par les conditions initiales.",
+  "Exprimez $a$, $A$, $B$ et $C$ en fonction de $\\mathcal{E}$, $S$, $d$, $q$, $m$ et des constantes physiques.",
+  "Exprimez la vitesse de la plaque $v^*$ au moment où elle heurte une plaque du condensateur en fonction de $\\mathcal{E}$, $S$, $d$, $q$, $m$ et des constantes physiques.",
+  "**Partie B. Un condensateur avec un diélectrique**\n\nUn condensateur plan, dont les plaques ont une aire $S$ et sont distantes de $d \\ll \\sqrt{S}$, est rempli d'un diélectrique de constante diélectrique $\\varepsilon$ et de résistivité $\\rho$. Le diélectrique et les plaques sont en bon contact électrique. Soit $V$ la différence de potentiel entre les plaques du condensateur.\n\n{{fig:fig2}}",
+  "Trouvez les charges $q$ sur les plaques métalliques du condensateur. Exprimez la réponse en fonction de $V$, $S$, $d$, $\\varepsilon$ et des constantes physiques.",
+  "Trouvez le courant $I$ qui traverse le diélectrique. Exprimez la réponse en fonction de $V$, $S$, $d$, $\\rho$ et des constantes physiques.",
+  "Il résulte des deux parties précédentes que, dans un circuit électrique, un tel condensateur est équivalent à une certaine combinaison d'une résistance de valeur $R$ et d'un condensateur de capacité $C$.",
+  "Trouvez $R$ et $C$, et indiquez comment ces éléments sont reliés (en série ou en parallèle).",
+  "On branche maintenant le condensateur composite à une source de tension continue $\\mathcal{E}$ de résistance interne $r$. À l'instant initial, le condensateur est déchargé.",
+  "Trouvez la dépendance temporelle du courant $I(t)$ traversant la source. Exprimez la réponse en fonction de $\\mathcal{E}$, $r$, $R$, $C$ et $t$.",
+  "**Partie C. Un condensateur avec deux diélectriques**\n\nUn condensateur plan dont les plaques sont distantes de $d$ est rempli de deux diélectriques. L'un a une constante diélectrique $\\varepsilon_1$, une résistivité $\\rho_1$ et une aire de contact avec les plaques $S_1$ ; l'autre a une constante diélectrique $\\varepsilon_2$, une résistivité $\\rho_2$ et une aire de contact avec les plaques $S_2$. Les deux diélectriques sont en bon contact électrique avec les plaques du condensateur.",
+  "Trouvez la capacité équivalente $C_0$ de ce condensateur. Exprimez la réponse en fonction de $S_1$, $S_2$, $\\varepsilon_1$, $\\varepsilon_2$, $d$ et des constantes physiques.",
+  "Trouvez la résistance équivalente $R_0$ de ce condensateur. Exprimez la réponse en fonction de $S_1$, $S_2$, $\\rho_1$, $\\rho_2$ et $d$.",
+  "Ce condensateur, en série avec un condensateur de capacité $C$, est relié à une source de tension continue $\\mathcal{E}$ de résistance interne nulle. Tant que l'interrupteur était ouvert, les condensateurs étaient déchargés. La tension aux bornes du condensateur composite est mesurée par un voltmètre idéal $V$.\n\n{{fig:fig3}}",
+  "Trouvez la charge $q_C(0)$ du condensateur de capacité $C$ immédiatement après la fermeture de l'interrupteur. Exprimez la réponse en fonction de $\\mathcal{E}$, $C$ et $C_0$.",
+  "Trouvez l'indication du voltmètre $V(t)$ en fonction du temps $t$ après la fermeture de l'interrupteur. Exprimez la réponse en fonction de $\\mathcal{E}$, $C$, $C_0$, $R_0$ et $t$.",
+  "Quelle quantité de chaleur $Q_{R_0}$ est dégagée dans la résistance $R_0$ ? Exprimez la réponse en fonction de $\\mathcal{E}$, $C$ et $C_0$.",
+  "*Remarque :*\n$$\\int\\frac{dx}{ax+b} = \\frac{1}{a}\\ln(ax+b) + C$$\n$$\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$$"
+ ]
+}

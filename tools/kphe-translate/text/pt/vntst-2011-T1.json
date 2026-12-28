@@ -1,0 +1,33 @@
+{
+ "I": [
+  "Um aro cilíndrico fino I, homogêneo, tem massa $M$ e raio $R$. Dentro do aro cilíndrico há um cilindro maciço II, homogêneo, de massa $m$ e raio $r$, com o mesmo comprimento do aro. Na figura ao lado, $Oxy$ é o plano da seção perpendicular ao eixo do aro, e $A$ e $B$ são os pontos de interseção do plano $Oxy$ com os dois eixos. Aplica-se ao aro uma força cuja linha de ação passa por $A$, de modo que o aro role sem deslizar sobre o plano horizontal no sentido positivo do eixo $Ox$. Sabe-se que o cilindro rola sem deslizar dentro do aro e que o eixo do cilindro permanece sempre paralelo ao eixo do aro.\n{{fig:fig1}}\n\nNo instante $t$, o ângulo entre $AB$ e a vertical é $\\varphi$; a velocidade de $A$ é $v_A$, e a velocidade angular de $AB$ em torno do eixo que passa por $A$ é $\\omega$.",
+  "Calcule a energia cinética do sistema no instante $t$.",
+  "Determine a força de atrito entre o aro e o cilindro e a força de atrito entre o aro e o plano horizontal, em termos da aceleração $x''_A$ de $A$ e da aceleração angular $\\varphi''$ do segmento $AB$ no instante $t$.",
+  "Suponha que o eixo do aro se mova uniformemente.",
+  "Determine a aceleração angular $\\varphi''$ do segmento $AB$ em termos de $\\varphi$, $R$, $r$, da aceleração de $A$ e da aceleração da gravidade $g$.",
+  "Determine a lei de variação de $\\varphi$ com o tempo se $\\varphi$ assume apenas valores pequenos."
+ ],
+ "II": [
+  "O Sol (MT) é considerado uma massa esférica de gás ideal, de centro $O$ e raio $R_S$, com densidade constante $\\rho_S$; visto da Terra (TĐ), seu diâmetro angular é $2\\alpha_S = 32'$ (ver figura). A Terra gira em torno do Sol em uma órbita que, na prática, pode ser considerada circular, de raio $R_0 = 149.5\\times 10^{6}\\ \\mathrm{km}$ e período $T = 365$ dias. São dados: a constante gravitacional $G = \\frac{2}{3}\\times 10^{-10}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, a massa molar do gás solar $\\mu = 1.25\\times 10^{-3}\\ \\mathrm{kg\\,mol^{-1}}$ e a constante dos gases ideais $R = 8.31\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$.\n{{fig:fig2}}",
+  "Calcule o raio $R_S$ e a densidade $\\rho_S$.",
+  "Determine a pressão $p(r)$ em um ponto do interior do Sol, a uma distância $r$ do centro $O$, supondo que a pressão seja igual a $0$ na borda do Sol. A partir disso, calcule a pressão $p_0$ e a temperatura $T_0$ no centro do Sol.",
+  "Calcule a energia potencial gravitacional do Sol em termos de $G$, $R_S$ e $\\rho_S$ e, depois, em termos da massa $M_S$ e do raio $R_S$ do Sol."
+ ],
+ "III": [
+  "Dois anéis metálicos finos idênticos, de raio $R$, têm cada um carga $Q$ ($Q > 0$) distribuída uniformemente por todo o anel. Os dois anéis estão fixos, paralelos entre si, no vácuo, separados por uma distância $2R$. Escolhe-se o eixo de coordenadas $Ox$ coincidente com o eixo de simetria dos dois anéis, com a origem $O$ no ponto equidistante dos dois anéis (ver figura).\n{{fig:fig3}}",
+  "Determine o campo elétrico em um ponto qualquer do eixo $x$.",
+  "Uma carga positiva $q$, de massa $m$, move-se ao longo do eixo $x$, vindo do infinito em direção aos dois anéis, com velocidade inicial $v_0$. Usando um método gráfico, indique que condição $v_0$ deve satisfazer para que a carga $q$ possa chegar à origem das coordenadas.",
+  "Existe alguma posição em que a carga $q$ possa ser colocada e permanecer em repouso? Em caso afirmativo, trata-se de uma posição de equilíbrio estável ou instável?",
+  "A carga $q$ é mantida no ponto do eixo $x$ de coordenada $x_0$ ($0 < x_0 \\ll R$). No instante $t = 0$, a carga $q$ é solta suavemente. Determine a posição de $q$ em um instante $t$ qualquer."
+ ],
+ "IV": [
+  "Um fluxo de gás radioativo monoatômico (de meia-vida $T$ e massa de um átomo $m$) atravessa uma camada de material de proteção de espessura $a$. Sabe-se que o número de átomos do gás que se difundem na direção $Ox$, perpendicular à superfície da camada de proteção, por unidade de área e por unidade de tempo, é proporcional à variação da densidade do gás por unidade de comprimento:\n$$dN = -D\\frac{dn}{dx}$$\nem que $D$ é uma constante positiva e $n$ é a densidade do gás.\n{{fig:fig4}}\n\nSuponha que, no regime estacionário, a densidade do gás em cada ponto não varie com o tempo. Determine:",
+  "A massa específica do gás na camada de proteção em função da coordenada $x$.",
+  "A espessura $a$ para que, ao sair da camada de proteção, a densidade do gás tenha diminuído $10^6$ vezes."
+ ],
+ "V": [
+  "São dados os seguintes materiais:\n- Um recipiente cilíndrico de vidro, fino e aberto, com graduação de comprimento gravada na parede;\n- Um galão com o líquido transparente cujo índice de refração se quer determinar;\n- Uma mesa giratória acoplada a um motor elétrico de corrente alternada, cuja velocidade de rotação pode ser controlada por meio da tensão fornecida ao motor. Sobre a mesa giratória há um sistema de mandril para fixar o recipiente cilíndrico colocado nela;\n- Uma fonte de corrente alternada de $220\\ \\mathrm{V}$, um reostato;\n- Um osciloscópio eletrônico, uma célula fotovoltaica, uma caneta laser;\n- Uma régua com graduação adequada, uma rede de difração por transmissão de constante de rede conhecida $N$;\n- Um pedaço fino de papel prateado que pode ser usado como superfície refletora, uma tela de projeção e os anteparos, suportes, fios de ligação, interruptores, fita adesiva e canetas de marcação necessários.\n\nPede-se:",
+  "Descreva a montagem experimental, as etapas de execução e o processamento dos dados para determinar o comprimento de onda da caneta laser e o índice de refração do líquido contido no galão.",
+  "Apresente 2 métodos experimentais para determinar a aceleração da gravidade $g$, incluindo:\n- a dedução das fórmulas necessárias;\n- a montagem experimental e as etapas de execução para a coleta dos dados;\n- o modo de processar os dados para determinar $g$."
+ ]
+}

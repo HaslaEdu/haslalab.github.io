@@ -1,0 +1,25 @@
+{
+ "T1": [
+  "**Bagian A. Pelat bermuatan di dalam kapasitor.**\n\nTepat di tengah antara pelat-pelat logam identik yang tidak bermuatan dari sebuah kapasitor pelat sejajar dengan luas pelat $S$ dan jarak antarpelat $d \\ll \\sqrt{S}$ terdapat sebuah pelat dielektrik berbentuk sama dan bermassa $m$, yang bermuatan merata pada permukaannya dengan muatan $q > 0$. Pelat-pelat kapasitor dihubungkan ke sumber tegangan searah $\\mathcal{E}$ dengan hambatan dalam nol. Kemudian pelat dielektrik dilepaskan. Selama pelat dielektrik bergerak, pelat-pelat kapasitor tetap diam di tempat.\n\nMisalkan $x$ adalah perpindahan pelat dielektrik dari posisi awalnya, $q_1$ muatan pelat kiri kapasitor, dan $q_2$ muatan pelat kanan kapasitor.\n\n{{fig:fig1}}",
+  "Nyatakan muatan pelat-pelat kapasitor $q_1(x)$ dan $q_2(x)$ dalam $\\mathcal{E}$, $S$, $d$, $q$, $x$ dan konstanta fisika.",
+  "Nyatakan gaya interaksi elektrostatik $F(x)$ antara pelat dielektrik dan pelat-pelat kapasitor dalam $\\mathcal{E}$, $S$, $d$, $q$, $x$ dan konstanta fisika.",
+  "Dapat ditunjukkan bahwa perpindahan pelat dielektrik $x(t)$ bergantung pada waktu sebagai berikut\n$$x(t) = Ae^{at} + Be^{-at} + C,$$\ndengan $a$ hanya bergantung pada $\\mathcal{E}$, $S$, $d$, $q$ dan $m$, sedangkan $A$, $B$ dan $C$ ditentukan oleh syarat awal.",
+  "Nyatakan $a$, $A$, $B$ dan $C$ dalam $\\mathcal{E}$, $S$, $d$, $q$, $m$ dan konstanta fisika.",
+  "Nyatakan kelajuan pelat dielektrik $v^*$ pada saat menumbuk pelat kapasitor dalam $\\mathcal{E}$, $S$, $d$, $q$, $m$ dan konstanta fisika.",
+  "**Bagian B. Kapasitor dengan dielektrik**\n\nSebuah kapasitor pelat sejajar dengan luas pelat $S$ dan jarak antarpelat $d \\ll \\sqrt{S}$ diisi dengan dielektrik berkonstanta dielektrik $\\varepsilon$ dan berhambatan jenis $\\rho$. Dielektrik dan pelat-pelat berada dalam kontak listrik yang baik. Misalkan beda potensial antara pelat-pelat kapasitor adalah $V$.\n\n{{fig:fig2}}",
+  "Tentukan muatan $q$ pada pelat-pelat logam kapasitor. Nyatakan jawaban dalam $V$, $S$, $d$, $\\varepsilon$ dan konstanta fisika.",
+  "Tentukan arus $I$ yang mengalir melalui dielektrik. Nyatakan jawaban dalam $V$, $S$, $d$, $\\rho$ dan konstanta fisika.",
+  "Dari kedua bagian sebelumnya, dapat disimpulkan bahwa, dalam rangkaian listrik, kapasitor semacam ini ekuivalen dengan suatu kombinasi resistor berhambatan $R$ dan kapasitor berkapasitansi $C$.",
+  "Tentukan $R$ dan $C$, dan sebutkan bagaimana elemen-elemen ini terhubung (seri atau paralel).",
+  "Sekarang kapasitor komposit itu dihubungkan ke sumber tegangan searah $\\mathcal{E}$ dengan hambatan dalam $r$. Pada saat awal kapasitor tidak bermuatan.",
+  "Tentukan ketergantungan terhadap waktu dari arus $I(t)$ yang mengalir melalui sumber. Nyatakan jawaban dalam $\\mathcal{E}$, $r$, $R$, $C$ dan $t$.",
+  "**Bagian C. Kapasitor dengan dua dielektrik**\n\nSebuah kapasitor pelat sejajar dengan jarak antarpelat $d$ diisi dengan dua dielektrik. Yang satu memiliki konstanta dielektrik $\\varepsilon_1$, hambatan jenis $\\rho_1$ dan luas kontak dengan pelat $S_1$, yang lain memiliki konstanta dielektrik $\\varepsilon_2$, hambatan jenis $\\rho_2$ dan luas kontak dengan pelat $S_2$. Kedua dielektrik berada dalam kontak listrik yang baik dengan pelat-pelat kapasitor.",
+  "Tentukan kapasitansi ekuivalen $C_0$ kapasitor ini. Nyatakan jawaban dalam $S_1$, $S_2$, $\\varepsilon_1$, $\\varepsilon_2$, $d$ dan konstanta fisika.",
+  "Tentukan hambatan ekuivalen $R_0$ kapasitor ini. Nyatakan jawaban dalam $S_1$, $S_2$, $\\rho_1$, $\\rho_2$ dan $d$.",
+  "Kapasitor ini, yang diseri dengan kapasitor berkapasitansi $C$, dihubungkan ke sumber tegangan searah $\\mathcal{E}$ dengan hambatan dalam nol. Selama sakelar terbuka, kapasitor-kapasitor tidak bermuatan. Tegangan pada kapasitor komposit diukur dengan voltmeter ideal $V$.\n\n{{fig:fig3}}",
+  "Tentukan muatan $q_C(0)$ pada kapasitor berkapasitansi $C$ segera setelah sakelar ditutup. Nyatakan jawaban dalam $\\mathcal{E}$, $C$ dan $C_0$.",
+  "Tentukan pembacaan voltmeter $V(t)$ sebagai fungsi waktu $t$ setelah sakelar ditutup. Nyatakan jawaban dalam $\\mathcal{E}$, $C$, $C_0$, $R_0$ dan $t$.",
+  "Berapakah jumlah kalor $Q_{R_0}$ yang dilepaskan pada hambatan $R_0$? Nyatakan jawaban dalam $\\mathcal{E}$, $C$ dan $C_0$.",
+  "*Catatan:*\n$$\\int\\frac{dx}{ax+b} = \\frac{1}{a}\\ln(ax+b) + C$$\n$$\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$$"
+ ]
+}

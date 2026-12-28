@@ -1,0 +1,21 @@
+{
+ "T7": [
+  "En este problema debe investigar cómo depende del nivel $h$ del líquido transparente del recipiente la longitud de la sombra de una bola negra ligera, atada con un hilo al fondo de un recipiente ancho e iluminada por la luz solar. La longitud de la sombra se define como la distancia máxima entre los puntos de su contorno. Suponga que la fuerza de Arquímedes que actúa sobre la bola en el aire es suficiente para mantener tenso el hilo.\n\nEn lo que sigue, use la siguiente notación:\n1. Longitud del hilo $l$\n2. Radio de la bola $R$\n3. Ángulo de incidencia de los rayos sobre la superficie del líquido $\\alpha$\n4. Ángulo de refracción de los rayos $\\beta$\n5. Longitud de la sombra $L$\n\nLa gráfica muestra la dependencia de la longitud de la sombra con el nivel del líquido en el recipiente.\n\n{{fig:fig1}}\n\n**Parte A. Antes del quiebre**",
+  "Exprese $L$ en función de $R$ y $\\alpha$ para $h = 0$.",
+  "Sea $h_1$ el nivel del agua en el recipiente en el momento en que comienza el quiebre de la gráfica.",
+  "Exprese $L$ en función de $R$, $\\alpha$, $\\beta$, $l$ y $h$ para $0 < h < h_1$.",
+  "Exprese $h_1$ en función de $l$, $R$, $\\alpha$ y $\\beta$.",
+  "**Parte B. Estudio del quiebre**\n\nSea $h_2$ el nivel del agua en el momento en que el quiebre pasa a la parte lineal de la dependencia.",
+  "Para $h_1 < h < h_2$, obtenga la dependencia de la longitud de la sombra con $l$, $R$, $\\alpha$, $\\beta$ y $h$.",
+  "Exprese $h_2$ en función de $l$, $R$, $\\alpha$, $\\beta$.",
+  "**Parte C. Parte lineal**\n\nSea $h_3$ el nivel del líquido en el momento en que la longitud de la sombra deja de cambiar.",
+  "Como esta parte es lineal, la dependencia $L(h)$ tiene la forma $L = L_0 - kh$. Exprese $L_0$ y $k$ en función de $l$, $R$, $\\alpha$ y $\\beta$.",
+  "Exprese la longitud mínima de la sombra en función de $l$, $R$, $\\alpha$ y $\\beta$.",
+  "Exprese $h_3$ en función de $l$, $R$, $\\alpha$ y $\\beta$.",
+  "**Parte D. Valores numéricos**",
+  "Halle los valores numéricos de $\\cos\\alpha$ y $\\cos\\beta$.",
+  "Halle el radio $R$ de la bola.",
+  "Halle el índice de refracción $n$ del líquido.",
+  "Halle la longitud $l$ del hilo."
+ ]
+}

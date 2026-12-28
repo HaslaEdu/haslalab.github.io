@@ -1,0 +1,61 @@
+{
+ "1": [
+  "Un projectile est lancé vers le haut d'une pente d'angle d'inclinaison $\\beta$ par rapport à l'axe $x$, avec une vitesse initiale $v_0$ et sous un angle $\\theta$ par rapport à l'axe $x$, où $\\theta > \\beta$. La pente et le projectile partent tous deux de l'origine. Exprimez toutes les réponses en fonction de $v_0, \\beta, \\theta$ et $g$.\n{{fig:fig1}}",
+  "Trouvez le temps que met le projectile pour retomber sur la pente.",
+  "Trouvez la distance qu'il a parcourue vers le haut de la pente.",
+  "Démontrez que, pour la distance maximale, $-\\cot 2\\theta = \\tan\\beta$."
+ ],
+ "2": [
+  "Un homme se trouve dans un ascenseur soutenu par une corde passant sur une poulie. L'homme dans l'ascenseur tire sur l'autre extrémité de la corde. L'homme et l'ascenseur ont une masse totale $M$. Voir la figure ci-dessous.\n{{fig:fig2a}}",
+  "Trouvez la force minimale que l'homme doit exercer pour monter.",
+  "Supposons que l'ascenseur monte d'une hauteur $h$. En considérant la variation d'énergie potentielle de pesanteur, commentez la conservation de l'énergie.",
+  "J'ai un yo-yo (voir la figure) de moment d'inertie $I = bMR^2$ par rapport à son axe central. Le coefficient de frottement est $\\mu$.\n{{fig:fig2b}}\n[Figure : la ficelle est tirée horizontalement depuis le rayon intérieur $r$, « tirer à vitesse constante $u$ / tirer avec $T$ » ; rayon extérieur $R$ ; « Masse $M$, moment d'inertie $\\beta MR^2$ » ; coefficient de frottement $\\mu$ avec le sol.]",
+  "Si je tire la ficelle à vitesse constante $u$, trouvez la vitesse du centre de masse, en supposant qu'il n'y a pas de glissement.",
+  "Maintenant, je tire la ficelle avec une tension constante $T$. Montrez que la condition pour que le frottement soit dirigé vers la gauche est $r < bR$, toujours en supposant qu'il n'y a pas de glissement.",
+  "Considérez maintenant qu'il y a glissement. Quelle est la valeur minimale de $T$ nécessaire pour que le frottement soit dirigé vers la gauche ?",
+  "Considérez la limite $r \\to bR$ et expliquez pourquoi votre réponse est raisonnable."
+ ],
+ "3": [
+  "Un moment dipolaire magnétique $\\mu$ fait un angle $\\theta$ avec l'axe $x$ et est placé dans un champ magnétique uniforme et constant $\\mathbf{B} = B\\hat{\\mathbf{i}}$. Supposez qu'il a un moment d'inertie $I$ par rapport à l'axe $z$.\n{{fig:fig3}}",
+  "Indiquez l'axe de rotation du dipôle.",
+  "Trouvez le moment des forces (couple) s'exerçant sur le dipôle magnétique, sous forme de vecteur en coordonnées cartésiennes.",
+  "Trouvez le travail effectué par le couple lorsque le dipôle tourne de $\\theta_{\\mathrm{i}} = \\frac{\\pi}{4}\\ \\mathrm{rad}$ à $\\theta_{\\mathrm{f}} = 0\\ \\mathrm{rad}$, et trouvez la variation de l'énergie potentielle.",
+  "Montrez que, pour $\\theta$ petit, le mouvement du dipôle est harmonique simple, et obtenez une expression de la période des oscillations.",
+  "Supposez maintenant que $\\mathbf{B}$ varie avec la position $y$ (en augmentant lorsque la composante selon $\\hat{\\mathbf{j}}$ augmente). Indiquez s'il y aura une force résultante et un couple résultant sur le dipôle."
+ ],
+ "4": [
+  "Sachant qu'une force centrale est telle que $F(r) = m\\left(\\ddot{r} - r\\dot{\\theta}^2\\right)$, démontrez, à l'aide du changement de variable $u = \\frac{1}{r}$, l'équation de Binet $F(u) = -\\frac{L^2u^2}{m}\\left(\\frac{\\mathrm{d}^2u}{\\mathrm{d}\\theta^2} + u\\right)$, où $L$ est le moment cinétique.",
+  "Une planète subit une force centrale de la part du Soleil et se déplace sur une orbite circulaire de rayon $a$, selon la figure ci-dessous :\n{{fig:fig4}}\n\nSi $F(r) = -Cr^n$, où $C$ est une constante, trouvez la valeur de $n$."
+ ],
+ "5": [
+  "Trouvez la résistance équivalente entre les bornes du circuit ci-dessous.\n{{fig:fig5a}}",
+  "Considérez le circuit RL ci-dessous, de résistance $R$, d'inductance $L$ et comportant une pile de f.é.m. $E$. L'interrupteur est initialement en position $A$. $I_0$ est le courant initial dans le circuit, et $I_0 < \\frac{E}{R}$. À l'instant $t = 0$, on bascule l'interrupteur en position $B$. Montrez que le nouveau courant dans le circuit, un temps $\\Delta t$ après le basculement de l'interrupteur, est donné par $\\left(I_0 - \\frac{E}{R}\\right)\\exp\\left(-\\frac{R}{L}\\Delta t\\right) + \\frac{E}{R}$.\n{{fig:fig5b}}",
+  "On rebascule ensuite l'interrupteur en position $A$. Trouvez le nouveau courant dans le circuit après un autre intervalle de temps $\\Delta t$ suivant ce retour de l'interrupteur.",
+  "On fait basculer l'interrupteur alternativement entre $A$ et $B$ à intervalles de temps réguliers $\\Delta t$. Trouvez le courant en régime permanent pour $t \\to \\infty$."
+ ],
+ "6": [
+  "Considérez un cube d'indice de réfraction $n = 1.33$. La lumière entre par la face supérieure du cube, en son centre, sous un angle de $45^\\circ$. Déterminez si la lumière sortira par les faces latérales et, si oui, déterminez l'angle sous lequel elle en sort.",
+  "Considérez une plaque plane dont l'indice $n$ augmente linéairement avec l'épaisseur, de $n = 1$ en haut à $n = 2$ en bas. La plaque est entourée de vide. Si la lumière entre sous un angle de $45^\\circ$, tracez l'allure du trajet de la lumière dans le milieu. Sous quel angle en sort-elle ?",
+  "Démontrez que la condition d'interférence constructive de ce système, sur la figure ci-dessous, est $\\frac{2t}{\\cos x}\\left(n - \\sin x\\sin y\\right) = \\left(m + \\frac{1}{2}\\right)\\lambda$.\n{{fig:fig6}}",
+  "Avec les valeurs numériques $n = 1.33, t = 875\\ \\mathrm{nm}$ et $y = 45^\\circ$, quelles longueurs d'onde du spectre de la lumière visible donneront une interférence constructive ?"
+ ],
+ "7": [
+  "Considérez le diagramme $P-V$ suivant du cycle de Brayton, composé de deux transformations isobares et de deux transformations adiabatiques :\n{{fig:fig7a}}\n\nOn donne $P_2 = 3P_1$, $V_2 = 2V_1$, et le gaz est monoatomique (donc $\\gamma = \\frac{5}{3}$).",
+  "Montrez que le rendement thermodynamique du cycle de Brayton est $\\eta = 1 - \\left(\\frac{P_2}{P_1}\\right)^{\\frac{1}{\\gamma}-1}$, et calculez sa valeur numérique dans ce cas.",
+  "Un cycle de Carnot, représenté sur la figure ci-dessous, fonctionne avec les mêmes valeurs de pression et de volume.\n{{fig:fig7b}}\n\nTrouvez le rendement thermodynamique de ce cycle de Carnot.",
+  "Vous devriez avoir trouvé que le rendement du cycle de Brayton est supérieur à celui du cycle de Carnot. Expliquez pourquoi, dans ce cas, le cycle de Brayton peut avoir un meilleur rendement que le cycle de Carnot."
+ ],
+ "8": [
+  "Deux espèces radioactives $A$ et $B$ sont présentes en même quantité initiale. Après 10 minutes, $N_A = 100N_B$. Sachant que deux fois la durée de vie moyenne de $A$ est égale à trois fois la durée de vie moyenne de $B$, trouvez la durée de vie moyenne de $B$.",
+  "Démontrez que la longueur d'onde de de Broglie d'une particule de masse au repos $m$ et d'énergie cinétique $K$ peut s'écrire $\\lambda = \\frac{hc}{\\sqrt{K(K+qmc^2)}}$, où $q$ est une constante à déterminer.",
+  "La longueur d'onde de Compton est définie par $\\lambda_{\\mathrm{c}} = \\frac{h}{mc}$. Pour une particule dont l'énergie cinétique vaut 3 fois son énergie au repos, trouvez la valeur de $\\frac{\\lambda}{\\lambda_{\\mathrm{c}}}$."
+ ],
+ "9": [
+  "Énoncez la transformation de Lorentz du 4-vecteur $(\\omega, c\\mathbf{k})$, où $|\\mathbf{k}| = \\frac{\\omega}{c}$ est le vecteur d'onde/nombre d'onde vectoriel de l'onde.",
+  "Démontrez que la grandeur $\\mathbf{k}\\cdot\\mathbf{r} - \\omega t$ est un invariant de Lorentz, où $\\mathbf{r}$ est la position.",
+  "Un miroir mince se déplace à une vitesse relativiste $v$ vers la droite et est bombardé par des rayons lumineux allant vers la gauche. Tous les rayons lumineux arrivent sur le miroir en incidence normale.\n{{fig:fig9}}",
+  "La fréquence des photons incidents est $\\omega_{\\mathrm{i}}$, mesurée dans le référentiel du laboratoire. Trouvez la pulsation $\\omega_{\\mathrm{r}}$ des photons réfléchis dans le référentiel du laboratoire. Vous pouvez utiliser $\\beta = \\frac{v}{c}$ pour simplifier votre réponse.\n\nOui, $\\omega$ est ici défini comme la fréquence, et non comme la pulsation. Étrange notation.",
+  "Trouvez l'énergie d'un photon réfléchi.",
+  "Le flux d'énergie moyen des photons incidents est $P_{\\mathrm{i}}$. Trouvez le flux d'énergie moyen réfléchi $P_{\\mathrm{r}}$."
+ ]
+}

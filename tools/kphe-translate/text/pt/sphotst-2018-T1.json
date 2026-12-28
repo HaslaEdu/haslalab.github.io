@@ -1,0 +1,67 @@
+{
+ "1": [
+  "Uma corrente tem densidade linear de massa uniforme $\\lambda$.",
+  "A corrente está presa, por suas extremidades, a dois pontos situados no mesmo nível horizontal e pende livremente (sem tocar o chão) em um campo gravitacional uniforme de intensidade $g$. A distância entre os dois pontos de suspensão é $d$. Seja $T_0$ a tração na corrente em seu ponto mais baixo.\n{{fig:fig1a}}",
+  "Qualitativamente, o que acontece com o valor de $T_0$ quando $d$ é reduzida, supondo que nada mais mude e que a corrente continue pendendo livremente? (Não é necessário discutir a relação matemática entre $d$ e $T_0$.)",
+  "Denote os eixos horizontal e vertical como eixo $x$ e eixo $y$, respectivamente (considere positivo o sentido para cima). Deduza uma equação diferencial de segunda ordem em $y = y(x)$ à qual a forma da corrente deve obedecer.",
+  "Mostre que\n$$y = a\\cosh\\left(\\frac{x}{a}\\right) + b$$\né uma solução da equação diferencial obtida, para uma escolha apropriada da origem dos eixos. Relacione as variáveis $a$ e $b$ com os parâmetros dados anteriormente no problema.",
+  "Por meio de um mecanismo de sifão, uma corrente suficientemente longa pode se lançar formando uma fonte. Consideramos a corrente com densidade linear de massa uniforme $\\lambda$ inicialmente sobre uma superfície elevada, deixando-se então uma das extremidades cair no chão. Isso é bem discutido no artigo de J. S. Biggins e M. Warner, Proc. R. Soc. A 470, 20130689 (2014), do qual esta questão foi adaptada.\n\nNesta parte do problema, começamos com um modelo simplificado do fenômeno no regime estacionário, quando a corrente se move com velocidade $v$. Denote a tração em três regiões por $T_T, T_C, T_F$, sendo $h_1$ a altura da mesa em relação ao chão e $h_2$ a altura de elevação da fonte (ver a figura e a legenda, extraídas de Biggins e Warner).\n{{fig:fig1b}}",
+  "Seja $r$ o raio de curvatura local do trecho da corrente que está em seu ponto mais alto.",
+  "Considerando um trecho infinitesimal da corrente curvada, deduza uma equação que relacione $T_C$ com $v$ e mostre que $T_C$ é independente de $r$. Você pode supor que $v^2 \\gg gr$.",
+  "Descreva a interpretação física da hipótese de que $v^2 \\gg gr$.",
+  "Considerando os ramos vertical ascendente e vertical descendente do movimento, deduza duas equações separadas que relacionem as várias trações.",
+  "Considerando um trecho infinitesimal da corrente no momento em que ele se eleva da mesa, deduza uma equação que relacione $T_T$ com $v$.",
+  "Suponha também que $T_F = 0$, pois o chão fornece toda a força necessária para levar a corrente ao repouso. Discuta o que você pode deduzir sobre $h_2$ e $v$ nesse modelo.",
+  "Nesta próxima parte do problema, modificamos ligeiramente o modelo para permitir que a mesa exerça uma força de contato normal $R = \\alpha T_C$ sobre a corrente no momento em que ela se desprende. Supomos também $T_F = \\beta T_C \\geq 0$, de modo que o chão não fornece necessariamente toda a força que leva a corrente ao repouso.",
+  "Deduza expressões para as razões $h_2/h_1$ e $v^2/gh_1$ com essa modificação.",
+  "A partir dos dados experimentais abaixo (extraídos de Biggins e Warner), sugira valores possíveis para $\\alpha, \\beta$.\n{{fig:fig1c}}\n\n[Observação: Biggins e Warner realizaram simulações numéricas bastante interessantes usando longas cadeias de molas e massas, nas quais, além de simular a montagem física, fizeram uma versão em que a mesa era substituída por uma região de gravidade nula, de modo que a corrente pudesse “flutuar” sem a possibilidade de uma força de contato $R$.]",
+  "Nesta última parte do problema, exploramos a forma matemática da fonte de corrente (movendo-se com velocidade de regime estacionário $v$).\n\nNo caso da corrente suspensa em (a), as variáveis $x$ e $y = y(x)$ descreviam a forma, e a tração também podia ser determinada como uma função $T = T(x)$.\n\nNo caso da fonte de corrente, vamos agora parametrizar usando $s$, a distância (comprimento de arco) ao longo da corrente, de modo que a tração seja $T = T(s)$ e a forma possa ser descrita pelo ângulo que a corrente faz com a vertical, $\\theta = \\theta(s)$.",
+  "Considerando as forças paralelas à corrente, mostre que\n$$\\frac{dT}{ds} = \\lambda g\\cos\\theta\\,.$$",
+  "Considerando as forças perpendiculares à corrente, deduza uma equação que envolva funções de $T(s)$ e $\\theta(s)$ e suas primeiras derivadas.\n[**Dica:** a curvatura local é $1/r = d\\theta/ds$.]",
+  "No caso limite $v = 0$, essas equações descrevem a corrente livremente suspensa e são resolvidas pela função cosseno hiperbólico dada no último item de (a). Discuta como as soluções para $\\theta(s)$ e $T(s)$ são modificadas para $v \\neq 0$.\n(Não se preocupe com as condições de contorno. É bastante complicado, e você poderá pensar mais sobre isso depois da prova.)"
+ ],
+ "2": [
+  "A seção transversal de um prisma de vidro é um triângulo isósceles com a ponta superior cortada, como mostrado, e tem sua base imersa em água. Sejam $n_g$ e $n_w$ os índices de refração do vidro e da água, respectivamente, com $n_g > n_w$.\n{{fig:fig2}}",
+  "Determine as restrições sobre o ângulo $\\theta$ para que um raio de luz paralelo às superfícies superior e inferior do prisma sofra reflexão total na base do prisma.",
+  "O prisma é agora retirado completamente da água e seco.",
+  "Discuta se a restrição sobre $\\theta$ encontrada no item anterior muda e, em caso afirmativo, como.",
+  "Qual é a orientação da imagem transmitida da seta AB?",
+  "Qual é a orientação da imagem transmitida da seta AB quando o prisma é girado de um ângulo $\\phi$ em torno do eixo definido pelo feixe incidente, para $\\phi = \\pi/2$ e $\\phi = \\pi$, respectivamente?"
+ ],
+ "3": [
+  "A equação de van der Waals para um gás é dada por\n$$\\left(p + a\\frac{N^2}{V^2}\\right)(V - bN) = Nk_BT$$\nem que $p, V, T$ são, respectivamente, a pressão, o volume e a temperatura do gás. $N$ é o número de moléculas do gás e $k_B$ é a constante de Boltzmann. Os parâmetros $a, b$ podem depender do gás e são supostos positivos.",
+  "Mostre que, a temperatura constante, a condição de que $dp/dV$ se anule fornece soluções que satisfazem\n$$V - bN = \\left(\\frac{k_BT}{2Na}\\right)^{1/2}V^{3/2}\\,.$$\nEnuncie uma hipótese feita sobre as soluções.",
+  "Esboçando gráficos apropriados, mostre que há zero, uma ou duas soluções para essa equação.",
+  "Determine expressões para $V = V_0$ e $T = T_0$ no caso em que há apenas uma solução.",
+  "Esboce algumas curvas isotérmicas em um diagrama $p$-$V$ para temperaturas inferiores, igual e superiores a $T_0$."
+ ],
+ "4": [
+  "Uma esfera condutora carregada tem raio $r$ e densidade superficial de carga $\\sigma$.",
+  "Determine sua energia eletrostática $U$. Explique cuidadosamente seu raciocínio.",
+  "Considerando como $U$ varia com $r$, supondo que a carga total da esfera seja constante, deduza uma expressão para a pressão $p$ que atua sobre a superfície.",
+  "A resistência à tração $T$ de um material pode ser determinada fabricando-se uma folha retangular fina de espessura uniforme $\\delta$ e largura $L$ e, em seguida, puxando-se a folha perpendicularmente à largura e ao longo da direção da folha. $T$ pode então ser definida como\n$$T = \\frac{F}{L\\delta}\\,,$$\nem que $F$ é a força mínima necessária para romper a folha.\n{{fig:fig4}}",
+  "Mostre que, para uma casca esférica uniforme de raio $r$, a pressão máxima $p^*$ está relacionada à resistência à tração $T$ pela fórmula\n$$p^* = \\frac{2T\\delta}{r}\\,.$$\nVocê deve partir dos primeiros princípios e considerar uma pequena área na superfície de uma esfera.",
+  "Escolhe-se um metal para fabricar uma casca esférica fina de espessura $\\delta = 1\\ \\mu\\mathrm{m}$ e raio $r = 0.5\\ \\mathrm{m}$ para funcionar como capacitor. Determine a resistência à tração mínima $T$ necessária para que a casca não se rompa antes de se descarregar através do ar circundante. Suponha que a ruptura dielétrica do ar ocorra para um campo elétrico de intensidade $E_0 = 3\\ \\mathrm{MV/m}$.",
+  "Suponha que o objetivo seja armazenar uma dada quantidade de energia eletrostática e que queiramos otimizar a quantidade de metal usada. É melhor usar uma única casca esférica grande ou várias cascas menores (mantendo fixa a espessura da casca em ambos os casos)? Explique claramente sua resposta.\n[**Dica:** considere separadamente os dois mecanismos físicos diferentes que impõem restrições ao armazenamento de energia.]"
+ ],
+ "5": [
+  "Esta questão explora a física por trás da lei de Planck para a radiação de corpo negro. Um corpo negro é aquele que absorve toda a radiação que incide sobre ele. Modelamos um corpo negro por um gás de fótons em equilíbrio térmico em uma grande cavidade com um orifício minúsculo. A radiação emitida pelo orifício será característica de um corpo negro perfeito.",
+  "**Modos de energia dos fótons em uma cavidade.**",
+  "Considere primeiro uma cavidade unidimensional, limitada por placas paralelas (eletricamente) condutoras separadas por uma distância $L$. Mostre que os modos de energia permitidos na cavidade são dados por\n$$\\varepsilon = \\frac{nhc}{2L}\\,,$$\nem que $h$ é a constante de Planck, $c$ é a velocidade da luz e $n \\in \\mathbb{Z}^+$, o conjunto dos inteiros positivos. Explique os argumentos físicos usados para deduzir essa expressão.\n(Nota: a energia de um modo é a energia necessária para um único fóton nesse modo, medida em relação à energia do vácuo.)",
+  "Considere agora a situação semelhante em uma cavidade tridimensional, isto é, um cubo de aresta $L$. Deduza uma expressão para a energia permitida de cada modo $\\varepsilon = \\varepsilon(\\underline{n})$, em que $\\underline{n} = (n_1, n_2, n_3)$ é um terno ordenado de inteiros positivos que indexa o modo.",
+  "**Números de ocupação para um dado modo de energia.**\n\nPara cada modo de energia $\\underline{n}$, o número de fótons no modo é um inteiro não negativo, que denotamos por $r \\in \\mathbb{Z}^+ \\cup \\{0\\}$. Cada fóton adicional no modo aumenta a energia em $\\varepsilon(\\underline{n})$; assim, de acordo com a termodinâmica estatística, a distribuição de probabilidade do número $r$ de fótons no modo $\\underline{n}$ é\n$$P_{\\underline{n}}(r) = \\frac{1}{\\mathcal{Z}_{\\underline{n}}}e^{-r\\beta\\varepsilon(\\underline{n})}\\,,$$\nem que $\\beta \\equiv 1/(k_BT)$ é o inverso da temperatura, e o fator de normalização\n$$\\mathcal{Z}_{\\underline{n}} = \\sum_{r=0}^{\\infty}e^{-r\\beta\\varepsilon(\\underline{n})} = \\frac{1}{1 - e^{-\\beta\\varepsilon(\\underline{n})}}$$\né conhecido como função de partição do modo $\\underline{n}$.",
+  "Mostre que o valor esperado de $r$ para o modo $\\underline{n}$ é dado por\n$$\\langle r\\rangle_{\\underline{n}} = -\\frac{1}{\\varepsilon(\\underline{n})}\\frac{d(\\log\\mathcal{Z}_{\\underline{n}})}{d\\beta}\\,.$$",
+  "Mostre que a energia total dos fótons no cubo é\n$$U = 2\\sum_{n_1=0}^{\\infty}\\sum_{n_2=0}^{\\infty}\\sum_{n_3=0}^{\\infty}\\frac{\\varepsilon(\\underline{n})}{e^{\\beta\\varepsilon(\\underline{n})} - 1}\\,,$$\nem que o fator dois decorre dos dois modos independentes para cada $\\underline{n}$ (relacionados ao fato de o fóton ter spin 1).",
+  "**Limite de cavidade grande.**\n\nNo limite $L \\to \\infty$, a soma envolve quantidades infinitesimais e temos\n$$U \\propto \\int_0^{\\infty}\\int_0^{\\infty}\\int_0^{\\infty}d\\epsilon_1\\,d\\epsilon_2\\,d\\epsilon_3\\,\\frac{\\varepsilon(\\underline{n})}{e^{\\beta\\varepsilon(\\underline{n})} - 1}\\,,$$\nem que $\\epsilon_1, \\epsilon_2, \\epsilon_3$ são variáveis contínuas com dimensão de energia.",
+  "Mostre que\n$$\\frac{U}{L^3} = \\int_0^{\\infty}u_\\nu\\,d\\nu\\,,$$\nem que $\\nu = \\epsilon/h$ é a frequência de um fóton com energia $\\epsilon$.",
+  "A radiância espectral da radiação emitida pelo orifício da cavidade é $B_\\nu = u_\\nu\\frac{c}{4\\pi}$, em que $c$ é a velocidade da luz. A expressão que você terá obtido (se tiver feito tudo corretamente!) para $B_\\nu$ é conhecida como lei de Planck.\n\nMostre que a expressão que você obteve concorda com a lei de Rayleigh-Jeans em baixas frequências\n$$B_\\nu = \\frac{2}{c^2}\\nu^2k_BT$$\ne com a aproximação de Wien em altas frequências\n$$B_\\nu = \\frac{2h}{c^2}\\nu^3e^{-h\\nu/(k_BT)}\\,.$$"
+ ],
+ "6": [
+  "O dispositivo mostrado esquematicamente abaixo consiste em duas unidades idênticas interligadas, com potencial $V_0$ aplicado em relação à terra, como mostrado.\n\nCada unidade contém uma bobina longa de resistência $R = 2\\ \\Omega$, enrolada com $n = 10^4$ espiras por metro, ao longo de cujo eixo passa um fio supercondutor. Cada fio supercondutor (identificados por $X$ e $Y$) tem resistência nula quando a densidade de fluxo magnético está abaixo de $B_0 = 10^{-2}\\ \\mathrm{T}$, mas tem resistência de $S = 10\\ \\Omega$ quando é levado ao estado normal (não supercondutor) por um campo magnético suficientemente intenso.\n{{fig:fig6}}",
+  "Descreva e explique como o dispositivo pode funcionar como um elemento lógico biestável.",
+  "Calcule os limites de $V_0$."
+ ],
+ "7": [
+  "Uma professora de física interestelar viaja com velocidade constante $v$ em relação à Terra. Quando seu foguete passa rente à sua turma de estudantes na Terra, ela envia um sinal para que eles comecem a prova. A professora gostaria que a turma tivesse um tempo $T$ para fazer a prova.\n\nQuando ela deve enviar um feixe de luz de volta à Terra para sinalizar o fim da prova?"
+ ]
+}

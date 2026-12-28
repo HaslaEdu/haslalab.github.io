@@ -1,0 +1,42 @@
+{
+ "1": [
+  "Tienes $5$ bloques de dimensiones $1$ metro por $1$ metro y $25\\ \\mathrm{mm}$ de espesor. ¿Hasta qué distancia máxima del borde de una mesa puedes apilarlos antes de que vuelquen?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Una columna está formada por dos bloques de mármol, cada uno de $15\\ \\mathrm{kN}$ de peso, colocados uno encima del otro. En la parte superior (del bloque de mármol de arriba) está sujeta una cuerda a la que se aplica una fuerza $F$. El coeficiente de rozamiento entre el mármol y el suelo es $\\mu_{M\\text{-}G} = 0.15$, mientras que el coeficiente de rozamiento entre mármol y mármol es $u_{M\\text{-}M} = 0.20$. ¿Cuál es la carga máxima $F_{\\max}$ que puede aplicarse?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Una báscula está fijada firmemente a una cuña. Una persona de masa $M$ está de pie sobre la báscula. La cuña está sobre una rampa inclinada sin rozamiento que forma un ángulo con la horizontal, como se muestra en la figura. El sistema se desliza rampa abajo con una aceleración $a$. La lectura de la báscula registra el peso aparente de la persona. Deduce una expresión para el peso aparente $W$ de la persona mientras se desliza hacia abajo.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Se dispara un proyectil desde el nivel del suelo con una velocidad inicial $V_o$ que forma un ángulo $\\theta$ por encima de la horizontal. Demuestra que la altura máxima $H$ viene dada por $H = \\frac{V_o^2\\sin^2\\theta}{2g}$, donde $g$ es la aceleración de caída libre.",
+  "Un cohete se lanza hacia arriba y estalla en tres fragmentos de igual masa justo cuando alcanza el punto más alto de su vuelo. Se observa que uno de los fragmentos cae hacia abajo en un tiempo $t_1$, como se muestra en la Figura 4, mientras que los otros dos llegan al suelo un tiempo $t_2$ después del estallido. Determina la altura $h(t_1, t_2)$ a la que se produce la fragmentación.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Explica lo siguiente:",
+  "Una pluma y un trozo de metal de aproximadamente el mismo tamaño y forma caen con igual aceleración en la Luna, pero no en la Tierra.",
+  "Las fuerzas entre las moléculas de un gas causan desviaciones respecto del comportamiento de gas ideal, pero las fuerzas entre las paredes del recipiente y las moléculas no.",
+  "El Sol parece elíptico cuando está a punto de ponerse sobre un horizonte lejano.",
+  "Un motor eléctrico en el que los devanados del inducido y del campo están en serie se frena más, cuando aumenta la carga, que un motor en el que están en paralelo."
+ ],
+ "6": [
+  "Una bobina circular tiene radio interior $R_1$ y radio exterior $R_2$. La longitud de la bobina es $L$.",
+  "Demuestra que la inducción magnética $B$ en el centro, cuando por la bobina circula una corriente $I$, es\n$$B = \\frac{\\mu_o nIL}{2}\\ln\\left[\\frac{a + \\sqrt{a^2 + b^2}}{1 + \\sqrt{1 + b^2}}\\right]$$\ndonde $a = R_2/R_1$, $b = L/2R_1$ y $n$ es el número de vueltas por metro cuadrado. [10 puntos]",
+  "Demuestra que la longitud del alambre es $2\\pi n(a^2 - 1)bR_1^3$."
+ ],
+ "7": [
+  "Un barco que, en un puerto en calma, se acercaba a una estación de radio costera recibió una señal de $200\\ \\mathrm{MHz}$ de la antena de la estación. Tanto la antena de la estación como la antena receptora del barco están situadas a $20\\ \\mathrm{m}$ sobre la superficie del mar. En la señal recibida en el barco se oye una sucesión de máximos y mínimos. ¿A qué distancia de la estación está el barco la primera vez que la señal pasa por un mínimo? ¿Con qué velocidad se mueve el barco si el tiempo entre el primer mínimo y el siguiente es de $50\\ \\mathrm{s}$?"
+ ],
+ "8": [
+  "Para tener en cuenta el tamaño finito de las moléculas y las fuerzas atractivas entre ellas, Van der Waals ideó una ecuación que describe la ley de los gases para gases «reales»: $\\left(P + \\frac{a}{V^2}\\right)(V - b) = RT$, donde $P$, $V$ y $T$ son la presión, el volumen y la temperatura del gas, y $R$ es la constante universal de los gases.",
+  "¿Cuáles son las dimensiones de las constantes $a$ y $b$?",
+  "Demuestra que la temperatura y la presión del punto crítico vienen dadas por\n$$T_c = \\frac{8a}{27Rb} \\quad\\text{and}\\quad P_c = \\frac{a}{27b^2}$$"
+ ],
+ "9": [
+  "Considera un elemento de aire oscilante de área de sección transversal $A$ y espesor $\\Delta x$, cuyo centro está desplazado de su posición de equilibrio una distancia $x$. Podemos escribir la variación de presión del elemento desplazado como $\\Delta p = -B\\frac{\\Delta V}{V}$, donde $V = A\\Delta x$ y $B$ es el módulo de compresibilidad. El cambio de volumen se debe a los desplazamientos desiguales de las dos caras del elemento, que difieren en una cantidad $\\Delta s$. Aplicando la ley del movimiento de Newton al elemento, demuestra que $\\rho v^2 = B$, donde $v$ es la velocidad del elemento y $\\rho$ es la densidad del elemento.",
+  "El período de una estrella pulsante puede modelarse considerando una estrella cuyo radio $R$ varía periódicamente con el tiempo, realizando pulsaciones longitudinales radiales en el modo fundamental de onda estacionaria. Por analogía con un tubo con un extremo abierto, determina el período de pulsación $T$ en función del radio y de la velocidad media del sonido en la materia de la estrella. Para estrellas enanas blancas compuestas de un material con un módulo de compresibilidad de $1.33\\times 10^{22}\\ \\mathrm{Pa}$, una densidad de $10^{10}\\ \\mathrm{kg/m^3}$ y un radio de $9.0\\times 10^{-3}$ radios solares, ¿cuál es el período de pulsación aproximado de esta estrella?"
+ ],
+ "10": [
+  "Un fotón de energía $E$ es dispersado por un electrón libre en reposo de masa en reposo $M_o$. Demuestra que la energía cinética máxima del electrón de retroceso viene dada por $K_{\\max} = \\frac{2E^2}{2E + M_o c^2}$."
+ ]
+}

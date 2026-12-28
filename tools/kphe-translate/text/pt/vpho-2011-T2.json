@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Um pêndulo físico tem massa $M$, centro de massa em $G$ e pode girar em torno de um eixo horizontal que passa por um ponto $O$ do pêndulo. O momento de inércia do pêndulo em relação ao eixo de rotação é $I$. A distância é $OG = d$. O pêndulo é solto da posição em que $OG$ forma um ângulo $\\alpha_0 = 60^{\\circ}$ com a vertical ($G$ abaixo de $O$). Despreze o atrito no eixo e a resistência do meio.",
+  "Calcule o módulo da força de reação do eixo sobre o pêndulo quando $OG$ forma um ângulo $\\alpha$ com a vertical.",
+  "Calcule a aceleração total máxima do centro de massa do pêndulo durante a oscilação.",
+  "Enquanto o pêndulo está em sua posição de equilíbrio, ele recebe um impulso $\\vec X$ de uma força $\\vec F$ que atua durante um tempo muito curto $\\Delta t$ ao longo de uma reta que passa por um ponto $A$ da reta $OG$ (a força $\\vec F$ forma com $OG$ um ângulo $\\beta$, ver Figura 1).\n{{fig:fig1}}",
+  "Determine o impulso da força exercida pelo eixo sobre o pêndulo durante o tempo $\\Delta t$.",
+  "Determine o ângulo $\\beta$ e a posição do ponto $A$ para que o impulso da força que atua sobre o eixo seja nulo."
+ ],
+ "2": [
+  "Considere o circuito da Figura 2. A bobina tem indutância $L$, o capacitor tem capacitância $C$ e o resistor tem resistência $R$. A tensão entre $M$ e $N$ é $u_{MN} = U_0\\cos^2\\omega t$, em que $\\omega$ pode ser variada, mas $U_0$ é constante. $A$ é um amperímetro térmico; os elementos do circuito são considerados ideais.\n{{fig:fig2}}",
+  "Determine o valor de $\\omega$ para o qual a amplitude da componente alternada da corrente através do amperímetro não depende da resistência $R$. Determine a leitura do amperímetro nesse caso.",
+  "Determine o valor de $\\omega$ para o qual a leitura do amperímetro é mínima. Sabe-se que $\\dfrac{L}{C} > R^2$."
+ ],
+ "3": [
+  "Um sistema óptico consiste em duas lentes delgadas idênticas $L_1$ e $L_2$, de mesma distância focal $f$, dispostas coaxialmente. Na Figura 3, $O_1$ e $O_2$ são os centros ópticos das duas lentes e $F_2'$ é o foco imagem da lente $L_2$. Uma fonte de luz pontual $S$ é colocada no foco da lente $L_1$.\n{{fig:fig3}}",
+  "Determine a distância entre as duas lentes para que, quando uma lâmina homogênea de faces paralelas de índice de refração $n$ é colocada perpendicularmente ao eixo óptico na região entre $S$ e $O_1$ ou entre $O_2$ e $F_2'$, a imagem de $S$ formada pelo sistema esteja na mesma posição em ambos os casos.",
+  "Uma lâmina de faces paralelas é colocada entre as duas lentes $L_1$ e $L_2$, perpendicularmente ao eixo óptico, formando um novo sistema óptico (Figura 4). Essa lâmina tem espessura $h$ e índice de refração $n$ que varia segundo $n = n_0 + k.y$ ($n_0$ e $k$ são constantes, $k > 0$), em que o eixo $Oy$ é perpendicular ao eixo óptico e intercepta o eixo óptico do sistema de lentes. Despreze a variação do índice de refração ao longo do trajeto de um raio de luz dentro da lâmina.\n{{fig:fig4}}",
+  "Determine a posição da imagem de $S$ formada pelo sistema óptico.",
+  "A partir da posição coaxial, a lente $L_2$ é girada de um pequeno ângulo $\\varphi$, de modo que o eixo principal de $L_2$ ainda esteja no plano que contém $Oy$ e $O_2$ (Figura 4). Determine a nova posição da imagem."
+ ],
+ "4": [
+  "**Tratamento de dados**\n\nUma mistura dos dois gases argônio ($\\mathrm{Ar}$) e hidrogênio ($\\mathrm{H_2}$), de massa $8.5$ gramas, está contida em um volume $V_0 = 10\\ \\mathrm{dm^3}$ à pressão $p_0 = 10^5\\ \\mathrm{N/m^2}$. Quando o gás é comprimido adiabaticamente, obtêm-se os seguintes pares de valores correspondentes do volume $V$ e da pressão $p$:\n\n| $V\\ (\\mathrm{dm^3})$ | $9.00$ | $8.20$ | $7.40$ | $6.70$ | $6.10$ |\n|---|---|---|---|---|---|\n| $p\\ (10^5\\ \\mathrm{N/m^2})$ | $1.17$ | $1.35$ | $1.57$ | $1.83$ | $2.11$ |\n\nA massa atômica do argônio é $40\\ \\mathrm{g/mol}$ e a do hidrogênio é $1\\ \\mathrm{g/mol}$. Suponha que o gás não se dissocie durante a compressão adiabática. Determine as massas de $\\mathrm{Ar}$ e de $\\mathrm{H_2}$ na mistura.",
+  "**Investigação das características de uma célula fotovoltaica**\n\nUma célula fotovoltaica consiste em uma junção p - n e dois eletrodos (Figura 5). Um dos dois eletrodos é feito de um material que conduz bem a eletricidade e deixa a luz passar. Quando luz adequada incide sobre a junção p - n, surge uma tensão contínua entre os dois eletrodos da célula.\n{{fig:fig5}}\n\nConsidere a célula fotovoltaica como um componente eletrônico. Se há uma tensão $U_{AB}$ entre os dois eletrodos $A$ e $B$ da célula, a corrente através da célula tem a forma $I_{AB} = I_d\\left(e^{\\alpha U_{AB}} - 1\\right) + I_g$, em que $I_g$ caracteriza a componente da corrente produzida pela iluminação da junção ($I_g = 0$ sem iluminação), e $\\alpha$ e $I_d$ são coeficientes característicos da célula ($I_d > 0$, $\\alpha > 0$). Suponha que $\\alpha$ e $I_d$ sejam sempre constantes. Quando a célula é iluminada de forma estável, $I_g$ é constante e, sob iluminação intensa, $|I_g| \\gg I_d$.\n\nTarefas:",
+  "Para a célula fotovoltaica sob iluminação adequada e estável:",
+  "Calcule a tensão de circuito aberto $U_0$ da célula em termos de $I_g$, $I_d$ e $\\alpha$.",
+  "A célula é ligada diretamente a um reostato. A potência dissipada no reostato atinge seu valor máximo $P_m$ quando o reostato tem resistência $R_m$ e a tensão entre os terminais do reostato é $U_m$.\n- Escreva a equação que determina $U_m$ em termos de $I_g$, $I_d$ e $\\alpha$.\n- Determine $P_m$ em termos de $R_m$, $I_g$, $I_d$ e $\\alpha$.",
+  "São dados os seguintes equipamentos:\n- 01 célula fotovoltaica;\n- 01 amperímetro e 01 voltímetro, ambos de corrente contínua e com várias escalas, 01 reostato;\n- 01 fonte de alimentação CC estabilizada;\n- 01 fonte de luz cuja intensidade pode ser variada em uma ampla faixa;\n- Suportes, fios de ligação, uma chave K e a blindagem necessária.",
+  "Desenhe o esquema experimental para investigar a característica corrente-tensão da célula. Esboce a forma da característica corrente-tensão da célula sob iluminação estável e indique no gráfico a corrente $I_g$ e a tensão $U_0$.",
+  "Descreva um método experimental para determinar as grandezas características $I_d$ e $\\alpha$ da célula."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Điện thoại thông minh đã trở nên phổ biến khắp nơi, với những ứng dụng vượt xa mục đích ban đầu, trong đó có việc dạy vật lí. Khả năng xử lí và các cảm biến tích hợp biến chúng thành những phòng thí nghiệm bỏ túi có thể đo gia tốc, tốc độ góc, từ trường, độ sáng, áp suất và nhiều đại lượng khác.\n\nHai cảm biến thường gặp là gia tốc kế và con quay hồi chuyển. Cả hai đều là loại ba trục: ba cảm biến đo các thành phần vuông góc với nhau trong hệ toạ độ gắn với thiết bị (Hình 1), với $z$ vuông góc với màn hình.\n{{fig:fig1}}",
+  "**Phần 1: Cảm biến gia tốc. (4 điểm)**\n\nMặc dù có tên như vậy, gia tốc kế vi mô thực ra đo lực trên một đơn vị khối lượng, nên đáng lẽ phải gọi nó là máy đo trường (hay cảm biến lực).\n\nMột mô hình đơn giản dùng một khối lượng thử $m$ gắn vào một lò xo có độ cứng $k$. Gia tốc làm nó dịch chuyển. Các kĩ thuật áp điện, áp điện trở hoặc điện dung đo độ dịch chuyển này và từ đó đo gia tốc. Xét cảm biến điện dung đơn giản hoá trong Hình 2: một bản kim loại hình vuông có khối lượng không đáng kể, diện tích $A$, được gắn vào khối lượng thử, song song với một bản cố định giống hệt, tạo thành điện dung $C_X$. Khoảng cách giữa chúng là $d$ khi lò xo không tác dụng lực. Trục của cảm biến là phương mà khối lượng thử có thể chuyển động (ở đây là phương của lò xo). Bỏ qua lực tĩnh điện trong toàn bộ bài toán này.\n{{fig:fig2}}",
+  "Giữ trục cảm biến nằm ngang. Tìm độ dịch chuyển $s$ của bản bên trái khi thiết bị có gia tốc không đổi $a$ hướng sang phải. Lấy độ dịch chuyển sang phải là dương.",
+  "Gọi $C_0$ là giá trị của $C_X$ tại $s = 0$.",
+  "Biểu diễn $C_X$ dưới dạng hàm bậc nhất của gia tốc khi $s \\ll d$. [Gợi ý: Với $u \\ll 1$, $(1 + u)^n \\approx 1 + nu$.]",
+  "Mắc $C_X$ song song với một tụ điện cố định $C_0$. Cặp tụ cô lập được tích điện sao cho điện áp của nó là $V_0$ khi $s = 0$.",
+  "Chứng tỏ rằng điện áp $V_S$ gần như là hàm bậc nhất của gia tốc của cảm biến:\n\n$$V_S = V_0(1 + \\beta a)$$\n\nvà xác định $\\beta$ theo các thông số của gia tốc kế.",
+  "**Phần 2: Nguyên lí tương đương. (1,8 điểm)**\n\nNguyên lí tương đương của Einstein phát biểu rằng một người quan sát bị cô lập không thể phân biệt trường hấp dẫn với một hệ quy chiếu phi quán tính (có gia tốc). Đặt gia tốc kế trên sàn thang máy với $z$ thẳng đứng hướng lên.\n\nTìm độ lớn $a$ mà gia tốc kế chỉ trong mỗi trường hợp:",
+  "Thang máy đứng yên so với Trái Đất.",
+  "Thang máy rơi tự do.",
+  "Thang máy đi lên với gia tốc $a'$.",
+  "**Phần 3: Con lắc vật lí (4,2 điểm)**\n\nMột thanh chiều dài $L$ và khối lượng $M$ quay tự do trong mặt phẳng thẳng đứng quanh một đầu của nó. Một điện thoại thông minh ở đầu kia có $y$ hướng về trục quay, $z$ song song với trục quay và $x$ vuông góc với thanh. Coi điện thoại khối lượng $m$ là một chất điểm ở khoảng cách $L$. Gọi momen quán tính toàn phần là $I$. Dùng hệ toạ độ cố định $(x', y')$ có gốc tại trục quay, với $x'$ nằm ngang (Hình 3).\n\nĐiện thoại đo các gia tốc $a_x$, $a_y$, $a_z$ và các tốc độ góc $\\omega_x$, $\\omega_y$, $\\omega_z$. Ở đây luôn có $a_z = 0$, $\\omega_x = 0$ và $\\omega_y = 0$, bất kể điều kiện ban đầu.",
+  "Tìm vị trí của điện thoại trong hệ $(x', y')$ từ các thông số của con lắc ($M$, $L$, $m$, $I$) và các số chỉ tức thời ($a_x$, $a_y$, $\\omega_z$).\n{{fig:fig3}}"
+ ]
+}

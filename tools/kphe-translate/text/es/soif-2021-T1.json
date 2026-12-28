@@ -1,0 +1,31 @@
+{
+ "1": [
+  "Un niño de masa $m$ está sentado en un columpio suspendido por una larga varilla rígida de longitud $L$. Su padre ejerce una fuerza horizontal $F(t) = f_0\\cos(\\omega t)$ que excita el columpio y hace que el niño describa un movimiento oscilatorio. Considere que la aceleración local de la gravedad es igual a $g$ y que la resistencia del aire puede modelarse como una fuerza de resistencia de la misma dirección que la velocidad del niño y de sentido opuesto a ella, con módulo dado por $F_{ar} = bv$.\n\nConsiderando válida la aproximación de pequeñas oscilaciones, determine:",
+  "la ecuación de movimiento para el ángulo de inclinación $\\theta(t)$ de la varilla del columpio respecto a la dirección vertical.",
+  "la frecuencia angular $\\omega$ que da lugar a la máxima amplitud de movimiento del niño."
+ ],
+ "2": [
+  "Un físico pasará el invierno aislado en casa y diseñará un sistema de calefacción para garantizar su comodidad. El sistema tiene por objeto mantener la temperatura en el interior de una casa en $T_C = 278\\ \\mathrm{K}$, mientras que la temperatura media en el exterior es $T_F = 263\\ \\mathrm{K}$. El sistema cuenta con una chimenea que puede servir como reservorio térmico a temperatura $T_Q = 600\\ \\mathrm{K}$. El objetivo es transferir una cantidad de calor $\\Delta Q$ al interior de la casa con el menor gasto de energía posible.\n\nSuponiendo que el calor puede transferirse de la chimenea tanto al exterior como al interior de la casa, ¿cuál es la menor cantidad de calor $-\\Delta Q'$ que debe extraerse de la chimenea para que pueda inyectar el calor $\\Delta Q$ en el interior de la casa?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Un objeto situado sobre el eje óptico de un espejo cóncavo, a una distancia $p$ del espejo, tiene su imagen proyectada sobre una pantalla que está a una distancia $L$ del espejo. En un instante determinado, se llena parte de la superficie reflectante del espejo con un líquido de índice de refracción $n$, y ahora la imagen final del sistema se sitúa a una distancia $kp$ del espejo, donde $k$ es un número real positivo. Considerando que la superficie del líquido en contacto con el aire es plana y que el espesor del volumen que este ocupa es despreciable en comparación con $p$, responda los siguientes apartados:",
+  "¿Cuál es el índice de refracción $n$ del líquido en cuestión? Dé su respuesta en función de $k$, $p$ y $L$.",
+  "Considere que se coloca una lente delgada biconvexa a una distancia $d$ delante de la pantalla, de modo que la imagen final del sistema vuelve a proyectarse sobre ella. Suponiendo que ambas superficies de la lente tienen radio de curvatura $R$, ¿cuál debe ser el índice de refracción $n_l$ del material que compone la lente? Dé su respuesta en función de $k$, $p$, $L$, $d$ y $R$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Considere un tanque lleno de un líquido de densidad $\\rho_l$ hasta una altura $h$ y con un agujero de radio $r$ en el fondo. El agujero está tapado con un cono homogéneo de radio de la base $R > r$, y la altura de la parte sumergida es $H$, con su base plana orientada hacia arriba.\n\nHaga lo que se pide en los apartados siguientes.",
+  "Determine la densidad crítica del cono, $\\rho_c$, para la cual está a punto de perder el contacto con el fondo del tanque. Dé su respuesta en función de $\\rho_l$, $R$, $r$, $H$ y $h$.",
+  "Suponga en este apartado que el nivel del líquido se mantiene fijo en $H = h$, es decir, que la base del cono queda al mismo nivel que la superficie libre del líquido. Esboce la gráfica de la razón entre la densidad crítica $\\rho_c$, para la cual el cono pierde el contacto con el fondo del tanque, y la densidad del líquido, $\\frac{\\rho_c}{\\rho_l}$, en función del parámetro geométrico $k = r/R$, $k\\ \\epsilon\\ (0, 1)$. Comente el resultado obtenido.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Considere una distribución lineal de $N \\gg 1$ cargas eléctricas puntuales de valores $+Q$ y $-Q$ alternados. Las cargas están distribuidas de tal forma que la distancia entre dos cargas vecinas es $a$, como ilustra la figura siguiente. Este es un modelo unidimensional simplificado de un cristal iónico, como la sal de mesa (NaCl).\n{{fig:fig5}}\n\nLa permitividad eléctrica del medio es $\\varepsilon_0$. Haga lo que se pide en los apartados siguientes.",
+  "Calcule el potencial eléctrico $V_{lat}$ generado en un sitio ocupado por una carga $Q$, debido a las demás cargas.",
+  "Calcule la energía electrostática por sitio, $U_E/N$, de la distribución de cargas. Si no consigue resolver el apartado anterior, deje su respuesta en función de $V_{lat}$."
+ ],
+ "6": [
+  "Considere una partícula de carga $q$ y masa $m$ que se mueve en una región en la que existen un campo magnético $\\vec B = B\\hat z$ y un campo eléctrico $\\vec E = E\\hat y$. El movimiento de la partícula está restringido al plano $xy$. Sean $\\vec r_0 = x(0)\\hat x + y(0)\\hat y$ la posición inicial de la partícula y $\\vec v_0 = v_x(0)\\hat x + v_y(0)\\hat y$ su velocidad inicial, ambas tomadas en el instante $t = 0$.",
+  "Determine un sistema de ecuaciones que deben satisfacer $v_x(t)$, $v_y(t)$ y sus derivadas.",
+  "Halle la solución general de las ecuaciones de movimiento de la partícula, $x(t)$ e $y(t)$. Su respuesta puede quedar en función de la frecuencia de ciclotrón $\\omega_c = \\frac{qB}{m}$ y de las condiciones iniciales.",
+  "Suponiendo que las condiciones iniciales son $x(0) = 0$, $\\dot x(0) = \\frac{E}{B} - A$, $y(0) = 0$ y $\\dot y(0) = 0$, ¿cuál debe ser el valor de $A$ para que la trayectoria resultante de la partícula sea una cicloide?¹\n\n¹ La cicloide es la curva que describe un punto del borde de un disco que rueda sin deslizar sobre un plano."
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Nhiệt điện trở là linh kiện có điện trở thay đổi theo nhiệt độ. Ứng dụng của chúng bao gồm các mạch an toàn trong động cơ, và bảo vệ chống tản nhiệt kém hoặc chống ngắn mạch, cùng nhiều ứng dụng khác. Các linh kiện này cần được hiệu chuẩn để xác định các giá trị nhiệt độ và điện trở. Sử dụng biểu thức\n\n$$R = R_0 e^{B/T}$$\n\ntrong đó $R$ tính bằng ôm ($\\Omega$), $T$ tính bằng kelvin ($\\mathrm{K}$), còn $R_0$ và $B$ là các hằng số.",
+  "Số phép đo ít nhất cần thực hiện để hiệu chuẩn nhiệt điện trở là bao nhiêu?",
+  "Giả sử các phép đo này đã được thực hiện, các giá trị của $R_0$ và $B$ được biểu diễn như thế nào theo các phép đo giả định đó?"
+ ],
+ "2": [
+  "Năm 1973, ban nhạc Anh Pink Floyd phát hành album \"The dark side of the Moon\". Bìa của album này thể hiện hiện tượng tán sắc ánh sáng trắng khi chiếu tới một lăng kính.\n{{fig:fig2}}",
+  "Giải thích hiện tượng này dựa trên các tốc độ truyền của ánh sáng trắng.",
+  "Coi ánh sáng trắng chiếu tới dưới góc $30^\\circ$ và lăng kính có góc chiết quang $60^\\circ$, hãy xác định góc ló của ánh sáng đỏ, biết rằng chiết suất của lăng kính đối với màu này là $1.4$ và lăng kính được đặt trong không khí.",
+  "**Dữ kiện**\nNếu cần thiết, và trừ khi có chỉ dẫn khác, hãy dùng: tốc độ ánh sáng trong chân không $= 3.0\\times 10^{8}\\ \\mathrm{m/s}$; gia tốc trọng trường $g = 10\\ \\mathrm{m/s^2}$; $\\sin 30^\\circ = 0.5$; $\\cos 30^\\circ = 0.85$; $\\sin 60^\\circ = 0.85$; $\\cos 60^\\circ = 0.5$; $\\pi = 3$; $\\sqrt{2} = 1.4$; $\\sqrt{3} = 1.7$; $\\sqrt{5} = 2.2$; $\\sum_{n=0}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6} \\approx \\frac{N^3}{3}$"
+ ],
+ "3": [
+  "Khoảng năm 1897, Joseph John Thomson nghiên cứu sự phóng điện trong các ống tia catôt (cùng loại ống được dùng trong các màn hình máy tính và máy thu hình cũ), bên trong có một hỗn hợp khí ở áp suất thấp. Từ các thí nghiệm của mình, Thomson cho rằng các electron nằm xen lẫn trong một khối đồng nhất (mang điện tích dương), giống như những quả mận trong một chiếc bánh pudding. Về sau, Thomson đưa ra giả thuyết rằng các electron nằm trên các vòng tròn và chuyển động theo quỹ đạo quanh quả cầu dương. (văn bản phỏng theo: https://pt.wikipedia.org/wiki/ModelodeThomson)\n\nÁp dụng mô hình Thomson cho nguyên tử hiđrô, và giả sử nguyên tử được tạo thành từ một điện tích dương phân bố đều trong một thể tích hình cầu bán kính $R$, với các electron quay quanh nó, hãy trả lời các câu hỏi sau:",
+  "Điện trường tại khoảng cách $r$ khi $r > R$ bằng bao nhiêu?",
+  "Coi điện trường tổng cộng do các điện tích sinh ra tại khoảng cách $r$ tính từ tâm là\n\n$$\\vec{E} = -\\frac{e}{4\\pi\\varepsilon_0 r^2}\\left(1 - \\frac{r^3}{R^3}\\right)\\hat{r}$$\n\nvà lực tác dụng lên nó là\n\n$$\\vec{F} = -e\\vec{E}.$$\n\nGiả sử electron đã được dịch chuyển đến khoảng cách $r$ tính từ tâm rồi được thả ra. Chứng tỏ rằng trong tình huống này chu kì dao động của electron, theo các biến của bài toán, được cho bởi:\n\n$$T = \\frac{2\\pi R}{e}\\sqrt{4\\pi\\varepsilon_0 R m_e}$$"
+ ],
+ "4": [
+  "\"Cách đây hơn một trăm năm, nhà vật lí Đan Mạch Niels Bohr đã công bố một trong những công trình quan trọng nhất của vật lí thế kỉ XX, Về cấu tạo của nguyên tử và phân tử, trong đó lần đầu tiên trình bày một mô hình nguyên tử được xây dựng từ các dữ kiện thực nghiệm và từ giả thuyết của Max Planck về sự lượng tử hóa năng lượng\". (Văn bản trích từ Revista Brasileira de Ensino de Física, v. 35, n. 4, p. 4301, 2013). Xét một nguyên tử hiđrô trong đó một electron khối lượng $m$ và điện tích $e$ quay quanh một proton theo quỹ đạo tròn bán kính $R$, dưới tác dụng của một lực có bản chất tĩnh điện và với thế Coulomb cho bởi:\n\n$$V = -\\frac{kZe^2}{R}$$\n\ntrong đó $k$ là hằng số tĩnh điện và $Ze$ biểu thị điện tích của hạt nhân nguyên tử. Hãy thiết lập biểu thức năng lượng toàn phần của electron."
+ ],
+ "5": [
+  "Phương pháp Ruchardt có thể được dùng để xác định hệ số Poisson $\\gamma = (c_P/c_V)$, tức là tỉ số giữa nhiệt dung riêng đẳng áp và nhiệt dung riêng đẳng tích, thông qua các quá trình đoạn nhiệt. Trong một bình thủy tinh chứa không khí, một viên bi kim loại nhỏ bán kính $a$ và khối lượng $m$ được đặt vừa khít sao cho nó bịt kín miệng bình. Tại vị trí $x = 0$, viên bi ở trạng thái cân bằng và bình thủy tinh có thể tích $V_0$. Khi được dịch chuyển theo phương thẳng đứng khỏi vị trí cân bằng, viên bi chuyển động, thực hiện dao động điều hòa.\n{{fig:fig5}}\n\nCoi ma sát là không đáng kể, hãy chứng tỏ rằng chu kì dao động theo các biến của bài toán được cho bởi:\n\n$$T = \\frac{2}{a^2}\\sqrt{\\frac{mV_0}{\\gamma P}}$$"
+ ],
+ "6": [
+  "Eo biển Manche là một nhánh biển thuộc Đại Tây Dương, ngăn cách đảo Anh với miền bắc nước Pháp. Hiện nay đây là một trong những nơi có mật độ giao thông hàng hải lớn nhất thế giới. Bốn tàu kéo được dùng để đưa một tàu viễn dương vào cầu cảng. Để làm điều đó, người ta thực hiện một thao tác như minh họa trong hình dưới đây. Mỗi tàu kéo tác dụng một lực $22500\\ \\mathrm{N}$ theo hướng được chỉ ra. Hãy xác định tổng mômen lực đối với điểm $O$.\nLấy lực do tàu kéo thứ hai tác dụng, dưới dạng vectơ, là:\n\n$$\\vec{F}_2 = (13.5\\,\\hat{\\imath} - 18\\,\\hat{\\jmath})\\ \\mathrm{kN}$$\n{{fig:fig6}}",
+  "**Dữ kiện**\nNếu cần thiết, và trừ khi có chỉ dẫn khác, hãy dùng: tốc độ ánh sáng trong chân không $= 3.0\\times 10^{8}\\ \\mathrm{m/s}$; gia tốc trọng trường $g = 10\\ \\mathrm{m/s^2}$; $\\sin 30^\\circ = 0.5$; $\\cos 30^\\circ = 0.85$; $\\sin 60^\\circ = 0.85$; $\\cos 60^\\circ = 0.5$; $\\pi = 3$; $\\sqrt{2} = 1.4$; $\\sqrt{3} = 1.7$; $\\sqrt{5} = 2.2$; $\\sum_{n=0}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6} \\approx \\frac{N^3}{3}$"
+ ],
+ "7": [
+  "Năm 1883, người Pháp M. Leon Thevenin đã phát biểu định lí sau:\n\n\"Mọi mạng điện tuyến tính có nguồn đều có thể được thay thế bằng một nguồn điện áp duy nhất $V_{\\mathrm{th}}$ mắc nối tiếp với một điện trở $R_{\\mathrm{th}}$\"\n{{fig:fig7a}}\n\nCoi $V_{\\mathrm{th}}$ là điện áp Thevenin đo được ở hai đầu A và B của mạch 2, và $R_{\\mathrm{th}}$ là điện trở giữa hai đầu A và B với tất cả các nguồn của mạch 2.",
+  "Dựa vào mạch điện trên, hãy xác định biểu thức của công suất ($P_c$) trên điện trở $R_C$, theo các biến của bài toán.",
+  "Đồ thị dưới đây biểu diễn $P_C$ theo $R_C$. Hãy biểu diễn bằng giải tích điều kiện để công suất trong mạch đạt giá trị cực đại.\n{{fig:fig7b}}"
+ ],
+ "8": [
+  "Một cuộn dây kim loại phẳng hình xoắn ốc (khoảng cách $h$ giữa các vòng không đổi) có tổng số vòng $N$ được đặt trong một từ trường đều $\\vec{B} = \\vec{B}_0\\cos\\omega t$, vuông góc với mặt phẳng của đường xoắn ốc, như trong hình vẽ. Hãy xác định suất điện động cảm ứng trong đường xoắn ốc (giữa hai điểm A và C). Giả sử $N \\gg 1$.\n{{fig:fig8}}",
+  "**Dữ kiện**\nNếu cần thiết, và trừ khi có chỉ dẫn khác, hãy dùng: tốc độ ánh sáng trong chân không $= 3.0\\times 10^{8}\\ \\mathrm{m/s}$; gia tốc trọng trường $g = 10\\ \\mathrm{m/s^2}$; $\\sin 30^\\circ = 0.5$; $\\cos 30^\\circ = 0.85$; $\\sin 60^\\circ = 0.85$; $\\cos 60^\\circ = 0.5$; $\\pi = 3$; $\\sqrt{2} = 1.4$; $\\sqrt{3} = 1.7$; $\\sqrt{5} = 2.2$; $\\sum_{n=0}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6} \\approx \\frac{N^3}{3}$"
+ ]
+}

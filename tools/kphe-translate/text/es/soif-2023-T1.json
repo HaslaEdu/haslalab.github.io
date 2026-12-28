@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Una partícula puntual puede moverse libremente sobre un cono como el ilustrado en la figura siguiente. El ángulo de apertura del cono es $\\alpha$. La posición de la partícula se describe mediante la distancia $s$ entre el vértice del cono y la partícula y mediante el ángulo $\\theta$, definido como el ángulo entre la dirección $\\hat x$ y la posición de la partícula respecto al centro de una circunferencia horizontal (véase la línea discontinua en la figura).\n{{fig:fig1}}\n\nCon respecto a este sistema físico, determine:",
+  "Las componentes del vector de posición $\\vec r = (x, y, z)$, en coordenadas cartesianas, en función de $s$ y $\\theta$.",
+  "Las tres componentes, en coordenadas cartesianas, del vector aceleración ($a_x$, $a_y$ y $a_z$), en función de $s$, $\\theta$, $\\dot s$, $\\dot\\theta$, $\\ddot s$ y $\\ddot\\theta$."
+ ],
+ "2": [
+  "Presentamos a continuación un modelo mecánico para estudiar las fuerzas aplicadas sobre un sistema que mantiene el equilibrio estático. No tendremos en cuenta detalles microscópicos.\n\nConsidere un bloque cúbico rígido de peso $\\vec P = P(-\\hat j)$ y lado $2l$, que descansa sobre una superficie horizontal rugosa y rígida, sobre el cual se aplica una fuerza $\\vec F = F(\\hat i)$ cuyo módulo es menor que la fuerza de rozamiento estático máxima $\\mu_sN$ (véase la figura siguiente).\n{{fig:fig2a}}\n\nEn función de los módulos de $\\vec F$, $\\vec P$ y del ángulo $\\theta$, existe una fuerza de reacción $\\vec R$ aplicada en un punto $x$, $0 \\leq x \\leq 2l$, de contacto entre la superficie y el bloque, que garantiza el equilibrio del sistema. Considere la fuerza $\\vec F$ aplicada en el punto $y$ tal que $0 \\leq y \\leq 2l$.",
+  "Halle una expresión para x en función de $F$, $P$, $l$ y $\\theta$.",
+  "¿Cuál es el intervalo válido ($x_{min} \\leq x \\leq x_{max}$) para la posición del punto de aplicación de la fuerza $R$? Analice los posibles valores que puede tomar la fuerza $F$.",
+  "Suponga ahora que, en lugar del sistema anterior, tenemos una esfera maciza rígida, de radio $r$, sobre una superficie rugosa “no tan rígida”, es decir, que puede sufrir deformación (véase la figura siguiente). Esta situación es más cercana a la realidad.\n{{fig:fig2b}}\n\nEn esta situación, la fuerza de reacción de la superficie, $\\vec R$, se aplica en un punto del arco comprendido entre $\\phi = 0$ y $\\phi = \\phi_{max}$, dependiendo de $F$, $P$ y $\\theta$. Considere la situación en la que $\\vec R$ se aplica en $\\phi_{max}$.",
+  "Halle una ecuación que relacione el ángulo $\\theta$ y la deformación de la superficie, $d$, en función de las fuerzas $F$ y $P$ y del radio $r$ de la esfera."
+ ],
+ "3": [
+  "Considere un sistema físico de masa $m$ cuya energía interna está dada por la expresión\n$$U(T) = R\\frac{T_c}{e^{T_c/T} - 1}, \\qquad (1)$$\ndonde $T_c$ representa una temperatura crítica característica del sistema, $R$ es la constante universal de los gases y $T$ su temperatura.",
+  "Calcule la expresión del calor específico del material $c(T)$ a la temperatura $T$.",
+  "Determine los valores límite cuando $T \\ll T_c$ y $T \\gg T_c$.",
+  "Calcule la cantidad de calor que debe suministrarse al sistema para calentarlo desde la temperatura $T_c$ hasta la temperatura $2T_c$. Considere que la variación de volumen del material es despreciable."
+ ],
+ "4": [
+  "Considere un cuerpo sólido de masa $M$ sobre una superficie horizontal rugosa OX, de coeficiente de rozamiento $\\mu$, conectado a una pared mediante un resorte de constante elástica $k$ (véase la figura).\n{{fig:fig4a}}\n\nTodo el sistema se encuentra dentro de un ascensor que puede moverse verticalmente. Considere que el ascensor se mueve hacia abajo con una aceleración también hacia abajo, cuyo valor varía con el tiempo respecto al sistema de referencia del suelo. El valor de la aceleración del ascensor corresponde a una función “de pulso cuadrado”, como se muestra en la figura siguiente.\n{{fig:fig4b}}\n\nEl valor $T$ indicado es el período de oscilación del sistema masa–resorte que se encuentra dentro del ascensor y $g$ es la aceleración de la gravedad. La posición de alargamiento nulo del resorte es $x = 0$ y los coeficientes de rozamiento estático y cinético pueden considerarse iguales a $\\mu$. Inicialmente el cuerpo se encuentra en reposo en la posición $A_0 > \\mu\\frac{Mg}{k}$.",
+  "Escriba la ecuación de movimiento del sistema anterior para cualquier instante de tiempo.",
+  "Haga un análisis del balance energético del sistema y dibuje la gráfica $(x, v)$ correspondiente a la primera oscilación.",
+  "A partir de la gráfica anterior, halle la disminución de la desviación máxima del oscilador en el sentido positivo del eje $x$, $\\Delta A$, durante una oscilación. ¿Qué tiempo transcurre entre estas dos primeras desviaciones máximas?"
+ ],
+ "5": [
+  "Las fibras ópticas han revolucionado el mundo de las telecomunicaciones en las últimas décadas. Su funcionamiento se basa en las leyes de la reflexión y de la refracción, en particular en el fenómeno de la reflexión total interna. En la figura siguiente mostramos el esquema de una fibra óptica, que es un fino hilo de material transparente, llamado núcleo, a través del cual se propaga la luz, que sufre numerosas reflexiones totales, ya que el material que “envuelve” la fibra, llamado revestimiento, tiene un índice de refracción menor.\n{{fig:fig5}}\n\n**Datos:** $n_{ar} = 1.000$, $n_{nuc} = 1.4665$ y $n_{rev} = 1.460$.",
+  "Determine el máximo ángulo respecto al eje, $\\theta_{max}$, con el que puede viajar la luz dentro del núcleo para que se produzcan reflexiones totales al llegar al revestimiento. ¿Para qué ángulo externo máximo de iluminación $\\alpha_{max}$ ocurre esta situación?",
+  "Todos los rayos que inciden sobre la entrada del núcleo con $0 \\leq \\alpha \\leq \\alpha_{max}$ se propagarán a lo largo de la fibra, confinados en el núcleo. Los rayos siguen caminos diferentes y, por lo tanto, tardan tiempos diferentes en alcanzar el extremo de salida.",
+  "Sabiendo que la velocidad de la luz en el vacío es $c = 2.998\\cdot 10^8\\ \\mathrm{m/s}$, calcule las longitudes $L_0$ y $L_{max}$ recorridas por la luz en los casos extremos ($\\alpha = 0$, $\\alpha = \\alpha_{max}$), así como los tiempos de tránsito correspondientes, $t_0$, $t_{max}$, para una fibra de longitud $L = 1000\\ \\mathrm{m}$."
+ ]
+}

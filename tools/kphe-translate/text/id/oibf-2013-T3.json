@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Molekul diatomik terdiri atas 2 atom yang terikat secara kimia. Pembahasan eksak tentang ikatan kimia memerlukan mekanika kuantum, tetapi pendekatan klasik berguna dalam banyak penerapan.\n\nModel yang umum menghubungkan kedua atom dengan pegas berkonstanta $k$ dan jarak kesetimbangan $r_0$. Model ini menggambarkan getaran molekul pada energi kecil tetapi gagal untuk pemutusan ikatan atau getaran berenergi tinggi. Potensial osilator harmoniknya adalah:\n\n$$U(r) = \\frac{1}{2}k(r - r_0)^2$$\n\nDi sini $r$ adalah jarak sesaat antara kedua atom. Besar gaya antaratom adalah:\n\n$$F(r) = -k(r - r_0)$$\n\nGetaran berenergi tinggi (beramplitudo besar) dapat dimodelkan dengan potensial Morse:\n\n$$U(r) = D_e\\left[1 - e^{-a(r - r_0)}\\right]^2$$\n\nDi sini $D_e$ dan $a$ adalah konstanta. Ketika jarak antaratom menuju tak hingga, energi potensial menuju $D_e$.\n{{fig:fig1}}",
+  "Sebuah molekul diatomik mempunyai massa atom $m_1$, $m_2$ dan jarak kesetimbangan $r_0$. Tentukan pusat massanya relatif terhadap $m_1$.",
+  "Anggap molekul tegar dan berotasi dengan kelajuan sudut $\\omega$ terhadap sumbu yang tegak lurus ikatan dan melalui pusat massanya. Tentukan energi kinetik rotasinya dalam $m_1$, $m_2$, $r_0$ dan $\\omega$.",
+  "Misalkan molekul yang tidak berotasi itu bergetar. Tentukan frekuensi sudut getarannya pada energi kecil $\\omega_0$.",
+  "Rotasi memperbesar jarak antaratom, efek yang disebut distorsi sentrifugal. Tanpa adanya getaran, tentukan jarak yang dihasilkan $r_0'$ dalam $\\omega$, $\\omega_0$ dan $r_0$.",
+  "Pada amplitudo kecil potensial Morse menyerupai osilator harmonik. Tentukan konstanta pegas ekuivalen $k$ dalam $D_e$ dan $a$.\n\nPetunjuk: $e^x \\approx 1 + x$ untuk $x$ yang sangat kecil."
+ ]
+}

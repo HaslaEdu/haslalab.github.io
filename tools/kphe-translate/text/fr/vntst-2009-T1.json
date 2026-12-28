@@ -1,0 +1,39 @@
+{
+ "1": [
+  "Dans le plan $Oxy$, on fixe à l'origine $O$ un dipôle électrique de moment dipolaire $\\vec p$. Le vecteur $\\vec p$ est porté par l'axe $Ox$ et orienté dans le sens positif de $Ox$ (figure 1). Une petite particule de masse $m$ et de charge $q$ se déplace dans le plan, dans la région éloignée de l'origine $O$, sous l'action du champ électrique créé par le dipôle. On néglige l'action de la pesanteur et la force de résistance. On étudie le mouvement de la particule en coordonnées polaires. La position $M$ de la particule à l'instant $t$ est déterminée par le vecteur $\\vec r = \\overrightarrow{OM}$ et l'angle $\\theta = (\\overrightarrow{OM}, \\vec p)$.\n{{fig:fig1}}",
+  "Démontrer que le mouvement de la particule obéit aux équations différentielles suivantes :\n$$\\begin{cases} (r^2\\theta')' = \\dfrac{qp\\sin\\theta}{4\\pi\\varepsilon_0 m r^2} & (1) \\\\ r'^2 + rr'' = \\dfrac{2W_0}{m} & (2) \\end{cases}$$\noù $W_0$ est l'énergie initiale de la particule.",
+  "À l'instant $t = 0$, la particule est à la position $M_0$ avec $r(0) = r_0$ ; $\\theta(0) = \\theta_0$ ; $r'(0) = r'_0$ ; $\\theta'(0) = \\theta'_0$. Déterminer la distance $r(t)$ de la particule à l'origine $O$ en fonction de $t$.",
+  "Trouver les conditions pour que la particule décrive une trajectoire en arc de cercle de centre $O$ et de rayon $r_0$. Calculer la période et la vitesse angulaire maximale de la particule. Décrire le mouvement de la particule dans les deux cas $q > 0$ et $q < 0$.\n\nOn donne $\\displaystyle\\int_0^{\\pi/2} \\frac{d\\theta}{\\sqrt{\\cos\\theta}} \\approx 2.62$."
+ ],
+ "2": [
+  "Dans la région de l'espace entourant un point $O$ règne un champ magnétique. Le champ magnétique en un point $M$ quelconque ($\\overrightarrow{OM} = \\vec r$) est $\\vec B = \\dfrac{k}{r^2}\\dfrac{\\vec r}{r}$, où $k$ est une constante. À l'instant $t = 0$, au point $M_0$ ($OM_0 = r_0$), se trouve une particule de charge $q$ et de masse $m$ animée d'une vitesse $\\vec v_0$ perpendiculaire à $OM_0$. On néglige la pesanteur et la force de résistance.",
+  "Démontrer que la norme $v$ de la vitesse de la particule est constante sur toute sa trajectoire.",
+  "En dérivant par rapport au temps le produit scalaire $\\vec r\\cdot\\vec v$, puis en calculant ce produit scalaire :",
+  "Trouver, en fonction du temps, le carré de la distance de la particule au point $O$ et $\\cot\\alpha$, où $\\alpha$ est l'angle formé par $\\vec v$ et $\\vec r$ à l'instant $t$.",
+  "Calculer $\\alpha$ à l'instant où $r = \\sqrt{2}r_0$.",
+  "En dérivant par rapport au temps le produit vectoriel $\\vec r\\wedge\\vec v$, puis en calculant ce produit vectoriel, en déduire que la trajectoire de la particule est située sur un cône de sommet $O$. Calculer le demi-angle au sommet de ce cône en fonction de $k$, $m$, $q$, $r_0$ et $v_0$.\n\nIndication : on donne la formule $\\vec r\\wedge(\\vec v\\wedge\\vec r) = \\vec v\\,r^2 - \\vec r\\,(\\vec v\\cdot\\vec r)$."
+ ],
+ "3": [
+  "Une plaque plane horizontale d'aire $S$ est maintenue immobile dans une région de gaz raréfié de pression $p$ ; sa face supérieure est maintenue à la température constante $t_1$ et sa face inférieure à la température constante $t_2$ ($t_2 > t_1$). Estimer la force de sustentation produite par les collisions des molécules du gaz avec les deux faces de la plaque. La température du gaz est $t$ ($t < t_2$).\n\nApplication numérique : $t_1 = 20^{\\circ}\\mathrm{C}$ ; $t_2 = 300^{\\circ}\\mathrm{C}$ ; $t = 10^{\\circ}\\mathrm{C}$ ; $S = 10\\ \\mathrm{dm^2}$ ; $p = 1\\ \\mathrm{mmHg}$."
+ ],
+ "4": [
+  "Un tronçon rectiligne de fibre optique a la forme d'un cylindre de rayon $R$, dont les deux extrémités sont planes et perpendiculaires à l'axe de la fibre ; il est placé dans l'air de sorte que son axe de symétrie coïncide avec l'axe de coordonnées $Ox$. On suppose que l'indice de réfraction du matériau de la fibre varie selon la loi $n = n_1\\sqrt{1 - k^2r^2}$, où $r$ est la distance du point considéré à l'axe $Ox$, et $n_1$ et $k$ sont des constantes positives. Un rayon lumineux arrive sur une extrémité de la fibre au point $O$ sous un angle $\\alpha$ comme sur la figure 2.\n{{fig:fig4}}",
+  "On note $\\theta$ l'angle formé par la direction de propagation du rayon lumineux au point d'abscisse $x$ avec l'axe $Ox$. Démontrer que $n\\cos\\theta = C$, où $n$ est l'indice de réfraction au point d'abscisse $x$ du trajet du rayon lumineux et $C$ est une constante. Calculer $C$.",
+  "Écrire l'équation de la trajectoire décrivant le trajet du rayon lumineux dans la fibre.",
+  "Trouver la condition pour qu'aucun rayon lumineux arrivant sur la fibre en $O$ ne sorte par la paroi latérale de la fibre.",
+  "Quelle condition la longueur $L$ de la fibre doit-elle vérifier pour que le rayon lumineux sorte par l'autre face terminale de la fibre dans une direction parallèle à l'axe $Ox$ ?"
+ ],
+ "5": [
+  "Deux particules $A$ et $B$ sont toutes deux des noyaux d'atomes de deutérium (${}^2_1\\mathrm{H}$) de masse au repos $1875\\ \\mathrm{MeV/c^2}$.",
+  "On considère le processus dans lequel la particule $A$, d'énergie cinétique $W_{\\text{đ}} = 820\\ \\mathrm{MeV}$, entre en collision élastique avec la particule $B$ au repos. On suppose qu'après la collision, les vecteurs vitesse $\\vec{v}'_A$, $\\vec{v}'_B$ des deux particules ont des normes égales.",
+  "Démontrer que les vecteurs $\\vec{v}'_A$ et $\\vec{v}'_B$ sont symétriques par rapport à la direction du mouvement de la particule $A$ avant la collision.",
+  "Calculer l'angle $\\varphi$ formé par $\\vec{v}'_A$ et $\\vec{v}'_B$. En quoi le résultat serait-il différent si l'on considérait la collision élastique entre $A$ et $B$ comme une collision classique ?",
+  "Pour réaliser une réaction nucléaire, on provoque une collision frontale entre les deux particules $A$ et $B$ ci-dessus, leur vitesse relative étant $u = 0.95c$ ($c$ est la vitesse de la lumière dans le vide), des deux façons suivantes :\n\nMéthode 1 : on envoie la particule $A$ sur la particule $B$ au repos. Calculer l'énergie totale de la particule $A$.\n\nMéthode 2 : on fait se déplacer les deux particules avec des vitesses de même norme $v$, telles que leur vitesse relative soit toujours $u$. Calculer l'énergie totale de chaque particule."
+ ],
+ "6": [
+  "Un référentiel $K'$ ($O'x'y'z'$) se déplace avec une vitesse constante $\\vec V$ le long de l'axe $O'x'$ ($O'x'$ coïncide avec l'axe $Ox$, $O'y'$ et $O'z'$ sont respectivement parallèles à $Oy$ et $Oz$) par rapport au référentiel $K$ ($Oxyz$). Trouver l'accélération correspondante $a'$ d'une particule dans le référentiel $K'$ à l'instant où, dans le référentiel $K$, cette particule se déplace avec une vitesse $u$ et une accélération $a$ le long d'une droite",
+  "parallèle à $\\vec V$.",
+  "perpendiculaire à $\\vec V$.",
+  "située dans le plan $xOy$ et dont la direction fait avec $\\vec V$ un angle $\\alpha$."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "3": [
+  "Os dragsters são carros compridos que disputam corridas de aceleração, atingindo altas velocidades em segundos em pistas retas e curtas. A fotografia marca o centro de massa com um círculo branco e mostra parâmetros geométricos necessários adiante.\n{{fig:fig1}}\n\nEmbora importantes na prática, os aerofólios dianteiro e traseiro são ignorados para simplificar. Suponha que as rodas motrizes sempre rolem sem deslizar.\n\nO atrito entre a pista e as rodas motrizes (traseiras) impulsiona o carro. A aceleração máxima exige, portanto, que essa força de atrito seja a maior possível.",
+  "Faça um esboço do dragster e mostre as forças externas que atuam durante a aceleração.",
+  "Ignore toda resistência, exceto o atrito com a pista; tome o coeficiente de atrito $\\mu = 0.90$ e a aceleração da gravidade $g = 9.8\\ \\mathrm{m/s^2}$, deduza a aceleração máxima do veículo $a_{\\mathrm{max}}$ e calcule-a.\n\nA distribuição de forças — as relações entre $b_1$, $b_2$ e $h$ — é crucial para obter a aceleração máxima.",
+  "Determine a relação entre $b_2$ e $h$ para a aceleração máxima sem que o carro empine, isto é, mantendo as quatro rodas no chão o tempo todo.",
+  "Para um comprimento de pista $L = 400\\ \\mathrm{m}$, deduza e calcule a velocidade final $V_f$ e o tempo decorrido $T_f$. Suponha aceleração máxima o tempo todo.",
+  "Depois da pista de aceleração, na velocidade máxima $V_f$, o dragster abre um paraquedas² para frear. Sua força de arrasto é:\n\n$$F_R = \\frac{1}{2}\\rho S C_D v^2$$\n\nAqui, $v$ é a velocidade do dragster, $\\rho = 1.2\\ \\mathrm{kg/m^3}$ a densidade do ar, $S = 3.0\\ \\mathrm{m^2}$ a área do paraquedas voltada para o escoamento e $C_D = 1.2$ um coeficiente de forma, suposto independente da velocidade.",
+  "Para um dragster de massa $M = 1.5\\times 10^{3}\\ \\mathrm{kg}$, despreze todos os outros atritos e determine o tempo $T_p$ desde a abertura do paraquedas até que a velocidade caia em $50\\%$, para $V_p = V_f/2$.\n\nSugestão: $$\\int_{x_1}^{x_2}\\frac{dx}{x^2} = \\frac{1}{x_1} - \\frac{1}{x_2}$$",
+  "¹ “Classical Mechanics. A Modern Perspective”, V. Barger & M. Olsson. McGraw-Hill. 1994\n\n² Geralmente são usados dois paraquedas em paralelo; para simplificar, suponha apenas um."
+ ]
+}

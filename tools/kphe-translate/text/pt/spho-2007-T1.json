@@ -1,0 +1,42 @@
+{
+ "1": [
+  "Você tem $5$ blocos de dimensões $1$ metro por $1$ metro e $25\\ \\mathrm{mm}$ de espessura. Qual é a maior distância além da borda de uma mesa até a qual você pode empilhá-los antes que tombem?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Uma coluna é formada por dois blocos de mármore, cada um pesando $15\\ \\mathrm{kN}$, colocados um sobre o outro. Uma corda, à qual se aplica uma força $F$, está presa no topo (do bloco de mármore superior). O coeficiente de atrito entre o mármore e o solo é $\\mu_{M\\text{-}G} = 0.15$, enquanto o coeficiente de atrito entre mármore e mármore é $u_{M\\text{-}M} = 0.20$. Qual é a carga máxima $F_{\\max}$ que pode ser aplicada?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Uma balança está firmemente fixada a uma cunha. Uma pessoa de massa $M$ está de pé sobre a balança. A cunha está sobre uma rampa inclinada sem atrito que forma um ângulo com a horizontal, como mostra a figura. O sistema desliza rampa abaixo com aceleração $a$. A leitura da balança registra o peso aparente da pessoa. Deduza uma expressão para o peso aparente $W$ da pessoa enquanto ela desliza rampa abaixo.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Um projétil é disparado do nível do solo com velocidade inicial $V_o$ em um ângulo $\\theta$ acima da horizontal. Mostre que a altura máxima $H$ é dada por $H = \\frac{V_o^2\\sin^2\\theta}{2g}$, em que $g$ é a aceleração da gravidade.",
+  "Um foguete é lançado para cima e explode em três fragmentos de massas iguais exatamente quando atinge o topo de seu voo. Observa-se que um dos fragmentos cai para baixo no tempo $t_1$, como mostra a Figura 4, enquanto os outros dois chegam ao solo em um tempo $t_2$ após a explosão. Determine a altura $h(t_1, t_2)$ em que ocorre a fragmentação.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Explique o seguinte:",
+  "Uma pena e um pedaço de metal aproximadamente do mesmo tamanho e da mesma forma caem com acelerações iguais na Lua, mas não na Terra.",
+  "As forças entre as moléculas de um gás causam desvios do comportamento de gás ideal, mas as forças entre as paredes do recipiente e as moléculas não.",
+  "O Sol parece elíptico quando está prestes a se pôr em um horizonte distante.",
+  "Um motor elétrico no qual os enrolamentos da armadura e de campo estão em série desacelera mais, quando a carga aumenta, do que um motor no qual eles estão em paralelo."
+ ],
+ "6": [
+  "Uma bobina circular tem raio interno $R_1$ e raio externo $R_2$. O comprimento da bobina é $L$.",
+  "Mostre que a indução magnética $B$ no centro, quando a bobina conduz uma corrente $I$, é\n$$B = \\frac{\\mu_o nIL}{2}\\ln\\left[\\frac{a + \\sqrt{a^2 + b^2}}{1 + \\sqrt{1 + b^2}}\\right]$$\nem que $a = R_2/R_1$, $b = L/2R_1$ e $n$ é o número de espiras por metro quadrado. [10 pontos]",
+  "Mostre que o comprimento do fio é $2\\pi n(a^2 - 1)bR_1^3$."
+ ],
+ "7": [
+  "Um navio, em um porto de águas calmas, ao se aproximar de uma estação de rádio costeira, recebeu um sinal de $200\\ \\mathrm{MHz}$ da antena da estação. Tanto a antena da estação quanto a antena receptora do navio estão localizadas $20\\ \\mathrm{m}$ acima da superfície do mar. Uma sucessão de máximos e mínimos é ouvida no sinal recebido no navio. A que distância da estação está o navio na primeira vez em que o sinal passa por um mínimo? Com que velocidade o navio se move se o tempo entre o primeiro mínimo e o seguinte é de $50\\ \\mathrm{s}$?"
+ ],
+ "8": [
+  "Para levar em conta o tamanho finito das moléculas e as forças de atração entre elas, Van der Waals elaborou uma equação que descreve a lei dos gases para gases \"reais\" $\\left(P + \\frac{a}{V^2}\\right)(V - b) = RT$, em que $P$, $V$ e $T$ são a pressão, o volume e a temperatura do gás, e $R$ é a constante universal dos gases.",
+  "Quais são as dimensões das constantes $a$ e $b$?",
+  "Mostre que a temperatura e a pressão do ponto crítico são dadas por\n$$T_c = \\frac{8a}{27Rb} \\quad\\text{and}\\quad P_c = \\frac{a}{27b^2}$$"
+ ],
+ "9": [
+  "Considere um elemento de ar oscilante, de área de seção transversal $A$ e espessura $\\Delta x$, cujo centro está deslocado de uma distância $x$ em relação à sua posição de equilíbrio. Podemos escrever a variação de pressão do elemento deslocado como $\\Delta p = -B\\frac{\\Delta V}{V}$, em que $V = A\\Delta x$ e $B$ é o módulo de compressibilidade volumétrica. A variação de volume resulta de deslocamentos desiguais das duas faces do elemento, que diferem de uma quantidade $\\Delta s$. Aplicando a lei do movimento de Newton ao elemento, mostre que $\\rho v^2 = B$, em que $v$ é a velocidade do elemento e $\\rho$ é a densidade do elemento.",
+  "O período de uma estrela pulsante pode ser modelado considerando-se uma estrela cujo raio $R$ varia periodicamente com o tempo, realizando pulsações longitudinais radiais no modo fundamental de onda estacionária. Por analogia com um tubo com uma extremidade aberta, determine o período da pulsação $T$ em termos do raio e da velocidade média do som na matéria da estrela. Para estrelas anãs brancas compostas de um material com módulo de compressibilidade volumétrica de $1.33\\times 10^{22}\\ \\mathrm{Pa}$, densidade de $10^{10}\\ \\mathrm{kg/m^3}$ e raio de $9.0\\times 10^{-3}$ raio solar, qual é o período de pulsação aproximado dessa estrela?"
+ ],
+ "10": [
+  "Um fóton de energia $E$ é espalhado por um elétron livre em repouso, de massa de repouso $M_o$. Mostre que a energia cinética máxima do elétron de recuo é dada por $K_{\\max} = \\frac{2E^2}{2E + M_o c^2}$."
+ ]
+}

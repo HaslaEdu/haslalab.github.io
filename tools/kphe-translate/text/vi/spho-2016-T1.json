@@ -1,0 +1,51 @@
+{
+ "1": [
+  "Một tàu vũ trụ được gửi từ Trái Đất đến Sao Thổ. Chuyển quỹ đạo Hohmann là một thao tác chuyển tàu vũ trụ từ quỹ đạo của Trái Đất quanh Mặt Trời (coi là tròn) sang quỹ đạo của Sao Thổ quanh Mặt Trời (cũng coi là tròn). Để làm điều này, tàu vũ trụ được đẩy vào một quỹ đạo elip có điểm cận nhật và điểm viễn nhật lần lượt tiếp xúc với quỹ đạo Trái Đất và quỹ đạo Sao Thổ.\n{{fig:fig1}}",
+  "Giả sử ban đầu tàu vũ trụ chuyển động với vận tốc của Trái Đất quanh Mặt Trời, hãy tính độ biến thiên vận tốc $\\Delta v$ để tàu vũ trụ chuyển từ quỹ đạo Trái Đất sang quỹ đạo elip. Bỏ qua lực hấp dẫn của Trái Đất và Sao Thổ tác dụng lên tàu vũ trụ. Dùng các hằng số dưới đây (và các kí hiệu tương ứng) trong bài làm.\nVận tốc của Trái Đất quanh Mặt Trời: $v_\\oplus = 2.97\\times 10^{4}\\ \\mathrm{m/s}$\nBán kính quỹ đạo Trái Đất $r_\\oplus = 1.50\\times 10^{11}\\ \\mathrm{m}$\nBán kính quỹ đạo Sao Thổ $r_{\\mathrm{Saturn}} = 1.43\\times 10^{12}\\ \\mathrm{m}$\nKhối lượng Mặt Trời $M_\\odot = 1.99\\times 10^{30}\\ \\mathrm{kg}$\nHằng số hấp dẫn $G = 6.67\\times 10^{-11}\\ \\mathrm{Nm^2/kg^2}$",
+  "Tính thời gian để tàu vũ trụ đi từ quỹ đạo Trái Đất đến quỹ đạo Sao Thổ.",
+  "Tàu vũ trụ Cassini không được gửi đến Sao Thổ bằng cách chuyển quỹ đạo Hohmann trực tiếp. Thay vào đó, trước tiên nó được gửi đến Sao Kim (bằng chuyển quỹ đạo Hohmann), ở đó nó được tăng tốc hai lần nhờ trợ lực hấp dẫn của Sao Kim. Lần trợ lực hấp dẫn thứ nhất của Sao Kim làm thay đổi vận tốc của tàu và chuyển tàu sang một quỹ đạo có tâm sai lớn hơn, sao cho tàu trở lại điểm cận nhật của quỹ đạo của nó sau khi Sao Kim đã đi hết quỹ đạo của mình hai lần, và tại điểm đó tàu nhận lần trợ lực hấp dẫn thứ hai của Sao Kim. Tính độ biến thiên vận tốc của tàu vũ trụ trong lần trợ lực hấp dẫn thứ nhất của Sao Kim.\nBán kính quỹ đạo Sao Kim $r_{\\mathrm{Venus}} = 1.08\\times 10^{11}\\ \\mathrm{m}$\nChu kì quỹ đạo Sao Kim $T_{\\mathrm{Venus}} = 0.615$ năm"
+ ],
+ "2": [
+  "Xét một bánh xe cứng đối xứng trục có khối lượng $M$, momen quán tính $I$ đối với trục đối xứng $S$ và bán kính $R$, chuyển động ở tư thế thẳng đứng trên một mặt phẳng nằm ngang. Hệ số ma sát trượt giữa bánh xe và mặt phẳng là $\\mu_k$.",
+  "Ban đầu bánh xe được làm quay quanh $S$ với tốc độ góc không đổi $\\omega_0$, rồi được thả ra. Nó trượt trong thời gian $T_a$ rồi lăn không trượt. Xác định $T_a$ và tốc độ khối tâm $v_a$ của bánh xe khi lăn.\n{{fig:fig2}}",
+  "Bánh xe có tốc độ khối tâm ban đầu theo phương ngang $v_0$ ngoài tốc độ góc ban đầu $\\omega_0$. Xác định thời điểm $T_b$ mà bánh xe lăn không trượt và tốc độ khối tâm $v_b$ của bánh xe khi lăn.\n{{fig:fig3}}",
+  "Bánh xe có tốc độ khối tâm ban đầu theo phương ngang $v_0$ và tốc độ quay ngược ban đầu $-\\omega_0$. Xác định các chuyển động có thể có của bánh xe.\n{{fig:fig4}}"
+ ],
+ "3": [
+  "Một vòng dây tròn bán kính $a$ được nối với một tam giác đều ở bên trong như trên hình dưới đây. Điện trở của mỗi đoạn dây được ghi trên hình. Một từ trường đều $B(t)$ hướng vào trong mặt giấy, vuông góc với mặt phẳng vòng dây. $B(t)$ giảm theo thời gian với tốc độ không đổi $k$. Cho $2r_1 = 3r_2$. Tìm $U_{AB}$, hiệu điện thế giữa hai điểm A và B.\n{{fig:fig5}}"
+ ],
+ "4": [
+  "Một thí nghiệm được thực hiện để xác định giá trị gia tốc trọng trường $g$ trên Trái Đất. Hai vật có khối lượng bằng nhau $M$ treo đứng yên ở hai đầu một sợi dây, ở hai bên một ròng rọc nhẹ (xem hình dưới đây). Một vật khối lượng $m = 0.01M$ được đặt lên vật bên phải. Sau khi bên nặng hơn đi xuống từ trạng thái nghỉ được $h = 1\\ \\mathrm{m}$, vật nhỏ $m$ được lấy ra. Hệ tiếp tục chuyển động trong $1\\ \\mathrm{s}$ tiếp theo, đi được quãng đường $H = 0.312\\ \\mathrm{m}$. Tìm giá trị của $g$.\n{{fig:fig6}}"
+ ],
+ "5": [
+  "Xét phân rã sau\n$$^{228}\\mathrm{Th} \\to {}^{224}\\mathrm{Ra} + \\alpha$$\nNăng lượng tỏa ra $Q$ được cho bởi\n$$Q = (m_{Th} - m_{Ra} - m_\\alpha)c^2,$$\ntrong đó $m_{Th}$, $m_{Ra}$ và $m_\\alpha$ lần lượt là khối lượng của Th-228, Ra-224 và hạt alpha.",
+  "Tính phần trăm của $Q$ mà hạt alpha mang theo.",
+  "Trong phân rã trên, hạt $\\alpha$ có năng lượng cao nhất có năng lượng $5.423\\ \\mathrm{MeV}$ và năng lượng cao tiếp theo là $5.341\\ \\mathrm{MeV}$. Tìm năng lượng của trạng thái kích thích thứ nhất của Ra-224."
+ ],
+ "6": [
+  "Ta biết rằng cầu vồng có thể được tạo thành bởi một tia sáng đi vào một giọt nước rồi đi ra sau khi bị phản xạ toàn phần bên trong. Ta có thể gọi đây là cầu vồng 'bậc nhất'. Câu hỏi này bàn về khả năng có cầu vồng bậc 'không', trong đó các tia song song chiếu tới một giọt mưa hình cầu bị khúc xạ vào trong giọt rồi lại đi ra không khí một cách trực tiếp (không có phản xạ toàn phần).",
+  "Vẽ phác một sơ đồ mô tả tình huống như vậy trong một giọt mưa. Tìm góc lệch theo góc tới $\\theta_i$ và góc khúc xạ $\\theta_r$.",
+  "Chứng minh rằng cầu vồng bậc 'không', với các điều kiện trên, không thể tồn tại.",
+  "Trong phần sau của câu hỏi, ta xét xem cầu vồng (hay 'cầu vồng bọt khí') có thể được tạo thành do sự tán xạ ánh sáng trong các bọt khí trong nước hay không. Ta lại có thể xét các tia song song (i) đi vào bọt khí rồi đi ra mà không có phản xạ toàn phần và (ii) đi vào rồi đi ra với một lần phản xạ bên trong (giả định) tại mặt phân cách khí - lỏng.\n\n[3 điểm]",
+  "Vẽ phác (các) sơ đồ mô tả hai tình huống trong bọt khí. Tìm góc lệch trong mỗi trường hợp.",
+  "Tìm xem cầu vồng (hay 'cầu vồng bọt khí') có thể tồn tại trong mỗi trường hợp hay không."
+ ],
+ "7": [
+  "Hai hình trụ rỗng đồng trục dài vô hạn có bán kính $a$ và $4a$. Cả hai hình trụ đều là chất cách điện; hình trụ trong có điện tích phân bố đều với mật độ điện tích dài $+\\lambda$; hình trụ ngoài có điện tích phân bố đều với mật độ điện tích dài $-\\lambda$.\nHình trụ trong quay cùng chiều kim đồng hồ quanh trục của nó với tốc độ góc $\\omega \\ll c/a$, trong đó $c$ là tốc độ ánh sáng. Giả sử độ từ thẩm của hình trụ điện môi và của khoảng không gian giữa hai hình trụ bằng độ từ thẩm của chân không, $\\mu_0$.",
+  "Xác định điện trường trong mọi vùng.",
+  "Xác định từ trường trong mọi vùng",
+  "Xác định vectơ Poynting $S = \\frac{1}{\\mu_0}E\\times B$ trong mọi vùng."
+ ],
+ "8": [
+  "Xét một tàu vũ trụ ban đầu đứng yên trong hệ quy chiếu phòng thí nghiệm. Tại một thời điểm cho trước, nó bắt đầu tăng tốc với gia tốc riêng không đổi $a$. Giả sử đồng hồ phòng thí nghiệm ($t$) và đồng hồ tàu vũ trụ ($t'$) được đồng bộ sao cho điều này xảy ra khi $t = t' = 0$.\n\n[Lưu ý: Gia tốc riêng được định nghĩa sao cho: tại $t' + dt'$, tàu vũ trụ chuyển động với tốc độ $a\\,dt'$ so với hệ quy chiếu mà nó ở trong đó tại thời điểm $t'$.]",
+  "Xác định tốc độ tương đối giữa tàu vũ trụ và hệ quy chiếu phòng thí nghiệm theo $t'$. Đồng thời, kiểm tra giới hạn của tốc độ tương đối tìm được khi $at' \\ll c$ và nhận xét.",
+  "Tìm hệ thức giữa $t$ và $t'$ ở giai đoạn sau. Đồng thời, khảo sát hệ thức này với điều kiện $at' \\gg c$. Nhận xét."
+ ],
+ "9": [
+  "Khi một êlectron được đưa vào trong heli lỏng, nó có thể đẩy các nguyên tử xung quanh nó một cách đẳng hướng, do đó tạo thành một mặt cầu, bên trong không chứa gì ngoài chính êlectron đó. Đây được gọi là bọt êlectron.\n\nCác thành phần của vectơ vị trí $\\vec{q} = (x, y, z)$ và vectơ động lượng $\\vec{p} = (p_x, p_y, p_z)$ của một êlectron phải tuân theo các hệ thức bất định Heisenberg $\\Delta q_i\\Delta p_i \\geqslant h/4\\pi$, trong đó $h$ là hằng số Planck.\n\nLưu ý rằng độ bất định của một biến $f$, kí hiệu là $\\Delta f$, được cho bởi\n$$\\Delta f = \\sqrt{\\overline{f^2} - \\overline{f}^2}$$\ntrong đó dấu gạch ngang phía trên chỉ giá trị trung bình của đại lượng nằm dưới nó.\n\nXét một bọt êlectron trong heli lỏng có bán kính cân bằng $R$. Êlectron khối lượng $m$ chuyển động tự do bên trong bọt với động năng $E_K$ và tác dụng áp suất $P_e$ lên mặt trong của mặt phân cách bọt - chất lỏng. Áp suất do heli lỏng tác dụng lên mặt ngoài của mặt phân cách là $P_{He}$. Chất lỏng được giữ ở nhiệt độ không đổi gần $0\\ \\mathrm{K}$ và suất căng bề mặt $\\sigma$ có giá trị $3.75\\times 10^{-4}\\ \\mathrm{Nm^{-1}}$.",
+  "Tìm hệ thức giữa $P_{He}$, $P_e$ và $\\sigma$.",
+  "Tìm hệ thức giữa $E_K$ và $P_e$.",
+  "Gọi $E_0$ là giá trị nhỏ nhất có thể của $E_K$ phù hợp với các hệ thức bất định Heisenberg khi êlectron ở bên trong bọt bán kính $R$. Ước tính $E_0$ như một hàm của $R$.",
+  "Gọi $R_e$ là bán kính cân bằng của bọt khi $E_K = E_0$ và $P_{He} = 0$. Tìm biểu thức của $R_e$ và tính giá trị của nó."
+ ]
+}

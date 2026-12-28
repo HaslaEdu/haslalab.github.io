@@ -1,0 +1,51 @@
+{
+ "1": [
+  "Uma espaçonave deve ser enviada da Terra a Saturno. A transferência de Hohmann é uma manobra que transfere a espaçonave da órbita da Terra em torno do Sol (considerada circular) para a órbita de Saturno em torno do Sol (também considerada circular). Isso é feito impulsionando a espaçonave para uma órbita elíptica cujo periélio e cujo afélio tocam a órbita da Terra e a órbita de Saturno, respectivamente.\n{{fig:fig1}}",
+  "Supondo que a espaçonave esteja inicialmente viajando com a velocidade da Terra em torno do Sol, calcule a variação de velocidade $\\Delta v$ para que a espaçonave se transfira da órbita da Terra para a órbita elíptica. Ignore as forças gravitacionais da Terra e de Saturno sobre a espaçonave. Use as constantes abaixo (e seus símbolos correspondentes) em seus cálculos.\nVelocidade da Terra em torno do Sol: $v_\\oplus = 2.97\\times 10^{4}\\ \\mathrm{m/s}$\nRaio orbital da Terra $r_\\oplus = 1.50\\times 10^{11}\\ \\mathrm{m}$\nRaio orbital de Saturno $r_{\\mathrm{Saturn}} = 1.43\\times 10^{12}\\ \\mathrm{m}$\nMassa do Sol $M_\\odot = 1.99\\times 10^{30}\\ \\mathrm{kg}$\nConstante gravitacional $G = 6.67\\times 10^{-11}\\ \\mathrm{Nm^2/kg^2}$",
+  "Calcule o tempo que a espaçonave leva para viajar da órbita da Terra até a órbita de Saturno.",
+  "A espaçonave Cassini não foi enviada a Saturno por uma transferência de Hohmann direta. Em vez disso, ela foi primeiro enviada a Vênus (por transferência de Hohmann), onde ganhou velocidade, duas vezes, usando assistências gravitacionais de Vênus. A primeira assistência gravitacional de Vênus alterou a velocidade da espaçonave e a transferiu para uma órbita mais excêntrica, de modo que a espaçonave voltou ao periélio de sua órbita depois que Vênus completou duas vezes a sua órbita, e nesse ponto a espaçonave recebeu a segunda assistência gravitacional de Vênus. Calcule a variação da velocidade da espaçonave durante a primeira assistência gravitacional de Vênus.\nRaio orbital de Vênus $r_{\\mathrm{Venus}} = 1.08\\times 10^{11}\\ \\mathrm{m}$\nPeríodo orbital de Vênus $T_{\\mathrm{Venus}} = 0.615$ anos"
+ ],
+ "2": [
+  "Considere uma roda rígida axialmente simétrica, de massa $M$, momento de inércia $I$ em relação ao eixo de simetria $S$ e raio $R$, que se move na posição vertical sobre um plano horizontal. O coeficiente de atrito cinético entre a roda e o plano é $\\mu_k$.",
+  "A roda é inicialmente posta a girar em torno de $S$ com velocidade angular constante $\\omega_0$ e é então solta. Ela desliza durante um tempo $T_a$ e depois rola sem deslizar. Determine $T_a$ e a velocidade do centro de massa $v_a$ da roda em rolamento.\n{{fig:fig2}}",
+  "A roda tem uma velocidade horizontal inicial do centro de massa $v_0$, além de uma velocidade angular inicial $\\omega_0$. Determine o instante $T_b$ em que a roda rola sem deslizar e a velocidade do centro de massa $v_b$ da roda em rolamento.\n{{fig:fig3}}",
+  "A roda tem uma velocidade horizontal inicial do centro de massa $v_0$ e uma rotação inicial para trás $-\\omega_0$. Determine os movimentos possíveis da roda.\n{{fig:fig4}}"
+ ],
+ "3": [
+  "Uma bobina circular de raio $a$ está ligada a um triângulo equilátero em seu interior, como mostra a figura abaixo. A resistência de cada trecho do fio está indicada. Um campo magnético uniforme $B(t)$ aponta para dentro do papel, perpendicularmente ao plano da bobina. $B(t)$ diminui com o tempo a uma taxa constante $k$. É dado que $2r_1 = 3r_2$. Encontre $U_{AB}$, a diferença de potencial entre os pontos A e B.\n{{fig:fig5}}"
+ ],
+ "4": [
+  "Realizou-se um experimento para determinar o valor da aceleração da gravidade $g$ na Terra. Duas massas iguais, de massa $M$, pendem em repouso das extremidades de um fio, uma de cada lado de uma polia leve (veja a figura abaixo). Uma massa $m = 0.01M$ é colocada sobre a massa do lado direito. Depois que o lado mais pesado desceu $h = 1\\ \\mathrm{m}$ a partir do repouso, a pequena massa $m$ é removida. O sistema continua a se mover durante o $1\\ \\mathrm{s}$ seguinte, percorrendo uma distância de $H = 0.312\\ \\mathrm{m}$. Encontre o valor de $g$.\n{{fig:fig6}}"
+ ],
+ "5": [
+  "Considere o seguinte decaimento\n$$^{228}\\mathrm{Th} \\to {}^{224}\\mathrm{Ra} + \\alpha$$\nA energia disponível $Q$ é dada por\n$$Q = (m_{Th} - m_{Ra} - m_\\alpha)c^2,$$\nem que $m_{Th}$, $m_{Ra}$ e $m_\\alpha$ são as massas do Th-228, do Ra-224 e da partícula alfa, respectivamente.",
+  "Calcule a porcentagem de $Q$ levada pela partícula alfa.",
+  "No decaimento acima, a partícula $\\alpha$ de maior energia tem energia $5.423\\ \\mathrm{MeV}$, e a segunda maior energia é $5.341\\ \\mathrm{MeV}$. Encontre a energia do primeiro estado excitado do Ra-224."
+ ],
+ "6": [
+  "Sabemos que um arco-íris pode ser formado por um raio que entra em uma gotícula de água e sai dela após sofrer uma reflexão interna total. Podemos chamá-lo de arco-íris de 'primeira ordem'. A questão trata da possibilidade de um arco-íris de ordem 'zero', em que raios paralelos que incidem sobre uma gota de chuva esférica são refratados para dentro da gota e depois novamente para fora, para o ar, diretamente (sem reflexão interna total).",
+  "Esboce um diagrama que represente essa situação em uma gota de chuva. Encontre o ângulo de desvio em termos do ângulo de incidência $\\theta_i$ e do ângulo de refração $\\theta_r$.",
+  "Mostre que o arco-íris de ordem 'zero', dadas as condições acima, não pode existir.",
+  "Na parte seguinte da questão, perguntamos se um arco-íris (ou 'arco de bolha') pode ser formado pelo espalhamento da luz em bolhas de ar na água. Novamente, podemos considerar raios paralelos (i) que entram na bolha e saem dela sem reflexão interna total e (ii) que entram e saem com uma reflexão interna (admitida) na interface gás-líquido.\n\n[3 pontos]",
+  "Esboce um ou mais diagramas que representem as duas situações na bolha. Encontre o ângulo de desvio em cada caso.",
+  "Determine se um arco-íris (ou 'arco de bolha') pode existir em cada caso."
+ ],
+ "7": [
+  "Dois cilindros ocos concêntricos infinitamente longos têm raios $a$ e $4a$. Ambos os cilindros são isolantes; o cilindro interno tem uma carga por comprimento uniformemente distribuída de $+\\lambda$; o cilindro externo tem uma carga por comprimento uniformemente distribuída de $-\\lambda$.\nO cilindro interno gira no sentido horário em torno de seu eixo com velocidade angular $\\omega \\ll c/a$, em que $c$ é a velocidade da luz. Suponha que a permeabilidade do cilindro dielétrico e do espaço entre os cilindros seja a do vácuo, $\\mu_0$.",
+  "Determine o campo elétrico em todas as regiões.",
+  "Determine o campo magnético em todas as regiões",
+  "Determine o vetor de Poynting $S = \\frac{1}{\\mu_0}E\\times B$ em todas as regiões."
+ ],
+ "8": [
+  "Considere uma espaçonave inicialmente em repouso no referencial do laboratório. Em dado instante, ela começa a acelerar com aceleração própria constante $a$. Suponha que o relógio do laboratório ($t$) e o relógio da espaçonave ($t'$) estejam sincronizados de modo que isso aconteça quando $t = t' = 0$.\n\n[Nota: a aceleração própria é definida de modo que, em $t' + dt'$, a espaçonave se move com velocidade $a\\,dt'$ em relação ao referencial em que estava no instante $t'$.]",
+  "Determine a velocidade relativa entre a espaçonave e o referencial do laboratório em termos de $t'$. Verifique também o limite da velocidade relativa encontrada quando $at' \\ll c$ e comente.",
+  "Encontre a relação entre $t$ e $t'$ em um estágio posterior. Explore também a relação para a condição $at' \\gg c$. Comente."
+ ],
+ "9": [
+  "Quando um elétron é colocado no interior de hélio líquido, ele pode repelir isotropicamente os átomos ao seu redor, formando assim uma superfície esférica dentro da qual não há nada além do próprio elétron. Isso é conhecido como bolha de elétron.\n\nAs componentes do vetor posição $\\vec{q} = (x, y, z)$ e do vetor quantidade de movimento $\\vec{p} = (p_x, p_y, p_z)$ de um elétron devem obedecer às relações de incerteza de Heisenberg $\\Delta q_i\\Delta p_i \\geqslant h/4\\pi$, em que $h$ é a constante de Planck.\n\nNote que a incerteza de uma variável $f$, denotada por $\\Delta f$, é dada por\n$$\\Delta f = \\sqrt{\\overline{f^2} - \\overline{f}^2}$$\nem que a barra superior denota a média da grandeza sob ela.\n\nConsidere uma bolha de elétron em hélio líquido com raio de equilíbrio $R$. O elétron, de massa $m$, move-se livremente dentro da bolha com energia cinética $E_K$ e exerce uma pressão $P_e$ no lado interno da interface bolha-líquido. A pressão exercida pelo hélio líquido no lado externo da interface é $P_{He}$. O líquido é mantido a uma temperatura constante próxima de $0\\ \\mathrm{K}$, e a tensão superficial $\\sigma$ é dada por $3.75\\times 10^{-4}\\ \\mathrm{Nm^{-1}}$.",
+  "Encontre uma relação entre $P_{He}$, $P_e$ e $\\sigma$.",
+  "Encontre uma relação entre $E_K$ e $P_e$.",
+  "Seja $E_0$ o menor valor possível de $E_K$ compatível com as relações de incerteza de Heisenberg quando o elétron está dentro da bolha de raio $R$. Estime $E_0$ em função de $R$.",
+  "Seja $R_e$ o raio de equilíbrio da bolha quando $E_K = E_0$ e $P_{He} = 0$. Obtenha uma expressão para $R_e$ e calcule seu valor."
+ ]
+}

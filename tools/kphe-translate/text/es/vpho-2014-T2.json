@@ -1,0 +1,37 @@
+{
+ "I": [
+  "Un pequeño objeto de masa $m = 10\\ \\mathrm{g}$ se coloca sobre un plano inclinado un ángulo $\\alpha = 30^\\circ$ respecto a la horizontal. El objeto está unido a un punto fijo $O$ del plano inclinado mediante un hilo fino, ligero e inextensible de longitud $R = 40\\ \\mathrm{cm}$. Inicialmente el objeto se mantiene en reposo sobre el plano inclinado con el hilo horizontal, y luego se suelta suavemente (Figura 1). El objeto invierte por primera vez el sentido de su movimiento cuando el hilo ha girado un ángulo de $120^\\circ$ respecto a la posición inicial. Durante todo el movimiento el hilo permanece tenso. La fuerza de rozamiento es tangente a la trayectoria y de sentido opuesto al del movimiento. Tome $g = 10\\ \\mathrm{m/s^2}$.\n{{fig:fig1}}",
+  "Calcule el coeficiente de rozamiento entre el objeto y el plano inclinado.",
+  "Calcule la velocidad máxima y la tensión máxima del hilo durante el movimiento del objeto.",
+  "Calcule la distancia total recorrida por el objeto desde que se suelta hasta que se detiene por completo."
+ ],
+ "II": [
+  "Una mezcla de agua, vapor de agua saturado y aire está contenida en un cilindro con un pistón metálico que ajusta herméticamente. Inicialmente las presiones parciales del vapor saturado y del aire son iguales. El pistón se desplaza con infinita lentitud, de modo que la mezcla experimenta una expansión isotérmica reversible. En el estado final, el volumen del vapor y del aire ha aumentado $3$ veces, mientras que la presión de la mezcla de vapor y aire sobre las paredes del cilindro ha disminuido $2$ veces respecto al estado inicial. El volumen del agua líquida es despreciable, y el vapor de agua y el aire obedecen la ecuación de estado del gas ideal.",
+  "Demuestre que el vapor de agua en el estado final es vapor seco (no saturado).",
+  "Calcule la razón entre la masa de agua líquida y la masa de vapor saturado contenidas inicialmente en el cilindro.",
+  "Dibuje la gráfica de la presión del vapor de agua y del aire sobre las paredes del cilindro en función del volumen cuando el sistema pasa del estado inicial al estado final."
+ ],
+ "III": [
+  "Una corriente trifásica de frecuencia angular $\\omega$ alimenta tres bobinas idénticas arrolladas sobre tres núcleos de hierro dispuestos a $120^\\circ$ entre sí sobre una circunferencia; las bobinas se convierten en electroimanes (Figura 2). La inducción magnética en cada bobina varía armónicamente con la misma frecuencia que la corriente de esa bobina. Las inducciones magnéticas producidas por las tres bobinas en el centro $0$ de la circunferencia son, respectivamente,\n{{fig:fig2}}\n$$B_1 = B_0 \\sin \\omega t,\\quad B_2 = B_0 \\sin\\left(\\omega t - \\frac{2\\pi}{3}\\right),\\quad B_3 = B_0 \\sin\\left(\\omega t + \\frac{2\\pi}{3}\\right).$$\n\nEn un instante cualquiera, si el valor de la expresión de la inducción magnética en $0$ de una bobina es positivo, su vector inducción magnética apunta desde $0$ hacia fuera, perpendicularmente a la cara de la bobina; si el valor de la expresión de la inducción magnética en $0$ de una bobina es negativo, su vector inducción magnética apunta desde $0$ hacia dentro, perpendicularmente a la cara de la bobina.",
+  "Demuestre que el módulo del vector inducción magnética resultante $\\vec B$ en $0$ no depende del tiempo. Calcule este valor.",
+  "Demuestre que el vector inducción magnética resultante $\\vec B$ en $0$ gira en el plano paralelo a los ejes de las tres bobinas con una velocidad angular constante $\\omega$ exactamente igual a la frecuencia angular de la corriente trifásica. Si se quiere invertir el sentido de giro del campo (invertir el sentido de giro del motor), ¿qué debe hacerse en la práctica?",
+  "Una pequeña espira circular se coloca en el campo giratorio de modo que su centro coincide con $0$. La espira puede girar alrededor de su diámetro $MN$. El diámetro $MN$ es perpendicular al plano que contiene los ejes de las tres bobinas. La espira tiene área $S$ y resistencia $R$. Desprecie la autoinductancia de la espira.",
+  "La espira se mantiene fija; en el instante $t = 0$ el vector inducción magnética resultante $\\vec B$ en $0$ es perpendicular al plano de la espira. Escriba la expresión de la fuerza electromotriz inducida en la espira y la expresión del momento de las fuerzas magnéticas que actúa sobre la espira.",
+  "Se suelta la espira, que puede girar libremente alrededor de $MN$. Describa el movimiento de la espira en este campo."
+ ],
+ "IV": [
+  "Un bloque de vidrio en forma de cilindro hueco tiene la sección transversal mostrada en la Figura 3. Los radios exterior e interior del bloque son $R$ y $R' = R/2$ respectivamente. El índice de refracción del medio exterior y el del aire del interior de la cavidad cilíndrica valen ambos $1$. El índice de refracción del vidrio varía con la distancia $r$ al eje de simetría según la ley\n{{fig:fig3}}\n$$n_r = \\sqrt{2 + \\frac{R^2}{4r^2}},\\quad (R/2 \\le r \\le R).$$\n\nUn rayo de luz incide sobre la superficie exterior del bloque de vidrio. El rayo está en un plano perpendicular al eje de simetría del bloque y forma un ángulo $i$ con la normal en el punto de incidencia.",
+  "Demuestre que en un punto de la trayectoria del rayo situado a una distancia $r$ del eje, el ángulo $i_r$ entre el rayo y la dirección radial cumple siempre la relación $n_r r \\sin i_r = \\mathrm{const}$.",
+  "¿Qué condición debe cumplir el ángulo de incidencia $i$ para que el rayo llegue a la superficie interior del bloque?",
+  "¿Qué condición debe cumplir el ángulo de incidencia $i$ para que el rayo penetre en la cavidad cilíndrica llena de aire?",
+  "Calcule el ángulo de desviación entre el rayo incidente y el rayo que emerge del bloque para los ángulos de incidencia $i = 30^\\circ$ e $i = 60^\\circ$.",
+  "Dato: $\\int \\frac{dx}{x^2 + 1} = \\arctan x$."
+ ],
+ "V": [
+  "Para determinar el momento magnético de una barra imantada (del orden de $10\\ \\mathrm{A\\,m^2}$), se estudian las oscilaciones del imán suspendido horizontalmente en un campo magnético.\n\nSe dispone del siguiente material:\n- Una barra imantada cilíndrica de radio $r$, longitud $\\ell$ y masa $m$;\n- Un hilo ligero suficientemente largo, flexible, inextensible y no elástico;\n- Un multímetro digital;\n- Un cronómetro;\n- Una bobina de forma cilíndrica circular cuyo eje geométrico de simetría, perpendicular a la sección transversal de la bobina, es conocido. La bobina tiene muchas espiras de radio medio $R$ ($R$ es mucho mayor que $\\ell$ y $r$);\n- Una fuente de corriente continua de $9\\ \\mathrm{V}$;\n- Un reóstato, un conmutador inversor de corriente y cables de conexión;\n- Soportes y elementos de suspensión para montar los instrumentos;\n- Una regla larga y un calibre (pie de rey).\n\nLa componente horizontal del campo magnético terrestre en el lugar del experimento tiene módulo $B_{\\mathrm{TĐ}} \\approx 0.35\\times 10^{-4}\\ \\mathrm{T}$ y dirección y sentido conocidos.\n\nTareas:",
+  "Diseñe un montaje experimental para determinar el momento magnético de la barra imantada.",
+  "Desarrolle el fundamento teórico y las ecuaciones necesarias.",
+  "Deduzca la expresión que permite determinar el momento magnético de la barra imantada.",
+  "Indique las causas de error."
+ ]
+}

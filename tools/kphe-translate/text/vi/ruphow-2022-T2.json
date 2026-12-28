@@ -1,0 +1,18 @@
+{
+ "T2": [
+  "Mạch điện vẽ trong hình gồm ba tụ điện $C_1 = C_2 = C_3 = C$, hai điện trở giống hệt nhau $R_1 = R_2 = R$, một nguồn điện áp một chiều $\\mathcal{E}$ có điện trở trong bằng không, và một khóa $K$. Khi khóa còn mở, các tụ điện không tích điện.\n\nKí hiệu $t$ là thời gian kể từ khi đóng khóa, $q_1$, $q_2$ và $q_3$ là điện tích của các tụ điện và $I_1$, $I_2$ và $I_3$ là các dòng điện qua chúng $(I = dq/dt)$, theo số thứ tự của chúng.\n\n{{fig:fig1}}",
+  "Tìm điện tích của các tụ điện $q_{1_0}$, $q_{2_0}$ và $q_{3_0}$ khi $t\\to 0$.",
+  "Tìm điện tích của các tụ điện $q_{1_\\infty}$, $q_{2_\\infty}$ và $q_{3_\\infty}$ khi $t\\to\\infty$.",
+  "Tìm nhiệt lượng $Q_0$ tỏa ra trong hệ trong thời gian $t\\to 0$.",
+  "Tìm nhiệt lượng $Q_\\infty$ tỏa ra trong hệ trong thời gian $t\\to\\infty$.",
+  "Bây giờ ta hãy tìm sự phụ thuộc vào thời gian của điện tích tụ điện thứ nhất $q_1(t)$.",
+  "Từ định luật Kirchhoff thứ nhất viết cho nút $A$, hãy biểu diễn $I_2$ theo $I_1$, $q_1$, $R$ và $C$.",
+  "Từ định luật Kirchhoff thứ hai viết cho vòng $ABCD$, hãy biểu diễn $q_2$ theo $I_1$, $q_1$, $R$ và $C$.\n\nĐồng thời tìm $I_2$ bằng cách lấy đạo hàm $q_2$ theo thời gian. Biểu diễn câu trả lời theo $\\frac{dI_1}{dt}$, $I_1$, $R$ và $C$.",
+  "Bằng cách cho các biểu thức của $I_2$ thu được ở các câu A5 và A6 bằng nhau, hãy chứng tỏ rằng phương trình vi phân mô tả sự phụ thuộc $q_1(t)$ có dạng sau\n$$\\alpha\\frac{d^2q_1}{dt^2} + \\beta\\frac{dq_1}{dt} + q_1 = 0.$$\nĐồng thời biểu diễn $\\alpha$ và $\\beta$ theo $R$ và $C$.",
+  "Từ đây trở đi, hãy coi như đã biết rằng nghiệm của phương trình vi phân này cần được tìm dưới dạng\n$$q_1(t) = Ae^{\\lambda t},$$\ntrong đó $\\lambda$ chỉ phụ thuộc vào $R$ và $C$, còn $A$ phụ thuộc vào các điều kiện ban đầu.",
+  "Tìm $\\lambda_1$ và $\\lambda_2$ thỏa mãn phương trình thu được ở câu A7. Biểu diễn các câu trả lời theo $R$ và $C$. Lấy giá trị lớn hơn làm $\\lambda_1$.",
+  "Thực ra, sự phụ thuộc $q_1(t)$ được biểu diễn dưới dạng tổng của các nghiệm đã tìm được\n$$q_1(t) = A_1e^{\\lambda_1 t} + A_2e^{\\lambda_2 t}$$",
+  "Từ các điều kiện ban đầu, hãy tìm $A_1$ và $A_2$. Biểu diễn các câu trả lời theo $C$ và $\\mathcal{E}$.",
+  "Tìm các nhiệt lượng $Q_{R_1}$ và $Q_{R_2}$ tỏa ra trên các điện trở trong thời gian $t\\to\\infty$. Biểu diễn các câu trả lời theo $C$ và $\\mathcal{E}$.\n\n*Chú ý:* $\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$"
+ ]
+}

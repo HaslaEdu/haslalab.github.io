@@ -1,0 +1,25 @@
+{
+ "T1": [
+  "**Teil A. Eine geladene Platte in einem Kondensator.**\n\nIn der Mitte zwischen den identischen ungeladenen Metallplatten eines Plattenkondensators mit der Plattenfläche $S$ und dem Plattenabstand $d \\ll \\sqrt{S}$ befindet sich eine dielektrische Platte derselben Form mit der Masse $m$, deren Oberfläche gleichmäßig mit der Ladung $q > 0$ geladen ist. Die Kondensatorplatten sind an eine Gleichspannungsquelle $\\mathcal{E}$ mit dem Innenwiderstand null angeschlossen. Dann wird die Platte losgelassen. Während sich die Platte bewegt, bleiben die Kondensatorplatten ortsfest.\n\nBezeichne mit $x$ die Verschiebung der Platte aus ihrer Anfangsposition, mit $q_1$ die Ladung der linken Kondensatorplatte und mit $q_2$ die Ladung der rechten Kondensatorplatte.\n\n{{fig:fig1}}",
+  "Drücke die Ladungen der Kondensatorplatten $q_1(x)$ und $q_2(x)$ durch $\\mathcal{E}$, $S$, $d$, $q$, $x$ und physikalische Konstanten aus.",
+  "Drücke die elektrostatische Wechselwirkungskraft $F(x)$ zwischen der Platte und den Kondensatorplatten durch $\\mathcal{E}$, $S$, $d$, $q$, $x$ und physikalische Konstanten aus.",
+  "Man kann zeigen, dass die Verschiebung der Platte $x(t)$ folgendermaßen von der Zeit abhängt\n$$x(t) = Ae^{at} + Be^{-at} + C,$$\nwobei $a$ nur von $\\mathcal{E}$, $S$, $d$, $q$ und $m$ abhängt, während $A$, $B$ und $C$ durch die Anfangsbedingungen bestimmt sind.",
+  "Drücke $a$, $A$, $B$ und $C$ durch $\\mathcal{E}$, $S$, $d$, $q$, $m$ und physikalische Konstanten aus.",
+  "Drücke die Geschwindigkeit der Platte $v^*$ in dem Moment, in dem sie auf eine Kondensatorplatte trifft, durch $\\mathcal{E}$, $S$, $d$, $q$, $m$ und physikalische Konstanten aus.",
+  "**Teil B. Ein Kondensator mit einem Dielektrikum**\n\nEin Plattenkondensator mit der Plattenfläche $S$ und dem Plattenabstand $d \\ll \\sqrt{S}$ ist mit einem Dielektrikum mit der Dielektrizitätszahl $\\varepsilon$ und dem spezifischen Widerstand $\\rho$ gefüllt. Das Dielektrikum und die Platten haben guten elektrischen Kontakt. Die Potentialdifferenz zwischen den Kondensatorplatten sei $V$.\n\n{{fig:fig2}}",
+  "Finde die Ladungen $q$ auf den Metallplatten des Kondensators. Drücke die Antwort durch $V$, $S$, $d$, $\\varepsilon$ und physikalische Konstanten aus.",
+  "Finde den Strom $I$, der durch das Dielektrikum fließt. Drücke die Antwort durch $V$, $S$, $d$, $\\rho$ und physikalische Konstanten aus.",
+  "Aus den beiden vorigen Teilen folgt, dass ein solcher Kondensator in einem elektrischen Stromkreis einer bestimmten Kombination aus einem Widerstand der Größe $R$ und einem Kondensator der Kapazität $C$ äquivalent ist.",
+  "Finde $R$ und $C$ und gib an, wie diese Elemente geschaltet sind (in Reihe oder parallel).",
+  "Nun wird der zusammengesetzte Kondensator an eine Gleichspannungsquelle $\\mathcal{E}$ mit dem Innenwiderstand $r$ angeschlossen. Zu Beginn ist der Kondensator ungeladen.",
+  "Finde die Zeitabhängigkeit des Stroms $I(t)$, der durch die Quelle fließt. Drücke die Antwort durch $\\mathcal{E}$, $r$, $R$, $C$ und $t$ aus.",
+  "**Teil C. Ein Kondensator mit zwei Dielektrika**\n\nEin Plattenkondensator mit dem Plattenabstand $d$ ist mit zwei Dielektrika gefüllt. Das eine hat die Dielektrizitätszahl $\\varepsilon_1$, den spezifischen Widerstand $\\rho_1$ und die Kontaktfläche $S_1$ mit den Platten, das andere hat die Dielektrizitätszahl $\\varepsilon_2$, den spezifischen Widerstand $\\rho_2$ und die Kontaktfläche $S_2$ mit den Platten. Beide Dielektrika haben guten elektrischen Kontakt mit den Kondensatorplatten.",
+  "Finde die Ersatzkapazität $C_0$ dieses Kondensators. Drücke die Antwort durch $S_1$, $S_2$, $\\varepsilon_1$, $\\varepsilon_2$, $d$ und physikalische Konstanten aus.",
+  "Finde den Ersatzwiderstand $R_0$ dieses Kondensators. Drücke die Antwort durch $S_1$, $S_2$, $\\rho_1$, $\\rho_2$ und $d$ aus.",
+  "Dieser Kondensator wird in Reihe mit einem Kondensator der Kapazität $C$ an eine Gleichspannungsquelle $\\mathcal{E}$ mit dem Innenwiderstand null angeschlossen. Solange der Schalter offen war, waren die Kondensatoren ungeladen. Die Spannung am zusammengesetzten Kondensator wird mit einem idealen Voltmeter $V$ gemessen.\n\n{{fig:fig3}}",
+  "Finde die Ladung $q_C(0)$ auf dem Kondensator der Kapazität $C$ unmittelbar nach dem Schließen des Schalters. Drücke die Antwort durch $\\mathcal{E}$, $C$ und $C_0$ aus.",
+  "Finde die Anzeige des Voltmeters $V(t)$ als Funktion der Zeit $t$ nach dem Schließen des Schalters. Drücke die Antwort durch $\\mathcal{E}$, $C$, $C_0$, $R_0$ und $t$ aus.",
+  "Welche Wärmemenge $Q_{R_0}$ wird im Widerstand $R_0$ frei? Drücke die Antwort durch $\\mathcal{E}$, $C$ und $C_0$ aus.",
+  "*Anmerkung:*\n$$\\int\\frac{dx}{ax+b} = \\frac{1}{a}\\ln(ax+b) + C$$\n$$\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$$"
+ ]
+}

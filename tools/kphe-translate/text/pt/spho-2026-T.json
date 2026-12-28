@@ -1,0 +1,66 @@
+{
+ "1": [
+  "Uma roda de raio $R$ gira no sentido horário com velocidade angular constante $\\omega$ em torno de um eixo horizontal fixo. A roda está posicionada verticalmente, com seu ponto mais baixo tocando o solo. Uma pequena partícula é solta de um ponto da circunferência. O raio até o ponto de soltura forma um ângulo $\\theta$ acima da horizontal, como mostrado.\n{{fig:fig1}}",
+  "Mostre que a altura máxima atingida pela partícula acima do solo é\n$$H = R + R\\sin\\theta + \\frac{\\omega^2 R^2 \\cos^2\\theta}{2g}.$$",
+  "Determine o ângulo de lançamento $\\theta_p$ para o qual a altura máxima atingida é a maior possível.",
+  "Determine a condição sobre $\\omega$ para a qual não existe um ângulo de lançamento ótimo $\\theta_p > 0$. Explique o significado físico dessa condição.",
+  "Um trem parte do repouso em uma estação e deve percorrer uma distância $L$ ao longo de um trilho reto e horizontal antes de parar em outra estação. A aceleração máxima é $a$, e a desaceleração máxima é $-a$. Determine o tempo mínimo necessário para que o trem percorra a distância $L$."
+ ],
+ "2": [
+  "Um aro homogêneo de massa $M$ e raio $R$ move-se inicialmente na horizontal com velocidade $u$, sem girar, sobre uma superfície horizontal áspera. O coeficiente de atrito cinético entre o aro e a superfície é $\\mu_k$. O momento de inércia do aro em relação ao seu centro de massa é $I = MR^2$. Inicialmente, o aro desliza sobre a superfície, mas por fim rola sem deslizar.\n{{fig:fig2a}}",
+  "Mostre que a velocidade do centro de massa quando começa o rolamento puro é $v = u/2$.",
+  "Determine o tempo que o aro leva para parar de deslizar e a distância horizontal percorrida por seu centro de massa durante a fase de deslizamento.",
+  "Determine as variações da energia cinética total do aro e de seu momento angular em relação ao centro de massa durante essa fase.",
+  "Em seguida, o aro rola sem deslizar em direção a um degrau vertical fixo de altura $h$, em que $0 < h < R$. O aro colide inelasticamente com a quina superior $P$ do degrau. A colisão ocorre durante um período de contato muito curto, e o ponto de contato não desliza.\n{{fig:fig2b}}",
+  "Determine o momento angular do aro em relação a $P$ imediatamente após a colisão.",
+  "Em seguida, determine a velocidade angular $\\omega'$ do aro em relação ao seu centro de massa imediatamente após o impacto.",
+  "Determine a velocidade mínima do aro imediatamente antes do impacto necessária para que ele suba no degrau."
+ ],
+ "3": [
+  "A densidade volumétrica de carga é dada por\n$$\\rho(x, y, z) = \\begin{cases} 2\\alpha z, & |z| \\le L, \\\\ 0, & |z| > L, \\end{cases}$$\nem que $\\alpha > 0$ e $L > 0$ são constantes.",
+  "Determine o campo elétrico $\\mathbf{E}$ em todo o espaço.",
+  "Determine o potencial elétrico $V$ em todo o espaço, adotando $V(0) = 0$. Explique por que essa suposição é válida.",
+  "Calcule a energia eletrostática total armazenada por unidade de área, em que a área é medida paralelamente ao plano $xy$."
+ ],
+ "4": [
+  "Considere o circuito a seguir. Uma fonte de tensão alternada aplica uma tensão $V_{\\mathrm{source}}(t) = V_a\\cos(\\omega t)$ na entrada da rede.\n{{fig:fig4}}",
+  "Seja $V_n$ a amplitude complexa da tensão na $n$-ésima junção, medida em relação ao condutor de retorno comum. Mostre que\n$$V_{n+1} - (2 - \\omega^2 LC)V_n + V_{n-1} = 0.$$",
+  "Suponha que as amplitudes de tensão satisfaçam $V_n = V_a e^{in\\theta}$, em que $\\theta$ é real. Determine a frequência angular máxima $\\omega_{\\mathrm{max}}$ para a qual essa solução é possível.",
+  "A impedância de entrada da rede semi-infinita é definida por $Z_{\\mathrm{in}} = V_0/I_0$, em que $I_0$ é a corrente complexa fornecida pela fonte. Determine $Z_{\\mathrm{in}}$ em função de $\\omega$, $L$ e $C$."
+ ],
+ "5": [
+  "Uma quantidade fixa de um gás ideal diatômico contendo $n$ mols sofre um processo cíclico representado pelos pontos $A$, $B$ e $C$ em um gráfico volume–temperatura. Os estados são $A = (V_0, T_0)$, $B = (V_0, 3T_0)$ e $C = (2V_0, 3T_0)$, em que cada par de coordenadas é escrito na ordem $(V, T)$. O ciclo é $A \\to B \\to C \\to A$, e o trajeto $C \\to A$ é uma linha reta no gráfico. Os calores específicos molares são $C_P = \\frac{7}{2}R$ e $C_V = \\frac{5}{2}R$.\n{{fig:fig5}}",
+  "Calcule o calor transferido ao gás durante $A \\to B$.",
+  "Calcule o calor transferido ao gás durante $B \\to C$.",
+  "Mostre que a pressão ao longo da linha reta que liga $A$ e $C$ é\n$$P = nRT_0\\left(\\frac{2}{V_0} - \\frac{1}{V}\\right).$$",
+  "Calcule o trabalho realizado pelo gás durante $C \\to A$.",
+  "Determine o calor transferido ao gás durante $C \\to A$.",
+  "Em seguida, calcule o rendimento térmico do ciclo, deixando sua resposta na forma exata."
+ ],
+ "6": [
+  "Uma barra horizontal homogênea de massa $m$ repousa sobre dois rolos cilíndricos horizontais idênticos cujos eixos estão separados por uma distância $2L$. Os rolos giram em sentidos opostos, de modo que o atrito no rolo esquerdo atua para a direita, enquanto o atrito no rolo direito atua para a esquerda. O coeficiente de atrito cinético entre a barra e cada rolo é $\\mu$. O centro de massa da barra é deslocado horizontalmente de uma pequena distância $x$ para a direita do ponto médio entre os rolos.\n{{fig:fig6a}}",
+  "Mostre que o centro de massa da barra realiza um movimento harmônico simples e determine seu período.",
+  "A mesa que sustenta os rolos é sacudida horizontalmente com a mesma frequência encontrada na parte (i). Descreva o movimento da barra.",
+  "Uma esfera maciça homogênea de massa $m$ e raio $r$ é colocada dentro de uma cavidade semicircular fixa de raio $R$, em que $R > r$. A cavidade está em um plano vertical. A esfera rola sem deslizar ao longo da superfície interna. Ela é ligeiramente deslocada de sua posição de equilíbrio mais baixa e solta do repouso. Seja $\\theta$ seu deslocamento angular em relação à posição mais baixa.\n{{fig:fig6b}}",
+  "Mostre que a energia cinética total da esfera é\n$$K = \\frac{7}{10}m(R-r)^2\\left(\\frac{d\\theta}{dt}\\right)^2.$$",
+  "Dado que a energia mecânica se conserva, mostre que a esfera realiza um movimento harmônico simples para pequenos deslocamentos angulares e que seu período é\n$$T = 2\\pi\\sqrt{\\frac{\\alpha(R-r)}{g}},$$\nem que $\\alpha$ é uma constante a ser determinada."
+ ],
+ "8": [
+  "Uma corda homogênea e flexível de massa $M$ e comprimento $L$ está presa por uma das extremidades a um eixo vertical fixo. Uma partícula de massa $m$ está presa à outra extremidade. A corda gira em um plano horizontal com velocidade angular constante $\\omega$, permanecendo reta e esticada durante todo o movimento. Seja $r$ a distância radial ao eixo de rotação. A densidade linear de massa e a razão entre as massas são definidas por\n$$\\mu = \\frac{M}{L}, \\qquad \\gamma = \\frac{m}{M}.$$\n{{fig:fig8}}",
+  "Mostre que a tração na corda a uma distância $r$ do eixo é\n$$T(r) = \\frac{\\mu\\omega^2}{2}\\left[(1+2\\gamma)L^2 - r^2\\right].$$",
+  "Uma pequena perturbação transversal é gerada na extremidade da corda presa ao eixo. A perturbação propaga-se radialmente para fora ao longo da corda. Suponha que a perturbação seja suficientemente pequena para que a distribuição de tração de equilíbrio permaneça inalterada.",
+  "Calcule o tempo que a perturbação leva para ir de $r = 0$ a $r = L$.",
+  "Determine a posição radial $r(t)$ da perturbação em propagação em função do tempo. Compare seu comportamento para $m = 0$ e $m > 0$."
+ ],
+ "9": [
+  "Um fóton de comprimento de onda inicial $\\lambda_0 = 1.70\\times 10^{-11}\\ \\mathrm{m}$ (valor lembrado, incerto) sofre espalhamento Compton por um elétron livre inicialmente em repouso. A variação do comprimento de onda é dada por\n$$\\Delta\\lambda = \\frac{h}{m_e c}(1-\\cos\\theta),$$\nem que $\\theta$ é o ângulo de espalhamento. Os níveis de energia de um íon de hélio hidrogenoide, $\\mathrm{He}^+$, são dados por\n$$E_n = -\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},$$\nem que $Z$ é o número atômico e $n$ é o número quântico principal.",
+  "Determine o comprimento de onda máximo $\\lambda_{\\mathrm{max}}$ do fóton espalhado.",
+  "Determine se o fóton espalhado, em seu comprimento de onda máximo, tem energia suficiente para ionizar o íon de hélio a partir de seu estado fundamental.",
+  "Um fóton excita o íon de hélio de seu estado fundamental para $n = 2$. Determine o comprimento de onda do fóton emitido quando o íon retorna de $n = 2$ para $n = 1$."
+ ],
+ "10": [
+  "Uma partícula de massa de repouso $m$ está inicialmente em repouso no referencial do laboratório. A partir do instante $t = 0$, uma força constante de módulo $F$ atua sobre a partícula no referencial do laboratório.",
+  "Usando a quantidade de movimento relativística, deduza uma expressão para a velocidade $v(t)$ da partícula. Encontre a velocidade nos limites $t \\ll mc/F$ e $t \\gg mc/F$.",
+  "Uma partícula instável move-se com velocidade $v$ em relação a um observador no laboratório. A partícula decai em dois fótons de energias iguais no referencial do laboratório, emitidos simetricamente em relação à sua direção original de movimento. O ângulo entre as direções de propagação dos dois fótons é $\\theta$.\n{{fig:fig10}}\n\nMostre que\n$$\\theta = 2\\cos^{-1}\\left(\\frac{v}{c}\\right).$$"
+ ]
+}

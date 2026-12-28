@@ -1,0 +1,41 @@
+{
+ "1": [
+  "Der Schwerpunkt eines leeren zylindrischen Becherglases mit der Masse $m$, dem Radius $r$ und vernachlässigbarer Wandstärke liegt in einer Höhe $h$ über dem Boden des Gefäßes. Bestimmen Sie, ausgedrückt durch die gegebenen Parameter, die Höhe $x$, bis zu der es mit einer Flüssigkeit der Dichte $\\rho$ gefüllt werden muss, damit es möglichst stabil steht. Bestimmen Sie außerdem die Höhe $y$ des Schwerpunkts des teilweise gefüllten Becherglases über dem Boden. Welche Beziehung besteht zwischen $x$ und $y$?"
+ ],
+ "2": [
+  "Ein leichtes Seil trägt an einem Ende eine Masse von $100\\ \\mathrm{kg}$ und ist um eine horizontale zylindrische Stange gewickelt, wobei die Haftreibungszahl $\\mu$ zwischen Seil und Stange $0.05$ beträgt.",
+  "Zeigen Sie durch Betrachtung eines infinitesimalen Seilstücks, dass die Kraft am freien Ende, die nötig ist, um die Masse zu halten, exponentiell von der Anzahl der Seilwindungen abhängt, die mit der Stange in Kontakt sind.",
+  "Bestimmen Sie die erforderliche Mindestanzahl an Windungen, wenn das einzige verfügbare Gegengewicht die Masse $1\\ \\mathrm{kg}$ hat."
+ ],
+ "3": [
+  "Ein Regentropfen fällt durch eine Wolke aus kleinen Wassertröpfchen. Einige der Wassertröpfchen bleiben am fallenden Regentropfen haften und vergrößern seine Masse. Zeigen Sie: Wenn die Masse des fallenden Tropfens proportional zu der Strecke $x$ ist, die er in der Wolke zurücklegt, dann gilt\n$$x\\frac{d^2x}{dt^2} + \\left(\\frac{dx}{dt}\\right)^2 = xg$$\nwobei $g$ die Fallbeschleunigung und $t$ die Zeitdauer der Bewegung ist. [5 Punkte]\n\nBestimmen Sie die Masse des Regentropfens bei $t = 0.5\\ \\mathrm{s}$, wenn die Proportionalitätskonstante für die Masse $k = 2\\ \\mathrm{g\\ m^{-1}}$ beträgt. [9 Punkte]"
+ ],
+ "4": [
+  "Ein Mann steht auf einer langen ebenen Betonpiste, über der ein gleichmäßiger vertikaler Temperaturgradient zu einem gleichmäßigen Gradienten der Brechzahl der Luft führt, $n(x, y) = n_0(1 + \\alpha y)$, wobei $|\\alpha| = 1.5\\times 10^{-6}\\ \\mathrm{m^{-1}}$ ist. Infolgedessen kann er die Piste ($y = 0$) jenseits einer bestimmten Entfernung $d$ nicht sehen. Bestimmen Sie den Wert von $d$, wenn sich seine Augen $1.7\\ \\mathrm{m}$ über der Piste befinden. Steigt oder sinkt die Temperatur mit zunehmender Höhe?"
+ ],
+ "5": [
+  "Zwei parallele leitende Platten, jeweils mit der Fläche $A$ und mit dem Abstand $d$, sind an eine Quelle konstanter Spannung $V$ angeschlossen. Man lässt die Platten sich einander allmählich nähern, bis ihr Abstand $\\frac{1}{3}d$ beträgt. Dann wird die Quelle abgetrennt und der Plattenabstand langsam wieder auf den Wert $d$ gebracht. Welcher Unterschied besteht gegebenenfalls zwischen der anfänglichen und der endgültigen im Kondensator gespeicherten elektrostatischen Energie?"
+ ],
+ "6": [
+  "Ein Flugzeug fliegt mit konstanter Geschwindigkeit $V$ relativ zur Luft und durchfliegt an einem windstillen Tag eine horizontale Kreisbahn in der Zeit $T$. Bestimmen Sie die Zunahme (oder Abnahme) der für die Bahn benötigten Zeit in Abhängigkeit von $k$ und $T$, wenn ein stetiger Wind mit der Geschwindigkeit $kV$ in einer festen horizontalen Richtung weht. Nehmen Sie dabei $k \\ll 1$ an."
+ ],
+ "7": [
+  "Ein Fahrraddynamo besteht aus einem kleinen Permanentmagneten, der in seinem Mittelpunkt an der Achse eines der Fahrradräder befestigt ist, das selbst den Radius $r$ hat. Der magnetische Fluss des Magneten durchsetzt (über ein Eisenjoch) eine Spule mit der Selbstinduktivität $L$, die an eine Lampe mit dem Widerstand $R$ angeschlossen ist. Der die Spule durchsetzende Fluss $\\Phi$ lässt sich näherungsweise als sinusförmig veränderliche Größe der Form $\\Phi_0\\cos(\\omega t)$ beschreiben.",
+  "Stellen Sie die Gleichungen auf, die $I_0$ und $\\epsilon$ erfüllen, wenn der Strom im Stromkreis $I_0\\cos(\\omega t + \\epsilon)$ ist, und zeigen Sie, dass $\\tan\\epsilon = \\frac{Rr}{vL}$ gilt, wobei $v$ die Fahrgeschwindigkeit des Fahrrads ist.",
+  "Bestimmen Sie, wie die der Lampe zugeführte Leistung $P$ von $v$ abhängt, und zeigen Sie, dass sie $\\frac{R\\Phi_0^2}{2L^2}$ nicht überschreiten kann."
+ ],
+ "8": [
+  "Im von Weizsäcker vorgeschlagenen Tröpfchenmodell ist die Masse des Kerns mit der Massenzahl $A$ und der Ordnungszahl $Z$ gegeben durch\n$$M = Zm_p + (A - Z)m_n - a_1 A + a_2 A^{2/3} + a_3\\frac{(A - 2Z)^2}{A} + a_4\\frac{Z^2}{A^{1/3}}$$\nwobei $m_p$ und $m_n$ die Massen des Protons bzw. des Neutrons und $a_i$ positive Konstanten sind.",
+  "Zeigen Sie, dass die Ordnungszahl $Z$ des Nuklids mit der größten Masse gegeben ist durch\n$$\\frac{Z}{A} = \\frac{m_n - m_p + 4a_3}{8a_3 + 2a_4 A^{2/3}}.$$",
+  "Nehmen Sie an, dass das Ergebnis aus (i) durch $Z = \\lambda A$ ($\\lambda \\approx 0.46$) genähert werden kann und dass die Masse des Neutrons gleich der Masse des Protons ist.",
+  "Zeigen Sie durch Betrachtung der Masse pro Nukleon, dass die Atommasse des Kerns mit dem maximalen Wert der Masse pro Nukleon gegeben ist durch\n$$A_s \\approx \\frac{a_2}{2\\lambda^2 a_4}$$\n.",
+  "Zeigen Sie, dass das Modell Folgendes vorhersagt: Da Eisen das Element mit der größten Bindungsenergie pro Teilchen ist, sollte bei Elementen mit Massenzahlen, die größer als die von Brom sind, spontane Spaltung in zwei gleiche Bruchstücke auftreten.",
+  "Sie können die folgenden Angaben verwenden:\n\n| | |\n|---|---|\n| Ordnungszahl von Eisen | $26$ |\n| Atommasse von Eisen | $56$ |\n| Ordnungszahl von Brom | $35$ |\n| Atommasse von Brom | $79$ |"
+ ],
+ "9": [
+  "Ein monochromatischer Lichtstrahl, dessen Wellenlänge und Geschwindigkeit im freien Raum $\\lambda$ bzw. $c$ betragen, wird in zwei getrennte Strahlen aufgeteilt, und jeder von ihnen wird dann durch einen von zwei identischen Wassertrögen der Länge $L$ geleitet. Das Wasser in dem einen Trog ruht, und das Wasser in dem anderen Trog bewegt sich mit der Geschwindigkeit $\\nu$ ($\\ll c$) in Richtung des Lichts. Bestimmen Sie die Phasendifferenz in Abhängigkeit von $L$, $\\lambda$, $\\nu$, $c$ und $n$, wobei $n$ die Brechzahl des ruhenden Wassers ist.\n{{fig:fig9}}"
+ ],
+ "10": [
+  "Ein Photon der Frequenz $\\nu$ wird nach dem Stoß mit einem anfangs ruhenden Elektron um einen Winkel von $90^\\circ$ gestreut. Zeigen Sie, dass seine Frequenz $\\nu'$ nach der Streuung gegeben ist durch\n$$\\nu' = \\frac{m_e c^2}{h\\nu + m_e c^2}\\nu.$$\nBestimmen Sie die kinetische Energie des Rückstoßelektrons nach der Streuung, wenn das Röntgenphoton die Anfangsenergie $50.0\\ \\mathrm{keV}$ hat."
+ ]
+}

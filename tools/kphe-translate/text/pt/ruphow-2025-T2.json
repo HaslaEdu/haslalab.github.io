@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Como se sabe, o rendimento é a razão entre o trabalho útil realizado pela substância de trabalho e a quantidade de calor fornecida a ela. Em termos informais, esse coeficiente mostra com que eficácia o calor proveniente de algum aquecedor é “convertido” em trabalho.\n\nNeste problema, considera-se um ciclo realizado com um gás ideal e constituído por duas isobáricas e duas isocóricas (veja a Fig. 1). O índice adiabático do gás é conhecido e igual a $\\gamma$. Suponha que o calor seja retirado do gás por um refrigerador que opera segundo um ciclo de Carnot inverso entre o gás e o meio ambiente. Sejam $A_{\\mathrm{g}}$ o trabalho realizado pelo gás durante um ciclo descrito acima e $A_{\\mathrm{ref}}$ o trabalho realizado sobre a substância de trabalho do refrigerador durante um ciclo do gás de trabalho. O calor é fornecido ao gás por troca de calor com o meio ambiente. Nesse caso, é natural introduzir, em vez do rendimento, a “eficácia” $\\eta$ do ciclo:\n$$\\eta = \\frac{A_{\\mathrm{g}}}{A_{\\mathrm{ref}}}.$$\n\nConsidere que a variação da temperatura do gás durante um ciclo do refrigerador é desprezível.\n{{fig:fig2}}",
+  "Expresse os calores específicos molares do gás em um processo isobárico, $C_P$, e em um processo isocórico, $C_V$, em termos de $R$ e $\\gamma$.",
+  "Considere que a temperatura máxima no ciclo é igual à temperatura do meio ambiente $T$; no resfriamento isocórico, a temperatura diminui de $T$ para $T - t_1$ e, no resfriamento isobárico, de $T - t_1$ para $T - t$.",
+  "Expresse as razões $p_2/p_1$ e $V_2/V_1$ (notação da Fig. 1) em termos de $T$, $t_1$ e $t$.",
+  "Seja $\\nu$ a quantidade de matéria do gás.",
+  "Expresse o trabalho $A_{\\mathrm{g}}$ em termos de $\\nu$, $R$, $T$, $t_1$ e $t$.",
+  "Para um refrigerador, o coeficiente de desempenho $\\chi$ é definido pela fórmula:\n$$\\chi = \\frac{Q_-}{A_{\\mathrm{ref}}},$$\nem que $Q_-$ é o calor retirado do gás durante um ciclo.",
+  "Encontre $\\chi$ no instante em que a temperatura do gás é $T - \\tau$. Expresse a resposta em termos de $\\tau$ e $T$.",
+  "Encontre $A_{\\mathrm{ref}}$. Expresse a resposta em termos de $\\nu$, $R$, $\\gamma$, $T$, $t_1$ e $t$.",
+  "Introduza a notação $y = t/T$ e $x = t_1/t$.",
+  "Expresse $\\eta$ para o sistema descrito em termos de $x$, $\\gamma$ e $y$. Calcule seu valor para $\\gamma = 5/3$, $x = 0.5$, $y = 0.5$.",
+  "Analisemos agora qual é o $\\eta$ máximo que pode ser obtido para diferentes valores de $y$ e $x$. Admita como fato conhecido que o melhor $\\eta$ é alcançado para $y \\ll 1$.",
+  "Encontre a dependência $\\eta(x)$ para $y \\ll 1$. Expresse a resposta em termos de $\\gamma$ e $x$.",
+  "Se necessário, você pode usar a fórmula $\\ln(1 + \\xi) \\approx \\xi - \\xi^2/2$ para $\\xi \\ll 1$.",
+  "Encontre o valor de $x$ para o qual a eficácia $\\eta$ é máxima. Expresse a resposta em termos de $\\gamma$.",
+  "Encontre a máxima eficácia possível $\\eta_{max}$. Expresse a resposta em termos de $\\gamma$. Calcule seu valor para $\\gamma = 5/3$."
+ ]
+}

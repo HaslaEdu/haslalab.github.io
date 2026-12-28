@@ -1,0 +1,18 @@
+{
+ "T2": [
+  "Der in der Abbildung gezeigte elektrische Stromkreis besteht aus drei Kondensatoren $C_1 = C_2 = C_3 = C$, zwei identischen Widerständen $R_1 = R_2 = R$, einer Gleichspannungsquelle $\\mathcal{E}$ mit dem Innenwiderstand null und einem Schalter $K$. Solange der Schalter offen war, waren die Kondensatoren ungeladen.\n\nBezeichne mit $t$ die Zeit nach dem Schließen des Schalters, mit $q_1$, $q_2$ und $q_3$ die Ladungen der Kondensatoren und mit $I_1$, $I_2$ und $I_3$ die Ströme in ihnen $(I = dq/dt)$, entsprechend ihren Nummern.\n\n{{fig:fig1}}",
+  "Finde die Ladungen der Kondensatoren $q_{1_0}$, $q_{2_0}$ und $q_{3_0}$ für $t\\to 0$.",
+  "Finde die Ladungen der Kondensatoren $q_{1_\\infty}$, $q_{2_\\infty}$ und $q_{3_\\infty}$ für $t\\to\\infty$.",
+  "Finde die Wärmemenge $Q_0$, die im System während der Zeit $t\\to 0$ frei wird.",
+  "Finde die Wärmemenge $Q_\\infty$, die im System während der Zeit $t\\to\\infty$ frei wird.",
+  "Finden wir nun die Zeitabhängigkeit der Ladung des ersten Kondensators $q_1(t)$.",
+  "Drücke $I_2$ mithilfe der ersten kirchhoffschen Regel für den Knoten $A$ durch $I_1$, $q_1$, $R$ und $C$ aus.",
+  "Drücke $q_2$ mithilfe der zweiten kirchhoffschen Regel für die Masche $ABCD$ durch $I_1$, $q_1$, $R$ und $C$ aus.\n\nFinde außerdem $I_2$, indem du $q_2$ nach der Zeit ableitest. Drücke die Antwort durch $\\frac{dI_1}{dt}$, $I_1$, $R$ und $C$ aus.",
+  "Zeige durch Gleichsetzen der in den Teilen A5 und A6 erhaltenen Ausdrücke für $I_2$, dass die Differentialgleichung, die die Abhängigkeit $q_1(t)$ beschreibt, die folgende Form hat\n$$\\alpha\\frac{d^2q_1}{dt^2} + \\beta\\frac{dq_1}{dt} + q_1 = 0.$$\nDrücke außerdem $\\alpha$ und $\\beta$ durch $R$ und $C$ aus.",
+  "Von nun an sei bekannt, dass die Lösung dieser Differentialgleichung in der Form\n$$q_1(t) = Ae^{\\lambda t},$$\nzu suchen ist, wobei $\\lambda$ nur von $R$ und $C$ und $A$ von den Anfangsbedingungen abhängt.",
+  "Finde $\\lambda_1$ und $\\lambda_2$, die die in Teil A7 erhaltene Gleichung erfüllen. Drücke die Antworten durch $R$ und $C$ aus. Bezeichne den größeren der Werte mit $\\lambda_1$.",
+  "Tatsächlich wird die Abhängigkeit $q_1(t)$ als Summe der gefundenen Lösungen dargestellt\n$$q_1(t) = A_1e^{\\lambda_1 t} + A_2e^{\\lambda_2 t}$$",
+  "Finde aus den Anfangsbedingungen $A_1$ und $A_2$. Drücke die Antworten durch $C$ und $\\mathcal{E}$ aus.",
+  "Finde die Wärmemengen $Q_{R_1}$ und $Q_{R_2}$, die in den Widerständen während der Zeit $t\\to\\infty$ frei werden. Drücke die Antworten durch $C$ und $\\mathcal{E}$ aus.\n\n*Anmerkung:* $\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$"
+ ]
+}

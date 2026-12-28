@@ -1,0 +1,21 @@
+{
+ "T7": [
+  "Dans ce problème, vous devez étudier comment la longueur de l'ombre d'une boule noire légère, attachée par un fil au fond d'un large récipient et éclairée par la lumière du Soleil, dépend du niveau $h$ du liquide transparent dans le récipient. La longueur de l'ombre est définie comme la distance maximale entre les points de son contour. Supposez que la poussée d'Archimède agissant sur la boule dans l'air est suffisante pour maintenir le fil tendu.\n\nDans la suite, utilisez les notations suivantes :\n1. Longueur du fil $l$\n2. Rayon de la boule $R$\n3. Angle d'incidence des rayons sur la surface du liquide $\\alpha$\n4. Angle de réfraction des rayons $\\beta$\n5. Longueur de l'ombre $L$\n\nLe graphique montre la dépendance de la longueur de l'ombre en fonction du niveau du liquide dans le récipient.\n\n{{fig:fig1}}\n\n**Partie A. Avant la cassure**",
+  "Exprimez $L$ en fonction de $R$ et $\\alpha$ pour $h = 0$.",
+  "Soit $h_1$ le niveau de l'eau dans le récipient au moment où commence la cassure du graphique.",
+  "Exprimez $L$ en fonction de $R$, $\\alpha$, $\\beta$, $l$ et $h$ pour $0 < h < h_1$.",
+  "Exprimez $h_1$ en fonction de $l$, $R$, $\\alpha$ et $\\beta$.",
+  "**Partie B. Étude de la cassure**\n\nSoit $h_2$ le niveau de l'eau au moment où la cassure se transforme en la partie linéaire de la dépendance.",
+  "Pour $h_1 < h < h_2$, obtenez la dépendance de la longueur de l'ombre en fonction de $l$, $R$, $\\alpha$, $\\beta$ et $h$.",
+  "Exprimez $h_2$ en fonction de $l$, $R$, $\\alpha$, $\\beta$.",
+  "**Partie C. Partie linéaire**\n\nSoit $h_3$ le niveau du liquide au moment où la longueur de l'ombre cesse de varier.",
+  "Cette partie étant linéaire, la dépendance $L(h)$ a la forme $L = L_0 - kh$. Exprimez $L_0$ et $k$ en fonction de $l$, $R$, $\\alpha$ et $\\beta$.",
+  "Exprimez la longueur minimale de l'ombre en fonction de $l$, $R$, $\\alpha$ et $\\beta$.",
+  "Exprimez $h_3$ en fonction de $l$, $R$, $\\alpha$ et $\\beta$.",
+  "**Partie D. Valeurs numériques**",
+  "Trouvez les valeurs numériques de $\\cos\\alpha$ et $\\cos\\beta$.",
+  "Trouvez le rayon $R$ de la boule.",
+  "Trouvez l'indice de réfraction $n$ du liquide.",
+  "Trouvez la longueur $l$ du fil."
+ ]
+}

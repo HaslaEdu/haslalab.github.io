@@ -1,0 +1,17 @@
+{
+ "2": [
+  "In dieser Aufgabe werden elektrische Stromkreise mit einem nichtlinearen Element untersucht, dessen Strom-Spannungs-Kennlinie in Abb. 1 gezeigt ist.\n\nDie Strom-Spannungs-Kennlinie des nichtlinearen Elements besteht aus zwei Abschnitten:\n1. $I = I_0 \\cdot (U/U_0)$ für $U \\le U_0$, wobei $I_0 = 10\\ \\mathrm{mA}$ und $U_0 = 5\\ \\mathrm{V}$.\n2. $I = I_0 = \\mathrm{const}$ für $U \\ge U_0$.\n{{fig:fig2a}}",
+  "**Teil A. Gleichstromkreis (3,0 Punkte)**\n\nAbb. 2 zeigt einen elektrischen Stromkreis aus Widerständen mit den Werten $R$, $2R$, $4R$, $6R$ und $8R$, einer idealen Gleichspannungsquelle $\\mathcal{E}$ und dem oben beschriebenen nichtlinearen Element. In diesem Teil der Aufgabe wird untersucht, wie der Strom durch das nichtlineare Element von der Spannung der Quelle abhängt.\n{{fig:fig2b}}",
+  "Da der Stromkreis, abgesehen von dem Teil zwischen den Knoten $A$ und $B$, ausschließlich aus Gleichspannungsquellen und Widerständen besteht, lässt sich die Abhängigkeit des Stroms $I_{AB}$, der vom Knoten $A$ zum Knoten $B$ fließt, von der Spannung $U_{AB} = \\varphi_A - \\varphi_B$ an diesem Teil des Stromkreises in einer Form schreiben, die nicht von dem zwischen den Knoten $A$ und $B$ angeschlossenen Element abhängt:\n$$I_{AB} = \\frac{\\mathcal{E}_0 - U_{AB}}{r_0}.$$\nBestimme $\\mathcal{E}_0$ und $r_0$. Drücke deine Antworten durch $\\mathcal{E}$ und $R$ aus.",
+  "Finde den Strom $I_{AB}$ als Funktion von $\\mathcal{E}$. Drücke deine Antwort durch $\\mathcal{E}_0$, $r_0$, $R$, $U_0$ und $I_0$ aus.",
+  "Finde die im nichtlinearen Element umgesetzte Leistung $P_{\\mathrm{NE}}$ als Funktion von $\\mathcal{E}$. Drücke deine Antwort durch $\\mathcal{E}$, $R$, $U_0$ und $I_0$ aus.",
+  "Skizziere einen qualitativen Graphen von $P_{\\mathrm{NE}}(\\mathcal{E})$. Kennzeichne alle charakteristischen Punkte im Graphen und berechne die zugehörigen Werte.",
+  "**Teil B. Stromkreis mit einem Kondensator (5,0 Punkte)**\n\nDie Abbildung zeigt einen elektrischen Stromkreis, in dem eine ideale Spannungsquelle $\\mathcal{E}$, ein Widerstand $R = 500\\ \\Omega$, ein Kondensator der Kapazität $C = 100\\ \\mu\\mathrm{F}$ und das nichtlineare Element in Reihe geschaltet sind, zusammen mit einem Schalter $K$. Anfangs ist der Schalter offen und der Kondensator ungeladen. Zum Anfangszeitpunkt $t = 0$ wird der Schalter geschlossen.\n{{fig:fig2c}}\n\nDie elektromotorische Kraft (EMK) der Quelle sei $\\mathcal{E} = 6\\ \\mathrm{V}$.",
+  "Finde den Strom $I_C(t)$ durch den Kondensator als Funktion der Zeit $t$. Drücke deine Antwort durch $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ und $t$ aus.",
+  "Welche Wärmemenge $Q_{\\mathrm{NE}}$ wird im nichtlinearen Element während der Zeit frei, die vergeht, bis sich ein stationärer Strom einstellt? Drücke deine Antwort durch $\\mathcal{E}$, $R$, $U_0$, $I_0$ und $C$ aus. Finde den Zahlenwert.",
+  "Nach welcher Zeit $\\tau$ erreicht die im nichtlinearen Element frei gewordene Wärme $80\\%$ von $Q_{\\mathrm{NE}}$? Drücke deine Antwort durch $R$, $U_0$, $I_0$ und $C$ aus. Finde den Zahlenwert.",
+  "Nun beträgt die EMK der Quelle $\\mathcal{E} = 12\\ \\mathrm{V}$.",
+  "Finde den Strom $I_C(t)$ durch den Kondensator als Funktion der Zeit $t$. Drücke deine Antwort durch $\\mathcal{E}$, $R$, $U_0$, $I_0$, $C$ und $t$ aus.",
+  "Welche Wärmemenge $Q_{\\mathrm{NE}}$ wird im nichtlinearen Element während der Zeit frei, die vergeht, bis sich ein stationärer Strom einstellt? Finde den Zahlenwert mit einer Genauigkeit von mindestens $1\\%$."
+ ]
+}

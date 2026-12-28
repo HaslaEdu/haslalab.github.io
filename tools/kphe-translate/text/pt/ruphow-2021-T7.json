@@ -1,0 +1,21 @@
+{
+ "T7": [
+  "Neste problema, você deve investigar como o comprimento da sombra de uma bola preta leve, presa por um fio ao fundo de um recipiente largo e iluminada pela luz do Sol, depende do nível $h$ do líquido transparente no recipiente. O comprimento da sombra é definido como a distância máxima entre os pontos de seu contorno. Considere que o empuxo de Arquimedes que atua sobre a bola no ar é suficiente para manter o fio esticado.\n\nA seguir, use a seguinte notação:\n1. Comprimento do fio $l$\n2. Raio da bola $R$\n3. Ângulo de incidência dos raios na superfície do líquido $\\alpha$\n4. Ângulo de refração dos raios $\\beta$\n5. Comprimento da sombra $L$\n\nO gráfico mostra a dependência do comprimento da sombra com o nível do líquido no recipiente.\n\n{{fig:fig1}}\n\n**Parte A. Antes da quebra**",
+  "Expresse $L$ em função de $R$ e $\\alpha$ para $h = 0$.",
+  "Seja $h_1$ o nível da água no recipiente no instante em que começa a quebra do gráfico.",
+  "Expresse $L$ em função de $R$, $\\alpha$, $\\beta$, $l$ e $h$ para $0 < h < h_1$.",
+  "Expresse $h_1$ em função de $l$, $R$, $\\alpha$ e $\\beta$.",
+  "**Parte B. Estudo da quebra**\n\nSeja $h_2$ o nível da água no instante em que a quebra passa para o trecho linear da dependência.",
+  "Para $h_1 < h < h_2$, obtenha a dependência do comprimento da sombra com $l$, $R$, $\\alpha$, $\\beta$ e $h$.",
+  "Expresse $h_2$ em função de $l$, $R$, $\\alpha$, $\\beta$.",
+  "**Parte C. Trecho linear**\n\nSeja $h_3$ o nível do líquido no instante em que o comprimento da sombra deixa de variar.",
+  "Como esse trecho é linear, a dependência $L(h)$ tem a forma $L = L_0 - kh$. Expresse $L_0$ e $k$ em função de $l$, $R$, $\\alpha$ e $\\beta$.",
+  "Expresse o comprimento mínimo da sombra em função de $l$, $R$, $\\alpha$ e $\\beta$.",
+  "Expresse $h_3$ em função de $l$, $R$, $\\alpha$ e $\\beta$.",
+  "**Parte D. Valores numéricos**",
+  "Determine os valores numéricos de $\\cos\\alpha$ e $\\cos\\beta$.",
+  "Determine o raio $R$ da bola.",
+  "Determine o índice de refração $n$ do líquido.",
+  "Determine o comprimento $l$ do fio."
+ ]
+}

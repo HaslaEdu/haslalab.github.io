@@ -1,0 +1,66 @@
+{
+ "1": [
+  "Ein Rad vom Radius $R$ dreht sich im Uhrzeigersinn mit konstanter Winkelgeschwindigkeit $\\omega$ um eine feste horizontale Achse. Das Rad steht vertikal, und sein tiefster Punkt berührt den Boden. Ein kleines Teilchen wird von einem Punkt auf dem Umfang losgelassen. Der Radius zum Ablösepunkt bildet einen Winkel $\\theta$ oberhalb der Horizontalen, wie gezeigt.\n{{fig:fig1}}",
+  "Zeigen Sie, dass die maximale Höhe, die das Teilchen über dem Boden erreicht, gegeben ist durch\n$$H = R + R\\sin\\theta + \\frac{\\omega^2 R^2 \\cos^2\\theta}{2g}.$$",
+  "Bestimmen Sie den Abwurfwinkel $\\theta_p$, für den die erreichte maximale Höhe am größten ist.",
+  "Bestimmen Sie die Bedingung für $\\omega$, unter der kein optimaler Abwurfwinkel $\\theta_p > 0$ existiert. Erklären Sie die physikalische Bedeutung dieser Bedingung.",
+  "Ein Zug startet an einem Bahnhof aus der Ruhe und muss eine Strecke $L$ entlang eines geraden horizontalen Gleises zurücklegen, bevor er an einem anderen Bahnhof zum Stillstand kommt. Die maximale Beschleunigung ist $a$, und die maximale Verzögerung ist $-a$. Bestimmen Sie die minimale Zeit, die der Zug benötigt, um die Strecke $L$ zurückzulegen."
+ ],
+ "2": [
+  "Ein homogener Reifen der Masse $M$ und vom Radius $R$ bewegt sich anfangs horizontal mit der Geschwindigkeit $u$, ohne sich zu drehen, auf einer rauen horizontalen Fläche. Die Gleitreibungszahl zwischen dem Reifen und der Fläche beträgt $\\mu_k$. Das Trägheitsmoment des Reifens bezüglich seines Schwerpunkts ist $I = MR^2$. Der Reifen rutscht anfangs auf der Fläche, rollt aber schließlich, ohne zu rutschen.\n{{fig:fig2a}}",
+  "Zeigen Sie, dass die Geschwindigkeit des Schwerpunkts beim Einsetzen des reinen Rollens $v = u/2$ beträgt.",
+  "Bestimmen Sie die Zeit, bis der Reifen aufhört zu rutschen, und die horizontale Strecke, die sein Schwerpunkt während der Rutschphase zurücklegt.",
+  "Bestimmen Sie die Änderungen der gesamten kinetischen Energie des Reifens und seines Drehimpulses bezüglich des Schwerpunkts während dieser Phase.",
+  "Der Reifen rollt anschließend, ohne zu rutschen, auf eine ruhende vertikale Stufe der Höhe $h$ zu, wobei $0 < h < R$ gilt. Der Reifen stößt inelastisch mit der oberen Kante $P$ der Stufe zusammen. Der Stoß erfolgt während einer sehr kurzen Kontaktzeit, und der Kontaktpunkt rutscht nicht.\n{{fig:fig2b}}",
+  "Bestimmen Sie den Drehimpuls des Reifens bezüglich $P$ unmittelbar nach dem Stoß.",
+  "Bestimmen Sie damit die Winkelgeschwindigkeit $\\omega'$ des Reifens um seinen Schwerpunkt unmittelbar nach dem Stoß.",
+  "Bestimmen Sie die minimale Geschwindigkeit des Reifens unmittelbar vor dem Stoß, die erforderlich ist, damit er die Stufe hinaufgelangt."
+ ],
+ "3": [
+  "Die Raumladungsdichte ist gegeben durch\n$$\\rho(x, y, z) = \\begin{cases} 2\\alpha z, & |z| \\le L, \\\\ 0, & |z| > L, \\end{cases}$$\nwobei $\\alpha > 0$ und $L > 0$ Konstanten sind.",
+  "Bestimmen Sie das elektrische Feld $\\mathbf{E}$ überall im Raum.",
+  "Bestimmen Sie das elektrische Potential $V$ überall und setzen Sie dabei $V(0) = 0$. Erklären Sie, warum diese Annahme zulässig ist.",
+  "Berechnen Sie die gesamte pro Flächeneinheit gespeicherte elektrostatische Energie, wobei die Fläche parallel zur $xy$-Ebene gemessen wird."
+ ],
+ "4": [
+  "Betrachten Sie die folgende Schaltung. Eine Wechselspannungsquelle legt am Eingang des Netzwerks eine Spannung $V_{\\mathrm{source}}(t) = V_a\\cos(\\omega t)$ an.\n{{fig:fig4}}",
+  "Es bezeichne $V_n$ die komplexe Spannungsamplitude am $n$-ten Knoten, gemessen relativ zum gemeinsamen Rückleiter. Zeigen Sie, dass gilt:\n$$V_{n+1} - (2 - \\omega^2 LC)V_n + V_{n-1} = 0.$$",
+  "Angenommen, die Spannungsamplituden erfüllen $V_n = V_a e^{in\\theta}$, wobei $\\theta$ reell ist. Bestimmen Sie die maximale Kreisfrequenz $\\omega_{\\mathrm{max}}$, für die eine solche Lösung möglich ist.",
+  "Die Eingangsimpedanz des halbunendlichen Netzwerks ist durch $Z_{\\mathrm{in}} = V_0/I_0$ definiert, wobei $I_0$ der von der Quelle gelieferte komplexe Strom ist. Bestimmen Sie $Z_{\\mathrm{in}}$ als Funktion von $\\omega$, $L$ und $C$."
+ ],
+ "5": [
+  "Eine feste Menge eines idealen zweiatomigen Gases mit $n$ Mol durchläuft einen Kreisprozess, der durch die Punkte $A$, $B$ und $C$ in einem Volumen-Temperatur-Diagramm dargestellt ist. Die Zustände sind $A = (V_0, T_0)$, $B = (V_0, 3T_0)$ und $C = (2V_0, 3T_0)$, wobei jedes Koordinatenpaar in der Reihenfolge $(V, T)$ geschrieben ist. Der Kreisprozess ist $A \\to B \\to C \\to A$, und der Weg $C \\to A$ ist im Diagramm eine gerade Linie. Die molaren Wärmekapazitäten sind $C_P = \\frac{7}{2}R$ und $C_V = \\frac{5}{2}R$.\n{{fig:fig5}}",
+  "Berechnen Sie die dem Gas während $A \\to B$ zugeführte Wärme.",
+  "Berechnen Sie die dem Gas während $B \\to C$ zugeführte Wärme.",
+  "Zeigen Sie, dass der Druck entlang der geraden Linie, die $A$ und $C$ verbindet, gegeben ist durch\n$$P = nRT_0\\left(\\frac{2}{V_0} - \\frac{1}{V}\\right).$$",
+  "Berechnen Sie die vom Gas während $C \\to A$ verrichtete Arbeit.",
+  "Bestimmen Sie die dem Gas während $C \\to A$ zugeführte Wärme.",
+  "Berechnen Sie damit den thermischen Wirkungsgrad des Kreisprozesses und geben Sie Ihr Ergebnis in exakter Form an."
+ ],
+ "6": [
+  "Ein homogener horizontaler Stab der Masse $m$ liegt auf zwei identischen horizontalen zylindrischen Walzen, deren Achsen einen Abstand von $2L$ haben. Die Walzen drehen sich in entgegengesetzten Richtungen, sodass die Reibung an der linken Walze nach rechts und die Reibung an der rechten Walze nach links wirkt. Die Gleitreibungszahl zwischen dem Stab und jeder Walze beträgt $\\mu$. Der Schwerpunkt des Stabs wird horizontal um eine kleine Strecke $x$ vom Mittelpunkt zwischen den Walzen nach rechts ausgelenkt.\n{{fig:fig6a}}",
+  "Zeigen Sie, dass der Schwerpunkt des Stabs eine harmonische Schwingung ausführt, und bestimmen Sie deren Periodendauer.",
+  "Der Tisch, auf dem die Walzen stehen, wird mit derselben Frequenz wie der in Teil (i) gefundenen horizontal gerüttelt. Beschreiben Sie die Bewegung des Stabs.",
+  "Eine homogene Vollkugel der Masse $m$ und vom Radius $r$ wird in eine feste halbkreisförmige Mulde vom Radius $R$ gelegt, wobei $R > r$ gilt. Die Mulde liegt in einer vertikalen Ebene. Die Kugel rollt, ohne zu rutschen, entlang der Innenfläche. Sie wird leicht aus ihrer tiefsten Gleichgewichtslage ausgelenkt und aus der Ruhe losgelassen. Es bezeichne $\\theta$ ihre Winkelauslenkung aus der tiefsten Lage.\n{{fig:fig6b}}",
+  "Zeigen Sie, dass die gesamte kinetische Energie der Kugel gegeben ist durch\n$$K = \\frac{7}{10}m(R-r)^2\\left(\\frac{d\\theta}{dt}\\right)^2.$$",
+  "Zeigen Sie unter der Voraussetzung, dass die mechanische Energie erhalten bleibt, dass die Kugel für kleine Winkelauslenkungen eine harmonische Schwingung ausführt und dass ihre Periodendauer\n$$T = 2\\pi\\sqrt{\\frac{\\alpha(R-r)}{g}},$$\nbeträgt, wobei $\\alpha$ eine zu bestimmende Konstante ist."
+ ],
+ "8": [
+  "Eine homogene biegsame Saite der Masse $M$ und der Länge $L$ ist an einem Ende an einer festen vertikalen Achse befestigt. Am anderen Ende ist ein Teilchen der Masse $m$ befestigt. Die Saite rotiert in einer horizontalen Ebene mit konstanter Winkelgeschwindigkeit $\\omega$ und bleibt während ihrer gesamten Bewegung gerade und gespannt. Es bezeichne $r$ den radialen Abstand von der Drehachse. Die lineare Massendichte und das Massenverhältnis sind definiert als\n$$\\mu = \\frac{M}{L}, \\qquad \\gamma = \\frac{m}{M}.$$\n{{fig:fig8}}",
+  "Zeigen Sie, dass die Spannkraft in der Saite im Abstand $r$ von der Achse gegeben ist durch\n$$T(r) = \\frac{\\mu\\omega^2}{2}\\left[(1+2\\gamma)L^2 - r^2\\right].$$",
+  "An dem an der Achse befestigten Ende der Saite wird eine kleine transversale Störung erzeugt. Die Störung breitet sich entlang der Saite radial nach außen aus. Nehmen Sie an, dass die Störung so klein ist, dass die Verteilung der Spannkraft im Gleichgewicht unverändert bleibt.",
+  "Berechnen Sie die Zeit, die die Störung benötigt, um von $r = 0$ nach $r = L$ zu gelangen.",
+  "Bestimmen Sie die radiale Position $r(t)$ der laufenden Störung als Funktion der Zeit. Vergleichen Sie ihr Verhalten für $m = 0$ und $m > 0$."
+ ],
+ "9": [
+  "Ein Photon der anfänglichen Wellenlänge $\\lambda_0 = 1.70\\times 10^{-11}\\ \\mathrm{m}$ (aus dem Gedächtnis wiedergegebener Wert, unsicher) wird durch Compton-Streuung an einem anfangs ruhenden freien Elektron gestreut. Die Änderung der Wellenlänge ist gegeben durch\n$$\\Delta\\lambda = \\frac{h}{m_e c}(1-\\cos\\theta),$$\nwobei $\\theta$ der Streuwinkel ist. Die Energieniveaus eines wasserstoffähnlichen Heliumions, $\\mathrm{He}^+$, sind gegeben durch\n$$E_n = -\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},$$\nwobei $Z$ die Ordnungszahl und $n$ die Hauptquantenzahl ist.",
+  "Bestimmen Sie die maximale Wellenlänge $\\lambda_{\\mathrm{max}}$ des gestreuten Photons.",
+  "Bestimmen Sie, ob das gestreute Photon bei seiner maximalen Wellenlänge genügend Energie hat, um das Heliumion aus seinem Grundzustand zu ionisieren.",
+  "Ein Photon regt das Heliumion aus seinem Grundzustand auf $n = 2$ an. Bestimmen Sie die Wellenlänge des Photons, das emittiert wird, wenn das Ion von $n = 2$ auf $n = 1$ zurückkehrt."
+ ],
+ "10": [
+  "Ein Teilchen der Ruhemasse $m$ ruht anfangs im Laborsystem. Ab der Zeit $t = 0$ wirkt im Laborsystem eine konstante Kraft vom Betrag $F$ auf das Teilchen.",
+  "Leiten Sie mithilfe des relativistischen Impulses einen Ausdruck für die Geschwindigkeit $v(t)$ des Teilchens her. Bestimmen Sie die Geschwindigkeit in den Grenzfällen $t \\ll mc/F$ und $t \\gg mc/F$.",
+  "Ein instabiles Teilchen bewegt sich mit der Geschwindigkeit $v$ relativ zu einem Laborbeobachter. Das Teilchen zerfällt in zwei Photonen, die im Laborsystem gleiche Energien haben und symmetrisch zur ursprünglichen Bewegungsrichtung des Teilchens emittiert werden. Der Winkel zwischen den Ausbreitungsrichtungen der beiden Photonen ist $\\theta$.\n{{fig:fig10}}\n\nZeigen Sie, dass\n$$\\theta = 2\\cos^{-1}\\left(\\frac{v}{c}\\right).$$"
+ ]
+}

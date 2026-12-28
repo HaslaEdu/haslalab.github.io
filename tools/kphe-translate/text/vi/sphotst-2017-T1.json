@@ -1,0 +1,68 @@
+{
+ "1": [
+  "Một quả bi-a là một quả cầu cứng có khối lượng riêng đồng đều, khối lượng $m$ và bán kính $r$. Nó lăn không trượt trên một bàn bi-a bọc nỉ. Quả bi-a chuyển động thẳng về phía thành bàn và va vào phần gờ nhô ra (xem **Hình 1.1** và **Hình 1.2**).\n\nXác định độ cao $h$ của phần gờ nhô ra sao cho quả bi-a lăn không trượt ngay sau va chạm. Nêu và giải thích mọi giả thiết bổ sung cần thiết.\n\n{Có thể lưu ý rằng mômen quán tính của một vỏ cầu mỏng khối lượng $M$, bán kính $R$ đối với trục đi qua tâm của nó là $\\frac{2}{3}MR^2$.}\n{{fig:fig1a}}\n{{fig:fig1b}}"
+ ],
+ "2": [
+  "Một chất điểm khối lượng $m$ trượt trên một đường cong parabol không ma sát, trong trọng trường đều $g$. Đường cong vẽ ở **Hình 2.1** có phương trình $y = \\frac{x^2}{L}$, trong đó $L$ là hằng số.\n{{fig:fig2}}",
+  "Thiết lập biểu thức của năng lượng toàn phần $E_{\\mathrm{parabolic}}$ của chất điểm, chỉ là hàm của $x$ và $\\dot{x}$, đạo hàm theo thời gian của $x$.",
+  "Chứng tỏ rằng chuyển động của chất điểm chỉ **gần đúng** là dao động điều hòa, và tìm chu kì $T_{\\mathrm{approx}}$.",
+  "Thay cho đường cong parabol không ma sát, ta muốn tìm đường đẳng thời (tautochrone) không ma sát, trên đó một chất điểm sẽ dao động với cùng một chu kì bất kể nó được thả từ đâu (tức là chu kì không phụ thuộc biên độ, giống như đối với một dao động tử điều hòa).\n\nGọi chu kì dao động này là $T_0$.\n\n(Chú thích: Trong tiếng Hi Lạp, *tauto-* nghĩa là “cùng, như nhau” (ví dụ: tautology – phép trùng lặp), còn *chrone* nghĩa là “thời gian” (ví dụ: chronology – niên đại học).)",
+  "Định nghĩa độ dài cung $s$ là biến số cho khoảng cách dọc theo đường cong tính từ gốc tọa độ. Thiết lập biểu thức của năng lượng toàn phần $E_{\\mathrm{tautochrone}}$ của chất điểm, viết chỉ là hàm của $s$ và $\\dot{s}$, đạo hàm theo thời gian của $s$. {Gợi ý: Nếu gặp bế tắc, một chút phân tích thứ nguyên có thể hữu ích và thậm chí có thể giúp bạn được thêm điểm!}",
+  "Suy ra các phương trình tham số xác định đường đẳng thời, tức là các biểu thức $x(\\theta), y(\\theta)$, trong đó góc $\\theta$ liên hệ với độ dốc của đường cong, tức là $\\tan\\theta = \\frac{dy}{dx}$."
+ ],
+ "3": [
+  "Một máy thổi bong bóng tạo ra một bong bóng xà phòng hình cầu có đường kính $5\\ \\mathrm{cm}$ và bề dày $0.5\\ \\mathrm{\\mu m}$, đồng thời làm tăng điện thế của bong bóng thêm $+10\\ \\mathrm{V}$ trong khi bong bóng được tạo ra. Bong bóng bay lơ lửng một lúc rồi co sụp lại thành một giọt.\n\nƯớc tính điện thế của giọt. Nêu và giải thích mọi giả thiết bổ sung cần thiết."
+ ],
+ "4": [
+  "Xác định điều kiện cần và đủ để máy dò trong sơ đồ mạch điện ở **Hình 4.1** không thu được tín hiệu nào (tín hiệu bằng không), khi điện áp xoay chiều có biên độ $V_0$ và tần số góc $\\omega$. Hãy nhận xét về đáp án của bạn.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Hệ quy chiếu S’ chuyển động với vận tốc $v$ so với hệ quy chiếu quán tính S, như trong **Hình 5.1**. Tọa độ trong S và S’ lần lượt là $(x, t)$ và $(x', t')$. Vận tốc $v$ hướng theo chiều dương của trục $x$ và nhỏ hơn tốc độ ánh sáng $c$.\n\nTại $t = t' = 0$, ta có $x = x' = 0$, sao cho các gốc tọa độ O và O’ của hai hệ trùng nhau.\n{{fig:fig5}}\n\nCó một nguồn sóng đặt cố định tại gốc O của hệ S. Nguồn phát sóng có tần số $f$ và tốc độ $u$, do Alice, một quan sát viên (đứng yên) trong hệ S, đo được.\n\nBob là một quan sát viên (đứng yên) trong hệ S’.\n\nAlice nhận thấy nguồn sóng phát ra một xung tại $(x_1, t_1) = (0, 0)$.",
+  "Theo Bob, tọa độ $(x_1', t_1')$ của sự kiện này là bao nhiêu?",
+  "Alice nhận thấy xung tiếp theo từ nguồn tại $(x_2, t_2) = (0, T)$.",
+  "Viết biểu thức của $T$.",
+  "Theo Bob, tọa độ $(x_2', t_2')$ của sự kiện này là bao nhiêu?",
+  "Để đánh giá tần số của nguồn sóng từ hệ quy chiếu của mình, Bob có thể tính khoảng thời gian giữa hai xung.",
+  "Theo Bob, tốc độ $u'$ của sóng là bao nhiêu?",
+  "Chứng minh rằng tần số do Bob xác định được là\n\n$$f' = f\\cdot\\left(1 - \\frac{v}{u}\\right)\\cdot\\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2} \\qquad (5.1)$$",
+  "Giải thích cách thu được, từ *phương trình 5.1*, biểu thức của độ dịch Doppler tương đối tính cho sóng điện từ.",
+  "Giới hạn $c \\to \\infty$ của *phương trình 5.1* ứng với điều gì?"
+ ],
+ "6": [
+  "Trong pha siêu lỏng, các hạt chuyển động với độ nhớt bằng không. Trong bài này, ta khảo sát một mô hình lí thuyết của Lev Landau (Giải Nobel Vật lí năm 1962) về việc lực cản có thể không tồn tại trong chất siêu lỏng như thế nào. Ý tưởng cơ bản là nếu các hạt **không** tương tác thì sẽ không có sự tiêu tán hay lực cản.\n\nTa mô tả một phép tương tự để làm rõ hơn điều bạn cần hình dung. (Chú thích: Hi vọng điều này không làm bạn rối thêm!) Một nơtron bay qua chân không lượng tử có thể “tương tác” với chân không để phân rã thành một proton và một electron (và một nơtrinô). Với một hạt vi mô chuyển động trong chất lỏng, giả sử tương tác của hạt với chất lỏng tạo ra một chuẩn hạt, mà bạn hãy coi như một hạt thông thường. (Chú thích: Thuật ngữ chuẩn hạt được dùng để chỉ rằng “hạt” được tạo ra là kết quả của một kích thích tập thể, tương tự như phonon là kết quả của dao động mạng trong chất rắn.)\n\nCho hạt vi mô chuyển động trong chất lỏng có khối lượng $M$, và có vận tốc $\\underline{\\boldsymbol{u}}$ và $\\underline{\\boldsymbol{v}}$ lần lượt trước và sau khi tương tác với chất lỏng. Kí hiệu năng lượng và động lượng của chuẩn hạt được tạo ra lần lượt là $\\varepsilon$ và $\\underline{\\boldsymbol{p}}$. Lưu ý rằng các đại lượng gạch dưới là các vectơ.",
+  "Viết (các) phương trình liên hệ các đại lượng khác nhau đã nêu ở trên, và biện minh cho tính đúng đắn của chúng.",
+  "Chứng minh rằng (các) phương trình ở câu (a) chỉ có thể được thỏa mãn nếu\n\n$$u > \\min_p \\frac{\\varepsilon(p)}{p}$$\n\ntrong đó $u = |\\underline{\\boldsymbol{u}}|$ và $p = |\\underline{\\boldsymbol{p}}|$.",
+  "Bằng cách xét rằng hạt vi mô thực ra có thể là một hạt của chất lỏng, hãy thảo luận cách thu được một “tiêu chuẩn siêu lỏng” để quyết định một hệ có ở pha siêu lỏng hay không, dựa trên hệ thức tán sắc của chuẩn hạt $\\varepsilon(p)$.",
+  "Áp dụng tiêu chuẩn này cho một hệ trong đó các chuẩn hạt khối lượng $m$ tuân theo:",
+  "phổ của hạt tự do $\\varepsilon = \\frac{p^2}{2m}$",
+  "phổ gọi là phổ Bogoliubov $\\varepsilon = p\\sqrt{c^2 + \\frac{p^2}{4m^2}}$",
+  "phổ của heli-4 lỏng ở nhiệt độ $2.0\\ \\mathrm{K}$, cho trong **Hình 6.1**\n{{fig:fig6}}"
+ ],
+ "7": [
+  "Xét một khí lí tưởng đơn nguyên tử trong không gian hai chiều, bị giam trong một “hộp” có diện tích $A$, như trong **Hình 7.1**. Mỗi nguyên tử có khối lượng $m$. Số nguyên tử của khí là $N$ và nhiệt độ của khí là $T$.\n{{fig:fig7}}",
+  "Giải thích rõ vì sao xác suất vô cùng bé $d^2P(v_x, v_y)$ để một nguyên tử có vận tốc trong khoảng $([v_x, v_x + dv_x], [v_y, v_y + dv_y])$ được cho bởi\n\n$$d^2P(v_x, v_y) = C\\exp\\left(-\\frac{m(v_x^2 + v_y^2)}{2k_BT}\\right)dv_x\\,dv_y$$",
+  "Và xác định biểu thức của $C$. {Gợi ý: Có thể dùng đồng nhất thức $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$.}",
+  "Suy ra biểu thức của xác suất vô cùng bé $dP_v$ để một nguyên tử có tốc độ nằm giữa $v$ và $(v + dv)$.",
+  "Về mặt thực nghiệm, có thể loại bỏ nhanh (trong khoảng thời gian $\\tau$) tất cả các hạt có tốc độ $v > \\sqrt{\\frac{2\\eta k_BT}{m}}$ mà không ảnh hưởng đến các hạt khác.",
+  "Thiết lập biểu thức của số nguyên tử $N'$ còn lại trong hộp sau quá trình này, là hàm của tham số $\\eta$.",
+  "Vẽ phác đồ thị biểu diễn sự biến thiên của $\\frac{N'}{N}$ theo $\\eta$.",
+  "Thiết lập biểu thức của năng lượng toàn phần của khí còn lại trong hộp, theo $m, N, T, \\eta$.",
+  "Khí sẽ tái cân bằng nhiệt sau thời gian $t \\gg \\tau$ và đạt nhiệt độ cân bằng mới $T'$.",
+  "Giải thích định tính vì sao xảy ra sự lạnh đi.",
+  "Thiết lập biểu thức của $T'$ và chứng minh rằng $T' \\le T$.",
+  "Vẽ phác đồ thị biểu diễn sự biến thiên của $\\frac{T'}{T}$ theo $\\eta$.",
+  "Trong khuôn khổ của cơ học thống kê lượng tử, ta định nghĩa mật độ không gian pha\n\n$$\\rho = \\frac{N\\lambda^2}{A}$$\n\ntrong đó $\\lambda = \\frac{h}{\\sqrt{2\\pi mk_BT}}$ là bước sóng de Broglie nhiệt.",
+  "Thiết lập biểu thức của $\\rho'/\\rho$, tỉ số giữa mật độ không gian pha sau quá trình làm lạnh và mật độ không gian pha trước khi làm lạnh.",
+  "Vẽ phác đồ thị biểu diễn sự biến thiên của $\\frac{\\rho'}{\\rho}$ theo $\\eta$.",
+  "Hãy nêu những hệ quả của mật độ không gian pha đối với phương pháp làm lạnh như vậy."
+ ],
+ "8": [
+  "Một đám mây nguyên tử rubiđi-87, có khối lượng nguyên tử $m = 1.45\\times 10^{-25}\\ \\mathrm{kg}$, bị giam trong một bẫy laser đơn sắc có tần số góc $\\omega$. Nhiệt độ của khí là $T$.",
+  "Dựa trên thứ nguyên, hãy đề xuất một biểu thức cho bán kính bình phương trung bình $\\langle R^2\\rangle$ của đám mây nguyên tử.",
+  "Các laser bẫy được tắt đột ngột tại thời điểm $t = 0$.",
+  "Giải thích vì sao có thể kì vọng $\\langle R^2\\rangle(t)$ biến đổi một cách đẳng hướng trong không gian, ngay cả khi có trọng lực theo phương thẳng đứng.",
+  "Dựa trên thứ nguyên, hãy đề xuất một biểu thức cho sự biến đổi theo thời gian của bán kính bình phương trung bình của đám mây, $\\langle R^2\\rangle(t) - \\langle R^2\\rangle(0)$.",
+  "Kết quả của một thí nghiệm như vậy được cho trong **Bảng 8.1**.\n\n| $t\\ /\\ \\mathrm{ms}$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |\n|---|---|---|---|---|---|---|---|---|\n| $\\sqrt{\\langle R^2\\rangle}\\ /\\ \\mathrm{\\mu m}$ | $464$ | $528$ | $596$ | $670$ | $785$ | $869$ | $1010$ | $1105$ |\n\n**Bảng 8.1:** Số liệu thực nghiệm từ các phép đo thời gian bay trên một đám mây rubiđi",
+  "Vẽ một đồ thị thích hợp và xác định nhiệt độ $T$."
+ ]
+}

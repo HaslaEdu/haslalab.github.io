@@ -1,0 +1,48 @@
+{
+ "1": [
+  "Dos carritos idénticos $A$ y $B$ están unidos rígidamente por una barra, y juntos (carrito $A$ + carrito $B$ + barra) tienen una masa de $4\\ \\mathrm{kg}$. Dos carritos $C$ y $D$, de masas $M_C = 2\\ \\mathrm{kg}$ y $M_D = 2\\ \\mathrm{kg}$, se colocan en reposo entre los carritos $A$ y $B$, a distancias iguales (Figura 1).\n{{fig:fig1}}\n\nSabiendo que la velocidad de $A$ y $B$ es de $3\\ \\mathrm{m/s}$ hacia la derecha, y considerando que el rozamiento entre las ruedas de los carritos y el suelo es despreciable, responda:",
+  "Si la colisión entre $A$ y $C$ es perfectamente inelástica ($C$ “se pega” a $A$) y la colisión entre $C$ y $D$ es perfectamente elástica, ¿cuál será la velocidad final del sistema, dado que la colisión entre $D$ y $B$ también será perfectamente inelástica ($D$ “se pega” a $B$)?",
+  "¿Cuál es la velocidad final del sistema si la colisión entre $A$ y $C$ es perfectamente inelástica y la colisión entre $C$ y $D$ también es perfectamente inelástica? Compare esta velocidad con la obtenida en el apartado (a). Explique el resultado."
+ ],
+ "2": [
+  "Dada la expresión de una onda en la forma $F = A\\cos(\\omega t - \\beta z)$, se sabe que $\\beta$ y $v$ están relacionadas por $\\beta v = \\omega$, donde $v$ es la velocidad de propagación de la onda. Sabiendo que una onda de velocidad $v = 10^6\\ \\mathrm{m/s}$ se describe mediante\n$$y = 10\\cos(4z + \\omega t),$$\ndonde $y$ y $z$ se dan en metros y $t$ en segundos, halle:",
+  "La longitud de onda ($\\lambda$).",
+  "Un esbozo (gráfica) de la onda en función de $z$, para $t = t_0 = 0$.",
+  "El cálculo de la fracción de longitud de onda que recorre entre los instantes $t = t_0 = 0$ y $t = t_1 = 0.523\\times 10^{-6}\\ \\mathrm{s}$.",
+  "Sugerencia: para obtener el esbozo (gráfica), considere los puntos $y$ para $z = 0, \\frac{\\lambda}{4}, \\frac{\\lambda}{2}, \\frac{3\\lambda}{4}$ y $\\lambda$."
+ ],
+ "3": [
+  "Uno de los resultados de la Mecánica es que, para un cuerpo extenso que no sufre cambios en su estado de reposo o de movimiento, la resultante de las fuerzas y el momento resultante son nulos. La Electrostática, por su parte, enseña que el módulo de la fuerza entre dos cargas puntuales varía con el inverso del cuadrado de la distancia entre ellas y es directamente proporcional al producto de los valores absolutos de las cargas. Considerando estos resultados, suponga que en el laboratorio se montó el experimento mostrado en la figura 2. En esta figura, la varilla $AB$ tiene masa $m$ y longitud $L$, y su punto medio se apoya en un soporte fijado al techo. En los extremos $A$ y $B$ de la varilla hay cargas de valor $Q$. Fijados a la mesa de trabajo hay dos soportes, $a$ y $b$, en cuyos extremos hay cargas de valores $-5Q$ y $-6Q$, respectivamente. Los soportes y la varilla están hechos de un material adecuado para que las cargas permanezcan concentradas en los puntos indicados. El experimento está montado de tal modo que solo deben considerarse la fuerza eléctrica entre las cargas en $A$ y $a$, y la fuerza eléctrica entre las cargas en $B$ y $b$. En estas condiciones se observa que, para que la varilla $AB$ permanezca horizontal, debe colgarse de ella un cuerpo de masa $M$ en el punto situado a una distancia $L/3$ de su punto medio. Siendo $D$ la distancia entre las cargas en $A$ y $a$, y en $B$ y $b$, halle:\n{{fig:fig3}}",
+  "La masa $M$ del cuerpo en función de la distancia $D$ y de la carga $Q$;",
+  "Dado el valor de la carga elemental $e = 0.16\\times 10^{-18}\\ \\mathrm{C}$ y que, cuando la distancia es $D = 30\\ \\mathrm{cm}$, la masa $M$ del cuerpo usado para mantener horizontal la varilla es igual a $0.1536\\ \\mathrm{kg}$, determine el número de cargas elementales en $Q$.",
+  "**Datos**\n$g = 10\\ \\mathrm{m/s^2}$ (en la superficie de la Tierra)\n$k_0 = 9.0\\times 10^{9}\\ \\mathrm{N\\cdot m^2/C^2}$ (constante de proporcionalidad de la ley de Coulomb)"
+ ],
+ "4": [
+  "Se sabe que el campo magnético producido por una espira circular de radio $R$, sobre su eje de simetría, cuando por esta espira circula una corriente $i$ en el sentido indicado en la figura 3a (por simplicidad, no se muestra el resto del circuito que completaría la espira), está dado por\n$$\\vec B = \\frac{\\mu_0 i R^2}{2}\\,\\frac{\\vec k}{\\left(z^2 + R^2\\right)^{3/2}}$$\ndonde $\\mu_0$ es la permeabilidad magnética del vacío, cuyo valor en unidades del SI es $4\\pi\\times 10^{-7}\\ \\mathrm{N/A^2}$.\n{{fig:fig4a}}\n\nConsidere la configuración¹ mostrada en la Fig. 3b, en la que hay dos espiras, $A$ y $D$, del mismo radio $R$, separadas por una distancia $\\ell$ y por las que circula la corriente $i$, como se indica.\n{{fig:fig4b}}\n\n¹ Bobina de Helmholtz – K.D. Machado – Teoria do Eletromagnetismo – Ed. UEPG (2002)",
+  "Determine la expresión del campo magnético producido por las espiras en el punto $P$, en función de la coordenada $z$ del punto $P$ y de la distancia $\\ell$, dado que la espira $A$ se encuentra en el plano $xy$;",
+  "Analice el campo magnético en la situación en que la distancia $\\ell$ disminuye y tiende a cero.",
+  "Explique los resultados obtenidos en las siguientes situaciones:\n(i) $\\ell = 0,\\ z \\neq 0$\n(ii) $\\ell = 0,\\ z = 0$;\n(iii) $\\ell = z,\\ z \\neq 0$;"
+ ],
+ "5": [
+  "Una máquina térmica tiene un rendimiento un $20\\%$ menor que el de una máquina de Carnot que opera entre las temperaturas $T_1 = 300\\ \\mathrm{K}$ y $T_2 = 600\\ \\mathrm{K}$. La cantidad de calor por unidad de tiempo que recibe la máquina es igual a la que fluye cuando una pared de $10\\ \\mathrm{cm}$ de espesor, con un área de $2\\ \\mathrm{m^2}$ y una conductividad térmica de $50\\ \\mathrm{W/(m\\,K)}$, se somete a una diferencia de temperatura de $500\\ \\mathrm{K}$.",
+  "Determine la potencia de esta máquina.",
+  "¿Qué cantidad de hielo a $-20\\ {}^\\circ\\mathrm{C}$ podría fundirse utilizando la cantidad de calor cedida por la máquina durante un tiempo de $10$ minutos?"
+ ],
+ "6": [
+  "Cierta cantidad de gas helio, inicialmente en el estado $A$, en el que la presión y el volumen son $P_A = 32\\times 10^5\\ \\mathrm{N/m^2}$ y $V_A = 1\\ \\mathrm{m^3}$, experimenta el proceso $A \\to B \\to C$. El proceso $A \\to B$ es isobárico y $B \\to C$ es adiabático. Suponga que el gas es ideal y que, para el helio, $c_v = 3R/2$ y $c_p = 5R/2$ son los calores específicos molares a volumen constante y a presión constante, respectivamente.",
+  "Construya el diagrama PV, dado que el volumen del gas en el estado $B$ es $V_B = 2\\ \\mathrm{m^3}$ y la presión en el estado $C$ es $P_C = 1\\times 10^5\\ \\mathrm{N/m^2}$.",
+  "¿Cuánto trabajo realizó el gas en la expansión $A \\to C$?",
+  "¿Cuál es la variación de la energía interna del gas de $A \\to C$?",
+  "Nota: En un proceso adiabático, el trabajo realizado (o recibido) por el gas entre los estados $1 \\to 2$ está dado por: $\\Delta\\tau = \\frac{1}{1-\\gamma}\\left(P_2 V_2 - P_1 V_1\\right)$, donde $\\gamma = \\frac{c_p}{c_v}$ es el coeficiente de Poisson."
+ ],
+ "7": [
+  "Una moneda se encuentra exactamente en el centro del fondo de un tanque de agua montado en la caja de un camión. Un joven, al observar la moneda bajo un ángulo $\\alpha$ respecto a la normal a la superficie del líquido, mide una profundidad aparente de $50\\ \\mathrm{cm}$. En cierto instante el camión empieza a avanzar con aceleración constante, y el joven, al observar la moneda bajo el mismo ángulo $\\alpha$ respecto a la normal a la superficie del líquido (que ahora está inclinada), le atribuye una profundidad aparente de $25\\sqrt{3}\\ \\mathrm{cm}$. Determine la aceleración del camión.\n{{fig:fig7}}",
+  "**Datos**\n$g = 10\\ \\mathrm{m/s^2}$ (en la superficie de la Tierra)\n$k_0 = 9.0\\times 10^{9}\\ \\mathrm{N\\cdot m^2/C^2}$ (constante de proporcionalidad de la ley de Coulomb)"
+ ],
+ "8": [
+  "En la Teoría Corpuscular de la Luz existe una famosa expresión matemática debida a Einstein y Planck. Según esta expresión, en cualquier haz de luz de frecuencia $f$, cada fotón tiene una energía $E = hf$, donde $h$ es la llamada constante de Planck, cuyo valor es $6.62\\times 10^{-34}\\ \\mathrm{J\\cdot s}$. La figura 5 muestra el espectro electromagnético con las longitudes de onda ($\\lambda$) indicadas. En esta figura, observe que la región visible tiene longitudes de onda entre $0.4\\times 10^{-6}\\ \\mathrm{m}$ y $0.7\\times 10^{-6}\\ \\mathrm{m}$ (recuerde que $1\\ \\text{\\AA} = 10^{-10}\\ \\mathrm{m}$), y que las longitudes de onda en la región de las ondas de radio van desde aproximadamente $10\\ \\mathrm{cm}$ hasta $10\\ \\mathrm{km}$.\n{{fig:fig8}}",
+  "Con esta información, calcule, en electronvoltios (eV) (recuerde que $1\\ \\mathrm{eV} = 1.6\\times 10^{-19}\\ \\mathrm{J}$), la energía de los fotones de una onda de radio de longitud de onda $\\lambda = 310\\ \\mathrm{m}$, y el intervalo en el que varían las energías de los fotones de la luz visible.",
+  "El hecho de que la energía de un fotón en la región de las ondas de radio sea muy pequeña significa que una señal de radio, para poder ser detectada, debe contener un número muy grande de fotones. Determine el número de fotones necesario para obtener, en el caso de la onda de radio de longitud de onda $\\lambda = 310\\ \\mathrm{m}$, una energía de $40\\ \\mathrm{eV}$.",
+  "Sabiendo que la longitud de onda de la luz obedece la relación $\\lambda = \\frac{c}{f}$, donde $c = 3\\times 10^8\\ \\mathrm{m/s}$ es la velocidad de la luz, y que la energía del fotón está dada por la relación citada anteriormente, obtenga la expresión de la longitud de onda $\\lambda$, expresada en Å, en función de la energía dada en electronvoltios."
+ ]
+}

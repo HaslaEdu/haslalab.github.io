@@ -1,0 +1,33 @@
+{
+ "1": [
+  "Na figura abaixo, um átomo de hélio uma vez ionizado, com o elétron em seu estado fundamental, isto é, $n = 1$, está em repouso na posição O. Um nêutron de energia cinética $68.2\\ \\mathrm{eV}$ move-se da esquerda em direção a O e colide inelasticamente com o hélio uma vez ionizado. O nêutron é espalhado em um ângulo de $90^\\circ$ em relação à sua direção original de movimento, isto é, no sentido do eixo '$-y$'. Após a colisão, o hélio uma vez ionizado fica excitado e se move como mostra a Figura 1. Note que a massa do hélio uma vez ionizado é quatro vezes a massa do nêutron e que os níveis de energia do átomo de hélio ionizado são dados por $E_n = -\\frac{54.4}{n^2}\\ \\mathrm{eV}$ .\n{{fig:fig1}}",
+  "Encontre os valores permitidos da energia cinética do nêutron espalhado e da energia cinética do hélio uma vez ionizado após a colisão.",
+  "Se o hélio uma vez ionizado posteriormente se desexcita emitindo radiação, encontre o menor e o maior comprimento de onda da radiação emitida. Nesta parte, suponha que a quantidade de movimento do fóton emitido seja desprezível.",
+  "Quando um átomo emite um fóton em uma transição do estado quântico de energia $E_i$ para o estado quântico de energia $E_f$, a energia do fóton não é exatamente igual a $E_i - E_f$. Isso ocorre porque o átomo deve recuar e, assim, parte da energia da transição se torna a energia cinética de recuo do átomo. Estime a porcentagem dessa energia de transição, $E_i - E_f$, que se torna a energia cinética de recuo do átomo no caso do menor comprimento de onda da parte anterior.",
+  "Estime também a variação da velocidade do íon de hélio devida a essa transição."
+ ],
+ "2": [
+  "Uma partícula de massa $100\\ \\mathrm{g}$ é solta de uma grande altura e cai verticalmente para baixo. A força devida à resistência do ar é $-kv$, em que $v$ é a velocidade da partícula e $k$ é uma constante de valor $1.09\\times 10^{-2}\\ \\mathrm{kg\\ s^{-1}}$.",
+  "Qual é a velocidade terminal da partícula durante a queda?",
+  "Quanto **tempo** a partícula leva para atingir $99\\%$ da velocidade terminal?",
+  "Que distância a partícula caiu quando sua velocidade atinge $99\\%$ da velocidade terminal?"
+ ],
+ "3": [
+  "Se uma partícula carregada, de carga $q$, massa $m$ e velocidade $\\vec{v} = (v_x, v_y, 0)$, se move em um campo magnético $\\vec{B} = (0, 0, B_z)$, então uma força de Lorentz $\\vec{F} = (F_x, F_y, 0)$ atua sobre a partícula. Como resultado, a partícula se move em uma órbita circular. Suponha uma situação não relativística e que a radiação seja desprezível.",
+  "Deduza uma expressão para $T$, o tempo que a partícula carregada leva para completar uma volta na órbita, em termos de $m, q, B_z$.",
+  "Escreva expressões para a aceleração da partícula nas direções $x$, $y$ e $z$, isto é, $a_x(t)$, $a_y(t)$, $a_z(t)$, em termos de $v_x(t)$, $v_y(t)$ e $T$.",
+  "Para calcular a trajetória da partícula, pode-se estimar e calcular a velocidade da partícula após um pequeno passo de tempo $\\Delta t$. No método 1, em primeira aproximação, suponha que as acelerações nas direções $x$ e $y$ sejam constantes durante esse curto período de tempo, de modo que $v_x(t + \\Delta t) = v_x(t) + a_x(t)\\Delta t$ . Escreva equações que permitam calcular $x(t + \\Delta t)$ e $y(t + \\Delta t)$ a partir de $x(t)$ e $y(t)$ em termos de $T$, $B_z, q, m$ e $\\Delta t$.",
+  "Deduza uma equação para a variação da energia cinética $\\Delta E_k$ após o tempo $\\Delta t$ em termos de $T$, $B_z, q, m$ e $\\Delta t$.",
+  "Calcule a razão $\\frac{E_k'}{E_{k_0}}$, em que $E_k'$ é a energia cinética ao final de uma órbita e $E_{k_0}$ é a energia cinética inicial, se o passo de tempo $\\Delta t$ é $0.01T$ .",
+  "Consideremos outra maneira de calcular a trajetória, o método 2. Ainda supomos que as acelerações nas direções x e y sejam constantes durante esse curto período de tempo $\\Delta t$. No entanto, para $t > 2\\Delta t$, em nosso cálculo, faremos uma aproximação usando a velocidade média do instante $t - \\Delta t$ ao instante $t + \\Delta t$ ao calcular a força de Lorentz e obteremos a aceleração no instante t como a variação da velocidade média de $t - \\Delta t$ a $t$ e de $t$ a $t + \\Delta t$, isto é,\n$$v_x(t) = \\frac{x(t + \\Delta t) - x(t - \\Delta t)}{2\\Delta t}$$\n$$a_x(t) = \\frac{\\frac{x(t + \\Delta t) - x(t)}{\\Delta t} - \\frac{x(t) - x(t - \\Delta t)}{\\Delta t}}{\\Delta t}$$\nObtenha equações para calcular $x(t + \\Delta t)$ e $y(t + \\Delta t)$ a partir de $x(t)$, $x(t - \\Delta t)$ e $y(t)$, $y(t - \\Delta t)$ em termos de $B_z, q, m$ e $\\Delta t$.",
+  "Deduza uma equação para a variação da energia cinética $\\Delta E_k$ após o tempo $\\Delta t$, em termos de $B_z$, $q$, $m$, $\\Delta t$, introduzida pelo cálculo com o método 2.",
+  "Esboce um diagrama que ilustre a diferença entre as trajetórias da partícula calculadas pelo método 1 e pelo método 2. Ilustre também a diferença em relação à trajetória real."
+ ],
+ "4": [
+  "Um foguete de comprimento próprio $600\\ \\mathrm{m}$ afasta-se diretamente da Terra com velocidade uniforme. Um pulso de radar é enviado da Terra e refletido pelos refletores situados na extremidade traseira e na extremidade dianteira do foguete. O primeiro pulso de radar refletido é recebido de volta na base $5.00$ minutos após a emissão, e o segundo pulso refletido é recebido $12.0\\ \\mu\\mathrm{s}$ depois.",
+  "Calcule a distância do foguete à Terra no instante em que o pulso de radar emitido atinge o refletor da extremidade traseira.",
+  "Calcule a velocidade do foguete em relação à Terra.",
+  "Calcule o intervalo de tempo entre as reflexões na extremidade traseira e na extremidade dianteira do foguete, medido no referencial inercial do foguete.",
+  "Explique por que os intervalos de tempo entre as reflexões nos dois referenciais (isto é, o referencial da Terra e o referencial do foguete) não estão relacionados pela fórmula da dilatação do tempo."
+ ]
+}

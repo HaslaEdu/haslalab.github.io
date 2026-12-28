@@ -1,0 +1,68 @@
+{
+ "1": [
+  "Sebuah bola biliar, berupa bola pejal keras dengan massa jenis seragam, memiliki massa $m$ dan jari-jari $r$. Bola itu menggelinding tanpa slip di atas meja biliar berlapis kain laken. Bola bergerak lurus menuju tepi meja, lalu menumbuk bagian tepi yang menjorok (lihat **Gambar 1.1** dan **Gambar 1.2**).\n\nTentukan ketinggian $h$ dari bagian yang menjorok itu agar bola menggelinding tanpa slip segera setelah tumbukan. Nyatakan dan jelaskan asumsi tambahan apa pun yang diperlukan.\n\n{Anda mungkin perlu mengetahui bahwa momen inersia kulit bola tipis bermassa $M$ dan berjari-jari $R$ terhadap sumbu yang melalui pusatnya adalah $\\frac{2}{3}MR^2$.}\n{{fig:fig1a}}\n{{fig:fig1b}}"
+ ],
+ "2": [
+  "Sebuah benda titik bermassa $m$ meluncur pada kurva parabola tanpa gesekan, dalam medan gravitasi seragam $g$. Kurva yang ditunjukkan pada **Gambar 2.1** memiliki persamaan $y = \\frac{x^2}{L}$, dengan $L$ suatu konstanta.\n{{fig:fig2}}",
+  "Turunkan persamaan untuk energi total $E_{\\mathrm{parabolic}}$ benda titik tersebut, sebagai fungsi dari $x$ dan $\\dot{x}$ (turunan $x$ terhadap waktu) saja.",
+  "Tunjukkan bahwa gerak benda titik tersebut hanya **kira-kira** harmonik sederhana, dan tentukan periode $T_{\\mathrm{approx}}$.",
+  "Sebagai pengganti kurva parabola tanpa gesekan, kita ingin mencari kurva tautokron tanpa gesekan, yaitu kurva tempat benda titik akan berosilasi dengan periode yang sama dari mana pun benda itu dilepaskan (yakni periode tidak bergantung pada amplitudo, sama seperti osilator harmonik sederhana).\n\nMisalkan periode osilasi ini adalah $T_0$.\n\n(Catatan kaki: Dalam bahasa Yunani, *tauto-* berarti “sama” (misalnya, tautologi), sedangkan *chrone* berarti “waktu” (misalnya, kronologi).)",
+  "Definisikan panjang busur $s$ sebagai variabel yang menyatakan jarak sepanjang kurva dari titik asal. Turunkan persamaan untuk energi total $E_{\\mathrm{tautochrone}}$ benda titik tersebut, yang ditulis sebagai fungsi dari $s$ dan $\\dot{s}$ (turunan $s$ terhadap waktu) saja. {Petunjuk: Jika Anda menemui jalan buntu, analisis dimensi mungkin membantu dan bahkan bisa memberi Anda sejumlah nilai!}",
+  "Simpulkan persamaan parametrik yang mendefinisikan kurva tautokron, yakni persamaan $x(\\theta), y(\\theta)$ dengan sudut $\\theta$ yang berkaitan dengan kemiringan kurva, yakni $\\tan\\theta = \\frac{dy}{dx}$."
+ ],
+ "3": [
+  "Sebuah mesin gelembung menghasilkan gelembung sabun berbentuk bola dengan diameter $5\\ \\mathrm{cm}$ dan ketebalan $0.5\\ \\mathrm{\\mu m}$, serta menaikkan potensial listrik gelembung sebesar $+10\\ \\mathrm{V}$ saat gelembung itu dihasilkan. Gelembung melayang-layang sebentar lalu mengempis menjadi setetes cairan.\n\nPerkirakan potensial listrik tetes cairan tersebut. Nyatakan dan jelaskan asumsi tambahan apa pun yang diperlukan."
+ ],
+ "4": [
+  "Tentukan syarat perlu dan cukup agar detektor dalam diagram rangkaian **Gambar 4.1** menangkap sinyal nol, untuk tegangan bolak-balik dengan amplitudo puncak $V_0$ dan frekuensi sudut $\\omega$. Berikan komentar atas jawaban Anda.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Kerangka S’ bergerak dengan kecepatan $v$ relatif terhadap kerangka inersia S, seperti ditunjukkan pada **Gambar 5.1**. Koordinat di S dan S’ berturut-turut adalah $(x, t)$ dan $(x', t')$. Kecepatan $v$ berarah ke $x$ positif, dan lebih kecil daripada kelajuan cahaya $c$.\n\nPada $t = t' = 0$, berlaku $x = x' = 0$, sehingga titik asal O dan O’ dari kedua kerangka koordinat berimpit.\n{{fig:fig5}}\n\nTerdapat sebuah sumber gelombang yang diam di titik asal O kerangka S. Sumber itu menghasilkan gelombang dengan frekuensi $f$ dan kelajuan $u$, sebagaimana diukur oleh Alice, seorang pengamat (yang diam) di kerangka S.\n\nBob adalah seorang pengamat (yang diam) di kerangka S’.\n\nAlice mengamati bahwa sumber gelombang menghasilkan sebuah pulsa pada $(x_1, t_1) = (0, 0)$.",
+  "Berapakah koordinat $(x_1', t_1')$ peristiwa ini menurut Bob?",
+  "Alice mengamati pulsa berikutnya dari sumber pada $(x_2, t_2) = (0, T)$.",
+  "Tuliskan persamaan untuk $T$.",
+  "Berapakah koordinat $(x_2', t_2')$ peristiwa ini menurut Bob?",
+  "Untuk menentukan frekuensi sumber gelombang dari kerangka acuannya, Bob dapat menghitung selang waktu antara kedua pulsa tersebut.",
+  "Berapakah kelajuan $u'$ gelombang tersebut menurut Bob?",
+  "Tunjukkan bahwa frekuensi yang ditentukan oleh Bob adalah\n\n$$f' = f\\cdot\\left(1 - \\frac{v}{u}\\right)\\cdot\\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2} \\qquad (5.1)$$",
+  "Jelaskan cara memperoleh, dari *Persamaan 5.1*, persamaan pergeseran Doppler relativistik untuk gelombang elektromagnetik.",
+  "Limit $c \\to \\infty$ dari *Persamaan 5.1* bersesuaian dengan apa?"
+ ],
+ "6": [
+  "Dalam fase superfluida, partikel bergerak dengan viskositas nol. Dalam soal ini, kita menelaah sebuah model teoretis, yang dikemukakan oleh Lev Landau (Hadiah Nobel Fisika 1962), tentang bagaimana gaya hambat dapat lenyap dalam superfluida. Gagasan dasarnya adalah bahwa jika partikel-partikel **tidak** berinteraksi, maka tidak ada disipasi ataupun hambatan.\n\nKami uraikan sebuah analogi untuk membantu memperjelas apa yang diminta untuk Anda bayangkan. (Catatan kaki: Semoga ini tidak justru membuat Anda lebih bingung!) Sebuah neutron yang bergerak melalui vakum kuantum dapat “berinteraksi” dengan vakum sehingga meluruh menjadi sebuah proton dan sebuah elektron (serta sebuah neutrino). Untuk partikel mikroskopis yang bergerak dalam fluida, asumsikan bahwa interaksi partikel dengan fluida menghasilkan sebuah kuasipartikel, yang harus Anda perlakukan sebagai partikel biasa. (Catatan kaki: Istilah kuasipartikel digunakan untuk menyatakan bahwa “partikel” yang dihasilkan merupakan hasil dari eksitasi kolektif, mirip dengan fonon yang merupakan hasil getaran kisi dalam zat padat.)\n\nMisalkan partikel mikroskopis yang bergerak dalam fluida memiliki massa $M$, serta kecepatan $\\underline{\\boldsymbol{u}}$ dan $\\underline{\\boldsymbol{v}}$ berturut-turut sebelum dan sesudah interaksi dengan fluida. Misalkan energi dan momentum kuasipartikel yang dihasilkan berturut-turut dinyatakan dengan $\\varepsilon$ dan $\\underline{\\boldsymbol{p}}$. Perhatikan bahwa besaran yang digarisbawahi menyatakan vektor.",
+  "Tuliskan persamaan yang menghubungkan berbagai besaran yang diperkenalkan di atas, dan berikan alasan keberlakuannya.",
+  "Tunjukkan bahwa persamaan pada bagian (a) hanya dapat dipenuhi jika\n\n$$u > \\min_p \\frac{\\varepsilon(p)}{p}$$\n\ndengan $u = |\\underline{\\boldsymbol{u}}|$ dan $p = |\\underline{\\boldsymbol{p}}|$.",
+  "Dengan mempertimbangkan bahwa partikel mikroskopis tersebut sebenarnya dapat berupa partikel fluida itu sendiri, bahaslah cara memperoleh “kriteria superfluida” untuk memutuskan apakah suatu sistem berada dalam fase superfluida atau tidak, berdasarkan dispersi kuasipartikel $\\varepsilon(p)$.",
+  "Terapkan kriteria ini pada sistem yang kuasipartikelnya, dengan massa $m$, memenuhi:",
+  "spektrum partikel bebas $\\varepsilon = \\frac{p^2}{2m}$",
+  "spektrum yang disebut spektrum Bogoliubov $\\varepsilon = p\\sqrt{c^2 + \\frac{p^2}{4m^2}}$",
+  "spektrum helium-4 cair pada temperatur $2.0\\ \\mathrm{K}$, yang ditunjukkan pada **Gambar 6.1**\n{{fig:fig6}}"
+ ],
+ "7": [
+  "Tinjau gas ideal monoatomik dalam dua dimensi ruang, yang terkurung dalam sebuah “kotak” dengan luas $A$, seperti ditunjukkan pada **Gambar 7.1**. Setiap atom memiliki massa $m$. Jumlah atom dalam gas adalah $N$, dan temperatur gas adalah $T$.\n{{fig:fig7}}",
+  "Jelaskan dengan gamblang mengapa peluang infinitesimal $d^2P(v_x, v_y)$ bagi sebuah atom untuk memiliki kecepatan dalam rentang $([v_x, v_x + dv_x], [v_y, v_y + dv_y])$ diberikan oleh\n\n$$d^2P(v_x, v_y) = C\\exp\\left(-\\frac{m(v_x^2 + v_y^2)}{2k_BT}\\right)dv_x\\,dv_y$$",
+  "Dan tentukan persamaan untuk $C$. {Petunjuk: Anda boleh menggunakan identitas $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$.}",
+  "Simpulkan persamaan untuk peluang infinitesimal $dP_v$ bagi sebuah atom untuk memiliki kelajuan antara $v$ dan $(v + dv)$.",
+  "Secara eksperimen dimungkinkan untuk membuang dengan cepat (dalam selang waktu $\\tau$) semua partikel dengan kelajuan $v > \\sqrt{\\frac{2\\eta k_BT}{m}}$, tanpa memengaruhi partikel lainnya.",
+  "Turunkan persamaan untuk jumlah atom $N'$ yang tersisa di dalam kotak setelah proses ini, sebagai fungsi dari parameter $\\eta$.",
+  "Buatlah sketsa grafik yang menunjukkan variasi $\\frac{N'}{N}$ terhadap $\\eta$.",
+  "Turunkan persamaan untuk energi total gas yang tersisa di dalam kotak, dinyatakan dalam $m, N, T, \\eta$.",
+  "Gas akan mengalami termalisasi ulang setelah waktu $t \\gg \\tau$, dan mencapai temperatur kesetimbangan baru $T'$.",
+  "Jelaskan secara kualitatif mengapa terjadi pendinginan.",
+  "Turunkan persamaan untuk $T'$, dan tunjukkan bahwa $T' \\le T$.",
+  "Buatlah sketsa grafik yang menunjukkan variasi $\\frac{T'}{T}$ terhadap $\\eta$.",
+  "Dalam kerangka mekanika statistik kuantum, kita mendefinisikan kerapatan ruang fase\n\n$$\\rho = \\frac{N\\lambda^2}{A}$$\n\ndengan $\\lambda = \\frac{h}{\\sqrt{2\\pi mk_BT}}$ adalah panjang gelombang de Broglie termal.",
+  "Turunkan persamaan untuk $\\rho'/\\rho$, yaitu perbandingan kerapatan ruang fase setelah proses pendinginan terhadap kerapatan ruang fase sebelum pendinginan.",
+  "Buatlah sketsa grafik yang menunjukkan variasi $\\frac{\\rho'}{\\rho}$ terhadap $\\eta$.",
+  "Kemukakan implikasi kerapatan ruang fase terhadap skema pendinginan semacam ini."
+ ],
+ "8": [
+  "Awan atom rubidium-87, dengan massa atom $m = 1.45\\times 10^{-25}\\ \\mathrm{kg}$, terkurung dalam perangkap laser monokromatik dengan frekuensi sudut $\\omega$. Temperatur gas adalah $T$.",
+  "Berdasarkan analisis dimensi, usulkan persamaan untuk rata-rata kuadrat jari-jari $\\langle R^2\\rangle$ awan atom tersebut.",
+  "Laser perangkap dimatikan secara tiba-tiba pada waktu $t = 0$.",
+  "Jelaskan mengapa $\\langle R^2\\rangle(t)$ diperkirakan berevolusi secara isotropik dalam ruang, bahkan dengan adanya gravitasi dalam arah vertikal.",
+  "Berdasarkan analisis dimensi, usulkan persamaan untuk evolusi waktu dari rata-rata kuadrat jari-jari awan, $\\langle R^2\\rangle(t) - \\langle R^2\\rangle(0)$.",
+  "Hasil eksperimen semacam itu ditunjukkan pada **Tabel 8.1**.\n\n| $t\\ /\\ \\mathrm{ms}$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |\n|---|---|---|---|---|---|---|---|---|\n| $\\sqrt{\\langle R^2\\rangle}\\ /\\ \\mathrm{\\mu m}$ | $464$ | $528$ | $596$ | $670$ | $785$ | $869$ | $1010$ | $1105$ |\n\n**Tabel 8.1:** Data eksperimen dari pengukuran waktu tempuh (time-of-flight) pada awan rubidium",
+  "Buatlah grafik yang sesuai dan tentukan temperatur $T$."
+ ]
+}

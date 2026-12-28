@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Une particule ponctuelle est libre de se déplacer sur un cône comme celui illustré sur la figure ci-dessous. L'angle d'ouverture du cône est $\\alpha$. La position de la particule est décrite au moyen de la distance $s$ entre le sommet du cône et la particule, et de l'angle $\\theta$, défini comme l'angle entre la direction $\\hat x$ et la position de la particule par rapport au centre d'un cercle horizontal (voir la ligne en tirets sur la figure).\n{{fig:fig1}}\n\nPour ce système physique, déterminez :",
+  "Les composantes du vecteur position $\\vec r = (x, y, z)$, en coordonnées cartésiennes, en fonction de $s$ et $\\theta$.",
+  "Les trois composantes, en coordonnées cartésiennes, du vecteur accélération ($a_x$, $a_y$ et $a_z$), en fonction de $s$, $\\theta$, $\\dot s$, $\\dot\\theta$, $\\ddot s$ et $\\ddot\\theta$."
+ ],
+ "2": [
+  "Nous présentons ci-dessous un modèle mécanique permettant d'étudier les forces appliquées à un système qui conserve l'équilibre statique. Nous ne tiendrons pas compte des détails microscopiques.\n\nConsidérez un bloc cubique rigide de poids $\\vec P = P(-\\hat j)$ et de côté $2l$, qui repose sur une surface horizontale rugueuse et rigide, et auquel on applique une force $\\vec F = F(\\hat i)$ dont l'intensité est inférieure à la force de frottement statique maximale $\\mu_sN$ (voir la figure ci-dessous).\n{{fig:fig2a}}\n\nSelon les intensités de $\\vec F$, de $\\vec P$ et l'angle $\\theta$, il existe une force de réaction $\\vec R$ appliquée en un point $x$, $0 \\leq x \\leq 2l$, de contact entre la surface et le bloc, qui assure l'équilibre du système. Considérez que la force $\\vec F$ est appliquée au point $y$ tel que $0 \\leq y \\leq 2l$.",
+  "Trouvez une expression de x en fonction de $F$, $P$, $l$ et $\\theta$.",
+  "Quel est l'intervalle valable ($x_{min} \\leq x \\leq x_{max}$) pour la position du point d'application de la force $R$ ? Analysez les valeurs possibles que peut prendre la force $F$.",
+  "Supposez maintenant qu'au lieu du système précédent nous ayons une sphère pleine rigide, de rayon $r$, sur une surface rugueuse « pas si rigide », c'est-à-dire qui peut se déformer (voir la figure ci-dessous). Cette situation est plus proche de la réalité.\n{{fig:fig2b}}\n\nDans cette situation, la force de réaction de la surface, $\\vec R$, est appliquée en un point de l'arc compris entre $\\phi = 0$ et $\\phi = \\phi_{max}$, selon $F$, $P$ et $\\theta$. Considérez la situation où $\\vec R$ s'applique en $\\phi_{max}$.",
+  "Trouvez une équation reliant l'angle $\\theta$ et la déformation de la surface, $d$, en fonction des forces $F$ et $P$ et du rayon $r$ de la sphère."
+ ],
+ "3": [
+  "Considérez un système physique de masse $m$ dont l'énergie interne est donnée par l'expression\n$$U(T) = R\\frac{T_c}{e^{T_c/T} - 1}, \\qquad (1)$$\noù $T_c$ représente une température critique caractéristique du système, $R$ est la constante universelle des gaz et $T$ sa température.",
+  "Calculez l'expression de la chaleur spécifique du matériau $c(T)$ à la température $T$.",
+  "Déterminez les valeurs limites lorsque $T \\ll T_c$ et $T \\gg T_c$.",
+  "Calculez la quantité de chaleur qu'il faut fournir au système pour le chauffer de la température $T_c$ à la température $2T_c$. Considérez que la variation de volume du matériau est négligeable."
+ ],
+ "4": [
+  "Considérez un corps solide de masse $M$ sur une surface horizontale rugueuse OX, de coefficient de frottement $\\mu$, relié à un mur par un ressort de constante de raideur $k$ (voir la figure).\n{{fig:fig4a}}\n\nL'ensemble du système se trouve dans un ascenseur qui peut se déplacer verticalement. Considérez que l'ascenseur se déplace vers le bas avec une accélération également dirigée vers le bas, dont la valeur varie avec le temps par rapport au référentiel du sol. La valeur de l'accélération de l'ascenseur correspond à une fonction « à impulsions carrées », comme le montre la figure ci-dessous.\n{{fig:fig4b}}\n\nLa valeur $T$ indiquée est la période d'oscillation du système masse-ressort qui se trouve dans l'ascenseur, et $g$ est l'accélération de la pesanteur. La position d'allongement nul du ressort est $x = 0$, et les coefficients de frottement statique et cinétique peuvent être considérés comme égaux à $\\mu$. Initialement, le corps est au repos à la position $A_0 > \\mu\\frac{Mg}{k}$.",
+  "Écrivez l'équation du mouvement du système précédent, pour un instant quelconque.",
+  "Analysez le bilan énergétique du système et tracez le graphique $(x, v)$ correspondant à la première oscillation.",
+  "À partir du graphique précédent, trouvez la diminution de l'écart maximal de l'oscillateur dans le sens positif de l'axe $x$, $\\Delta A$, au cours d'une oscillation. Quel temps s'écoule entre ces deux premiers écarts maximaux ?"
+ ],
+ "5": [
+  "Les fibres optiques ont révolutionné le monde des télécommunications au cours des dernières décennies. Leur fonctionnement repose sur les lois de la réflexion et de la réfraction, en particulier sur le phénomène de réflexion totale interne. La figure ci-dessous montre le schéma d'une fibre optique, qui est un mince fil de matériau transparent, appelé cœur, à travers lequel se propage la lumière en subissant de nombreuses réflexions totales, car le matériau qui « entoure » la fibre, appelé gaine, possède un indice de réfraction plus petit.\n{{fig:fig5}}\n\n**Données :** $n_{ar} = 1.000$ (air), $n_{nuc} = 1.4665$ (cœur) et $n_{rev} = 1.460$ (gaine).",
+  "Déterminez l'angle maximal par rapport à l'axe, $\\theta_{max}$, avec lequel la lumière peut se propager dans le cœur pour qu'il se produise des réflexions totales lorsqu'elle atteint la gaine. Pour quel angle externe maximal d'éclairage $\\alpha_{max}$ cette situation se produit-elle ?",
+  "Tous les rayons arrivant à l'entrée du cœur avec $0 \\leq \\alpha \\leq \\alpha_{max}$ se propageront le long de la fibre, confinés dans le cœur. Les rayons suivent des chemins différents et mettent donc des temps différents pour atteindre l'extrémité de sortie.",
+  "Sachant que la vitesse de la lumière dans le vide est $c = 2.998\\cdot 10^8\\ \\mathrm{m/s}$, calculez les longueurs $L_0$ et $L_{max}$ parcourues par la lumière dans les cas extrêmes ($\\alpha = 0$, $\\alpha = \\alpha_{max}$), ainsi que les temps de transit correspondants, $t_0$, $t_{max}$, pour une fibre de longueur $L = 1000\\ \\mathrm{m}$."
+ ]
+}

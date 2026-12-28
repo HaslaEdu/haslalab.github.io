@@ -28,7 +28,8 @@ const KATEX = path.join(ROOT, 'vendor/katex');
 const url = p => 'file://' + p;
 
 const LANGS = require('./langs.cjs');
-const { sourceNote } = require('./source-notes.cjs');
+const { recordNote } = require('./source-notes.cjs');
+const { inline } = require('./emphasis.cjs');
 
 /* which contest: kphe (default) or any contest transcribed in tools/archive-text (--contest usapho, or CONTEST=…) */
 const contestArg = () => { const a = process.argv.indexOf('--contest'); return a >= 0 ? process.argv[a + 1] : process.env.CONTEST || 'kphe'; };
@@ -142,11 +143,6 @@ function clean(text, rec, lang, L) {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /* text with $…$ math, **bold**, | tables |, line breaks, {{fig:…}} figures, into HTML */
-function inline(s) {
-  // protect math, escape the rest
-  const parts = s.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g);
-  return parts.map((x, i) => i % 2 ? esc(x) : esc(x).replace(/\\([*_+|])/g, (m, c) => `&#${c.charCodeAt(0)};`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')).join('');
-}
 function figureHtml(rec, id, lang) {
   const own = path.join(FIGS, rec.id, id + '_' + lang + '.png'), base = path.join(FIGS, rec.id, id + '.png');
   const f = fs.existsSync(own) ? own : base;
@@ -162,11 +158,11 @@ const realBreaks = t => t.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g).map((x, i) =>
 function blockHtml(rec, text, lang) {
   const lines = realBreaks(text).split('\n'), out = [];
   let para = [], table = [];
-  const flushPara = () => { if (para.length) out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; };
+  const flushPara = () => { if (para.length) out.push('<p>' + inline(para.join('\n'), lang) + '</p>'); para = []; };
   const flushTable = () => {
     if (!table.length) return;
     const rows = table.filter(r => !/^\|?\s*:?-{3,}/.test(r)).map(r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
-    out.push('<table class="tb">' + rows.map((r, i) => '<tr>' + r.map(c => (i ? '<td>' : '<th>') + inline(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>');
+    out.push('<table class="tb">' + rows.map((r, i) => '<tr>' + r.map(c => (i ? '<td>' : '<th>') + inline(c, lang) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>');
     table = [];
   };
   let choices = [];
@@ -176,7 +172,7 @@ function blockHtml(rec, text, lang) {
     const items = choices.join(' ').split(/(?=[①②③④⑤⑥⑦⑧⑨⑩])/).map(x => x.trim()).filter(Boolean);
     const longest = Math.max(...items.map(x => x.replace(/\$[^$]*\$/g, 'xxxx').length));
     const cols = longest <= 14 ? Math.min(5, items.length) : longest <= 34 ? 2 : 1;
-    out.push(`<div class="ch" style="grid-template-columns:repeat(${cols},1fr)">` + items.map(x => '<div>' + inline(x) + '</div>').join('') + '</div>');
+    out.push(`<div class="ch" style="grid-template-columns:repeat(${cols},1fr)">` + items.map(x => '<div>' + inline(x, lang) + '</div>').join('') + '</div>');
     choices = [];
   };
   for (const raw of lines) {
@@ -252,7 +248,7 @@ figure img{max-width:100%;max-height:105mm;object-fit:contain}
 <script src="${url(KATEX + '/katex.min.js')}"></script><script src="${url(KATEX + '/contrib/auto-render.min.js')}"></script>
 </head><body>
 <div class="cover"><div class="c">${esc(T.comp)} · ${T.year}</div><h1>${esc(T.line || T.comp)}</h1><div class="l">${esc(L.name)} · ${esc(L.unofficial)}</div>
-<div class="note">${esc(rec.contest === 'kphe' ? L.note : sourceNote(rec.source_language, lang))}${hasPanels && rec.contest === 'kphe' ? ' ' + esc(L.panels) : ''}</div></div>
+<div class="note">${esc(rec.contest === 'kphe' ? L.note : recordNote(rec, lang))}${hasPanels && rec.contest === 'kphe' ? ' ' + esc(L.panels) : ''}</div></div>
 ${probs}
 <script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#c00'});</script>
 </body></html>`;
@@ -261,7 +257,11 @@ ${probs}
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
   const langs = (opt('--lang', 'en')).split(','), ids = args.filter((a, i) => args[i - 1] === '--id'), check = args.includes('--check');
-  const recs = merged(records().filter(r => !ids.length || ids.includes(r.id)));
+  /* --id picks papers, not records: a paper printed from several records is always built whole, or the problems of
+     the records left out would vanish from its PDF */
+  const all = records(), key = r => outDir(r) + '/' + outName(r, 'xx'), wanted = new Set(all.filter(r => ids.includes(r.id)).map(key));
+  for (const id of ids) if (!all.some(r => r.id === id)) throw new Error('no record ' + id);
+  const recs = merged(all.filter(r => !ids.length || wanted.has(key(r))));
   for (const lang of langs) if (!LANGS[lang]) throw new Error('no strings for ' + lang);
   if (check) { for (const lang of langs) console.log(lang, recs.filter(r => complete(r, lang)).length + '/' + recs.length); return; }
   const browser = await chromium.launch();

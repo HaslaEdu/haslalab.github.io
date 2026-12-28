@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Una varilla rígida y homogénea $AB$, de sección uniforme, masa $M$ y longitud $AB = L$, lleva fijado un cuerpo pequeño de masa $m = M/4$ en su extremo $B$. La varilla está suspendida horizontalmente mediante dos hilos ligeros e inextensibles $O_1A$ y $O_2B$ (véase la figura). El ángulo entre el hilo $O_1A$ y la vertical es $\\alpha_0$.\n{{fig:fig1}}",
+  "Calcule la tensión $T_0$ del hilo $O_1A$.",
+  "Se corta el hilo $O_2B$. Calcule la tensión $T$ del hilo $O_1A$ y la aceleración angular de la varilla inmediatamente después del corte."
+ ],
+ "2": [
+  "Una esfera de hielo a temperatura $t_0 = 0^\\circ\\mathrm{C}$ se introduce a gran profundidad en un lago extenso de agua a temperatura uniforme $t_1 = 20^\\circ\\mathrm{C}$ y se mantiene allí en reposo. Debido al intercambio de calor, la esfera se va derritiendo. Suponga que el intercambio de calor entre el agua del lago y la esfera de hielo se debe solo a la conducción térmica. La conductividad térmica del agua es $k = 0.6\\ \\mathrm{J\\,s^{-1}\\,m^{-1}\\,K^{-1}}$; el calor latente de fusión del hielo es $\\lambda = 334\\times 10^{3}\\ \\mathrm{J\\,kg^{-1}}$; la densidad del hielo es $\\rho = 920\\ \\mathrm{kg\\,m^{-3}}$; el calor transmitido a través de un área $S$ perpendicular a la dirección del flujo de calor en un tiempo $dt$ es $dQ = -kS\\dfrac{dT}{dx}dt$, donde $\\dfrac{dT}{dx}$ es la variación de temperatura por unidad de longitud en la dirección del flujo de calor.\n\nA partir del instante en que la esfera de hielo tiene radio $R_0 = 1.5\\ \\mathrm{cm}$, halle:",
+  "El tiempo que tarda la esfera en derretirse por completo.",
+  "El tiempo que tarda el radio de la esfera en reducirse a la mitad."
+ ],
+ "3": [
+  "Un sistema de coordenadas $Oxyz$ tiene su eje $Oz$ dirigido verticalmente hacia arriba. En la región $z \\le 0$ hay un campo magnético uniforme con vector de inducción $\\vec{B} = (0, B, 0)$. Inicialmente, en la región $z > 0$ (donde no hay campo magnético), hay una espira superconductora circular, rígida y delgada, de radio $R$ y autoinductancia $L$, por la que circula una corriente constante $I_0$. Después, la espira se lleva a la región $z < 0$ y se cuelga allí de un hilo delgado no conductor. Cuando la espira está en equilibrio estable en el campo magnético, el ángulo entre el vector $\\vec{B}$ y su proyección sobre el plano de la espira es $\\alpha$.",
+  "Trace la gráfica de $\\sin\\alpha$ en función de $B$.",
+  "Sean $R = 8\\ \\mathrm{cm}$, $L = 10\\ \\mathrm{mH}$, $B = 0.5\\ \\mathrm{T}$ e $I_0 = 2\\ \\mathrm{A}$. Calcule el trabajo realizado por la fuerza magnética hasta que $1/3$ del área de la espira se ha sacado lentamente de la región con campo magnético."
+ ],
+ "4": [
+  "Un rayo de luz blanca incide sobre una cara lateral de un prisma triangular equilátero con un ángulo de incidencia $i = 45^\\circ$. Debido a la dispersión, los rayos monocromáticos salen por la segunda cara lateral del prisma con distintos ángulos de desviación respecto al rayo blanco. El índice de refracción del prisma varía muy lentamente de los rayos rojos a los violetas; el índice de refracción para la luz amarilla es $n_v = 1.653$.",
+  "Calcule el ángulo de desviación $D_v$ del rayo amarillo después de salir del prisma.",
+  "Dos rayos monocromáticos que salen del prisma forman entre sí un ángulo pequeño $\\Delta i'$. Halle la diferencia $\\Delta n$ entre los índices de refracción del prisma para estos dos rayos monocromáticos. Calcule $\\Delta n$ para $\\Delta i' = 2^\\circ$."
+ ],
+ "5": [
+  "En una nube densa de vapor de agua, de densidad uniforme, cae una gota de agua esférica de radio muy pequeño (considerada como partícula puntual) con velocidad inicial $0$. Durante su movimiento por la nube, la masa de la gota aumenta porque se le adhiere agua de la nube. Suponga que la tasa de aumento de la masa de la gota es proporcional al área de su superficie exterior y a su velocidad, con un coeficiente de proporcionalidad $k$. Considere que la gota tiene siempre forma esférica. La aceleración de la gravedad es $g$, la densidad del agua $\\rho$ es constante y se desprecia la resistencia del aire. Se sabe que, después de un tiempo suficientemente largo, la gota sigue dentro de la nube y se mueve con aceleración constante. Durante este movimiento con aceleración constante, halle la masa y la velocidad de la gota en función del tiempo de caída."
+ ],
+ "6": [
+  "La velocidad de la luz en un líquido en reposo es $c/n$, donde $c$ es la velocidad de la luz en el vacío y $n$ es el índice de refracción del líquido. Se encuentra que la velocidad de la luz $u$ (respecto al laboratorio) en una corriente de líquido que se mueve con velocidad $v$ (respecto al laboratorio) puede expresarse en la forma:\n$$u = \\frac{c}{n} + kv$$\ndonde $k$ se llama coeficiente de arrastre.",
+  "En 1851 Fizeau realizó el experimento con una corriente de agua ($n = 4/3$) y midió $k = 0.44$. A partir de la fórmula relativista de adición de velocidades, determine de nuevo el valor de $k$.",
+  "Si se usa una fuente de luz monocromática de longitud de onda $\\lambda$ y el índice de refracción del líquido depende de la longitud de onda de la luz según la ley $n(\\lambda) = a + \\dfrac{b}{\\lambda^2}$ ($a$ y $b$ son coeficientes que dependen del tipo de líquido), ¿cuánto vale el coeficiente $k$?\n\nConsidere $v \\ll c$ y $(1 + x)^\\gamma \\approx 1 + \\gamma x$ cuando $|x| \\ll 1$."
+ ],
+ "7": [
+  "En un tubo cilíndrico de pequeño diámetro, un gas fluye de forma estacionaria siguiendo líneas de corriente paralelas al eje del tubo. La rapidez del flujo disminuye gradualmente desde el eje hacia la pared del tubo debido a la fuerza de rozamiento interno entre las capas. La rapidez es máxima en el eje y es $0$ junto a la pared. La fuerza de rozamiento interno entre dos capas contiguas de gas es $f_{ms} = \\eta A\\dfrac{dv}{dr}$, donde $A$ es el área de contacto entre las dos capas de gas, $\\dfrac{dv}{dr}$ es la variación de la rapidez por unidad de longitud en la dirección perpendicular al flujo, y $\\eta$ es la viscosidad, cuyo valor depende del diámetro molecular $d$ y de la temperatura $T$ del gas según la siguiente fórmula:\n$$\\eta = \\frac{2}{3d^2}\\left(\\frac{mk_BT}{\\pi^3}\\right)^{1/2}$$\ndonde $m$ es la masa de una molécula de gas y $k_B$ es la constante de Boltzmann.\n\nSe dispone del siguiente material:\n- un recipiente de nitrógeno gaseoso con presión de salida constante;\n- 1 válvula para variar el caudal del gas;\n- 1 tubo capilar cilíndrico de longitud $L$ y radio $R$;\n- 1 medidor de caudal de gas;\n- 1 manómetro de agua en forma de U;\n- un termómetro para medir la temperatura ambiente, y los tubos y conectores necesarios.\n\nSe pide:",
+  "Obtenga la fórmula del caudal de gas que fluye por el tubo en función de las dimensiones del tubo, la diferencia de presión entre los extremos del tubo y la viscosidad del gas.",
+  "Proponga un método experimental: dibuje el esquema del experimento e indique los pasos a seguir para determinar el diámetro de una molécula de nitrógeno."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "1": [
+  "El centro de gravedad de un vaso cilíndrico vacío de masa $m$, radio $r$ y espesor de pared despreciable está situado a una altura $h$ sobre su base. Halla, en función de los parámetros dados, la profundidad $x$ hasta la que debe llenarse con un líquido de densidad $\\rho$ para que sea lo más estable posible. Halla también el centro de gravedad del vaso parcialmente lleno, $y$, medido desde su base. ¿Cuál es la relación entre $x$ e $y$?"
+ ],
+ "2": [
+  "Una cuerda ligera sostiene una masa de $100\\ \\mathrm{kg}$ en un extremo y está enrollada alrededor de una barra cilíndrica horizontal; el coeficiente de rozamiento estático $\\mu$ entre la cuerda y la barra es $0.05$.",
+  "Considerando una porción infinitesimal de la cuerda, demuestra que la fuerza en el extremo libre necesaria para sostener la masa depende exponencialmente del número de vueltas de la cuerda en contacto con la barra.",
+  "Halla el número mínimo de vueltas necesario si el único contrapeso disponible tiene una masa de $1\\ \\mathrm{kg}$."
+ ],
+ "3": [
+  "Una gota de lluvia cae a través de una nube de pequeñas gotitas de agua. Algunas de las gotitas de agua se adhieren a la gota de lluvia que cae y aumentan su masa. Si la masa de la gota que cae es proporcional a la distancia $x$ que recorre en la nube, demuestra que\n$$x\\frac{d^2x}{dt^2} + \\left(\\frac{dx}{dt}\\right)^2 = xg$$\ndonde $g$ es la aceleración de caída libre y $t$ es el tiempo de movimiento. [5 puntos]\n\nDado que la constante de proporcionalidad para la masa es $k = 2\\ \\mathrm{g\\ m^{-1}}$, halla la masa de la gota de lluvia en $t = 0.5\\ \\mathrm{s}$. [9 puntos]"
+ ],
+ "4": [
+  "Una persona está de pie sobre una larga pista plana de hormigón, por encima de la cual un gradiente vertical uniforme de temperatura da lugar a un gradiente uniforme del índice de refracción del aire, $n(x, y) = n_0(1 + \\alpha y)$, donde $|\\alpha| = 1.5\\times 10^{-6}\\ \\mathrm{m^{-1}}$. Como resultado, no puede ver la pista ($y = 0$) más allá de cierta distancia $d$. Si sus ojos están a $1.7\\ \\mathrm{m}$ por encima de la pista, halla el valor de $d$. ¿La temperatura aumenta o disminuye al aumentar la altura?"
+ ],
+ "5": [
+  "Dos placas conductoras paralelas, cada una de área $A$ y con separación $d$, están conectadas a una fuente de tensión constante $V$. Se deja que las placas se acerquen gradualmente una a la otra hasta que su separación es $\\frac{1}{3}d$. Entonces se desconecta la fuente y la separación de las placas se restablece lentamente al valor $d$. ¿Qué diferencia hay, si la hay, entre las energías electrostáticas inicial y final almacenadas en los condensadores?"
+ ],
+ "6": [
+  "Un avión vuela con velocidad constante $V$ respecto del aire y completa un recorrido circular horizontal en un tiempo $T$ en un día sin viento. Si hay un viento constante de velocidad $kV$ que sopla en una dirección horizontal fija, determina el aumento (o la disminución) del tiempo necesario para el recorrido, suponiendo $k \\ll 1$, en función de $k$ y $T$."
+ ],
+ "7": [
+  "Una dinamo de bicicleta consta de un pequeño imán permanente fijado por su centro al eje de una de las ruedas de la bicicleta, la cual tiene radio $r$. El flujo del imán atraviesa (mediante un yugo de hierro) una bobina de autoinductancia $L$, que está conectada a una lámpara de resistencia $R$. El flujo $\\Phi$ que atraviesa la bobina puede aproximarse como una magnitud que varía sinusoidalmente, de la forma $\\Phi_0\\cos(\\omega t)$.",
+  "Establece las ecuaciones que satisfacen $I_0$ y $\\epsilon$ si la corriente en el circuito es $I_0\\cos(\\omega t + \\epsilon)$, y demuestra que $\\tan\\epsilon = \\frac{Rr}{vL}$, donde $v$ es la velocidad de la bicicleta en la carretera.",
+  "Halla cómo varía con $v$ la potencia $P$ suministrada a la lámpara y demuestra que no puede superar $\\frac{R\\Phi_0^2}{2L^2}$."
+ ],
+ "8": [
+  "En el modelo de la gota líquida propuesto por Weizsacker, la masa del núcleo de número másico $A$ y número atómico $Z$ viene dada por\n$$M = Zm_p + (A - Z)m_n - a_1 A + a_2 A^{2/3} + a_3\\frac{(A - 2Z)^2}{A} + a_4\\frac{Z^2}{A^{1/3}}$$\ndonde $m_p$ y $m_n$ son las masas del protón y del neutrón, respectivamente, y las $a_i$ son constantes positivas.",
+  "Demuestra que el nucleido de mayor masa tiene un número atómico $Z$ dado por\n$$\\frac{Z}{A} = \\frac{m_n - m_p + 4a_3}{8a_3 + 2a_4 A^{2/3}}.$$",
+  "Supón que el resultado de (i) puede aproximarse como $Z = \\lambda A$ ($\\lambda \\approx 0.46$) y que la masa del neutrón es igual a la masa del protón.",
+  "Considerando la masa por nucleón, demuestra que el núcleo con el valor máximo de masa por nucleón tiene una masa atómica dada por\n$$A_s \\approx \\frac{a_2}{2\\lambda^2 a_4}$$\n.",
+  "Demuestra que el modelo predice que, puesto que el hierro es el elemento con la mayor energía de enlace por partícula, la fisión espontánea en dos fragmentos iguales debería producirse en los elementos con números másicos mayores que el del bromo.",
+  "Quizá desees usar la siguiente información:\n\n| | |\n|---|---|\n| Número atómico del hierro | $26$ |\n| Masa atómica del hierro | $56$ |\n| Número atómico del bromo | $35$ |\n| Masa atómica del bromo | $79$ |"
+ ],
+ "9": [
+  "Un haz de luz monocromática, cuya longitud de onda y velocidad en el vacío son $\\lambda$ y $c$, respectivamente, se divide en dos haces separados, y cada uno de ellos se hace pasar por cubetas de agua idénticas de longitud $L$. Si el agua de una cubeta está en reposo y el agua de la otra se mueve con velocidad $\\nu$ ($\\ll c$) en la dirección de la luz, determina la diferencia de fase en función de $L$, $\\lambda$, $\\nu$, $c$ y $n$, donde $n$ es el índice de refracción del agua en reposo.\n{{fig:fig9}}"
+ ],
+ "10": [
+  "Un fotón de frecuencia $\\nu$, tras chocar con un electrón inicialmente en reposo, se dispersa un ángulo de $90^\\circ$. Demuestra que su frecuencia $\\nu'$ después de la dispersión viene dada por\n$$\\nu' = \\frac{m_e c^2}{h\\nu + m_e c^2}\\nu.$$\nDetermina la energía cinética del electrón de retroceso después de la dispersión si el fotón de rayos X tiene una energía inicial de $50.0\\ \\mathrm{keV}$."
+ ]
+}

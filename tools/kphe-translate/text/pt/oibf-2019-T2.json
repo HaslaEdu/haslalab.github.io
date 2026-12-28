@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Em 1897, o físico irlandês Joseph Larmor publicou um artigo que descrevia a radiação de íons acelerados. Embora a física de partículas estivesse então em seus primórdios, a fórmula de Larmor tem sido usada para estudar vários modelos. A potência total irradiada por uma carga pontual acelerada é convencionalmente escrita como\n\n$$P = \\frac{\\mu_0 q^2 a^2}{6\\pi c}$$\n\nem que $q$ é a carga elétrica, $a$ a aceleração, $c$ a velocidade da luz no vácuo e $\\mu_0$ a permeabilidade do vácuo. Ela também é chamada de fórmula de Larmor não relativística.\n\nEstudamos a potência irradiada em três modelos: um elétron uniformemente acelerado, um elétron como oscilador harmônico simples e o átomo de hidrogênio. Em cada modelo, consideram-se apenas as perdas de energia por radiação.",
+  "**Parte A. Elétron como partícula uniformemente acelerada**\n\nConsidere um elétron de massa $m$ que desacelera a uma taxa constante $a$ desde a velocidade inicial $v_0$ até o repouso ($v = 0$). Responda às questões supondo $v_0 \\ll c$, de modo que a fórmula de Larmor seja aplicável.",
+  "Determine a razão entre a energia cinética perdida por radiação e a energia cinética inicial ($\\frac{\\Delta E}{E_0}$), em função de $a$, $v_0$, $m$ e das constantes necessárias listadas no final do problema.",
+  "Determine a razão $\\frac{\\Delta E}{E_0}$ para $v_0 = 5\\times 10^{4}\\ \\mathrm{m/s}$ e distância total percorrida $d = 15\\ \\mathrm{\\mathring{A}}$.",
+  "Para um elétron em queda livre sob a ação da gravidade, que fração da energia é irradiada enquanto ele percorre um centímetro?",
+  "**Parte B. Elétron como oscilador harmônico simples**\n\nConsidere agora que o elétron executa um movimento harmônico simples. Suponha que a fórmula de Larmor não relativística ainda seja válida.",
+  "Expresse a potência irradiada média em um período $T$ em função de $\\omega$ (frequência de oscilação) e $x_0$ (amplitude).",
+  "Sugestão:\nA média de $\\sin^2\\theta(t)$ em um período $T$ é $\\frac{1}{2}$, em que $\\theta(t)$ depende do tempo.\n\nEm $t = 0$, o elétron começa a se mover com velocidade $v = (4.030\\times 10^{4})\\cos[2\\pi(6.414\\times 10^{13})t]\\ \\mathrm{m/s}$.",
+  "Usando a expressão anterior, qual é a potência total média irradiada?",
+  "**Parte C. Átomo de hidrogênio**\n\nNo modelo de Bohr do átomo de hidrogênio, um elétron não relativístico de massa $m$ orbita um próton com momento angular $L = \\hbar$ (estado fundamental).",
+  "Deduza a energia $E_0$ e o raio de Bohr $r_0$ do estado fundamental.",
+  "Mostre que a razão entre o raio de Bohr $r_0$ e o comprimento de onda Compton do elétron $\\lambda_c = \\frac{\\hbar}{m_e c}$ é igual a $\\frac{1}{\\alpha} = 137$, em que $\\alpha$ é a constante de estrutura fina.",
+  "Suponha que a radiação ocorra em um modelo clássico do átomo de hidrogênio, sem estados estacionários. Responda ao seguinte.",
+  "Determine a potência total irradiada quando o elétron está em uma órbita de raio $r_0$, em função da constante de estrutura fina $\\alpha$.",
+  "Expresse a energia irradiada por volta $\\Delta E$ dividida pela energia do estado fundamental $E_0$ em função de $\\alpha$ e estime seu valor.",
+  "**Constantes**\n\nMassa do elétron: $m_e = 9.11\\times 10^{-31}\\ \\mathrm{kg}$\nCarga do elétron: $e = 1.602\\times 10^{-19}\\ \\mathrm{C}$\nPermeabilidade do vácuo: $\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{N\\cdot A^{-2}}$\nVelocidade da luz no vácuo: $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\nConstante de Planck: $h = 6.62\\times 10^{-34}\\ \\mathrm{J\\cdot s}$\n$\\hbar = \\frac{h}{2\\pi}$\nPermissividade do vácuo: $\\epsilon_0 = 8.85\\times 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$\n$1\\ \\mathrm{\\mathring{A}} = 10^{-10}\\ \\mathrm{m}$"
+ ]
+}

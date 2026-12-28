@@ -1,0 +1,61 @@
+{
+ "1": [
+  "Ein Geschoss wird einen Hang, der um den Winkel $\\beta$ gegen die $x$-Achse geneigt ist, mit der Anfangsgeschwindigkeit $v_0$ unter dem Winkel $\\theta$ zur $x$-Achse hinaufgeschossen, wobei $\\theta > \\beta$ gilt. Der Hang und das Geschoss beginnen beide im Ursprung. Drücken Sie alle Ergebnisse durch $v_0, \\beta, \\theta$ und $g$ aus.\n{{fig:fig1}}",
+  "Bestimmen Sie die Zeit, nach der das Geschoss wieder auf dem Hang landet.",
+  "Bestimmen Sie die Strecke, die es hangaufwärts zurückgelegt hat.",
+  "Beweisen Sie, dass für die maximale Entfernung $-\\cot 2\\theta = \\tan\\beta$ gilt."
+ ],
+ "2": [
+  "Ein Mann befindet sich in einem Aufzug, der von einem über eine Rolle laufenden Seil gehalten wird. Am anderen Ende des Seils zieht der Mann im Aufzug. Der Mann und der Aufzug haben zusammen die Gesamtmasse $M$. Siehe die Abbildung unten.\n{{fig:fig2a}}",
+  "Bestimmen Sie die minimale Kraft, die der Mann aufbringen muss, um sich nach oben zu bewegen.",
+  "Der Aufzug bewege sich um eine Höhe $h$ nach oben. Betrachten Sie die Änderung der potentiellen Gravitationsenergie und äußern Sie sich zur Energieerhaltung.",
+  "Ich habe ein Jo-Jo (siehe Abbildung) mit dem Trägheitsmoment $I = bMR^2$ bezüglich seiner Mittelachse. Die Reibungszahl beträgt $\\mu$.\n{{fig:fig2b}}\n[Abbildung: Der Faden wird horizontal vom inneren Radius $r$ gezogen, „Ziehen mit konstanter Geschwindigkeit $u$ / Ziehen mit $T$“; äußerer Radius $R$; „Masse $M$, Trägheitsmoment $\\beta MR^2$“; Reibungszahl $\\mu$ mit dem Boden.]",
+  "Bestimmen Sie die Schwerpunktgeschwindigkeit, wenn ich den Faden mit konstanter Geschwindigkeit $u$ ziehe, unter der Annahme, dass kein Rutschen auftritt.",
+  "Nun ziehe ich den Faden mit konstanter Spannkraft $T$. Zeigen Sie, weiterhin unter der Annahme, dass kein Rutschen auftritt, dass die Bedingung dafür, dass die Reibung nach links zeigt, $r < bR$ lautet.",
+  "Nehmen Sie nun an, dass Rutschen auftritt. Wie groß muss $T$ mindestens sein, damit die Reibung nach links zeigt?",
+  "Betrachten Sie den Grenzfall $r \\to bR$ und erklären Sie, warum Ihr Ergebnis sinnvoll ist."
+ ],
+ "3": [
+  "Ein magnetisches Dipolmoment $\\mu$ bildet einen Winkel $\\theta$ mit der $x$-Achse und befindet sich in einem homogenen, konstanten Magnetfeld $\\mathbf{B} = B\\hat{\\mathbf{i}}$. Nehmen Sie an, dass es ein Trägheitsmoment $I$ bezüglich der $z$-Achse hat.\n{{fig:fig3}}",
+  "Geben Sie die Drehachse des Dipols an.",
+  "Bestimmen Sie das Drehmoment auf den magnetischen Dipol als Vektor in kartesischen Koordinaten.",
+  "Bestimmen Sie die Arbeit, die das Drehmoment bei der Drehung des Dipols von $\\theta_{\\mathrm{i}} = \\frac{\\pi}{4}\\ \\mathrm{rad}$ nach $\\theta_{\\mathrm{f}} = 0\\ \\mathrm{rad}$ verrichtet, und bestimmen Sie die Änderung der potentiellen Energie.",
+  "Zeigen Sie, dass die Bewegung des Dipols für kleine $\\theta$ eine harmonische Schwingung ist, und ermitteln Sie einen Ausdruck für die Periodendauer der Schwingungen.",
+  "Angenommen, $\\mathbf{B}$ ändert sich nun mit der $y$-Position (zunehmend mit wachsender $\\hat{\\mathbf{j}}$-Komponente). Geben Sie an, ob auf den Dipol eine resultierende Kraft und ein resultierendes Drehmoment wirken."
+ ],
+ "4": [
+  "Eine Zentralkraft erfülle $F(r) = m\\left(\\ddot{r} - r\\dot{\\theta}^2\\right)$. Beweisen Sie mithilfe der Substitution $u = \\frac{1}{r}$ die Binet-Gleichung $F(u) = -\\frac{L^2u^2}{m}\\left(\\frac{\\mathrm{d}^2u}{\\mathrm{d}\\theta^2} + u\\right)$, wobei $L$ der Drehimpuls ist.",
+  "Ein Planet erfährt eine Zentralkraft von der Sonne und bewegt sich auf einer Kreisbahn vom Radius $a$, wie in der Abbildung unten gezeigt:\n{{fig:fig4}}\n\nBestimmen Sie den Wert von $n$, wenn $F(r) = -Cr^n$ gilt, wobei $C$ eine Konstante ist."
+ ],
+ "5": [
+  "Bestimmen Sie den Ersatzwiderstand zwischen den Anschlüssen der unten gezeigten Schaltung.\n{{fig:fig5a}}",
+  "Betrachten Sie den unten gezeigten RL-Stromkreis mit dem Widerstand $R$, der Induktivität $L$ und einer Batterie mit der elektromotorischen Kraft $E$. Der Schalter befindet sich anfangs in Stellung $A$. $I_0$ ist der Anfangsstrom im Stromkreis, und es gilt $I_0 < \\frac{E}{R}$. Zur Zeit $t = 0$ wird der Schalter in Stellung $B$ umgelegt. Zeigen Sie, dass der neue Strom im Stromkreis zur Zeit $\\Delta t$ nach dem Umlegen des Schalters durch $\\left(I_0 - \\frac{E}{R}\\right)\\exp\\left(-\\frac{R}{L}\\Delta t\\right) + \\frac{E}{R}$ gegeben ist.\n{{fig:fig5b}}",
+  "Der Schalter wird dann wieder in Stellung $A$ zurückgelegt. Bestimmen Sie den neuen Strom im Stromkreis nach einer weiteren Zeit $\\Delta t$ nach dem Zurücklegen des Schalters.",
+  "Der Schalter wird in regelmäßigen Zeitabständen $\\Delta t$ zwischen $A$ und $B$ hin- und hergelegt. Bestimmen Sie den stationären Strom für $t \\to \\infty$."
+ ],
+ "6": [
+  "Betrachten Sie einen Würfel mit der Brechzahl $n = 1.33$. Licht tritt durch die obere Fläche des Würfels in deren Mittelpunkt unter einem Winkel von $45^\\circ$ ein. Bestimmen Sie, ob Licht durch die Seitenflächen austritt, und wenn ja, bestimmen Sie den Austrittswinkel.",
+  "Betrachten Sie eine ebene Platte, deren $n$ linear mit der Dicke zunimmt, von $n = 1$ an der Oberseite bis $n = 2$ an der Unterseite. Die Platte ist von Vakuum umgeben. Skizzieren Sie den Lichtweg im Medium, wenn Licht unter einem Winkel von $45^\\circ$ eintritt. Unter welchem Winkel tritt es aus?",
+  "Beweisen Sie, dass die Bedingung für konstruktive Interferenz des in der Abbildung unten gezeigten Systems $\\frac{2t}{\\cos x}\\left(n - \\sin x\\sin y\\right) = \\left(m + \\frac{1}{2}\\right)\\lambda$ lautet.\n{{fig:fig6}}",
+  "Bei welchen Wellenlängen im Spektrum des sichtbaren Lichts tritt mit den Zahlenwerten $n = 1.33, t = 875\\ \\mathrm{nm}$ und $y = 45^\\circ$ konstruktive Interferenz auf?"
+ ],
+ "7": [
+  "Betrachten Sie das folgende $P-V$-Diagramm des Brayton-Prozesses, der aus zwei isobaren und zwei adiabatischen Prozessen besteht:\n{{fig:fig7a}}\n\nEs ist gegeben, dass $P_2 = 3P_1$ und $V_2 = 2V_1$ gilt und das Gas einatomig ist (also $\\gamma = \\frac{5}{3}$).",
+  "Zeigen Sie, dass der thermodynamische Wirkungsgrad des Brayton-Prozesses $\\eta = 1 - \\left(\\frac{P_2}{P_1}\\right)^{\\frac{1}{\\gamma}-1}$ beträgt, und berechnen Sie seinen Zahlenwert für diesen Fall.",
+  "Ein Carnot-Prozess, wie in der Abbildung unten gezeigt, läuft mit denselben Druck- und Volumenwerten ab.\n{{fig:fig7b}}\n\nBestimmen Sie den thermodynamischen Wirkungsgrad dieses Carnot-Prozesses.",
+  "Sie sollten herausgefunden haben, dass der Wirkungsgrad des Brayton-Prozesses höher war als der des Carnot-Prozesses. Erklären Sie, warum der Brayton-Prozess in diesem Fall effizienter als der Carnot-Prozess sein kann."
+ ],
+ "8": [
+  "Zwei radioaktive Spezies $A$ und $B$ liegen anfangs in gleicher Menge vor. Nach 10 Minuten gilt $N_A = 100N_B$. Das Zweifache der mittleren Lebensdauer von $A$ ist gleich dem Dreifachen der mittleren Lebensdauer von $B$. Bestimmen Sie die mittlere Lebensdauer von $B$.",
+  "Beweisen Sie, dass sich die De-Broglie-Wellenlänge eines Teilchens mit der Ruhemasse $m$ und der kinetischen Energie $K$ als $\\lambda = \\frac{hc}{\\sqrt{K(K+qmc^2)}}$ schreiben lässt, wobei $q$ eine zu bestimmende Konstante ist.",
+  "Die Compton-Wellenlänge ist als $\\lambda_{\\mathrm{c}} = \\frac{h}{mc}$ definiert. Bestimmen Sie den Wert von $\\frac{\\lambda}{\\lambda_{\\mathrm{c}}}$ für ein Teilchen, dessen kinetische Energie 3-mal so groß wie seine Ruheenergie ist."
+ ],
+ "9": [
+  "Geben Sie die Lorentz-Transformation des 4er-Vektors $(\\omega, c\\mathbf{k})$ an, wobei $|\\mathbf{k}| = \\frac{\\omega}{c}$ der Wellenvektor/die vektorielle Wellenzahl der Welle ist.",
+  "Beweisen Sie, dass die Größe $\\mathbf{k}\\cdot\\mathbf{r} - \\omega t$ Lorentz-invariant ist, wobei $\\mathbf{r}$ der Ort ist.",
+  "Ein dünner Spiegel bewegt sich mit relativistischer Geschwindigkeit $v$ nach rechts und wird von Lichtstrahlen getroffen, die nach links laufen. Alle Lichtstrahlen treffen senkrecht auf den Spiegel.\n{{fig:fig9}}",
+  "Die im Laborsystem gemessene Frequenz der einfallenden Photonen beträgt $\\omega_{\\mathrm{i}}$. Bestimmen Sie die Kreisfrequenz $\\omega_{\\mathrm{r}}$ der reflektierten Photonen im Laborsystem. Sie dürfen $\\beta = \\frac{v}{c}$ verwenden, um Ihr Ergebnis zu vereinfachen.\n\nJa, $\\omega$ ist hier als Frequenz definiert, nicht als Kreisfrequenz. Seltsame Notation.",
+  "Bestimmen Sie die Energie eines reflektierten Photons.",
+  "Der mittlere einfallende Energiefluss der Photonen beträgt $P_{\\mathrm{i}}$. Bestimmen Sie den mittleren reflektierten Energiefluss $P_{\\mathrm{r}}$."
+ ]
+}

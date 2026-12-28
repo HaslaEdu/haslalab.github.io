@@ -1,0 +1,39 @@
+{
+ "1": [
+  "Ba vật có khối lượng $m_1 = m_2 = m_3 = m$ được nối với nhau trên một đường thẳng bằng bốn lò xo giống hệt nhau có độ cứng $k$. Các đầu ngoài của lò xo ngoài cùng bên trái và ngoài cùng bên phải được gắn cố định vào hai bức tường, như trong hình dưới đây. Các vật chỉ có thể chuyển động tự do theo phương nằm ngang.\n{{fig:fig1}}\n\nKí hiệu $x_1$, $x_2$ và $x_3$ lần lượt là vị trí của từng vật, tính từ vị trí cân bằng của hệ $(x_1, x_2, x_3) = (0, 0, 0)$, tại đó các lò xo có chiều dài tự nhiên. Hãy thực hiện các yêu cầu trong các câu sau.",
+  "Xác định các phương trình vi phân mô tả sự biến thiên của $x_1$, $x_2$ và $x_3$ theo thời gian.",
+  "Xác định năng lượng đàn hồi $U$ dự trữ trong hệ đối với một cấu hình trong đó các vật ở các vị trí bất kì $x_1$, $x_2$ và $x_3$.",
+  "Một dao động bất kì của các vật có thể không có tần số xác định, nhưng luôn có thể được mô tả như sự chồng chất của ba mode dao động có các tần số góc khác nhau, cho bởi $\\omega_1 \\leq \\omega_2 \\leq \\omega_3$. Các tần số góc này có thể được viết một cách thuận tiện theo $\\omega_0 = \\sqrt{\\frac{k}{m}}$.",
+  "Xác định các giá trị của $\\omega_1$, $\\omega_2$ và $\\omega_3$ theo $\\omega_0$."
+ ],
+ "2": [
+  "Một vệ tinh khối lượng $m$ ban đầu ở trên quỹ đạo tròn $C_1$, bán kính $R$, quanh Trái Đất. Trong bài toán này, ta sẽ thảo luận cách chuyển vệ tinh từ điều kiện ban đầu này sang một quỹ đạo tròn mới $C_2$, bán kính $2R$. Kí hiệu khối lượng Trái Đất là $M$. Xét quỹ đạo ban đầu của vệ tinh, hãy trả lời các câu sau.",
+  "Xác định tốc độ quỹ đạo $v$ của vệ tinh trên quỹ đạo $C_1$.",
+  "Xác định năng lượng $E$ của vệ tinh trên quỹ đạo $C_1$. Chọn mốc thế năng hấp dẫn ở vô cực.",
+  "Để thực hiện việc chuyển quỹ đạo mong muốn, ta có hai lần tăng vận tốc dạng xung, có khả năng tạo ra độ biến thiên $\\Delta\\vec v$ trong một khoảng thời gian ngắn hơn rất nhiều so với chu kì quay của vệ tinh. Xung thứ nhất làm cho vệ tinh rời khỏi quỹ đạo tròn ban đầu và chuyển sang chuyển động trên một quỹ đạo elip $E$.\n\nSau đó, tại một thời điểm nhất định, một xung thứ hai được kích hoạt để chuyển vệ tinh từ quỹ đạo chuyển tiếp hình elip sang quỹ đạo tròn mới mong muốn, $C_2$. Coi các xung luôn tác dụng theo phương tiếp tuyến với quỹ đạo và sao cho lượng nhiên liệu tiêu thụ là nhỏ nhất có thể.",
+  "Xác định bán trục lớn $a$ của quỹ đạo $E$.",
+  "Xác định năng lượng $E$ của vệ tinh trên quỹ đạo $E$.",
+  "Xác định độ tăng vận tốc $\\Delta v_1$ của xung thứ nhất.",
+  "Xác định độ tăng vận tốc $\\Delta v_2$ của xung thứ hai."
+ ],
+ "3": [
+  "Trong bài toán này, ta sẽ phân tích một mô hình đơn giản hóa của bộ trao đổi nhiệt giữa các chất lưu. Bộ trao đổi nhiệt gồm một tấm kim loại rất mỏng có bề dày $w$, bề rộng $L$ và bán vô hạn theo trục $\\hat x$. Phía trên tấm kim loại có một màng nước nóng chảy qua, và phía dưới có một màng nước lạnh chảy qua. Cả hai dòng chảy có vận tốc không đổi $\\vec v = v\\hat x$ và bề dày nhỏ $h$.\n\nNếu nước nóng đi vào bộ trao đổi nhiệt (tại $x = 0$) ở nhiệt độ $T_1^0$, và nước lạnh ở nhiệt độ $T_2^0$, thì tác dụng của bộ trao đổi nhiệt là dẫn nhiệt giữa các chất lưu và đưa chúng đến cân bằng nhiệt dọc theo trục $x$. Trong bài toán này, ta sẽ nghiên cứu hiện tượng này và sự phụ thuộc của nhiệt độ mỗi chất lưu vào tọa độ $x$.\n{{fig:fig3}}\n\nTa giả sử rằng các màng nước ở trạng thái cân bằng thủy động lực và đủ mỏng để nhiệt độ của chúng chỉ phụ thuộc vào tọa độ $x$ (và không phụ thuộc vào $y$). Như vậy, gọi $T_1(x)$ là nhiệt độ của mặt trên của tấm và $T_2(x)$ là nhiệt độ của mặt dưới của tấm. Ngoài ra, gọi $k$ là độ dẫn nhiệt của kim loại, $\\rho$ là khối lượng riêng của nước và $c$ là nhiệt dung riêng của nước.\n\nXét điều kiện dòng chảy dừng, hãy thực hiện các yêu cầu trong các câu sau.",
+  "Xác định giá trị của $T_1(x) + T_2(x)$ theo $T_1^0$ và $T_2^0$.",
+  "Xác định biểu thức của độ chênh lệch nhiệt độ giữa hai chất lưu\n$$\\theta(x) = T_1(x) - T_2(x)$$\ntheo tọa độ $x$.",
+  "Xác định $T_1(x)$ và $T_2(x)$ theo các dữ kiện cho trong đề bài."
+ ],
+ "4": [
+  "Xét thí nghiệm giao thoa minh họa trong Hình 2. Trong thiết bị thí nghiệm, ta có một nguồn sáng điểm tại điểm $F$, hai gương hơi nghiêng so với phương thẳng đứng được nối bản lề tại điểm $E$, và một màn thẳng đứng tại $T$. Trên màn, ta sẽ quan sát được hệ vân giao thoa của cường độ ánh sáng $I(y)$. Trong câu hỏi này, ta sẽ nghiên cứu hiện tượng này và hàm $I(y)$.\n{{fig:fig4}}\n\nCoi các gương nghiêng một góc $\\theta$, khoảng cách giữa nguồn $F$ và điểm $E$ là $L$, khoảng cách giữa $F$ và màn $T$ cũng là $L$ và bước sóng của ánh sáng do nguồn phát ra là $\\lambda$. Ta giả sử rằng $y \\ll L$, và góc $\\theta$ đủ nhỏ để có thể bỏ qua sự phản xạ nhiều lần của ánh sáng trên các gương.\n\nMỗi khi được yêu cầu cho biểu thức của cường độ $I(y)$, hãy trả lời bằng một hàm trong đó cường độ cực đại quan sát được bằng $I_{max}$.",
+  "Giả sử nguồn sáng bị che một phần như trong Hình 2, sao cho ánh sáng từ nguồn $F$ chỉ có thể tới màn thông qua một lần phản xạ trên các gương, hãy tìm cường độ ánh sáng trên màn $I(y)$ theo $y$.",
+  "Bây giờ, bỏ vật che nguồn sáng $F$ đi, sao cho ánh sáng có thể tới màn cả khi có lẫn khi không có phản xạ trên các gương. Hãy tìm $I(y)$.",
+  "Đối với tình huống không bị che ở câu **b.**, hãy tính xem với những giá trị nào của $y$ thì cường độ $I(y)$ là cực đại và cực tiểu, và giá trị của cường độ tại các điểm đó. Đồng thời vẽ phác đồ thị của $I(y)$."
+ ],
+ "5": [
+  "Cầu vồng xuất hiện vì các giọt mưa tán xạ ánh sáng, ưu tiên theo những hướng nhất định. Hiệu ứng hội tụ này làm cho bầu trời sáng hơn ở một vùng nhất định, và vùng sáng đó chính là cái mà ta gọi là cầu vồng. Các màu của cầu vồng là do sự khác nhau về chiết suất của nước đối với các bước sóng khác nhau.\n\n**Phần I - Cầu vồng bậc nhất (6,0 điểm)**\n\nXét một tia sáng chiếu tới bề mặt của một giọt mưa, tạo một góc bất kì $\\phi$ với phương ngang. Giả sử chiết suất của nước bằng $\\frac{4}{3}$ và các giọt mưa có dạng hình cầu hoàn hảo. Tia sáng bị khúc xạ, tạo một góc $\\beta$ với phương bán kính của giọt, như trong hình sau.\n{{fig:fig5}}\n\nGóc khúc xạ $\\beta$ phụ thuộc vào chiết suất riêng ứng với từng màu. Hình trên cho thấy trường hợp tia khúc xạ, sau khi chịu một lần phản xạ toàn phần bên trong tại mặt sau của giọt, lại chịu một lần khúc xạ thứ hai và ló ra khỏi giọt để trở lại không khí.",
+  "Chứng tỏ rằng phương trình liên hệ các góc $\\phi$ và $\\beta$ là\n$$\\phi = 2\\beta - \\arcsin\\left(\\frac{4}{3}\\sin\\beta\\right)$$\nLưu ý rằng $\\beta$ không thể lớn hơn $\\arcsin\\frac{3}{4}$, vì điều đó sẽ dẫn đến giá trị sin lớn hơn 1. Giá trị này của $\\beta$ cho góc tới hạn đối với mặt phân cách không khí/nước.",
+  "Từ phương trình này, ta có thể thấy rằng góc $\\phi$ có một cực đại ứng với một giá trị nhất định $\\beta_{\\phi_{max}}$. Hãy tìm góc này và giá trị $\\phi_{max}$ tương ứng.",
+  "**Phần II. Cầu vồng bậc hai (4,0 điểm)**\n\nMột cầu vồng thứ hai có thể được tạo thành từ hai lần phản xạ toàn phần bên trong giọt, trước khi tia sáng chịu lần khúc xạ thứ hai. Kết quả là một cầu vồng đảo ngược, tức là có các màu theo thứ tự ngược lại. Điều này được giải thích bởi việc hàm $\\phi(\\beta)$ bây giờ có một cực tiểu tại $\\beta_{\\phi_{min}}$.",
+  "Tìm biểu thức mới của $\\phi(\\beta)$, cũng như $\\beta_{min}$ và $\\phi(\\beta_{min})$.",
+  "Độ lệch góc tổng cộng của tia khúc xạ so với tia tới là bao nhiêu?"
+ ]
+}

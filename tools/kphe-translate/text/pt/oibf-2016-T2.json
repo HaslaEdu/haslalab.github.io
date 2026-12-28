@@ -1,0 +1,17 @@
+{
+ "2": [
+  "Os smartphones se tornaram onipresentes, com usos que vão muito além de sua finalidade original, incluindo o ensino de física. Sua capacidade de processamento e seus sensores embutidos fazem deles laboratórios portáteis que medem aceleração, velocidade angular, campo magnético, nível de luz, pressão e muito mais.\n\nDois sensores comuns são o acelerômetro e o giroscópio. Ambos são triaxiais: três sensores medem componentes ortogonais em um sistema de coordenadas fixo ao aparelho (Figura 1), com $z$ normal à tela.\n{{fig:fig1}}",
+  "**Parte 1: Sensor de aceleração. (4 pontos)**\n\nApesar do nome, o acelerômetro microscópico na verdade mede força por unidade de massa, de modo que deveria ser chamado de medidor de campo (ou sensor de força).\n\nUm modelo simples usa uma massa de prova $m$ presa a uma mola de constante $k$. A aceleração a desloca. Técnicas piezoelétricas, piezorresistivas ou capacitivas medem esse deslocamento e, portanto, a aceleração. Considere o sensor capacitivo simplificado da Figura 2: uma placa metálica quadrada de massa desprezível e área $A$ está presa à massa de prova, paralela a uma placa fixa idêntica, formando a capacitância $C_X$. A separação entre elas é $d$ quando a mola não exerce força. O eixo do sensor é a direção em que a massa de prova pode se mover (aqui, a direção da mola). Despreze a força eletrostática em todo este problema.\n{{fig:fig2}}",
+  "Mantenha o eixo do sensor na horizontal. Determine o deslocamento $s$ da placa esquerda quando o aparelho acelera uniformemente para a direita com aceleração $a$. Considere positivo o deslocamento para a direita.",
+  "Seja $C_0$ o valor de $C_X$ em $s = 0$.",
+  "Expresse $C_X$ como função linear da aceleração para $s \\ll d$. [Sugestão: Para $u \\ll 1$, $(1 + u)^n \\approx 1 + nu$.]",
+  "Ligue $C_X$ em paralelo com um capacitor fixo $C_0$. O par isolado é carregado de modo que sua tensão seja $V_0$ quando $s = 0$.",
+  "Mostre que a tensão $V_S$ é aproximadamente linear na aceleração do sensor:\n\n$$V_S = V_0(1 + \\beta a)$$\n\ne determine $\\beta$ em função dos parâmetros do acelerômetro.",
+  "**Parte 2: Princípio da equivalência. (1,8 pontos)**\n\nO princípio da equivalência de Einstein afirma que um observador isolado não consegue distinguir um campo gravitacional de um referencial não inercial (acelerado). Coloque o acelerômetro no piso de um elevador com $z$ na vertical para cima.\n\nDetermine o módulo $a$ indicado em cada caso:",
+  "O elevador está em repouso em relação à Terra.",
+  "Ele está em queda livre.",
+  "Ele sobe com aceleração $a'$.",
+  "**Parte 3: Pêndulo físico (4,2 pontos)**\n\nUma barra de comprimento $L$ e massa $M$ gira livremente em um plano vertical em torno de uma de suas extremidades. Um smartphone na outra extremidade tem $y$ apontando para o pivô, $z$ paralelo ao eixo do pivô e $x$ perpendicular à barra. Trate o telefone de massa $m$ como um ponto à distância $L$. Seja $I$ o momento de inércia total. Use coordenadas fixas $(x', y')$ centradas no pivô, com $x'$ na horizontal (Figura 3).\n\nO telefone mede as acelerações $a_x$, $a_y$, $a_z$ e as velocidades angulares $\\omega_x$, $\\omega_y$, $\\omega_z$. Aqui, $a_z = 0$, $\\omega_x = 0$ e $\\omega_y = 0$ sempre, independentemente das condições iniciais.",
+  "Determine a posição do smartphone em $(x', y')$ a partir dos parâmetros do pêndulo ($M$, $L$, $m$, $I$) e das leituras instantâneas ($a_x$, $a_y$, $\\omega_z$).\n{{fig:fig3}}"
+ ]
+}

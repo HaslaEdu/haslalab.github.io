@@ -1,0 +1,27 @@
+{
+ "I": [
+  "Para medir a aceleração de um automóvel que se move em uma estrada horizontal, pode-se usar um transdutor capacitivo combinado com alguns resistores e outros instrumentos de medida.\n\n**São dados os seguintes instrumentos, componentes e equipamentos:**\n- Um conjunto transdutor capacitivo;\n- Dois resistores idênticos $R_1$ e $R_2$;\n- Uma fonte de corrente contínua;\n- 01 osciloscópio eletrônico;\n- Fios de ligação e ferramentas de montagem.\n\n**Pede-se:**",
+  "Desenhe o esquema de um sistema para medir a aceleração de um automóvel em movimento retilíneo em uma estrada horizontal. Explique o método de medida.",
+  "Deduza a expressão da aceleração do automóvel em função do valor da tensão $U$ lido no osciloscópio.",
+  "Discuta os limites do sistema de medida.",
+  "**Descrição do transdutor capacitivo:**\n\nO transdutor capacitivo é um sistema colocado em uma caixa de vácuo (figura ao lado), composto por:\n- Um capacitor plano de capacitância conhecida $C$, cujos dois terminais $M$, $N$ são levados para fora da caixa.\n- Um pêndulo: um fio de suspensão metálico de comprimento $l$ que atravessa uma esfera de massa $m$. Uma placa metálica $AB$ de área $S$ (igual à área de uma placa do capacitor) permanece sempre paralela às placas do capacitor e está ligada diretamente ao fio de suspensão do pêndulo. A massa da placa $AB$ é muito pequena em comparação com a massa $m$ do pêndulo.\n- O pêndulo é suspenso no ponto $O$ e ligado a um fio condutor que sai da caixa em $P$.\n\nToda a caixa é pendurada no teto do automóvel.\n{{fig:fig1}}"
+ ],
+ "II": [
+  "O fotorresistor é um componente em que a resistência $R$ varia com o fluxo radiante incidente $\\Phi$ na forma $R = A\\Phi^{-\\gamma}$, em que $A$, $\\gamma$ são constantes que dependem da natureza do material, das dimensões e da forma do fotorresistor.\n\nA resistência de um fio metálico de tungstênio depende da temperatura segundo a função:\n$$R_t = R_o(1 + \\alpha t + \\beta t^2)$$\n$R_t$ e $R_o$ são as resistências do filamento da lâmpada a $t^{\\circ}\\mathrm{C}$ e a $0^{\\circ}\\mathrm{C}$; $\\alpha$, $\\beta$ são os coeficientes de temperatura da resistência do filamento de tungstênio: $\\alpha = 4.82\\times 10^{-3}\\ \\mathrm{K^{-1}}$; $\\beta = 6.76\\times 10^{-7}\\ \\mathrm{K^{-2}}$.\n\n**São dados os seguintes instrumentos, componentes e equipamentos:**\n- Um fotorresistor;\n- Uma lâmpada incandescente com filamento de tungstênio;\n- Uma fonte de corrente contínua;\n- Um reostato;\n- Um amperímetro; um voltímetro; um ohmímetro;\n- Um termômetro;\n- Fios de ligação, anteparos de blindagem e suportes necessários.\n\n**Apresente:**",
+  "A base teórica para determinar a constante $\\gamma$ na fórmula $R = A\\Phi^{-\\gamma}$. É possível usar o fotorresistor para medir a iluminância?",
+  "O esquema da montagem experimental, o modo de coletar e de processar os dados.",
+  "Os cuidados no experimento e o erro da medida."
+ ],
+ "III": [
+  "Em pesquisas para fabricar vidros antiembaçantes para a indústria automobilística, a superfície do vidro foi revestida com um filme fino de $\\mathrm{TiO_2}$, de índice de refração $n$ e espessura da ordem de $\\mu\\mathrm{m}$. Para determinar a espessura do filme de $\\mathrm{TiO_2}$ que reveste uma placa de vidro de amostra, usam-se os seguintes equipamentos e instrumentos:\n- Um interferômetro de Young (esse interferômetro tem distância $a$ entre as duas fendas e distância $D$ das fendas à tela, e permite determinar com precisão as posições das franjas de interferência e o espaçamento entre as franjas);\n- Duas placas finas de vidro idênticas, uma das quais tem a superfície adicionalmente revestida com um filme transparente de $\\mathrm{TiO_2}$.\n\n**Apresente:**",
+  "A base teórica para determinar o comprimento de onda da luz usada no experimento e a espessura do filme de $\\mathrm{TiO_2}$.",
+  "O modo de realizar o experimento e os erros envolvidos."
+ ],
+ "IV": [
+  "**São dados os seguintes instrumentos, componentes e equipamentos:**\n- Um fotorresistor;\n- Uma lâmpada incandescente;\n- Um amperímetro, um voltímetro, um ohmímetro;\n- Um filtro de cor (comprimento de onda $\\lambda$);\n- Um polarizador (com coeficiente de absorção e reflexão $k$);\n- Uma fonte de corrente contínua, um reostato;\n- Um termômetro;\n- Um interruptor, fios de ligação, anteparos de blindagem e suportes necessários.\n\n**Pede-se:**",
+  "Estabeleça as fórmulas usadas no experimento para determinar a constante de Planck.",
+  "Apresente as etapas de realização do experimento e de processamento dos dados.",
+  "Indique os pontos que exigem atenção durante o experimento.",
+  "Sabe-se que a temperatura $T$ do filamento da lâmpada varia com a resistência da lâmpada $R_B$ segundo a função $T = aR_B^{0.83}$, em que $a$ é um coeficiente desconhecido.\n\n**Sugestão:**\n\nO fotorresistor é um componente cuja resistência $R$ varia com o fluxo radiante $\\Phi$ segundo a lei $R = A\\Phi^{-\\gamma}$, em que $A$, $\\gamma$ são constantes que dependem da natureza do material, das dimensões e da forma do fotorresistor. A constante $\\gamma$ deve ser determinada experimentalmente.\n\nO poder emissivo monocromático, no comprimento de onda $\\lambda$, de um corpo negro à temperatura $T$:\n$$f(\\lambda, T) = \\frac{2\\pi}{\\lambda^3}\\frac{hc}{e^{\\frac{hc}{\\lambda k_B T}} - 1}$$\ncom $c = 3\\times 10^{8}\\ \\mathrm{m/s}$ e $k_B = 1.38\\times 10^{-23}\\ \\mathrm{J\\cdot K^{-1}}$; $h$ é a constante de Planck."
+ ]
+}

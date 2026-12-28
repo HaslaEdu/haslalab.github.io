@@ -1,0 +1,61 @@
+{
+ "1": [
+  "Một vật được bắn lên một mặt dốc nghiêng góc $\\beta$ so với trục $x$ với vận tốc ban đầu $v_0$ và góc $\\theta$ so với trục $x$, trong đó $\\theta > \\beta$. Cả mặt dốc và vật đều bắt đầu tại gốc tọa độ. Biểu diễn mọi đáp số theo $v_0, \\beta, \\theta$ và $g$.\n{{fig:fig1}}",
+  "Tìm thời gian để vật rơi trở lại mặt dốc.",
+  "Tìm khoảng cách mà vật đã đi được dọc theo mặt dốc lên phía trên.",
+  "Chứng minh rằng để khoảng cách là lớn nhất thì $-\\cot 2\\theta = \\tan\\beta$."
+ ],
+ "2": [
+  "Một người ở trên một thang máy được giữ bằng một sợi dây vắt qua ròng rọc. Đầu kia của dây được chính người trong thang máy kéo. Người và thang máy có khối lượng tổng cộng $M$. Xem hình dưới đây.\n{{fig:fig2a}}",
+  "Tìm lực nhỏ nhất mà người cần tác dụng để đi lên.",
+  "Giả sử thang máy đi lên một độ cao $h$. Bằng cách xét độ biến thiên thế năng hấp dẫn, hãy nhận xét về sự bảo toàn năng lượng.",
+  "Tôi có một cái yo-yo (xem hình) có momen quán tính $I = bMR^2$ đối với trục trung tâm của nó. Hệ số ma sát là $\\mu$.\n{{fig:fig2b}}\n[Hình: sợi dây được kéo theo phương ngang từ bán kính trong $r$, \"kéo với tốc độ không đổi $u$ / kéo với lực $T$\"; bán kính ngoài $R$; \"Khối lượng $M$, Momen quán tính $\\beta MR^2$\"; hệ số ma sát $\\mu$ với sàn.]",
+  "Nếu tôi kéo dây với tốc độ không đổi $u$, hãy tìm vận tốc khối tâm, giả sử không trượt.",
+  "Bây giờ tôi kéo dây với lực căng không đổi $T$. Chứng minh rằng điều kiện để lực ma sát hướng sang trái là $r < bR$, vẫn giả sử không trượt.",
+  "Bây giờ xét trường hợp có trượt. Lực $T$ nhỏ nhất cần thiết để lực ma sát hướng sang trái là bao nhiêu?",
+  "Xét giới hạn $r \\to bR$ và giải thích tại sao đáp số của bạn hợp lí."
+ ],
+ "3": [
+  "Một momen lưỡng cực từ $\\mu$ hợp với trục $x$ một góc $\\theta$ và được đặt trong một từ trường đều, không đổi $\\mathbf{B} = B\\hat{\\mathbf{i}}$. Giả sử nó có momen quán tính $I$ đối với trục $z$.\n{{fig:fig3}}",
+  "Nêu trục quay của lưỡng cực.",
+  "Tìm momen lực tác dụng lên lưỡng cực từ dưới dạng vectơ trong tọa độ Descartes.",
+  "Tìm công do momen lực thực hiện khi lưỡng cực quay từ $\\theta_{\\mathrm{i}} = \\frac{\\pi}{4}\\ \\mathrm{rad}$ đến $\\theta_{\\mathrm{f}} = 0\\ \\mathrm{rad}$, và tìm độ biến thiên thế năng.",
+  "Chứng minh rằng với $\\theta$ nhỏ, chuyển động của lưỡng cực là dao động điều hòa, và tìm biểu thức cho chu kì dao động.",
+  "Giả sử bây giờ $\\mathbf{B}$ biến thiên theo vị trí $y$ (tăng khi thành phần $\\hat{\\mathbf{j}}$ tăng). Cho biết có hợp lực và momen lực tổng hợp tác dụng lên lưỡng cực hay không."
+ ],
+ "4": [
+  "Cho một lực xuyên tâm sao cho $F(r) = m\\left(\\ddot{r} - r\\dot{\\theta}^2\\right)$, dùng phép thế $u = \\frac{1}{r}$, hãy chứng minh phương trình Binet $F(u) = -\\frac{L^2u^2}{m}\\left(\\frac{\\mathrm{d}^2u}{\\mathrm{d}\\theta^2} + u\\right)$, trong đó $L$ là momen động lượng.",
+  "Một hành tinh chịu lực xuyên tâm từ Mặt Trời và chuyển động trên một quỹ đạo tròn bán kính $a$ như trên hình dưới đây:\n{{fig:fig4}}\n\nNếu $F(r) = -Cr^n$, trong đó $C$ là một hằng số, hãy tìm giá trị của $n$."
+ ],
+ "5": [
+  "Tìm điện trở tương đương giữa hai đầu của mạch dưới đây.\n{{fig:fig5a}}",
+  "Xét mạch RL dưới đây có điện trở $R$, độ tự cảm $L$ và một pin có suất điện động $E$. Ban đầu khóa ở vị trí $A$. $I_0$ là dòng điện ban đầu trong mạch, và $I_0 < \\frac{E}{R}$. Tại thời điểm $t = 0$, khóa được chuyển sang vị trí $B$. Chứng minh rằng dòng điện mới trong mạch tại thời điểm $\\Delta t$ sau khi chuyển khóa được cho bởi $\\left(I_0 - \\frac{E}{R}\\right)\\exp\\left(-\\frac{R}{L}\\Delta t\\right) + \\frac{E}{R}$.\n{{fig:fig5b}}",
+  "Sau đó khóa được chuyển trở lại vị trí $A$. Tìm dòng điện mới trong mạch sau một khoảng thời gian $\\Delta t$ nữa kể từ khi chuyển khóa trở lại.",
+  "Khóa được chuyển qua chuyển lại giữa $A$ và $B$ sau những khoảng thời gian đều đặn $\\Delta t$. Tìm dòng điện ở trạng thái ổn định khi $t \\to \\infty$."
+ ],
+ "6": [
+  "Xét một khối lập phương có chiết suất $n = 1.33$. Ánh sáng đi vào từ mặt trên của khối lập phương tại tâm mặt đó, theo góc $45^\\circ$. Xác định xem ánh sáng có ló ra qua các mặt bên không, và nếu có, xác định góc ló của nó.",
+  "Xét một bản phẳng có $n$ tăng tuyến tính theo bề dày, từ $n = 1$ ở mặt trên đến $n = 2$ ở mặt dưới. Bản được bao quanh bởi chân không. Nếu ánh sáng đi vào theo góc $45^\\circ$, hãy vẽ phác đường đi của ánh sáng trong môi trường. Ánh sáng ló ra theo góc bao nhiêu?",
+  "Chứng minh rằng điều kiện giao thoa tăng cường của hệ trên hình dưới đây là $\\frac{2t}{\\cos x}\\left(n - \\sin x\\sin y\\right) = \\left(m + \\frac{1}{2}\\right)\\lambda$.\n{{fig:fig6}}",
+  "Dùng các giá trị bằng số $n = 1.33, t = 875\\ \\mathrm{nm}$ và $y = 45^\\circ$, những bước sóng nào trong phổ ánh sáng khả kiến sẽ có giao thoa tăng cường?"
+ ],
+ "7": [
+  "Xét giản đồ $P-V$ sau đây của chu trình Brayton, gồm hai quá trình đẳng áp và hai quá trình đoạn nhiệt:\n{{fig:fig7a}}\n\nCho biết $P_2 = 3P_1$, $V_2 = 2V_1$, và khí là đơn nguyên tử (do đó $\\gamma = \\frac{5}{3}$).",
+  "Chứng minh rằng hiệu suất nhiệt động của chu trình Brayton là $\\eta = 1 - \\left(\\frac{P_2}{P_1}\\right)^{\\frac{1}{\\gamma}-1}$, và tính giá trị bằng số của nó trong trường hợp này.",
+  "Một chu trình Carnot như trên hình dưới đây hoạt động với cùng các giá trị áp suất và thể tích.\n{{fig:fig7b}}\n\nTìm hiệu suất nhiệt động của chu trình Carnot này.",
+  "Bạn hẳn đã tìm thấy rằng hiệu suất của chu trình Brayton cao hơn hiệu suất của chu trình Carnot. Giải thích tại sao trong trường hợp này chu trình Brayton có thể có hiệu suất cao hơn chu trình Carnot."
+ ],
+ "8": [
+  "Hai chất phóng xạ $A$ và $B$ có cùng lượng ban đầu. Sau 10 phút, $N_A = 100N_B$. Biết hai lần thời gian sống trung bình của $A$ bằng ba lần thời gian sống trung bình của $B$, tìm thời gian sống trung bình của $B$.",
+  "Chứng minh rằng bước sóng de Broglie của một hạt có khối lượng nghỉ $m$ và động năng $K$ có thể viết là $\\lambda = \\frac{hc}{\\sqrt{K(K+qmc^2)}}$, trong đó $q$ là một hằng số cần xác định.",
+  "Bước sóng Compton được định nghĩa là $\\lambda_{\\mathrm{c}} = \\frac{h}{mc}$. Đối với một hạt có động năng bằng 3 lần năng lượng nghỉ của nó, tìm giá trị của $\\frac{\\lambda}{\\lambda_{\\mathrm{c}}}$."
+ ],
+ "9": [
+  "Nêu phép biến đổi Lorentz của 4-vectơ $(\\omega, c\\mathbf{k})$, trong đó $|\\mathbf{k}| = \\frac{\\omega}{c}$ là vectơ sóng/số sóng vectơ của sóng.",
+  "Chứng minh rằng đại lượng $\\mathbf{k}\\cdot\\mathbf{r} - \\omega t$ là bất biến Lorentz, trong đó $\\mathbf{r}$ là vị trí.",
+  "Một gương mỏng chuyển động với tốc độ tương đối tính $v$ sang phải và bị các tia sáng đi sang trái chiếu vào. Mọi tia sáng đều chiếu vuông góc với gương.\n{{fig:fig9}}",
+  "Tần số của các phôtôn tới là $\\omega_{\\mathrm{i}}$ khi đo trong hệ quy chiếu phòng thí nghiệm. Tìm tần số góc của các phôtôn phản xạ $\\omega_{\\mathrm{r}}$ trong hệ quy chiếu phòng thí nghiệm. Bạn có thể dùng $\\beta = \\frac{v}{c}$ để rút gọn đáp số.\n\nĐúng vậy, $\\omega$ ở đây được định nghĩa là tần số, không phải tần số góc. Kí hiệu kì lạ.",
+  "Tìm năng lượng của một phôtôn phản xạ.",
+  "Thông lượng năng lượng tới trung bình của các phôtôn là $P_{\\mathrm{i}}$. Tìm thông lượng năng lượng phản xạ trung bình $P_{\\mathrm{r}}$."
+ ]
+}

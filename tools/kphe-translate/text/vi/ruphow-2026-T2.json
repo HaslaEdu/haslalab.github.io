@@ -1,0 +1,21 @@
+{
+ "2": [
+  "Phần lớn các hệ vật lí không bảo toàn do có các lực tiêu tán. Ma sát là một ví dụ về loại lực này. Trong bài này ta xét các ví dụ về những hệ như vậy với trường hợp ma sát đơn giản nhất là ma sát nhớt.",
+  "**Phần A. Môi trường đứng yên (4 điểm)**\n\nMột hạt khối lượng $m$ chuyển động trong một môi trường đứng yên, ở đó nó chịu tác dụng của lực ma sát nhớt $\\vec F_{\\mathrm{fr}} = -\\varepsilon m \\vec v$, trong đó $\\vec v$ là vận tốc của hạt. Gia tốc rơi tự do là $\\vec g$; ban đầu hạt ở gốc tọa độ và có vận tốc $\\vec v_0$.",
+  "Tìm quỹ đạo $\\vec r(t)$ của hạt này. Biểu diễn đáp số dưới dạng vectơ theo $\\vec v_0$, $\\vec g$, $\\varepsilon$, hoặc biểu diễn các thành phần của vectơ $\\vec r(t)$ trong hệ tọa độ Descartes như các hàm của thời gian theo các thành phần của các vectơ $\\vec v_0$, $\\vec g$.",
+  "Công suất mất mát năng lượng $P(t)$, tức phần năng lượng tiêu tán dưới dạng nhiệt, phụ thuộc vào thời gian như thế nào? Biểu diễn đáp số theo $\\vec v_0$, $\\vec g$, $\\varepsilon$, $t$, $m$.",
+  "Bây giờ xét chuyển động của hạt khi không có trọng lực, nhưng hạt chịu tác dụng của một lực quay có độ lớn không đổi $F_x = F_0\\cos(\\omega t)$, $F_y = F_0\\sin(\\omega t)$.",
+  "Tìm công suất mất mát $P$ tiêu tán dưới dạng nhiệt sau một thời gian dài $t \\gg 1/\\varepsilon$ kể từ khi lực bắt đầu tác dụng. Biểu diễn đáp số theo $F_0$, $\\varepsilon$, $m$, $\\omega$.",
+  "**Phần B. Môi trường quay (7 điểm)**\n\nMột hạt khối lượng $m$ ở trong một môi trường quay với tốc độ góc $\\omega$ quanh trục thẳng đứng $z$; gia tốc rơi tự do là $\\vec g = -g\\vec e_z$, lực ma sát là $\\vec F = -\\varepsilon m \\vec v_{\\mathrm{rel}}$, trong đó $\\vec v_{\\mathrm{rel}}$ là vận tốc của hạt so với môi trường. Tại thời điểm ban đầu, hạt đứng yên tại điểm có tọa độ $(x_0, y_0, z_0) = (r_0, 0, 0)$.\n{{fig:fig2}}",
+  "Tìm sự phụ thuộc $z(t)$. Biểu diễn đáp số theo $r_0$, $\\varepsilon$, $g$.",
+  "Biểu diễn $\\ddot x$ và $\\ddot y$ theo $x$, $y$, $\\dot x$, $\\dot y$, $\\varepsilon$ và $\\omega$.",
+  "Biết rằng các phương trình bạn thu được có nghiệm dạng\n$$(x(t), y(t)) = \\left(Ae^{at}\\cos(\\Omega t + \\varphi_0), Ae^{at}\\sin(\\Omega t + \\varphi_0)\\right).$$\nCác hàm này là nghiệm với mọi giá trị $\\varphi_0$ tùy ý; nói riêng, với $\\varphi_0 = 0$ và $\\varphi_0 = \\pi/2$ ta được\n$$(x_1(t), y_1(t)) = \\left(Ae^{at}\\cos(\\Omega t), Ae^{at}\\sin(\\Omega t)\\right),$$\n$$(x_2(t), y_2(t)) = \\left(-Ae^{at}\\sin(\\Omega t), Ae^{at}\\cos(\\Omega t)\\right).$$\nCó hai cặp giá trị khả dĩ của các tham số $(a, \\Omega)$.",
+  "Dùng nghiệm $(x_1, y_1)$, hãy lập hệ phương trình mà từ đó có thể xác định các giá trị khả dĩ của các hằng số $a$ và $\\Omega$. Đáp số cũng có thể chứa $\\varepsilon$, $\\omega$.",
+  "Giải hệ phương trình bạn thu được và tìm các cặp giá trị thích hợp $(a_1, \\Omega_1)$ và $(a_2, \\Omega_2)$, trong đó $a_2 > a_1$. Biểu diễn đáp số theo $\\varepsilon$, $\\omega$.",
+  "Tìm giá trị gần đúng của các đại lượng này trong các trường hợp $\\varepsilon \\ll \\omega$ và $\\varepsilon \\gg \\omega$.",
+  "Từ đây trở đi ta dùng kí hiệu\n$$A\\vec r_{1i} = \\left(Ae^{a_i t}\\cos(\\Omega_i t), Ae^{a_i t}\\sin(\\Omega_i t)\\right),\\ A\\vec r_{2i} = \\left(-Ae^{a_i t}\\sin(\\Omega_i t), Ae^{a_i t}\\cos(\\Omega_i t)\\right).$$\nỞ đây chỉ số $i$ có thể nhận hai giá trị $1, 2$, ứng với hai giá trị khả dĩ của $(a, \\Omega)$.",
+  "Một nghiệm bất kì của hệ phương trình có dạng\n$$(x(t), y(t)) = A\\vec r_{11} + B\\vec r_{12} + C\\vec r_{21} + D\\vec r_{22}.$$\nDùng các điều kiện ban đầu cho ở phần mở đầu của phần này, hãy biểu diễn $A$, $B$, $C$ và $D$ theo $r_0$, $a_1$, $a_2$, $\\Omega_1$ và $\\Omega_2$.",
+  "Vẽ phác định tính quỹ đạo của hạt trong mặt phẳng $xy$ cho các trường hợp $\\varepsilon \\ll \\omega$ và $\\varepsilon \\gg \\omega$.",
+  "Tìm công suất mất mát năng lượng $P$ tiêu tán dưới dạng nhiệt tại thời điểm hạt ở điểm có tọa độ $\\vec r = (x, y, z)$ và chuyển động với vận tốc $\\vec v = (v_x, v_y, v_z)$."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Một chất điểm có thể chuyển động tự do dọc theo một mặt nón như minh họa trong hình sau. Góc mở của nón là $\\alpha$. Vị trí của chất điểm được mô tả bằng khoảng cách $s$ giữa đỉnh nón và chất điểm, và bằng góc $\\theta$, được định nghĩa là góc giữa phương $\\hat x$ và vị trí của chất điểm so với tâm của một đường tròn nằm ngang (xem đường nét đứt trong hình).\n{{fig:fig1}}\n\nĐối với hệ vật lí này, hãy xác định:",
+  "Các thành phần của vectơ vị trí $\\vec r = (x, y, z)$, trong tọa độ Descartes, theo $s$ và $\\theta$.",
+  "Ba thành phần, trong tọa độ Descartes, của vectơ gia tốc ($a_x$, $a_y$ và $a_z$), theo $s$, $\\theta$, $\\dot s$, $\\dot\\theta$, $\\ddot s$ và $\\ddot\\theta$."
+ ],
+ "2": [
+  "Sau đây chúng tôi trình bày một mô hình cơ học để nghiên cứu các lực tác dụng lên một hệ giữ trạng thái cân bằng tĩnh. Ta sẽ không xét đến các chi tiết vi mô.\n\nXét một khối lập phương cứng có trọng lượng $\\vec P = P(-\\hat j)$ và cạnh $2l$, nằm yên trên một mặt phẳng nằm ngang cứng và nhám; tác dụng lên khối một lực $\\vec F = F(\\hat i)$ có độ lớn nhỏ hơn lực ma sát nghỉ cực đại $\\mu_sN$ (xem hình dưới đây).\n{{fig:fig2a}}\n\nTùy theo độ lớn của $\\vec F$, $\\vec P$ và góc $\\theta$, có một phản lực $\\vec R$ đặt tại một điểm $x$, $0 \\leq x \\leq 2l$, thuộc phần tiếp xúc giữa mặt phẳng và khối, bảo đảm sự cân bằng của hệ. Coi lực $\\vec F$ đặt tại điểm $y$ sao cho $0 \\leq y \\leq 2l$.",
+  "Tìm biểu thức của x theo $F$, $P$, $l$ và $\\theta$.",
+  "Khoảng giá trị hợp lệ ($x_{min} \\leq x \\leq x_{max}$) của vị trí điểm đặt của lực $R$ là gì? Hãy phân tích các giá trị khả dĩ mà lực $F$ có thể nhận.",
+  "Bây giờ giả sử thay cho hệ trên, ta có một quả cầu đặc cứng bán kính $r$ trên một bề mặt nhám “không cứng lắm”, tức là có thể bị biến dạng (xem hình dưới đây). Đây là tình huống gần với thực tế hơn.\n{{fig:fig2b}}\n\nTrong tình huống này, phản lực của bề mặt, $\\vec R$, đặt tại một điểm của cung nằm giữa $\\phi = 0$ và $\\phi = \\phi_{max}$, tùy theo $F$, $P$ và $\\theta$. Xét tình huống $\\vec R$ đặt tại $\\phi_{max}$.",
+  "Tìm một phương trình liên hệ góc $\\theta$ và độ biến dạng của bề mặt, $d$, theo các lực $F$ và $P$ và bán kính $r$ của quả cầu."
+ ],
+ "3": [
+  "Xét một hệ vật lí khối lượng $m$ có nội năng cho bởi biểu thức\n$$U(T) = R\\frac{T_c}{e^{T_c/T} - 1}, \\qquad (1)$$\ntrong đó $T_c$ là nhiệt độ tới hạn đặc trưng của hệ, $R$ là hằng số khí lí tưởng và $T$ là nhiệt độ của hệ.",
+  "Tính biểu thức nhiệt dung riêng của vật liệu $c(T)$ ở nhiệt độ $T$.",
+  "Xác định các giá trị giới hạn khi $T \\ll T_c$ và $T \\gg T_c$.",
+  "Tính nhiệt lượng cần cung cấp cho hệ để làm nóng nó từ nhiệt độ $T_c$ đến nhiệt độ $2T_c$. Coi độ biến thiên thể tích của vật liệu là không đáng kể."
+ ],
+ "4": [
+  "Xét một vật rắn khối lượng $M$ nằm trên một mặt nhám nằm ngang OX, có hệ số ma sát $\\mu$, được nối với một bức tường bằng một lò xo có độ cứng $k$ (xem hình).\n{{fig:fig4a}}\n\nToàn bộ hệ nằm trong một thang máy có thể chuyển động theo phương thẳng đứng. Xét thang máy chuyển động xuống dưới với gia tốc cũng hướng xuống dưới, có giá trị thay đổi theo thời gian đối với hệ quy chiếu mặt đất. Giá trị gia tốc của thang máy là một hàm “xung vuông” như trong hình dưới đây.\n{{fig:fig4b}}\n\nGiá trị $T$ chỉ ra trên hình là chu kì dao động của hệ vật – lò xo ở bên trong thang máy và $g$ là gia tốc trọng trường. Vị trí lò xo có độ dãn bằng không là $x = 0$, và các hệ số ma sát nghỉ và ma sát trượt có thể coi là đều bằng $\\mu$. Ban đầu vật đứng yên ở vị trí $A_0 > \\mu\\frac{Mg}{k}$.",
+  "Viết phương trình chuyển động của hệ trên, tại thời điểm bất kì.",
+  "Phân tích sự cân bằng năng lượng của hệ và vẽ đồ thị $(x, v)$ ứng với dao động đầu tiên.",
+  "Từ đồ thị trên, hãy tìm độ giảm của độ lệch cực đại của vật dao động theo chiều dương của trục $x$, $\\Delta A$, trong một dao động. Thời gian trôi qua giữa hai độ lệch cực đại đầu tiên này là bao nhiêu?"
+ ],
+ "5": [
+  "Sợi quang đã cách mạng hóa thế giới viễn thông trong những thập kỉ gần đây. Hoạt động của chúng dựa trên các định luật phản xạ và khúc xạ, đặc biệt là hiện tượng phản xạ toàn phần. Hình dưới đây là sơ đồ của một sợi quang, đó là một sợi mảnh bằng vật liệu trong suốt, gọi là lõi, trong đó ánh sáng truyền đi và chịu nhiều lần phản xạ toàn phần, vì vật liệu “bao quanh” sợi, gọi là lớp vỏ, có chiết suất nhỏ hơn.\n{{fig:fig5}}\n\n**Dữ kiện:** $n_{ar} = 1.000$, $n_{nuc} = 1.4665$ và $n_{rev} = 1.460$.",
+  "Xác định góc lớn nhất so với trục, $\\theta_{max}$, mà ánh sáng có thể truyền bên trong lõi để xảy ra phản xạ toàn phần khi tới lớp vỏ. Tình huống này xảy ra với góc chiếu sáng ngoài lớn nhất $\\alpha_{max}$ bằng bao nhiêu?",
+  "Tất cả các tia chiếu tới đầu vào của lõi với $0 \\leq \\alpha \\leq \\alpha_{max}$ sẽ truyền dọc theo sợi, bị giam trong lõi. Các tia đi theo những đường khác nhau và do đó mất những khoảng thời gian khác nhau để tới đầu ra.",
+  "Biết tốc độ ánh sáng trong chân không là $c = 2.998\\cdot 10^8\\ \\mathrm{m/s}$, hãy tính các quãng đường $L_0$ và $L_{max}$ mà ánh sáng đi được trong các trường hợp giới hạn ($\\alpha = 0$, $\\alpha = \\alpha_{max}$), cũng như các thời gian truyền tương ứng, $t_0$, $t_{max}$, đối với một sợi có chiều dài $L = 1000\\ \\mathrm{m}$."
+ ]
+}

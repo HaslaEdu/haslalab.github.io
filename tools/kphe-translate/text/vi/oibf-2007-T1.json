@@ -1,0 +1,19 @@
+{
+ "1": [
+  "Mỗi tàu vũ trụ phải mang theo năng lượng cần thiết cho nhiệm vụ của mình, thường dưới dạng nhiên liệu đẩy hoá học, pin quang điện hoặc lò phản ứng hạt nhân. Việc cung cấp năng lượng trong không gian có thể rất tốn kém. Ví dụ, Trạm Vũ trụ Quốc tế sẽ cần khoảng $77$ tấn nhiên liệu đẩy hoá học trong suốt thời gian hoạt động chỉ để ngăn quỹ đạo của nó bị hạ dần.\n{{fig:fig1}}\n\nMột thiết bị đẩy khác đã được đề xuất để giải quyết những vấn đề như vậy. Trong tiếng Anh nó được gọi là tether, còn chúng ta gọi nó là thang máy vũ trụ. Nó gồm hai khối lượng quay quanh Trái Đất, nối với nhau bằng một sợi cáp (Hình 1).\n\nKhi cáp dẫn điện, ta có Thang máy Vũ trụ Điện động lực (EEE). Các động cơ hoá học hoặc điện thông thường trao đổi động lượng giữa tàu vũ trụ và chất đẩy; còn EEE trao đổi động lượng với hành tinh thông qua từ trường của hành tinh.\n\nXét hai vệ tinh $S_1$ và $S_2$, mỗi vệ tinh có khối lượng $M = 500\\ \\mathrm{kg}$, nối với nhau bằng một sợi cáp dẫn điện dài $L = 50\\ \\mathrm{km}$ có khối lượng không đáng kể. Chúng quay quanh Trái Đất, được coi là hình cầu khối lượng $M_T$ và bán kính $R_T$. Khối tâm của hai vệ tinh ở độ cao $1000\\ \\mathrm{km}$ so với bề mặt Trái Đất, do đó\n\n$L \\ll R_1$ và $L \\ll R_2$   (1)\n\nTrong toàn bài, giả sử cả hai vệ tinh, được coi là chất điểm, quay trong cùng một mặt phẳng đi qua xích đạo của Trái Đất.",
+  "Giả sử đường thẳng nối hai vệ tinh $S_1$ và $S_2$, dọc theo sợi cáp nối chúng, luôn đi qua tâm Trái Đất.\n\nVới điều kiện này, hãy lập biểu thức và tính",
+  "Tốc độ góc của hệ quanh Trái Đất, và",
+  "Lực căng của sợi cáp nối.\n\nGhi chú: để tính gần đúng, có thể dùng biểu thức sau, đúng khi $\\delta \\ll a$:\n$$\\frac{1}{(a+\\delta)^2} \\approx \\frac{1}{a^2}\\left(1 - \\frac{2\\delta}{a}\\right)$$",
+  "Đối với một người quan sát gắn với một vật trên quỹ đạo ổn định, lực quán tính (lực ảo hay lực biểu kiến) cân bằng với lực hấp dẫn. Trong một EEE, các lực cân bằng nhau tại khối tâm.\nTuy nhiên, tại vệ tinh ở xa Trái Đất hơn, lực biểu kiến lớn hơn lực hấp dẫn. Một vật ở đó chịu một hợp lực ngược chiều với lực hấp dẫn của Trái Đất, tức là một trọng lực nhân tạo hay biểu kiến.",
+  "Tìm biểu thức của lực này tác dụng lên một vật khối lượng $m$ bên trong vệ tinh $S_2$.",
+  "Chứng tỏ rằng lực này gần như tỉ lệ thuận với chiều dài cáp $L$.",
+  "Trên các quỹ đạo thấp ($r_0 \\sim 1000\\ \\mathrm{km}$), sợi cáp dẫn điện chuyển động trong từ trường của Trái Đất và trong cáp xuất hiện suất điện động cảm ứng. Tầng điện li dẫn điện khép kín mạch, cho phép có dòng điện trong cáp. Dòng điện này cũng tương tác với từ trường Trái Đất và chịu một lực.",
+  "Tìm độ lớn và chiều của dòng điện cảm ứng trong cáp. Lấy điện trở hiệu dụng của hệ dây dẫn–tầng điện li là $R = 10\\ \\mathrm{k\\Omega}$. Cáp được cách điện trừ ở hai đầu. Dùng trường lưỡng cực của Trái Đất, có độ lớn $B_0 = 2\\times 10^{-5}\\ \\mathrm{T}$ tại xích đạo và ở độ cao $1000\\ \\mathrm{km}$. EEE quay về phía đông; các vệ tinh $S_1$ và $S_2$ không dẫn điện (Hình 2).",
+  "Tìm độ lớn và hướng của lực do tương tác giữa dòng điện ở câu a) với từ trường Trái Đất.",
+  "Lực này ảnh hưởng đến EEE như thế nào?\n{{fig:fig2}}",
+  "Bây giờ cho sợi cáp hợp một góc $\\varphi$ với phương bán kính của Trái Đất, như trong Hình 3.",
+  "Tìm góc $\\varphi$ ứng với hướng ổn định. Giải thích câu trả lời.",
+  "Tìm tần số dao động khi có độ lệch nhỏ khỏi vị trí cân bằng.\n\nGhi chú: khai triển sau, đúng khi $x$ nhỏ, có thể hữu ích:\n$$\\frac{1}{\\sqrt{1+ax+bx^2}} \\approx 1 - \\frac{ax}{2} + \\frac{1}{2}\\left[\\frac{3}{4}a^2 - b\\right]\\frac{x^2}{2}$$\n{{fig:fig3}}",
+  "Dữ liệu hữu ích:\n\n$G$ = Hằng số hấp dẫn $= 6.67\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\n\n$M_T$ = Khối lượng Trái Đất $= 5.97\\times 10^{24}\\ \\mathrm{kg}$\n\n$R_T$ = Bán kính Trái Đất $= 6367\\ \\mathrm{km}$"
+ ]
+}

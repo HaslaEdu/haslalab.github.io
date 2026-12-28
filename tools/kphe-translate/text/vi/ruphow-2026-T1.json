@@ -1,0 +1,19 @@
+{
+ "1": [
+  "Khi nghiên cứu khí lí tưởng, nhiệt dung mol đẳng tích $C_V$ của khí thường được coi là một hằng số không phụ thuộc nhiệt độ và được xác định bởi số nguyên tử trong một phân tử khí. Tuy nhiên, trên thực tế nhiệt dung này có thể thay đổi. Ở nhiệt độ rất thấp, năng lượng nhiệt không đủ để kích thích chuyển động quay của các phân tử, và có thể coi chúng như đơn nguyên tử. Vì vậy nhiệt dung ở nhiệt độ thấp nhỏ hơn ở nhiệt độ cao. Trong bài này ta xét một số trường hợp nhiệt dung thay đổi. Phương trình trạng thái của khí lí tưởng (tức là hệ thức giữa áp suất, thể tích và nhiệt độ) vẫn không đổi.",
+  "**Phần A. Nhiệt dung phụ thuộc tuyến tính vào nhiệt độ (5,7 điểm)**\n\nTrong phần này ta giả sử rằng, trong toàn bộ khoảng nhiệt độ quan tâm, nhiệt dung đẳng tích của một mol khí phụ thuộc nhiệt độ theo $C_V = C_0 + aT$ ($C_0, a > 0$ là các hằng số đã biết, không phụ thuộc nhiệt độ). Mọi quá trình đều được thực hiện với một mol khí. Trong mọi đáp số của phần này, bạn có thể dùng các đại lượng $C_0$, $a$ và hằng số khí lí tưởng $R$.",
+  "Tìm sự phụ thuộc của nội năng của khí này vào nhiệt độ. Coi nội năng bằng không tại $T = 0$.",
+  "Nhiệt dung đẳng áp $C_P$ của khí ở nhiệt độ $T$ cho trước bằng bao nhiêu?",
+  "Cho khí thực hiện quá trình đẳng tích trong đó áp suất tăng từ $p_1$ đến $p_2$; thể tích là $V$. Tìm nhiệt lượng $Q_V$ cung cấp cho khí.",
+  "Cho khí thực hiện quá trình đẳng áp; thể tích ban đầu là $V_1$, thể tích cuối là $V_2$, áp suất là $p$. Tìm nhiệt lượng $Q_p$ cung cấp cho khí.",
+  "Xét chu trình 123 gồm quá trình $1-2$ trong đó áp suất tỉ lệ thuận với thể tích, quá trình đẳng tích $2-3$ và quá trình đẳng áp $3-1$. Biết rằng $V_2 = 2V_1$ và nhiệt dung đẳng tích tại các điểm 1 và 2 liên hệ với nhau bởi $C_{V2} = 1.5C_{V1}$. Xác định hiệu suất của chu trình này. Tìm giá trị bằng số của nó. Lấy $C_0 = 3R/2$.",
+  "Xét một quá trình đoạn nhiệt của khí. Hãy thiết lập hệ thức giữa các độ biến thiên vô cùng nhỏ của thể tích $dV$ và của nhiệt độ $dT$. Biểu diễn đáp số theo $C_0$, $a$, $T$, $V$, $R$.",
+  "Từ hệ thức của câu trước, hãy suy ra phương trình đường đoạn nhiệt liên hệ $T$ và $V$ dưới dạng\n$$f(T, V) = \\mathrm{const},$$\nhàm $f$ cũng có thể chứa $C_0$, $a$, $R$.",
+  "Xét chu trình Carnot 1234 gồm các đường đẳng nhiệt 12 và 34 và các đường đoạn nhiệt 23 và 41. Biểu diễn các thể tích $V_3$, $V_4$ theo $V_1$, $V_2$, nhiệt độ của các đường đẳng nhiệt $T_+ = T_1 = T_2$, $T_- = T_3 = T_4$ và các tham số của khí $C_0$, $a$, $R$.",
+  "Bằng tính toán trực tiếp (không dùng công thức tổng quát), hãy chứng minh rằng hiệu suất của chu trình Carnot này bằng hiệu suất đối với khí lí tưởng có nhiệt dung không đổi.",
+  "**Phần B. Nhiệt dung tuyến tính từng đoạn (3,3 điểm)**\n\nCó thể đề xuất một mô hình thực tế hơn về sự phụ thuộc của nhiệt dung chất khí vào nhiệt độ như sau. Khi $T < T_1$, nhiệt dung $C_V$ không đổi và bằng nhiệt dung của khí đơn nguyên tử, $C_1 = 3R/2$. Trong khoảng nhiệt độ $T_1 < T < T_2$, nhiệt dung tăng tuyến tính, đạt tới giá trị $C_2 = 5R/2$ ứng với khí lưỡng nguyên tử tại $T = T_2$. Ở nhiệt độ cao hơn, nhiệt dung giữ không đổi. Ta xét một mol khí như vậy, với $T_2 = 2T_1$. Cho nhiệt độ ban đầu của khí là $T_A = T_1/2$. Nhiệt độ của khí được nâng lên đến $T_B = 3T_1$ bằng những cách khác nhau.",
+  "Tìm nhiệt lượng $Q_V$ cần cung cấp cho khí khi đun nóng đẳng tích. Biểu diễn đáp số theo $T_1$, $R$.",
+  "Tìm nhiệt lượng $Q_P$ cần cung cấp cho khí khi đun nóng đẳng áp. Biểu diễn đáp số theo $T_1$, $R$.",
+  "Cho thể tích ban đầu của khí là $V_0$. Thể tích cuối sẽ bằng bao nhiêu nếu nhiệt độ được nâng lên bằng quá trình đoạn nhiệt? Tìm công thực hiện trong quá trình này. Biểu diễn các đáp số theo $T_1$, $R$, $V_0$."
+ ]
+}

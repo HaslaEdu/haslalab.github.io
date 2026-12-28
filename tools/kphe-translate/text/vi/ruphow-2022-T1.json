@@ -1,0 +1,25 @@
+{
+ "T1": [
+  "**Phần A. Tấm tích điện trong tụ điện.**\n\nỞ chính giữa hai bản kim loại giống hệt nhau, không tích điện của một tụ điện phẳng có diện tích bản $S$ và khoảng cách giữa hai bản $d \\ll \\sqrt{S}$, có một tấm điện môi có cùng hình dạng, khối lượng $m$, được tích điện đều trên bề mặt với điện tích $q > 0$. Các bản tụ điện được nối với một nguồn điện áp một chiều $\\mathcal{E}$ có điện trở trong bằng không. Sau đó tấm được thả ra. Trong khi tấm chuyển động, các bản tụ điện vẫn được giữ cố định.\n\nKí hiệu $x$ là độ dịch chuyển của tấm khỏi vị trí ban đầu, $q_1$ là điện tích của bản trái của tụ điện, và $q_2$ là điện tích của bản phải của tụ điện.\n\n{{fig:fig1}}",
+  "Biểu diễn điện tích của các bản tụ điện $q_1(x)$ và $q_2(x)$ theo $\\mathcal{E}$, $S$, $d$, $q$, $x$ và các hằng số vật lí.",
+  "Biểu diễn lực tương tác tĩnh điện $F(x)$ giữa tấm và các bản tụ điện theo $\\mathcal{E}$, $S$, $d$, $q$, $x$ và các hằng số vật lí.",
+  "Có thể chứng tỏ rằng độ dịch chuyển của tấm $x(t)$ phụ thuộc vào thời gian như sau\n$$x(t) = Ae^{at} + Be^{-at} + C,$$\ntrong đó $a$ chỉ phụ thuộc vào $\\mathcal{E}$, $S$, $d$, $q$ và $m$, còn $A$, $B$ và $C$ được xác định bởi các điều kiện ban đầu.",
+  "Biểu diễn $a$, $A$, $B$ và $C$ theo $\\mathcal{E}$, $S$, $d$, $q$, $m$ và các hằng số vật lí.",
+  "Biểu diễn tốc độ của tấm $v^*$ tại thời điểm nó va vào một bản tụ điện theo $\\mathcal{E}$, $S$, $d$, $q$, $m$ và các hằng số vật lí.",
+  "**Phần B. Tụ điện có chất điện môi**\n\nMột tụ điện phẳng có diện tích bản $S$ và khoảng cách giữa hai bản $d \\ll \\sqrt{S}$ được lấp đầy bằng một chất điện môi có hằng số điện môi $\\varepsilon$ và điện trở suất $\\rho$. Chất điện môi và các bản tiếp xúc điện tốt với nhau. Gọi hiệu điện thế giữa hai bản tụ điện là $V$.\n\n{{fig:fig2}}",
+  "Tìm các điện tích $q$ trên các bản kim loại của tụ điện. Biểu diễn câu trả lời theo $V$, $S$, $d$, $\\varepsilon$ và các hằng số vật lí.",
+  "Tìm dòng điện $I$ chạy qua chất điện môi. Biểu diễn câu trả lời theo $V$, $S$, $d$, $\\rho$ và các hằng số vật lí.",
+  "Từ hai câu trên suy ra rằng, trong một mạch điện, một tụ điện như vậy tương đương với một tổ hợp nào đó gồm một điện trở có điện trở $R$ và một tụ điện có điện dung $C$.",
+  "Tìm $R$ và $C$, và cho biết các phần tử này được mắc với nhau như thế nào (nối tiếp hay song song).",
+  "Bây giờ tụ điện phức hợp được nối với một nguồn điện áp một chiều $\\mathcal{E}$ có điện trở trong $r$. Tại thời điểm ban đầu, tụ điện không tích điện.",
+  "Tìm sự phụ thuộc vào thời gian của dòng điện $I(t)$ chạy qua nguồn. Biểu diễn câu trả lời theo $\\mathcal{E}$, $r$, $R$, $C$ và $t$.",
+  "**Phần C. Tụ điện có hai chất điện môi**\n\nMột tụ điện phẳng có khoảng cách giữa hai bản $d$ được lấp đầy bằng hai chất điện môi. Một chất có hằng số điện môi $\\varepsilon_1$, điện trở suất $\\rho_1$ và diện tích tiếp xúc với các bản $S_1$, chất kia có hằng số điện môi $\\varepsilon_2$, điện trở suất $\\rho_2$ và diện tích tiếp xúc với các bản $S_2$. Cả hai chất điện môi đều tiếp xúc điện tốt với các bản tụ điện.",
+  "Tìm điện dung tương đương $C_0$ của tụ điện này. Biểu diễn câu trả lời theo $S_1$, $S_2$, $\\varepsilon_1$, $\\varepsilon_2$, $d$ và các hằng số vật lí.",
+  "Tìm điện trở tương đương $R_0$ của tụ điện này. Biểu diễn câu trả lời theo $S_1$, $S_2$, $\\rho_1$, $\\rho_2$ và $d$.",
+  "Tụ điện này, mắc nối tiếp với một tụ điện có điện dung $C$, được nối với một nguồn điện áp một chiều $\\mathcal{E}$ có điện trở trong bằng không. Khi khóa còn mở, các tụ điện không tích điện. Điện áp trên tụ điện phức hợp được đo bằng một vôn kế lí tưởng $V$.\n\n{{fig:fig3}}",
+  "Tìm điện tích $q_C(0)$ trên tụ điện có điện dung $C$ ngay sau khi đóng khóa. Biểu diễn câu trả lời theo $\\mathcal{E}$, $C$ và $C_0$.",
+  "Tìm số chỉ của vôn kế $V(t)$ theo thời gian $t$ kể từ khi đóng khóa. Biểu diễn câu trả lời theo $\\mathcal{E}$, $C$, $C_0$, $R_0$ và $t$.",
+  "Nhiệt lượng $Q_{R_0}$ tỏa ra trên điện trở $R_0$ bằng bao nhiêu? Biểu diễn câu trả lời theo $\\mathcal{E}$, $C$ và $C_0$.",
+  "*Chú ý:*\n$$\\int\\frac{dx}{ax+b} = \\frac{1}{a}\\ln(ax+b) + C$$\n$$\\int e^{ax}dx = \\frac{e^{ax}}{a} + C$$"
+ ]
+}

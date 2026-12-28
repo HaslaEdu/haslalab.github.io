@@ -29,4 +29,39 @@ function sourceNote(source, lang) {
   if (!word || !L.note.includes(KO[lang])) throw new Error(`source-notes.cjs: no name of ${s} in ${lang}`);
   return L.note.split(KO[lang]).join(word);
 }
-module.exports = { sourceNote, NAMES };
+/* Contests whose organisers publish no English paper: a record transcribed from English there comes from a translation, so
+   the line names the real original and says that an English version stood in between. */
+const VIA_ENGLISH = { oibf: 'es', obf: 'pt', ruphow: 'ru', cpho: 'zh', twpho: 'zh', eotvos: 'hu', azpho: 'az' };
+const VIA = {
+  es: 'La traducción se hizo a través de una versión en inglés.', pt: 'A tradução foi feita por meio de uma versão em inglês.',
+  id: 'Terjemahan ini dibuat melalui versi bahasa Inggris.', fr: 'La traduction est passée par une version anglaise.',
+  de: 'Die Übersetzung entstand über eine englische Fassung.', ru: 'Перевод выполнен через английскую версию.',
+  vi: 'Bản dịch được thực hiện qua một bản tiếng Anh.', ja: '翻訳は英語版を介して行いました。', zh: '本译文经由英文版译出。',
+  hi: 'यह अनुवाद अंग्रेज़ी संस्करण के माध्यम से किया गया है।', bn: 'অনুবাদটি একটি ইংরেজি সংস্করণের মাধ্যমে করা হয়েছে।',
+  ar: 'أُنجزت الترجمة عبر نسخة إنجليزية.',
+};
+/* papers known only from what participants wrote down afterwards: there is no official text to call authoritative */
+const RECONSTRUCTED = new Set(['spho-2025-T1', 'spho-2026-T']);
+const RECON = {
+  en: 'Translated by HaslaLab from an unofficial reconstruction by participants; it may contain errors.',
+  es: 'Traducción de HaslaLab de una reconstrucción no oficial hecha por participantes; puede contener errores.',
+  pt: 'Tradução da HaslaLab de uma reconstrução não oficial feita por participantes; pode conter erros.',
+  id: 'Diterjemahkan oleh HaslaLab dari rekonstruksi tidak resmi oleh peserta; mungkin mengandung kesalahan.',
+  fr: "Traduction de HaslaLab d'une reconstitution non officielle faite par des participants ; elle peut contenir des erreurs.",
+  de: 'Übersetzt von HaslaLab nach einer inoffiziellen Rekonstruktion durch Teilnehmende; sie kann Fehler enthalten.',
+  ru: 'Перевод HaslaLab с неофициальной реконструкции, составленной участниками; возможны ошибки.',
+  vi: 'HaslaLab dịch từ bản khôi phục không chính thức do thí sinh ghi lại; có thể có sai sót.',
+  ja: '参加者が復元した非公式の問題文を HaslaLab が翻訳したものです。誤りを含む可能性があります。',
+  zh: 'HaslaLab 根据参赛者回忆整理的非官方版本翻译，可能有误。',
+  hi: 'HaslaLab द्वारा प्रतिभागियों के अनौपचारिक पुनर्निर्माण से अनुवादित; इसमें त्रुटियाँ हो सकती हैं।',
+  bn: 'অংশগ্রহণকারীদের করা অনানুষ্ঠানিক পুনর্গঠন থেকে HaslaLab অনুবাদ করেছে; ভুল থাকতে পারে।',
+  ar: 'ترجمة HaslaLab عن نسخة غير رسمية أعاد المشاركون كتابتها من الذاكرة، وقد تحتوي على أخطاء.',
+};
+/* the source line of record rec in lang */
+function recordNote(rec, lang) {
+  if (RECONSTRUCTED.has(rec.id) && RECON[lang]) return RECON[lang];
+  const s = (rec.source_language || 'en').toLowerCase(), original = VIA_ENGLISH[rec.contest];
+  if (s !== 'en' || !original || original === lang || !VIA[lang]) return sourceNote(s, lang);
+  return sourceNote(original, lang) + (lang === 'ja' || lang === 'zh' ? '' : ' ') + VIA[lang];
+}
+module.exports = { sourceNote, recordNote, NAMES };

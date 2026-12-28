@@ -1,0 +1,33 @@
+{
+ "I": [
+  "Un cylindre creux mince I, homogène, a pour masse $M$ et pour rayon $R$. À l'intérieur du cylindre creux se trouve un cylindre plein II, homogène, de masse $m$ et de rayon $r$, de même longueur que le cylindre creux. Sur la figure ci-contre, $Oxy$ est le plan de section perpendiculaire à l'axe du cylindre creux, $A$ et $B$ sont les points d'intersection du plan $Oxy$ avec les deux axes. On applique au cylindre creux une force dont la droite d'action passe par $A$, de sorte qu'il roule sans glisser sur le plan horizontal dans le sens positif de l'axe $Ox$. Le cylindre plein roule sans glisser à l'intérieur du cylindre creux, son axe restant toujours parallèle à celui du cylindre creux.\n{{fig:fig1}}\n\nÀ l'instant $t$, l'angle formé par $AB$ et la verticale est $\\varphi$ ; la vitesse de $A$ est $v_A$, la vitesse angulaire de $AB$ autour de l'axe passant par $A$ est $\\omega$.",
+  "Calculer l'énergie cinétique du système à l'instant $t$.",
+  "Déterminer la force de frottement entre le cylindre creux et le cylindre plein, et celle entre le cylindre creux et le plan horizontal, en fonction de l'accélération $x''_A$ de $A$ et de l'accélération angulaire $\\varphi''$ du segment $AB$ à l'instant $t$.",
+  "On suppose que l'axe du cylindre creux est animé d'un mouvement uniforme.",
+  "Trouver l'accélération angulaire $\\varphi''$ du segment $AB$ en fonction de $\\varphi$, $R$, $r$, de l'accélération de $A$ et de l'accélération de la pesanteur $g$.",
+  "Déterminer la loi de variation de $\\varphi$ en fonction du temps si $\\varphi$ ne prend que de petites valeurs."
+ ],
+ "II": [
+  "Le Soleil (MT) est assimilé à une masse sphérique de gaz parfait, de centre $O$ et de rayon $R_S$, de masse volumique $\\rho_S$ constante, vue de la Terre (TĐ) sous le diamètre angulaire $2\\alpha_S = 32'$ (voir la figure). La Terre tourne autour du Soleil sur une orbite que l'on peut en pratique considérer comme circulaire, de rayon $R_0 = 149.5\\times 10^{6}\\ \\mathrm{km}$ et de période $T = 365$ jours. On donne la constante de gravitation $G = \\frac{2}{3}\\times 10^{-10}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$, la masse molaire du gaz solaire $\\mu = 1.25\\times 10^{-3}\\ \\mathrm{kg\\,mol^{-1}}$ et la constante des gaz parfaits $R = 8.31\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$.\n{{fig:fig2}}",
+  "Calculer le rayon $R_S$ et la masse volumique $\\rho_S$.",
+  "Déterminer la pression $p(r)$ en un point intérieur au Soleil, à la distance $r$ du centre $O$, en supposant que la pression est égale à $0$ à la surface du Soleil. En déduire la pression $p_0$ et la température $T_0$ au centre du Soleil.",
+  "Calculer l'énergie potentielle gravitationnelle du Soleil en fonction de $G$, $R_S$ et $\\rho_S$, puis en fonction de la masse $M_S$ et du rayon $R_S$ du Soleil."
+ ],
+ "III": [
+  "Deux anneaux métalliques minces identiques, de rayon $R$, portent chacun une charge $Q$ ($Q > 0$) répartie uniformément sur tout l'anneau. Les deux anneaux sont fixés parallèlement l'un à l'autre dans le vide, à la distance $2R$ l'un de l'autre. On choisit l'axe de coordonnées $Ox$ confondu avec l'axe de symétrie des deux anneaux, l'origine $O$ étant au point équidistant des deux anneaux (voir la figure).\n{{fig:fig3}}",
+  "Déterminer le champ électrique en un point quelconque de l'axe $x$.",
+  "Une charge positive $q$ de masse $m$ se déplace le long de l'axe $x$, venant de l'infini vers les deux anneaux avec la vitesse initiale $v_0$. Par une méthode graphique, indiquer quelle condition $v_0$ doit vérifier pour que la charge $q$ puisse atteindre l'origine.",
+  "Existe-t-il une position où l'on peut placer la charge $q$ de sorte qu'elle y reste au repos ? Si oui, s'agit-il d'une position d'équilibre stable ou instable ?",
+  "La charge $q$ est maintenue au point de l'axe $x$ d'abscisse $x_0$ ($0 < x_0 \\ll R$). À l'instant $t = 0$, on lâche doucement la charge $q$. Déterminer la position de $q$ à un instant $t$ quelconque."
+ ],
+ "IV": [
+  "Un flux de gaz radioactif monoatomique (de demi-vie $T$, la masse d'un atome étant $m$) traverse une couche de matériau protecteur d'épaisseur $a$. Le nombre d'atomes de gaz diffusant dans la direction $Ox$ perpendiculaire à la surface de la couche protectrice, par unité d'aire et par unité de temps, est proportionnel à la variation de la densité du gaz par unité de longueur :\n$$dN = -D\\frac{dn}{dx}$$\noù $D$ est une constante positive et $n$ est la densité du gaz.\n{{fig:fig4}}\n\nOn suppose qu'en régime permanent, la densité du gaz en chaque point ne varie pas au cours du temps. Trouver :",
+  "La masse volumique du gaz dans la couche protectrice en fonction de la coordonnée $x$.",
+  "L'épaisseur $a$ pour laquelle la densité du gaz, à la sortie de la couche protectrice, est divisée par $10^6$."
+ ],
+ "V": [
+  "On dispose du matériel suivant :\n- Un récipient cylindrique en verre, mince et ouvert, dont la paroi porte des graduations de longueur ;\n- Un bidon contenant le liquide transparent dont on veut déterminer l'indice de réfraction ;\n- Un plateau tournant relié à un moteur électrique à courant alternatif, dont la vitesse de rotation peut être réglée en réglant la tension fournie au moteur. Le plateau tournant est équipé d'un système de mandrin permettant de fixer le récipient cylindrique posé dessus ;\n- Une source de tension alternative $220\\ \\mathrm{V}$, un rhéostat ;\n- Un oscilloscope électronique, une cellule photoélectrique, un pointeur laser ;\n- Une règle convenablement graduée, un réseau par transmission de constante $N$ connue ;\n- Une fine feuille de papier d'argent pouvant servir de surface réfléchissante, un écran de projection, et les dispositifs de protection, supports, fils de connexion, interrupteurs, ruban adhésif et marqueurs nécessaires.\n\nTravail demandé :",
+  "Présenter le montage expérimental, les étapes de la réalisation et le traitement des données permettant de déterminer la longueur d'onde du pointeur laser et l'indice de réfraction du liquide contenu dans le bidon.",
+  "Présenter 2 protocoles expérimentaux pour déterminer l'accélération de la pesanteur $g$, comprenant :\n- L'établissement des formules nécessaires ;\n- Le montage expérimental et les étapes de la réalisation pour recueillir les données ;\n- La façon de traiter les données pour déterminer $g$."
+ ]
+}

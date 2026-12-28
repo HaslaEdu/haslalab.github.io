@@ -1,0 +1,69 @@
+{
+ "1": [
+  "Giả sử các khối lượng $m_1$ và $m_2$ cách nhau một khoảng $r$ có thế năng tương tác\n$$U = \\frac{\\kappa m_1 m_2}{r^n},$$\ntrong đó $\\kappa > 0$ và $n$ là một số nguyên dương.\n\nTrong bài này, xét một vật khối lượng $m$ bị ràng buộc chuyển động dọc theo đoạn thẳng dài $2d$ nằm giữa hai hạt giống hệt nhau có khối lượng $M$. Giả sử hai khối lượng $M$ được giữ cố định tại chỗ.\n{{fig:fig1}}",
+  "Cho biết, kèm lí do ngắn gọn, tương tác này là lực hút hay lực đẩy.",
+  "Xác định, theo các kí hiệu đã nêu, tần số góc $\\omega$ của các dao động nhỏ của $m$ quanh vị trí cân bằng của nó (tức là khi li độ $x \\ll d$)."
+ ],
+ "2": [
+  "Xét một chiếc yo-yo gồm hai đĩa đặc đồng chất bán kính $R$, mỗi đĩa có khối lượng $M$, được nối cứng với nhau bằng một trục hình trụ nhẹ bán kính $r < R$, sao cho các đĩa và trục có chung một trục đối xứng. Một sợi dây mảnh, nhẹ được quấn chặt quanh trục.\n\nĐầu tự do của dây được giữ cố định và yo-yo được thả từ trạng thái nghỉ. Giả sử dây luôn thẳng đứng khi nó được nhả ra khỏi trục. Gọi $g$ là gia tốc trọng trường.",
+  "Bằng cách lấy tích phân trên các vành tròn mảnh, chứng minh rằng mômen quán tính $I$ của yo-yo đối với trục đối xứng của nó là $I = MR^2$.",
+  "Xác định, theo các kí hiệu đã nêu, gia tốc hướng xuống $a$ của yo-yo khi nó được thả từ trạng thái nghỉ.",
+  "Xác định, theo các kí hiệu đã nêu, lực căng $T$ của dây khi yo-yo được thả từ trạng thái nghỉ."
+ ],
+ "3": [
+  "Trong bài này, ta xét một mô hình cơ học tối giản của một chiếc xe đạp chuyển động trên một mặt phẳng ngang.\n\nMô hình hóa các bánh xe bằng hai đĩa đặc đồng chất bán kính $r$, mỗi đĩa có khối lượng $m$ và mômen quán tính $I$ đối với tâm của nó. Các bánh xe có thể quay quanh trục của chúng, và các trục này được nối với nhau bằng một thanh cứng dài $L$, khối lượng $M$. Thanh này đại diện cho khung xe và người đi xe, và ta giả sử thanh luôn nằm ngang, với khối tâm của thanh cách bánh sau một khoảng $x$ (và do đó cách bánh trước một khoảng $L - x$).\n\nNgười đi xe tác dụng một mômen lực thuần túy $\\tau$ lên bánh sau. Toàn bộ xe đạp có gia tốc tịnh tiến $a$ theo hướng về phía trước. Giả sử các bánh xe không trượt.\n{{fig:fig3a}}\n\nGiản đồ lực tác dụng lên thanh (đại diện cho khung xe và người đi xe) được cho dưới đây. $N_1$ và $T_1$ lần lượt là các lực thẳng đứng và nằm ngang do bánh sau tác dụng lên thanh, còn $N_2$ và $T_2$ là do bánh trước tác dụng lên thanh.\n{{fig:fig3b}}",
+  "Viết biểu thức của gia tốc $a$ theo $T_1, T_2$ và $M$.",
+  "Viết biểu thức của $N_2$ theo $N_1$ và $Mg$.",
+  "Vẽ riêng giản đồ lực tác dụng cho bánh sau và bánh trước. Kí hiệu lực tiếp xúc pháp tuyến và lực ma sát tiếp xúc với mặt đất lần lượt là $R_1 = N_1 + mg$ và $f_1$ đối với bánh sau, và $R_2 = N_2 + mg$ và $f_2$ đối với bánh trước.",
+  "Xác định biểu thức của $a$ theo $\\tau, r, m, M$ và $I$.",
+  "Giả sử các lực ma sát đạt cực đại, tức là $f_{1,2} = \\mu R_{1,2}$, trong đó $\\mu$ là hệ số ma sát nghỉ (giả thiết như nhau đối với cả hai bánh). Xác định biểu thức của tỉ số $R_1/R_2$ theo $r, m, M$ và $I$, và chứng minh rằng $R_1/R_2 > 1$."
+ ],
+ "4": [
+  "Xuất phát từ các phương trình Maxwell của điện từ học, ta có thể xác định mật độ năng lượng (tức là năng lượng trên một đơn vị thể tích không gian) trong trường điện từ là\n$$u = \\frac{\\epsilon_0}{2}\\vec{E}\\cdot\\vec{E} + \\frac{1}{2\\mu_0}\\vec{B}\\cdot\\vec{B}\\,,$$\ntrong đó $\\epsilon_0$ là hằng số điện môi của chân không, $\\mu_0$ là độ từ thẩm của chân không, và $\\vec{E}, \\vec{B}$ lần lượt là vectơ điện trường và vectơ từ trường.\n\nPoynting đã chứng minh rằng dòng năng lượng $\\vec{S}$ ứng với sự thay đổi của mật độ năng lượng $u$ này được cho bởi một tích có hướng,\n$$\\vec{S} = \\epsilon_0 c^2 \\vec{E}\\times\\vec{B}\\,,$$\nmà ngày nay ta gọi là vectơ Poynting. Trong biểu thức này, $c$ là tốc độ ánh sáng trong chân không. Tích phân của $\\vec{S}$ trên một mặt kín cho dòng năng lượng toàn phần đi vào hoặc đi ra khỏi thể tích được bao kín.",
+  "Xét một sóng ánh sáng lan truyền có bước sóng $\\lambda$, cho bởi\n$$\\begin{cases} \\vec{E}(x,t) = E_0\\cos\\left[\\frac{2\\pi}{\\lambda}(x-ct)\\right]\\hat{y} \\\\ \\vec{B}(x,t) = \\frac{E_0}{c}\\cos\\left[\\frac{2\\pi}{\\lambda}(x-ct)\\right]\\hat{z} \\end{cases}$$\ntrong đó $E_0$ là biên độ của điện trường và $\\hat{y}, \\hat{z}$ lần lượt là các vectơ đơn vị theo phương $y$ và phương $z$.",
+  "Xác định biểu thức của $\\langle E^2\\rangle$, giá trị trung bình theo thời gian của $\\vec{E}\\cdot\\vec{E}$.",
+  "Dùng hệ thức $c = 1/\\sqrt{\\epsilon_0\\mu_0}$, chứng minh rằng giá trị trung bình theo thời gian của mật độ năng lượng $u$ là\n$$\\langle u\\rangle = \\epsilon_0\\langle E^2\\rangle\\,.$$",
+  "Nêu hướng của $\\vec{S}$ và chứng minh rằng độ lớn trung bình theo thời gian của $S = |\\vec{S}|$ là\n$$\\langle S\\rangle = c\\langle u\\rangle\\,.$$\nLưu ý rằng điều này phù hợp với cách hiểu $\\vec{S}$ là dòng năng lượng do sự lan truyền của ánh sáng.",
+  "Bây giờ xét một đoạn dây dẫn hình trụ, có điện trở suất $\\rho$, chiều dài $L$ và bán kính $r$. Gọi cường độ dòng điện qua dây là $I$.",
+  "Các đường sức từ là những đường tròn đồng tâm quanh dây. Viết, theo các kí hiệu đã cho, biểu thức của $B = |\\vec{B}|$ tại mặt xung quanh của dây.",
+  "Xác định biểu thức của hiệu điện thế $V$ giữa hai đầu dây theo các kí hiệu đã cho.",
+  "Giả sử điện trường trong dây là đều. Nêu hướng của $\\vec{S}$ và xác định biểu thức của $S = |\\vec{S}|$ tại mặt xung quanh của dây.",
+  "Từ đó xác định biểu thức của công suất $P$ cung cấp cho dây."
+ ],
+ "5": [
+  "Hai vòng tròn mảnh, cứng có chung một trục như trong hình. Trong bài này có thể bỏ qua ảnh hưởng của trọng lực.\n\nVòng lớn là một dây dẫn bán kính $R$. Dây này mang dòng điện không đổi $I$ và trượt lên dọc theo trục với tốc độ không đổi $v \\ll c$, sao cho khoảng cách $z$ giữa hai vòng tăng tuyến tính theo thời gian $t$.\n\nVòng còn lại là một vòng cách điện nhỏ hơn, bán kính $r \\ll R$, có mật độ điện tích dài dương đồng đều $+\\lambda$ và khối lượng trên một đơn vị chiều dài đồng đều $\\rho$. Vòng nhỏ có thể quay tự do quanh trục chung nhưng không thể chuyển động lên xuống dọc theo trục.\n{{fig:fig5}}\n\nTại thời điểm $t = 0$, hai vòng đồng phẳng (tức là $z = 0$) và vòng nhỏ không quay (tức là tốc độ góc $\\omega = 0$).",
+  "Giải thích ngắn gọn vì sao vòng nhỏ bắt đầu quay, và chiều quay này cùng chiều hay ngược chiều với dòng điện $I$ trong vòng lớn.",
+  "Dòng điện $I$ trong vòng lớn sinh ra một từ trường. Dùng định luật Biot-Savart, chứng minh rằng tại tâm của vòng nhỏ, cảm ứng từ do dòng điện này gây ra hướng lên dọc theo trục và phụ thuộc vào $z$ theo\n$$B_I(z) = \\frac{\\mu_0 I R^2}{2\\left(z^2+R^2\\right)^{3/2}}\\,, \\qquad (1)$$\ntrong đó $\\mu_0$ là độ từ thẩm của chân không.",
+  "Sự quay của vòng nhỏ cũng đóng góp vào cảm ứng từ tại tâm của vòng nhỏ. Xác định biểu thức, theo $\\mu_0, \\lambda, r$ và tốc độ góc $\\omega$, của đóng góp do sự quay này $B_\\lambda(\\omega)$.",
+  "Giả sử từ trường trong toàn bộ diện tích của vòng nhỏ gần đúng là đều và bằng từ trường tại tâm vòng, sao cho cảm ứng từ tổng hợp là $B(z,\\omega) = B_I(z) + B_\\lambda(\\omega)$.\n\nXác định tốc độ góc $\\omega_\\infty$ sau thời gian dài $t\\to\\infty$, theo $\\mu_0, I, \\lambda, \\rho, r$ và $R$."
+ ],
+ "6": [
+  "Đối với một linh kiện mạch điện vẽ dưới đây,\n{{fig:fig6a}}\n\ncường độ dòng điện $I$ được cho bởi\n$$I = I_0\\exp\\left(\\frac{-eV_0}{kT}\\right)\\left[\\exp\\left(\\frac{eV}{kT}\\right)-1\\right]\\,,$$\ntrong đó $I_0 = 25\\ \\mu\\mathrm{A}$ và $V_0 = 1.0\\ \\mathrm{V}$, $e$ là điện tích nguyên tố, $k$ là hằng số Boltzmann, $T$ là nhiệt độ tuyệt đối (Kelvin), và $V = V_L - V_R$ là hiệu điện thế ($V$ dương khi $V_L > V_R$ ứng với dòng điện chạy từ trái sang phải).\n\nTrong toàn bộ bài này, giả sử nhiệt độ thấp, tức là $kT \\ll eV_0$.",
+  "Trình bày một số bước tính và vẽ phác đồ thị của $I/I_0$ theo $V/V_0$.",
+  "Trong mạch điện dưới đây, một điện áp vào hình sin được đặt vào giữa A và B, $V_{AB} = V_A - V_B$, như trong đồ thị. Điện trở $R = 5.0\\ \\Omega$.\n{{fig:fig6b}}\n{{fig:fig6c}}",
+  "Trình bày một số bước tính và vẽ phác $V_{CD} = V_C - V_D$ trong cùng khoảng thời gian như đã vẽ cho $V_{AB}$. Giả sử $V_{AB}$ đã được duy trì trong thời gian dài.",
+  "Bây giờ một tụ điện $C = 50\\ \\mathrm{mF}$ được thêm vào mạch, như hình dưới đây.\n{{fig:fig6d}}\n\nGiả sử cùng điện áp vào hình sin $V_{AB}$ như trong đồ thị được đặt vào, và đã được duy trì trong thời gian dài. Trình bày một số bước tính và vẽ phác đồ thị $V_{CD}$ theo thời gian khi có thêm tụ điện."
+ ],
+ "7": [
+  "Một hệ thống chân không gồm một buồng có thể tích không đổi $V$ nối với một cơ cấu bơm có dạng xilanh với một pít-tông chuyển động qua trái và qua phải. Khi pít-tông chuyển động, thể tích nhỏ nhất trong xilanh bơm (ở bên phải pít-tông) là $V_0$, và thể tích lớn nhất là $V_0 + \\Delta V$. Giả sử $\\Delta V \\ll V$.\n{{fig:fig7}}\n\nXilanh có hai van. Van nạp mở khi áp suất trong xilanh thấp hơn áp suất trong buồng, nhưng đóng khi pít-tông chuyển động sang phải. Van xả mở khi áp suất trong xilanh lớn hơn áp suất khí quyển $P_a$, và đóng khi pít-tông chuyển động sang trái.\n\nMột động cơ làm cho pít-tông chuyển động qua lại. Mỗi chu trình bơm đầy đủ như vậy mất một thời gian ngắn $\\Delta t$. Pít-tông chuyển động nhanh đến mức nhiệt không truyền vào hay truyền ra khỏi khí chứa trong xilanh trong suốt chu trình bơm. Giả sử $\\Delta t$ là một đại lượng rất nhỏ, nhưng $\\Delta V/\\Delta t \\equiv \\alpha$ là hữu hạn.\n\nKhí trong buồng là khí lí tưởng đơn nguyên tử và luôn ở nhiệt độ cố định $T_a$. Tại thời điểm $t = 0$, áp suất trong buồng là $P_a$. Trước hết giả sử $V_0 = 0$ khi pít-tông ở tận cùng bên phải. Giả sử hệ thống không có rò rỉ.",
+  "Nêu, đối với khí lí tưởng đơn nguyên tử, giá trị của hằng số đoạn nhiệt\n$$\\gamma = \\frac{C_p}{C_v}\\,,$$\ntrong đó $C_p$ là nhiệt dung đẳng áp và $C_v$ là nhiệt dung đẳng tích.",
+  "Xác định biểu thức của áp suất trong buồng $P(t)$ tại thời điểm $t$ về sau, và chứng minh rằng trong giới hạn $\\Delta V/V$ tiến tới không, áp suất có thể được viết dưới dạng\n$$P(t) = P_a\\exp\\left(-t/\\tau_1\\right)\\,,$$\ntrong đó $\\tau_1$ được biểu diễn theo các biến đã nêu trong đề bài.\n\n*Gợi ý*: Có thể dùng định nghĩa toán học sau của số Euler,\n$$e = \\lim_{x\\to 0}(1+x)^{1/x}$$",
+  "Xác định biểu thức của nhiệt độ $T_{\\mathrm{out}}(t)$ của khí khi nó được thải từ xilanh bơm ra khí quyển, và chứng minh rằng nó có thể được viết dưới dạng\n$$T_{\\mathrm{out}}(t) = T_a\\exp\\left(t/\\tau_2\\right)\\,,$$\ntrong đó $\\tau_2$ được biểu diễn theo các biến đã nêu trong đề bài.",
+  "Bây giờ giả sử $0 < V_0 < \\Delta V \\ll V$. Xác định biểu thức của áp suất nhỏ nhất có thể $P_{\\mathrm{min}}$ đạt được trong buồng. Có thể biểu diễn đáp án theo $P_a, V_0$ và $\\Delta V$."
+ ],
+ "8": [
+  "Một photon có bước sóng $\\lambda$ tán xạ dưới góc $\\theta$ trên một electron khối lượng $m$ ban đầu đứng yên, như trong Hình 1. Kí hiệu bước sóng của photon tán xạ là $\\lambda'$.\n{{fig:fig8}}",
+  "Viết biểu thức tương đối tính của năng lượng electron $E$ sau sự kiện tán xạ, theo khối lượng nghỉ $m$, độ lớn động lượng $P$ của nó và tốc độ ánh sáng trong chân không $c$.",
+  "Bằng cách xét sự bảo toàn động lượng, chứng minh rằng\n$$P^2 = h^2\\left(\\frac{1}{\\lambda^2}+\\frac{1}{(\\lambda')^2}-\\frac{2\\cos\\theta}{\\lambda\\lambda'}\\right)\\,,$$\ntrong đó $h$ là hằng số Planck.",
+  "Bằng cách xét thêm sự bảo toàn năng lượng, chứng minh rằng\n$$\\lambda' - \\lambda = \\lambda_C(1-\\cos\\theta)\\,,$$\ntrong đó $\\lambda_C$ được gọi là bước sóng Compton. Xác định biểu thức của $\\lambda_C$ theo các hằng số cơ bản.",
+  "Thí nghiệm ban đầu của Compton dựa trên việc chiếu tia X vào một bia than chì. Ông nhận thấy một số tia X không bị dịch chuyển bước sóng dù bị tán xạ dưới các góc lớn. Hãy đề xuất một cách giải thích cho điều này."
+ ],
+ "9": [
+  "Các hạt lượng tử có spin nguyên được gọi là boson. Ở nhiệt độ thấp, một số lượng boson lớn cỡ vĩ mô chiếm trạng thái lượng tử có năng lượng thấp nhất, dẫn đến một pha lượng tử tập thể gọi là ngưng tụ Bose-Einstein (BEC). Thành tựu thực nghiệm về BEC đã được vinh danh bằng Giải Nobel Vật lí năm 2001.\n\nTrong bài này, ta sẽ ước tính nhiệt độ tới hạn của BEC dựa trên việc bước sóng de Broglie và khoảng cách giữa các hạt có độ lớn tương đương nhau.",
+  "Bằng cách xét động năng trung bình của chuyển động tịnh tiến, xác định biểu thức của bước sóng de Broglie điển hình $\\lambda$ của các hạt khí khối lượng $m$ ở nhiệt độ $T$. Dùng kí hiệu $h$ cho hằng số Planck và $k$ cho hằng số Boltzmann.",
+  "Xác định khoảng cách dài điển hình $d$ giữa các hạt khí theo khối lượng riêng $\\rho$. Có thể dùng các kí hiệu đã nêu ở phần trước.",
+  "Từ đó xác định biểu thức của nhiệt độ tới hạn $T_c$ của ngưng tụ Bose-Einstein. Có thể dùng các kí hiệu đã nêu ở các phần trước.",
+  "Đối với một khí gồm các nguyên tử Rubiđi-87, nhiệt độ BEC điển hình là $T_c = 100\\ \\mathrm{nK}$. Với khí như vậy, tính giá trị bằng số của tỉ số $\\rho_c/\\rho_0$, trong đó $\\rho_c$ là khối lượng riêng tương ứng của BEC và $\\rho_0$ là khối lượng riêng của khí lí tưởng cổ điển ở nhiệt độ và áp suất tiêu chuẩn $T_0 = 300\\ \\mathrm{K}$, $p_0 = 10^5\\ \\mathrm{Pa}$.",
+  "**Bảng các hằng số vật lí** (trang cuối của đề thi)\n{{fig:fig9}}"
+ ]
+}

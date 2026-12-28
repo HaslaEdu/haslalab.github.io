@@ -1,0 +1,66 @@
+{
+ "1": [
+  "Sebuah roda berjari-jari $R$ berotasi searah jarum jam dengan kecepatan sudut konstan $\\omega$ terhadap poros horizontal tetap. Roda itu berada pada posisi vertikal, dengan titik terendahnya menyentuh tanah. Sebuah partikel kecil dilepaskan dari sebuah titik pada keliling roda. Jari-jari ke titik pelepasan membentuk sudut $\\theta$ di atas horizontal, seperti ditunjukkan.\n{{fig:fig1}}",
+  "Tunjukkan bahwa ketinggian maksimum yang dicapai partikel di atas tanah adalah\n$$H = R + R\\sin\\theta + \\frac{\\omega^2 R^2 \\cos^2\\theta}{2g}.$$",
+  "Tentukan sudut peluncuran $\\theta_p$ yang membuat ketinggian maksimum yang dicapai paling besar.",
+  "Tentukan syarat pada $\\omega$ agar sudut peluncuran optimal $\\theta_p > 0$ tidak ada. Jelaskan makna fisis syarat ini.",
+  "Sebuah kereta api berangkat dari keadaan diam di sebuah stasiun dan harus menempuh jarak $L$ sepanjang rel horizontal lurus sebelum berhenti di stasiun lain. Percepatan maksimumnya adalah $a$, dan perlambatan maksimumnya adalah $-a$. Tentukan waktu minimum yang diperlukan kereta api untuk menempuh jarak $L$."
+ ],
+ "2": [
+  "Sebuah simpai homogen bermassa $M$ dan berjari-jari $R$ mula-mula bergerak horizontal dengan kelajuan $u$, tanpa berotasi, di atas permukaan horizontal kasar. Koefisien gesekan kinetik antara simpai dan permukaan adalah $\\mu_k$. Momen inersia simpai terhadap pusat massanya adalah $I = MR^2$. Simpai mula-mula mengalami slip di atas permukaan tetapi akhirnya menggelinding tanpa slip.\n{{fig:fig2a}}",
+  "Tunjukkan bahwa kelajuan pusat massa ketika gerak menggelinding murni dimulai adalah $v = u/2$.",
+  "Tentukan waktu yang diperlukan simpai untuk berhenti mengalami slip dan jarak horizontal yang ditempuh pusat massanya selama fase slip.",
+  "Tentukan perubahan energi kinetik total simpai dan perubahan momentum sudutnya terhadap pusat massa selama fase ini.",
+  "Simpai selanjutnya menggelinding tanpa slip menuju undakan vertikal diam setinggi $h$, dengan $0 < h < R$. Simpai bertumbukan secara tidak lenting dengan sudut atas $P$ undakan. Tumbukan terjadi dalam waktu kontak yang sangat singkat, dan titik kontak tidak tergelincir.\n{{fig:fig2b}}",
+  "Tentukan momentum sudut simpai terhadap $P$ sesaat setelah tumbukan.",
+  "Berdasarkan hal itu, tentukan kecepatan sudut $\\omega'$ simpai terhadap pusat massanya sesaat setelah tumbukan.",
+  "Tentukan kelajuan minimum simpai sesaat sebelum tumbukan yang diperlukan agar simpai dapat naik ke atas undakan."
+ ],
+ "3": [
+  "Rapat muatan volume diberikan oleh\n$$\\rho(x, y, z) = \\begin{cases} 2\\alpha z, & |z| \\le L, \\\\ 0, & |z| > L, \\end{cases}$$\ndengan $\\alpha > 0$ dan $L > 0$ adalah konstanta.",
+  "Tentukan medan listrik $\\mathbf{E}$ di semua tempat dalam ruang.",
+  "Tentukan potensial listrik $V$ di semua tempat, dengan mengambil $V(0) = 0$. Jelaskan mengapa anggapan ini sah.",
+  "Hitung energi elektrostatik total yang tersimpan per satuan luas, dengan luas diukur sejajar bidang $xy$."
+ ],
+ "4": [
+  "Tinjau rangkaian berikut. Sebuah sumber tegangan bolak-balik memberikan tegangan $V_{\\mathrm{source}}(t) = V_a\\cos(\\omega t)$ pada masukan jaringan.\n{{fig:fig4}}",
+  "Misalkan $V_n$ menyatakan amplitudo tegangan kompleks di titik percabangan ke-$n$, diukur relatif terhadap konduktor balik bersama. Tunjukkan bahwa\n$$V_{n+1} - (2 - \\omega^2 LC)V_n + V_{n-1} = 0.$$",
+  "Misalkan amplitudo tegangan memenuhi $V_n = V_a e^{in\\theta}$, dengan $\\theta$ real. Tentukan frekuensi sudut maksimum $\\omega_{\\mathrm{max}}$ yang memungkinkan adanya solusi seperti itu.",
+  "Impedansi masukan jaringan semi-tak hingga didefinisikan oleh $Z_{\\mathrm{in}} = V_0/I_0$, dengan $I_0$ adalah arus kompleks yang dipasok sumber. Tentukan $Z_{\\mathrm{in}}$ sebagai fungsi $\\omega$, $L$, dan $C$."
+ ],
+ "5": [
+  "Sejumlah tetap gas diatomik ideal sebanyak $n$ mol mengalami proses siklik yang dinyatakan oleh titik $A$, $B$, dan $C$ pada grafik volume–suhu. Keadaan-keadaannya adalah $A = (V_0, T_0)$, $B = (V_0, 3T_0)$, dan $C = (2V_0, 3T_0)$, dengan setiap pasangan koordinat ditulis dalam urutan $(V, T)$. Siklusnya adalah $A \\to B \\to C \\to A$, dan lintasan $C \\to A$ merupakan garis lurus pada grafik. Kapasitas kalor molarnya adalah $C_P = \\frac{7}{2}R$ dan $C_V = \\frac{5}{2}R$.\n{{fig:fig5}}",
+  "Hitung kalor yang dipindahkan ke gas selama $A \\to B$.",
+  "Hitung kalor yang dipindahkan ke gas selama $B \\to C$.",
+  "Tunjukkan bahwa tekanan sepanjang garis lurus yang menghubungkan $A$ dan $C$ adalah\n$$P = nRT_0\\left(\\frac{2}{V_0} - \\frac{1}{V}\\right).$$",
+  "Hitung usaha yang dilakukan gas selama $C \\to A$.",
+  "Tentukan kalor yang dipindahkan ke gas selama $C \\to A$.",
+  "Berdasarkan hal itu, hitung efisiensi termal siklus, dan biarkan jawaban Anda dalam bentuk eksak."
+ ],
+ "6": [
+  "Sebuah batang horizontal homogen bermassa $m$ terletak di atas dua rol silindris horizontal identik yang sumbu-sumbunya terpisah sejauh $2L$. Kedua rol berputar dalam arah berlawanan sehingga gesekan di rol kiri bekerja ke kanan, sedangkan gesekan di rol kanan bekerja ke kiri. Koefisien gesekan kinetik antara batang dan setiap rol adalah $\\mu$. Pusat massa batang digeser secara horizontal sejauh jarak kecil $x$ ke kanan dari titik tengah antara kedua rol.\n{{fig:fig6a}}",
+  "Tunjukkan bahwa pusat massa batang melakukan gerak harmonik sederhana, dan tentukan periodenya.",
+  "Meja yang menopang rol digoyangkan secara horizontal dengan frekuensi yang sama dengan yang diperoleh pada bagian (i). Uraikan gerak batang.",
+  "Sebuah bola pejal homogen bermassa $m$ dan berjari-jari $r$ diletakkan di dalam rongga setengah lingkaran tetap berjari-jari $R$, dengan $R > r$. Rongga itu terletak pada bidang vertikal. Bola menggelinding tanpa slip sepanjang permukaan dalam. Bola digeser sedikit dari posisi kesetimbangan terendahnya dan dilepaskan dari keadaan diam. Misalkan $\\theta$ menyatakan simpangan sudutnya dari posisi terendah.\n{{fig:fig6b}}",
+  "Tunjukkan bahwa energi kinetik total bola adalah\n$$K = \\frac{7}{10}m(R-r)^2\\left(\\frac{d\\theta}{dt}\\right)^2.$$",
+  "Jika diketahui energi mekanik kekal, tunjukkan bahwa bola melakukan gerak harmonik sederhana untuk simpangan sudut kecil dan bahwa periodenya adalah\n$$T = 2\\pi\\sqrt{\\frac{\\alpha(R-r)}{g}},$$\ndengan $\\alpha$ suatu konstanta yang harus ditentukan."
+ ],
+ "8": [
+  "Seutas tali lentur homogen bermassa $M$ dan sepanjang $L$ dipasang pada salah satu ujungnya ke sumbu vertikal tetap. Sebuah partikel bermassa $m$ dipasang pada ujung lainnya. Tali berotasi pada bidang horizontal dengan kecepatan sudut konstan $\\omega$, tetap lurus dan tegang selama geraknya. Misalkan $r$ menyatakan jarak radial dari sumbu rotasi. Massa per satuan panjang dan perbandingan massa didefinisikan sebagai\n$$\\mu = \\frac{M}{L}, \\qquad \\gamma = \\frac{m}{M}.$$\n{{fig:fig8}}",
+  "Tunjukkan bahwa gaya tegang tali pada jarak $r$ dari sumbu adalah\n$$T(r) = \\frac{\\mu\\omega^2}{2}\\left[(1+2\\gamma)L^2 - r^2\\right].$$",
+  "Sebuah gangguan transversal kecil dihasilkan di ujung tali yang terpasang pada sumbu. Gangguan itu merambat secara radial ke luar sepanjang tali. Anggap gangguan itu cukup kecil sehingga distribusi gaya tegang kesetimbangan tetap tidak berubah.",
+  "Hitung waktu yang diperlukan gangguan untuk merambat dari $r = 0$ ke $r = L$.",
+  "Tentukan posisi radial $r(t)$ gangguan yang merambat sebagai fungsi waktu. Bandingkan perilakunya untuk $m = 0$ dan $m > 0$."
+ ],
+ "9": [
+  "Sebuah foton dengan panjang gelombang awal $\\lambda_0 = 1.70\\times 10^{-11}\\ \\mathrm{m}$ (nilai berdasarkan ingatan, tidak pasti) mengalami hamburan Compton oleh elektron bebas yang mula-mula diam. Perubahan panjang gelombangnya diberikan oleh\n$$\\Delta\\lambda = \\frac{h}{m_e c}(1-\\cos\\theta),$$\ndengan $\\theta$ adalah sudut hamburan. Tingkat-tingkat energi ion helium mirip hidrogen, $\\mathrm{He}^+$, diberikan oleh\n$$E_n = -\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},$$\ndengan $Z$ adalah nomor atom dan $n$ adalah bilangan kuantum utama.",
+  "Tentukan panjang gelombang maksimum $\\lambda_{\\mathrm{max}}$ foton yang terhambur.",
+  "Tentukan apakah foton yang terhambur pada panjang gelombang maksimumnya mempunyai energi yang cukup untuk mengionisasi ion helium dari keadaan dasarnya.",
+  "Sebuah foton mengeksitasi ion helium dari keadaan dasarnya ke $n = 2$. Tentukan panjang gelombang foton yang dipancarkan ketika ion kembali dari $n = 2$ ke $n = 1$."
+ ],
+ "10": [
+  "Sebuah partikel bermassa diam $m$ mula-mula diam dalam kerangka laboratorium. Mulai waktu $t = 0$, gaya konstan sebesar $F$ bekerja pada partikel dalam kerangka laboratorium.",
+  "Dengan menggunakan momentum relativistik, turunkan ungkapan untuk kecepatan $v(t)$ partikel. Tentukan kecepatan dalam limit $t \\ll mc/F$ dan $t \\gg mc/F$.",
+  "Sebuah partikel tak stabil bergerak dengan kelajuan $v$ relatif terhadap pengamat laboratorium. Partikel itu meluruh menjadi dua foton dengan energi yang sama dalam kerangka laboratorium, yang dipancarkan secara simetris terhadap arah gerak semulanya. Sudut antara arah rambat kedua foton adalah $\\theta$.\n{{fig:fig10}}\n\nTunjukkan bahwa\n$$\\theta = 2\\cos^{-1}\\left(\\frac{v}{c}\\right).$$"
+ ]
+}

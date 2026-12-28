@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Như đã biết, hiệu suất là tỉ số giữa công có ích do tác nhân thực hiện và nhiệt lượng cung cấp cho nó. Nói một cách nôm na, hệ số này cho biết nhiệt lấy từ một nguồn nóng nào đó được “chuyển hóa” thành công hiệu quả đến mức nào.\n\nBài này xét một chu trình thực hiện với khí lí tưởng, gồm hai quá trình đẳng áp và hai quá trình đẳng tích (xem Hình 1). Chỉ số đoạn nhiệt của khí đã biết và bằng $\\gamma$. Giả sử nhiệt được lấy ra khỏi khí bằng một máy lạnh hoạt động theo chu trình Carnot ngược giữa khí và môi trường xung quanh. Gọi $A_{\\mathrm{g}}$ là công do khí thực hiện trong một chu trình mô tả ở trên, và $A_{\\mathrm{ref}}$ là công thực hiện lên tác nhân của máy lạnh trong một chu trình của khí công tác. Nhiệt được cung cấp cho khí nhờ trao đổi nhiệt với môi trường xung quanh. Trong trường hợp này, thay cho hiệu suất, người ta đưa vào một cách tự nhiên “độ hiệu quả” $\\eta$ của chu trình:\n$$\\eta = \\frac{A_{\\mathrm{g}}}{A_{\\mathrm{ref}}}.$$\n\nGiả sử độ biến thiên nhiệt độ của khí trong một chu trình của máy lạnh là không đáng kể.\n{{fig:fig2}}",
+  "Biểu diễn nhiệt dung mol của khí trong quá trình đẳng áp, $C_P$, và trong quá trình đẳng tích, $C_V$, theo $R$ và $\\gamma$.",
+  "Cho nhiệt độ cực đại trong chu trình bằng nhiệt độ $T$ của môi trường xung quanh; trong quá trình làm lạnh đẳng tích, nhiệt độ giảm từ $T$ đến $T - t_1$, còn trong quá trình làm lạnh đẳng áp, nhiệt độ giảm từ $T - t_1$ đến $T - t$.",
+  "Biểu diễn các tỉ số $p_2/p_1$ và $V_2/V_1$ (kí hiệu trên Hình 1) theo $T$, $t_1$ và $t$.",
+  "Cho lượng khí là $\\nu$.",
+  "Biểu diễn công $A_{\\mathrm{g}}$ theo $\\nu$, $R$, $T$, $t_1$ và $t$.",
+  "Đối với máy lạnh, hệ số làm lạnh $\\chi$ được định nghĩa bởi công thức:\n$$\\chi = \\frac{Q_-}{A_{\\mathrm{ref}}},$$\ntrong đó $Q_-$ là nhiệt lượng lấy ra khỏi khí trong một chu trình.",
+  "Tìm $\\chi$ tại thời điểm nhiệt độ của khí là $T - \\tau$. Biểu diễn đáp số theo $\\tau$ và $T$.",
+  "Tìm $A_{\\mathrm{ref}}$. Biểu diễn đáp số theo $\\nu$, $R$, $\\gamma$, $T$, $t_1$ và $t$.",
+  "Đưa vào các kí hiệu $y = t/T$ và $x = t_1/t$.",
+  "Biểu diễn $\\eta$ của hệ đã mô tả theo $x$, $\\gamma$ và $y$. Tính giá trị của nó với $\\gamma = 5/3$, $x = 0.5$, $y = 0.5$.",
+  "Bây giờ hãy phân tích xem có thể đạt được $\\eta$ cực đại bằng bao nhiêu với các giá trị $y$ và $x$ khác nhau. Thừa nhận rằng $\\eta$ tốt nhất đạt được khi $y \\ll 1$.",
+  "Tìm sự phụ thuộc $\\eta(x)$ khi $y \\ll 1$. Biểu diễn đáp số theo $\\gamma$ và $x$.",
+  "Nếu cần, bạn có thể dùng công thức $\\ln(1 + \\xi) \\approx \\xi - \\xi^2/2$ với $\\xi \\ll 1$.",
+  "Tìm giá trị $x$ mà tại đó độ hiệu quả $\\eta$ đạt cực đại. Biểu diễn đáp số theo $\\gamma$.",
+  "Tìm độ hiệu quả lớn nhất có thể $\\eta_{max}$. Biểu diễn đáp số theo $\\gamma$. Tính giá trị của nó với $\\gamma = 5/3$."
+ ]
+}

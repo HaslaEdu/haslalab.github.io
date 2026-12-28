@@ -1,0 +1,15 @@
+{
+ "1": [
+  "A condução térmica é a transferência de energia interna entre dois pontos de um gás quando há uma diferença de temperatura $\\Delta T$. Se a corrente de calor $\\frac{\\Delta Q}{\\Delta t}$ é o calor transferido em um intervalo de tempo $\\Delta t$ em uma direção, ela é definida por:\n\n$$\\frac{\\Delta Q}{\\Delta t} = H = -\\kappa A\\frac{\\Delta T}{\\Delta x}$$\n\nAqui, $\\kappa$ é o coeficiente de condutividade térmica e $A$ é a área da seção transversal perpendicular à direção do fluxo de calor.\n\nO livre caminho médio $\\lambda$ é a distância média que uma molécula percorre antes de colidir com outra.\n\nUsamos um modelo simplificado para determinar a condutividade térmica de um gás. Suponha moléculas esféricas de raio $r$, movendo-se em uma direção com velocidade média $v$; seja $n_0$ o número de moléculas por unidade de volume.",
+  "Modele uma área efetiva de colisão e mostre que o livre caminho médio é dado por\n\n$$\\lambda = \\frac{1}{4\\pi r^2 n_0}$$\n\nIsso dá a área máxima dentro da qual uma molécula pode colidir.",
+  "Sugestão: determine com quantas moléculas uma molécula colide enquanto se desloca durante um dado tempo.",
+  "A teoria cinética dos gases prevê a energia interna de um gás monoatômico como:\n\n$$E_c = N c_v T = \\frac{3}{2} N k_B T$$\n\nem que $N$ é o número de partículas (moléculas), $c_v$ o calor específico a volume constante, $k_B$ a constante de Boltzmann e $T$ a temperatura do gás.",
+  "Quanta energia deve ser fornecida a cada molécula para elevar a temperatura do gás em $1\\ \\mathrm{K}$?",
+  "Determine a energia média ganha ou perdida por uma molécula entre colisões consecutivas em um gradiente de temperatura $\\Delta T/\\Delta x$ ao longo de $x$.",
+  "Use o resultado anterior para expressar a energia transferida por unidade de tempo e de área, dadas $n_0$ partículas por unidade de volume com velocidade média $v$.",
+  "A teoria cinética também prevê a velocidade média das moléculas em um gás como:\n\n$$v = \\sqrt{\\frac{8k_B T}{\\pi M}}$$",
+  "Use os resultados anteriores para determinar a condutividade térmica do gás em função de sua temperatura.",
+  "Um experimento que mediu a condutividade térmica do argônio, que se comporta como um gás ideal, forneceu as seguintes curvas:\n{{fig:fig1}}\n\nNa Fig. 1 são identificadas três regiões de comportamento diferente:\n\na. Quando o livre caminho médio é comparável às dimensões do recipiente ($\\lambda \\sim L$), a condutividade térmica deixa de depender de $\\lambda$ por causa das colisões com as paredes. Esse é o princípio de funcionamento dos medidores Pirani, que relacionam a pressão com a condutividade térmica do gás sob fluxo de calor constante.\nb. Quando o livre caminho médio é muito menor que as dimensões do recipiente ($\\lambda \\ll L$), a condutividade térmica segue as relações deduzidas acima.\nc. Quando o livre caminho médio é muito maior que o tamanho do recipiente ($\\lambda \\gg L$), a condutividade térmica não depende mais do livre caminho médio, e a transferência de calor por radiação torna-se mais importante.",
+  "Associe cada região da figura a esses comportamentos."
+ ]
+}

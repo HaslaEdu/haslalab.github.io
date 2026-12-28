@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Ein zweiatomiges Molekül besteht aus 2 chemisch gebundenen Atomen. Eine exakte Behandlung chemischer Bindungen erfordert die Quantenmechanik, doch klassische Näherungen sind in vielen Anwendungen nützlich.\n\nIn einem gängigen Modell sind die Atome durch eine Feder mit der Konstante $k$ und dem Gleichgewichtsabstand $r_0$ verbunden. Es beschreibt Molekülschwingungen bei kleinen Energien, versagt aber beim Aufbrechen der Bindung oder bei hochenergetischen Schwingungen. Sein Potential, das eines harmonischen Oszillators, ist:\n\n$$U(r) = \\frac{1}{2}k(r - r_0)^2$$\n\nDabei ist $r$ der momentane Abstand der Atome. Die Größe der Kraft zwischen den Atomen ist:\n\n$$F(r) = -k(r - r_0)$$\n\nSchwingungen hoher Energie (großer Amplitude) lassen sich stattdessen durch das Morse-Potential modellieren:\n\n$$U(r) = D_e\\left[1 - e^{-a(r - r_0)}\\right]^2$$\n\nDabei sind $D_e$ und $a$ Konstanten. Geht der Abstand der Atome gegen unendlich, so geht die potentielle Energie gegen $D_e$.\n{{fig:fig1}}",
+  "Ein zweiatomiges Molekül hat die Atommassen $m_1$, $m_2$ und den Gleichgewichtsabstand $r_0$. Bestimmen Sie seinen Schwerpunkt relativ zu $m_1$.",
+  "Behandeln Sie das Molekül als starr; es rotiere mit der Winkelgeschwindigkeit $\\omega$ um eine Achse, die senkrecht zur Bindung durch seinen Schwerpunkt verläuft. Bestimmen Sie seine kinetische Rotationsenergie in Abhängigkeit von $m_1$, $m_2$, $r_0$ und $\\omega$.",
+  "Das nicht rotierende Molekül soll nun schwingen. Bestimmen Sie die Kreisfrequenz $\\omega_0$ seiner Schwingung bei kleinen Energien.",
+  "Die Rotation vergrößert den Abstand der Atome; dieser Effekt heißt Zentrifugalaufweitung. Bestimmen Sie den resultierenden Abstand $r_0'$ in Abwesenheit von Schwingungen in Abhängigkeit von $\\omega$, $\\omega_0$ und $r_0$.",
+  "Bei kleinen Amplituden ähnelt das Morse-Potential einem harmonischen Oszillator. Bestimmen Sie die äquivalente Federkonstante $k$ in Abhängigkeit von $D_e$ und $a$.\n\nHinweis: $e^x \\approx 1 + x$ für sehr kleine $x$."
+ ]
+}

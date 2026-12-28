@@ -1,0 +1,39 @@
+{
+ "1": [
+  "No plano $Oxy$, fixa-se na origem das coordenadas $O$ um dipolo elétrico de momento de dipolo $\\vec p$. O vetor $\\vec p$ está sobre o eixo $Ox$ e aponta no sentido positivo de $Ox$ (Figura 1). Uma pequena partícula de massa $m$ e carga $q$ move-se em uma região distante da origem $O$, no plano, sob a ação do campo elétrico produzido pelo dipolo. Despreze o efeito da gravidade e as forças de resistência. Considere o movimento da partícula em coordenadas polares. A posição $M$ da partícula no instante $t$ é determinada pelo vetor $\\vec r = \\overrightarrow{OM}$ e pelo ângulo $\\theta = (\\overrightarrow{OM}, \\vec p)$.\n{{fig:fig1}}",
+  "Demonstre que o movimento da partícula obedece às seguintes equações diferenciais:\n$$\\begin{cases} (r^2\\theta')' = \\dfrac{qp\\sin\\theta}{4\\pi\\varepsilon_0 m r^2} & (1) \\\\ r'^2 + rr'' = \\dfrac{2W_0}{m} & (2) \\end{cases}$$\nem que $W_0$ é a energia inicial da partícula.",
+  "Sabe-se que, no instante $t = 0$, a partícula está na posição $M_0$, com $r(0) = r_0$; $\\theta(0) = \\theta_0$; $r'(0) = r'_0$; $\\theta'(0) = \\theta'_0$. Determine a distância $r(t)$ da partícula à origem $O$ em função de $t$.",
+  "Determine as condições para que a partícula se mova em uma trajetória que seja um arco de circunferência de centro $O$ e raio $r_0$. Calcule o período e a velocidade angular máxima da partícula. Descreva o movimento da partícula nos dois casos: $q > 0$ e $q < 0$.\n\nDado: $\\displaystyle\\int_0^{\\pi/2} \\frac{d\\theta}{\\sqrt{\\cos\\theta}} \\approx 2.62$."
+ ],
+ "2": [
+  "Na região do espaço ao redor de um ponto $O$ existe um campo magnético. A indução magnética em um ponto qualquer $M$ ($\\overrightarrow{OM} = \\vec r$) é $\\vec B = \\dfrac{k}{r^2}\\dfrac{\\vec r}{r}$, em que $k$ é uma constante. No instante $t = 0$, no ponto $M_0$ ($OM_0 = r_0$), há uma partícula de carga $q$ e massa $m$ que se move com velocidade $\\vec v_0$ perpendicular a $OM_0$. Despreze a gravidade e as forças de resistência.",
+  "Demonstre que o módulo $v$ da velocidade da partícula é constante ao longo de toda a trajetória.",
+  "Derivando em relação ao tempo o produto escalar $\\vec r\\cdot\\vec v$ e, em seguida, calculando esse produto escalar:",
+  "Determine a dependência temporal do quadrado da distância da partícula ao ponto $O$ e de $\\cot\\alpha$, em que $\\alpha$ é o ângulo entre $\\vec v$ e $\\vec r$ no instante $t$.",
+  "Calcule $\\alpha$ no instante em que $r = \\sqrt{2}r_0$.",
+  "Derivando em relação ao tempo o produto vetorial $\\vec r\\wedge\\vec v$ e, em seguida, calculando esse produto vetorial, deduza que a trajetória da partícula está sobre um cone de vértice $O$. Calcule o semiângulo do vértice desse cone em termos de $k$, $m$, $q$, $r_0$ e $v_0$.\n\nSugestão: use a fórmula $\\vec r\\wedge(\\vec v\\wedge\\vec r) = \\vec v\\,r^2 - \\vec r\\,(\\vec v\\cdot\\vec r)$."
+ ],
+ "3": [
+  "Uma placa plana horizontal, de área $S$, é mantida em repouso em uma região de gás rarefeito à pressão $p$, com a face superior mantida à temperatura constante $t_1$ e a face inferior à temperatura constante $t_2$ ($t_2 > t_1$). Estime a força de sustentação produzida pelas colisões das moléculas do gás com as duas faces da placa. A temperatura do gás é $t$ ($t < t_2$).\n\nAplicação numérica: $t_1 = 20^{\\circ}\\mathrm{C}$; $t_2 = 300^{\\circ}\\mathrm{C}$; $t = 10^{\\circ}\\mathrm{C}$; $S = 10\\ \\mathrm{dm^2}$; $p = 1\\ \\mathrm{mmHg}$."
+ ],
+ "4": [
+  "Um trecho reto de fibra óptica, na forma de um cilindro de raio $R$, com as duas extremidades planas e perpendiculares ao eixo da fibra, é colocado no ar de modo que seu eixo de simetria coincida com o eixo coordenado $Ox$. Suponha que o índice de refração do material da fibra varie segundo a lei $n = n_1\\sqrt{1 - k^2r^2}$, em que $r$ é a distância do ponto considerado ao eixo $Ox$, e $n_1$ e $k$ são constantes positivas. Um raio de luz incide em uma extremidade da fibra, no ponto $O$, sob um ângulo $\\alpha$, como na figura 2.\n{{fig:fig4}}",
+  "Seja $\\theta$ o ângulo entre a direção de propagação do raio de luz no ponto de abscissa $x$ e o eixo $Ox$. Demonstre que $n\\cos\\theta = C$, em que $n$ é o índice de refração no ponto de abscissa $x$ do trajeto do raio e $C$ é uma constante. Calcule $C$.",
+  "Escreva a equação da trajetória que representa o percurso do raio de luz na fibra óptica.",
+  "Determine a condição para que nenhum raio de luz incidente na fibra em $O$ saia pela parede lateral da fibra.",
+  "Que condição deve satisfazer o comprimento $L$ da fibra para que o raio de luz saia pela outra extremidade da fibra em direção paralela ao eixo $Ox$?"
+ ],
+ "5": [
+  "Duas partículas $A$ e $B$ são ambas núcleos de átomos de deutério (${}^2_1\\mathrm{H}$), com massa de repouso $1875\\ \\mathrm{MeV/c^2}$.",
+  "Considere o processo em que a partícula $A$, com energia cinética $W_{\\text{đ}} = 820\\ \\mathrm{MeV}$, colide elasticamente com a partícula $B$ em repouso. Suponha que, após a colisão, os vetores velocidade $\\vec{v}'_A$, $\\vec{v}'_B$ das duas partículas tenham módulos iguais.",
+  "Demonstre que os vetores $\\vec{v}'_A$ e $\\vec{v}'_B$ são simétricos em relação à direção de movimento da partícula $A$ antes da colisão.",
+  "Calcule o ângulo $\\varphi$ formado por $\\vec{v}'_A$ e $\\vec{v}'_B$. Em que o resultado seria diferente se a colisão elástica entre $A$ e $B$ fosse tratada como uma colisão clássica?",
+  "Para realizar uma reação nuclear, faz-se com que as duas partículas $A$ e $B$ acima colidam frontalmente, com velocidade relativa entre elas $u = 0.95c$ ($c$ é a velocidade da luz no vácuo), das duas maneiras seguintes:\n\nManeira 1: a partícula $A$ é lançada contra a partícula $B$ em repouso. Calcule a energia total da partícula $A$.\n\nManeira 2: as duas partículas se movem com velocidades de mesmo módulo $v$, de modo que a velocidade relativa entre elas ainda seja $u$. Calcule a energia total de cada partícula."
+ ],
+ "6": [
+  "Um referencial $K'$ ($O'x'y'z'$) move-se com velocidade constante $\\vec V$ ao longo do eixo $O'x'$ ($O'x'$ coincide com o eixo $Ox$; $O'y'$ e $O'z'$ são paralelos a $Oy$ e $Oz$, respectivamente) em relação ao referencial $K$ ($Oxyz$). Determine a aceleração correspondente $a'$ de uma partícula no referencial $K'$ no instante em que, no referencial $K$, essa partícula se move com velocidade $u$ e aceleração $a$ ao longo de uma reta",
+  "paralela a $\\vec V$.",
+  "perpendicular a $\\vec V$.",
+  "situada no plano $xOy$, em direção que forma com $\\vec V$ um ângulo $\\alpha$."
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Une tige rigide uniforme $AB$ de section constante, de masse $M$ et de longueur $AB = L$, porte un petit corps de masse $m = M/4$ fixé à son extrémité $B$. La tige est maintenue horizontale par deux fils légers inextensibles $O_1A$ et $O_2B$ (voir la figure). L'angle entre le fil $O_1A$ et la verticale est $\\alpha_0$.\n{{fig:fig1}}",
+  "Calculez la tension $T_0$ du fil $O_1A$.",
+  "On coupe le fil $O_2B$. Calculez la tension $T$ du fil $O_1A$ et l'accélération angulaire de la tige immédiatement après la coupure."
+ ],
+ "2": [
+  "Une sphère de glace à la température $t_0 = 0^\\circ\\mathrm{C}$ est amenée en profondeur dans un grand lac dont l'eau est à la température uniforme $t_1 = 20^\\circ\\mathrm{C}$ et y est maintenue immobile. En raison de l'échange de chaleur, la sphère fond peu à peu. Supposez que l'échange de chaleur entre l'eau du lac et la sphère de glace est dû uniquement à la conduction thermique. La conductivité thermique de l'eau est $k = 0.6\\ \\mathrm{J\\,s^{-1}\\,m^{-1}\\,K^{-1}}$ ; la chaleur latente de fusion de la glace est $\\lambda = 334\\times 10^{3}\\ \\mathrm{J\\,kg^{-1}}$ ; la masse volumique de la glace est $\\rho = 920\\ \\mathrm{kg\\,m^{-3}}$ ; la chaleur transmise à travers une aire $S$ perpendiculaire à la direction du flux de chaleur pendant le temps $dt$ est $dQ = -kS\\dfrac{dT}{dx}dt$, où $\\dfrac{dT}{dx}$ est la variation de température par unité de longueur le long de la direction du flux de chaleur.\n\nÀ partir du moment où la sphère de glace a un rayon $R_0 = 1.5\\ \\mathrm{cm}$, trouvez :",
+  "Le temps nécessaire pour que la sphère fonde complètement.",
+  "Le temps nécessaire pour que le rayon de la sphère diminue de moitié."
+ ],
+ "3": [
+  "Un système de coordonnées $Oxyz$ a son axe $Oz$ dirigé verticalement vers le haut. Dans la région $z \\le 0$ règne un champ magnétique uniforme de vecteur induction $\\vec{B} = (0, B, 0)$. Initialement, dans la région $z > 0$ (où il n'y a pas de champ), se trouve une boucle supraconductrice circulaire, rigide et mince, de rayon $R$ et d'inductance propre $L$, parcourue par un courant constant $I_0$. La boucle est ensuite amenée dans la région $z < 0$ et y est suspendue par un fil mince non conducteur. Lorsque la boucle est en équilibre stable dans le champ, l'angle entre le vecteur $\\vec{B}$ et sa projection sur le plan de la boucle est $\\alpha$.",
+  "Tracez l'allure du graphe de $\\sin\\alpha$ en fonction de $B$.",
+  "Soit $R = 8\\ \\mathrm{cm}$, $L = 10\\ \\mathrm{mH}$, $B = 0.5\\ \\mathrm{T}$ et $I_0 = 2\\ \\mathrm{A}$. Calculez le travail effectué par la force magnétique jusqu'à ce que $1/3$ de l'aire de la boucle ait été lentement tiré hors de la région du champ."
+ ],
+ "4": [
+  "Un rayon de lumière blanche tombe sur une face latérale d'un prisme de section triangulaire équilatérale sous un angle d'incidence $i = 45^\\circ$. En raison de la dispersion, les rayons monochromatiques sortent par la deuxième face latérale du prisme avec des angles de déviation différents par rapport au rayon blanc. L'indice de réfraction du prisme varie très lentement des rayons rouges aux rayons violets ; l'indice de réfraction pour la lumière jaune est $n_v = 1.653$.",
+  "Calculez l'angle de déviation $D_v$ du rayon jaune après sa sortie du prisme.",
+  "Deux rayons monochromatiques sortant du prisme font entre eux un petit angle $\\Delta i'$. Trouvez la différence $\\Delta n$ entre les indices de réfraction du prisme pour ces deux rayons. Calculez $\\Delta n$ pour $\\Delta i' = 2^\\circ$."
+ ],
+ "5": [
+  "Dans un épais nuage de vapeur d'eau de densité uniforme, une goutte d'eau sphérique de très petit rayon (assimilée à un point matériel) tombe depuis le repos (vitesse initiale $0$). Au cours de son mouvement dans le nuage, sa masse augmente parce que l'eau du nuage s'y colle. Supposez que le taux d'accroissement de la masse de la goutte est proportionnel à l'aire de la surface de la goutte et à sa vitesse, avec un coefficient de proportionnalité $k$. La goutte reste toujours sphérique. L'accélération de la pesanteur est $g$, la masse volumique de l'eau $\\rho$ est constante, et la résistance de l'air est négligée. Après un temps suffisamment long, la goutte est encore dans le nuage et se déplace avec une accélération constante. Pendant ce mouvement à accélération constante, trouvez la masse et la vitesse de la goutte en fonction du temps de chute."
+ ],
+ "6": [
+  "La vitesse de la lumière dans un liquide au repos est $c/n$, où $c$ est la vitesse de la lumière dans le vide et $n$ est l'indice de réfraction du liquide. On constate que la vitesse de la lumière $u$ (par rapport au laboratoire) dans un liquide s'écoulant à la vitesse $v$ (par rapport au laboratoire) peut s'écrire\n$$u = \\frac{c}{n} + kv$$\noù $k$ est appelé le coefficient d'entraînement.",
+  "En 1851, Fizeau réalisa l'expérience avec de l'eau en écoulement ($n = 4/3$) et mesura $k = 0.44$. À l'aide de la formule relativiste de composition des vitesses, déterminez la valeur de $k$.",
+  "Si l'on utilise une source de lumière monochromatique de longueur d'onde $\\lambda$ et si l'indice de réfraction du liquide dépend de la longueur d'onde selon $n(\\lambda) = a + \\dfrac{b}{\\lambda^2}$ ($a$ et $b$ sont des coefficients qui dépendent du liquide), que vaut le coefficient $k$ ?\n\nSupposez $v \\ll c$ et $(1 + x)^\\gamma \\approx 1 + \\gamma x$ pour $|x| \\ll 1$."
+ ],
+ "7": [
+  "Dans un tube cylindrique de petit diamètre, un gaz s'écoule de façon stationnaire suivant des lignes de courant parallèles à l'axe du tube. La vitesse d'écoulement diminue de l'axe vers la paroi en raison du frottement interne entre les couches. La vitesse est maximale sur l'axe et vaut $0$ à la paroi. La force de frottement interne entre deux couches de gaz adjacentes est $f_{ms} = \\eta A\\dfrac{dv}{dr}$, où $A$ est l'aire de contact entre les deux couches, $\\dfrac{dv}{dr}$ est la variation de vitesse par unité de longueur perpendiculairement à l'écoulement, et $\\eta$ est la viscosité, dont la valeur dépend du diamètre moléculaire $d$ et de la température $T$ du gaz selon\n$$\\eta = \\frac{2}{3d^2}\\left(\\frac{mk_BT}{\\pi^3}\\right)^{1/2}$$\noù $m$ est la masse d'une molécule du gaz et $k_B$ est la constante de Boltzmann.\n\nOn dispose du matériel suivant :\n- une bouteille d'azote à pression de sortie constante ;\n- 1 vanne pour modifier le débit du gaz ;\n- 1 tube capillaire cylindrique de longueur $L$ et de rayon $R$ ;\n- 1 débitmètre à gaz ;\n- 1 manomètre à eau à tube en U ;\n- un thermomètre pour la température ambiante, ainsi que les tubes et raccords nécessaires.\n\nTravail demandé :",
+  "Établissez une formule donnant le débit du gaz à travers le tube en fonction des dimensions du tube, de la différence de pression entre les extrémités du tube et de la viscosité du gaz.",
+  "Proposez une méthode expérimentale : dessinez le montage expérimental et décrivez la procédure permettant de déterminer le diamètre d'une molécule d'azote."
+ ]
+}
