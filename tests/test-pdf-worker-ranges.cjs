@@ -88,6 +88,15 @@ test('missing releases and invalid routes retain their existing error responses'
   assert.equal(denied.status, 405); assert.equal(denied.headers.get('Allow'), 'GET, HEAD');
   assert.equal(h.upstream.length, 1); assert.equal(h.writes.length, 0);
 });
+test('a site PDF the release does not hold yet is read from the repository', async () => {
+  const h = setup({ fetch: async u => u.includes('/releases/') ? new Response('missing', { status: 404 }) : new Response('%PDF', { status: 200, headers: { 'Content-Length': '4', 'Content-Type': 'application/octet-stream' } }) });
+  const res = await h.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/rupho/RuPhO_2016_T1_EN.pdf'));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('Content-Type'), 'application/pdf');
+  assert.match(h.upstream[1][0], /^https:\/\/raw\.githubusercontent\.com\/HaslaEdu\/haslalab\.github\.io\/main\/pdfx\/rupho\/RuPhO_2016_T1_EN\.pdf\?/);
+  const none = setup({ fetch: async () => new Response('missing', { status: 404 }) });
+  assert.equal((await none.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/rupho/No_EN.pdf'))).status, 404);
+});
 test('a site PDF is asked for by its own name and saved under it', async () => {
   const h = setup({ fetch: async () => new Response('%PDF', { status: 200, headers: { 'Content-Length': '4' } }) });
   const res = await h.run(new Request('https://haslalab-pdf.haslalab.workers.dev/pdf/l/ispho/ISPhO_2025_T1_KO.pdf'));

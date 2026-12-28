@@ -54,8 +54,15 @@ export default {
     const lookup = range ? new Request(key, { headers: { Range: range } }) : key;
     let res = await cache.match(lookup);
     if (!res) {
-      const up = await fetch(`https://github.com/${REPO}/releases/download/${releaseTag(prefix, name)}/${name}?v=${version}`,
+      let up = await fetch(`https://github.com/${REPO}/releases/download/${releaseTag(prefix, name)}/${name}?v=${version}`,
                              { redirect: "follow", headers: range ? { Range: range } : {}, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": DAY, "404": 30, "500-599": 0 } } });
+      /* the site can list a new PDF before the release upload (which may queue for an hour or two) has reached it:
+       * until then the file is read from the repository itself */
+      if (up.status === 404 && l) {
+        const repo = await fetch(`https://raw.githubusercontent.com/${REPO}/main/pdfx/${l[1] ? l[1] + "/" : ""}${l[2]}?v=${version}`,
+                                 { headers: range ? { Range: range } : {}, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": DAY, "404": 30, "500-599": 0 } } });
+        if (repo.ok || repo.status === 416) up = repo;
+      }
       if (range && up.status === 416) {
         const headers = { "Accept-Ranges": "bytes", "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges" };
         const contentRange = up.headers.get("Content-Range");
