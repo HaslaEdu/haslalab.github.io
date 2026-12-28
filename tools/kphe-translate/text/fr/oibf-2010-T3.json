@@ -1,0 +1,14 @@
+{
+ "3": [
+  "De nombreux phénomènes naturels peuvent être représentés par des circuits électriques simples, par exemple le flux d'ions à travers une membrane cellulaire. Un système un peu plus complexe est l'axone d'un neurone. Bien que le système nerveux soit remarquable pour transmettre l'information, nous utiliserons un circuit simple pour représenter la transmission des signaux le long d'un axone.\n\nUne membrane cellulaire d'épaisseur $b = 7.00\\ \\mathrm{nm}$ recouvre un axone cylindrique de rayon $a = 5.00\\ \\mu\\mathrm{m}$. La différence de potentiel entre l'extérieur et l'intérieur de la membrane est $V_0 = 70.0\\ \\mathrm{mV}$. La membrane lipidique est un diélectrique imparfait de permittivité relative $k = \\varepsilon/\\varepsilon_0 = 8.00$, où $\\varepsilon_0 = 8.85\\times 10^{-12}\\ \\mathrm{F/m}$, et de résistivité $\\rho_m = 1.60\\times 10^{7}\\ \\Omega\\,\\mathrm{m}$. Ces données permettent de modéliser la membrane par un circuit RC.\n\nL'axoplasme est un conducteur imparfait de résistivité $\\rho_a = 0.500\\ \\Omega\\,\\mathrm{m}$. Comme la membrane laisse passer des courants de fuite radiaux, une impulsion électrique s'atténue en se propageant le long de l'axone. La nature fournit donc la myéline, une gaine isolante sur la membrane de l'axone, comme l'isolant en plastique d'un fil. L'atténuation résulte alors uniquement de la résistance de l'axoplasme, et non de la fuite à travers la membrane. L'impulsion doit par conséquent être régénérée à intervalles réguliers. Cela se fait par un échange de charges (flux d'ions) entre l'extérieur et l'intérieur de l'axone par des canaux de la membrane. Ces intervalles sans myéline sont appelés nœuds de Ranvier.\n{{fig:fig3}}",
+  "Assimilez la membrane à un condensateur plan d'épaisseur $b$ et déterminez :",
+  "La norme du champ électrique à l'intérieur de la membrane de l'axone.",
+  "La densité surfacique de charge.",
+  "Quelle est la capacité de la membrane par unité de surface ?",
+  "Calculez la conductance radiale (inverse de la résistance) de la membrane par unité de surface.",
+  "Calculez la constante de temps $\\tau$ du circuit RC équivalent.",
+  "Calculez la résistance axiale (longitudinale) par unité de longueur de l'axone.",
+  "Calculez la longueur critique $L_C$ de l'axone pour laquelle sa résistance longitudinale est égale à la résistance radiale de la membrane.",
+  "Qu'impliquerait le fait que la longueur de l'axone dépasse la longueur critique ? Justifiez votre réponse."
+ ]
+}

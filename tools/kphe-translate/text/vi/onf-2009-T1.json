@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Một khung kim loại cố định, có dạng chữ $\\Pi$ (trong bảng chữ cái Hi Lạp), đặt thẳng đứng, nằm trong một từ trường đều có cảm ứng từ $\\vec{B}$ vuông góc với mặt phẳng khung. Một thanh kim loại $MN$ nằm ngang bắt đầu trượt từ trạng thái nghỉ dọc theo hai cạnh thẳng đứng của khung, không ma sát, nhưng luôn tiếp xúc điện với hai cạnh này. Biết khoảng cách $l$ giữa hai cạnh thẳng đứng của khung, khối lượng $m$ và điện trở $R$ của thanh, hãy thiết lập:",
+  "Sự phụ thuộc $v = v(t)$ của vận tốc thanh vào thời gian;",
+  "Phương trình chuyển động $z = z(t)$ của thanh;",
+  "Sự phụ thuộc $a = a(t)$ của gia tốc thanh vào thời gian.",
+  "Hãy vẽ định tính đồ thị các sự phụ thuộc đã thiết lập ở các câu a), b) và c).\n\nBỏ qua điện trở và độ tự cảm của khung. Biết gia tốc trọng trường $g$ tại nơi làm thí nghiệm.\n\nGợi ý: Nghiệm của phương trình vi phân $\\frac{dy}{dx} = A + By$, với $A$ và $B$ là hằng số, có dạng tổng quát $y(x) = -\\frac{A}{B} + Ce^{Bx}$, $C$ là một hằng số tích phân.\n{{fig:fig1a}}",
+  "Một khung kim loại hình vuông cạnh $a$, siêu dẫn ($R = 0$), có độ tự cảm $L$ và khối lượng $m$, đặt trên một mặt phẳng nằm ngang nhẵn, nằm hoàn toàn trong một từ trường thẳng đứng, không đều, có cảm ứng từ biến thiên dọc theo trục $Ox$ theo quy luật $B_z = B_0(1 + \\alpha x)$, trong đó $\\alpha$ là một hằng số dương. Trục $Ox$ vuông góc với hai cạnh của khung. Người ta truyền cho khung một vận tốc ban đầu $\\vec{v}_0(v_0, 0, 0)$.\n{{fig:fig1b}}",
+  "Hãy xác định phương trình chuyển động của khung, nêu rõ các đặc điểm của chuyển động này.",
+  "Việc khung có điện trở khác không sẽ ảnh hưởng thế nào đến chuyển động? (Giải thích định tính.)"
+ ],
+ "2": [
+  "Hai nguồn sáng điểm $S_1$ và $S_2$ đặt trong không khí, cách nhau một khoảng $d$. Chúng phát cùng pha bức xạ đơn sắc có cùng bước sóng $\\lambda$. Kết quả giao thoa của các sóng xuất phát từ hai nguồn được quan sát dọc theo trục $S_1z$ vuông góc với $S_1S_2$ (xem hình bên, trong đó điểm $S_1$ đóng vai trò gốc toạ độ).\n{{fig:fig2a}}",
+  "Hãy xác định, qua toạ độ $z_{\\mathrm{Max}} > 0$, vị trí các điểm có cường độ sáng cực đại.",
+  "Giá trị lớn nhất (giá trị trên) của bậc giao thoa đối với các cực đại là bao nhiêu, và toạ độ $z_{\\mathrm{Max}}^{(\\mathrm{sup})}$ tương ứng bằng bao nhiêu?",
+  "Các sóng do các nguồn $S_j$, $j = 1, 2,$ phát ra có dạng $E_j = (K/r_j)\\exp[i(kr_j - \\omega t)]$, trong đó $K$ là một biên độ không đổi dương, $r_j$ với $j = 1, 2,$ là khoảng cách từ các nguồn $S_j$ đến điểm quan sát trên trục $z$, còn $k$ và $\\omega$ có ý nghĩa vật lí thông thường ($k = 2\\pi/\\lambda$, $\\omega = 2\\pi/T$). Hãy xác định tỉ số giữa cường độ sáng của cực đại xa $S_1$ nhất (cực đại cuối cùng) và cường độ sáng của cực đại gần cực đại xa này nhất (cực đại áp chót).",
+  "Hãy xác định vị trí (qua toạ độ $z$) của cực tiểu cường độ sáng nằm giữa hai cực đại đã xét ở câu trước của bài toán.",
+  "Khoảng cách giữa hai cực đại (hoặc hai cực tiểu) liên tiếp có không đổi hay không? Hãy lập luận cho câu trả lời bằng tính toán!",
+  "Tỉ số giữa các cường độ sáng của hai cực đại ngoài cùng bằng bao nhiêu?\n\nÁp dụng số (cho tất cả các yêu cầu của bài toán): $d = 0.1\\ \\mathrm{mm}$, $\\lambda = 700\\ \\mathrm{nm}$.\n\nLưu ý: Cường độ sáng tỉ lệ thuận với đại lượng $|E|^2 = E^*E$, dấu sao chỉ phép lấy liên hợp phức; sử dụng hệ thức $\\exp(i\\theta) + \\exp(-i\\theta) = 2\\cos\\theta$.",
+  "Một chất lỏng khúc xạ, không hấp thụ, chảy với tốc độ $v$ trong một ống hình trụ [xem hình (a)], có trục $AB$, chiều dài $\\ell$. Trong hệ quy chiếu gắn với chất lỏng, ánh sáng truyền với tốc độ $c/n$, trong đó $n$ là chiết suất của chất lỏng, còn $c$ là tốc độ ánh sáng trong chân không. Theo quan điểm của người quan sát trong hệ $(S)$ của phòng thí nghiệm, hãy tính theo thuyết tương đối thời gian $t_{AB}$ cần thiết để một xung ánh sáng truyền từ $A$ đến $B$. $t_{AB}$ bằng bao nhiêu trong giới hạn $n \\to 1$?\n{{fig:fig2b1}}",
+  "Người ta tạo ra một dòng chảy tuần hoàn khép kín của chất lỏng, với tốc độ không đổi $v$, như trên hình (b). Các đoạn đường $AB$ và $CD$ được coi là bằng nhau, có chiều dài $\\ell$. Một sóng phẳng đơn sắc, tần số góc $\\omega$, đến từ bên trái, tới $A$ và $C$ với cùng pha và truyền theo hai nhánh, từ $A$ đến $B$ và từ $C$ đến $D$.\n{{fig:fig2b2}}",
+  "Sử dụng định luật cộng vận tốc tương đối tính, hãy xác định độ lệch pha giữa các dao động tới các điểm $B$ và $D$.",
+  "Làm thế nào có thể quan sát bằng thực nghiệm độ lệch pha giữa các dao động tới $B$ và $D$? Hãy trình bày sơ đồ một thiết bị do bạn tự nghĩ ra cho mục đích này!",
+  "Hãy tính lại độ lệch pha yêu cầu ở câu 2.1) của bài toán dựa trên động học cổ điển (phi tương đối tính). Tính giới hạn $n \\to 1$ của kết quả thu được và thảo luận kết quả đó về mặt vật lí."
+ ],
+ "3": [
+  "Ba tàu vũ trụ ($A$, $B$ và $C$) chuyển động thẳng đều theo các phương song song rất gần nhau, có vận tốc so với một ngôi sao cố định $\\Sigma$ lần lượt là $\\vec{v}_A$, $\\vec{v}_B$ và $\\vec{v}_C$, với độ lớn so sánh được với tốc độ ánh sáng trong chân không ($c$), và có hướng như chỉ ra trên hình bên, sao cho vận tốc tương đối của các tàu $A$ và $C$ so với tàu $B$ có độ lớn bằng nhau và ngược chiều ($\\vec{v}_{AB} = -\\vec{v}_{CB}$; $v_{AB} = v_{CB} = v$). Mỗi tàu được trang bị một đồng hồ.\n{{fig:fig3a}}\nTrước tiên tàu $A$ và tàu $B$ gặp nhau; khi đó đồng hồ của chúng được đồng bộ sao cho cả hai đều chỉ số không. Ở lần gặp tiếp theo, giữa tàu $A$ và tàu $C$, đồng hồ của $C$ được chỉnh theo đồng hồ trên $A$, sao cho cả hai đồng hồ đều chỉ thời điểm $t'$.",
+  "Hãy xác định số chỉ của các đồng hồ trên tàu $B$ và tàu $C$ khi hai tàu này gặp nhau, cũng như hiệu các số chỉ đó. Hãy áp dụng kết quả cho trường hợp riêng phi tương đối tính ($v \\ll c$).",
+  "Biết $v_A$ và $v_C$, hãy xác định $v_B$ sao cho vận tốc tương đối của các tàu $A$ và $C$ so với tàu $B$ có độ lớn bằng nhau và ngược chiều ($\\vec{v}_{AB} = -\\vec{v}_{CB}$). Hãy biện luận kết quả.",
+  "Hãy xác định các yếu tố của vectơ $\\vec{v}_B$, biểu diễn vận tốc của tàu $B$ so với ngôi sao $\\Sigma$, nếu người quan sát trên tàu $A$ nhận thấy tàu $B$ chuyển động so với mình với vận tốc $\\vec{v}_{BA} \\perp \\vec{v}_A$, như chỉ ra trên hình bên. Biết $v_A$ và $v_{BA}$. Hãy áp dụng kết quả cho trường hợp riêng phi tương đối tính ($v \\ll c$).\n{{fig:fig3b}}"
+ ]
+}

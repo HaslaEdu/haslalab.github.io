@@ -1,0 +1,42 @@
+{
+ "I": [
+  "Na figura ao lado está representado um plano inclinado que forma o ângulo $\\alpha$ com a direção horizontal. Do ponto A é lançado um projétil com velocidade $v_0$ sob o ângulo $\\beta$ em relação à superfície do plano inclinado. O ângulo $\\beta$ é escolhido de modo que a distância AB entre o ponto de lançamento e o ponto de impacto seja a máxima possível.\n{{fig:fig1}}\n\n**a. Estudo dos elementos da trajetória**",
+  "Deduza a expressão do ângulo $\\beta$ em função de $v_0$, $\\alpha$ e da aceleração da gravidade $g$.",
+  "Deduza a expressão da distância máxima $d_{max}$ entre o ponto de lançamento e o ponto de impacto com a superfície do plano inclinado em função de $v_0$, $\\alpha$ e da aceleração da gravidade $g$.",
+  "Calcule o valor do ângulo entre a velocidade inicial do projétil e a velocidade com que ele atinge o plano inclinado nesse caso.",
+  "Deduza a expressão da distância máxima entre o projétil e a superfície do plano inclinado durante o voo em função de $v_0$, $\\alpha$ e da aceleração da gravidade $g$.",
+  "**b. Colisões**\n\nConsideraremos que as colisões do projétil com a superfície do plano inclinado são perfeitamente elásticas.",
+  "Calcule o intervalo de valores que o ângulo $\\alpha$ pode assumir para que a segunda colisão com a superfície do plano inclinado ocorra em um ponto situado acima do ponto B.",
+  "Consideraremos agora o caso em que a segunda colisão com a superfície do plano inclinado ocorre exatamente no ponto B.",
+  "Deduza a expressão da altura máxima, em relação ao ponto de lançamento, que o projétil atingirá.",
+  "Identifique o ponto em que o projétil colidirá pela terceira vez com a superfície do plano inclinado."
+ ],
+ "II": [
+  "**A.** Sobre um suporte plano horizontal, na ausência de atrito, três corpos pontuais, eletrizados com cargas idênticas, encontram-se nos vértices de um triângulo equilátero cujos lados são molas isolantes idênticas, muito leves, cada mola com constante elástica $k$ e comprimento, no estado não deformado, $l_0$.",
+  "Determine:",
+  "a carga elétrica, $q$, de cada corpo pontual, se o alongamento de cada mola é $\\Delta l$;",
+  "a carga elétrica, $Q$, que deve ter outro corpo pontual, fixado no \"centro de gravidade\" do triângulo equilátero inicial, para que cada mola, que se considera permanecer retilínea, seja comprimida de $\\Delta l$.",
+  "O sistema está no ar, cuja permissividade absoluta $\\varepsilon_0$ é conhecida.\n\nSabe-se que as bissetrizes dos 3 ângulos existentes nos vértices do triângulo equilátero, onde estão fixados os 3 corpos pontuais eletrizados com cargas idênticas, coincidem com as medianas e com as alturas traçadas a partir dos 3 vértices até os lados opostos do triângulo equilátero; elas se intersectam em um ponto que representa o \"centro de gravidade\" do triângulo, situado a $2/3$ do comprimento da mediana (que, nesse caso particular, coincide com a altura e com a bissetriz) a partir do respectivo vértice.",
+  "Retiram-se do sistema o corpo central eletrizado e as molas, e os três corpos eletrizados (na verdade, três contas) são enfiados em um anel circular isolante de raio $R$, fixado em um plano horizontal. Desprezando o atrito e os pesos das contas, determine a força com que cada conta pressiona o anel quando o sistema está em equilíbrio.\n\nSabe-se que o comprimento do lado de um triângulo equilátero inscrito em um círculo de raio $R$ é $l = R\\sqrt{3}$.",
+  "Dois dos três corpos inicialmente situados nos vértices do triângulo equilátero, cada um eletrizado com carga $q$, são então colocados sobre um suporte isolante, plano e horizontal, como indica o desenho da figura 1. Ao corpo A está presa uma mola isolante, horizontal, muito leve, não deformada, de constante elástica $k$.\n{{fig:fig2}}\n\nO corpo A começa a se afastar do corpo B somente quando, puxando-se lentamente para a esquerda a extremidade livre da mola, esta se alongou de $y_1$. A partir da mesma posição inicial dos dois corpos, o corpo A começa a se aproximar do corpo B somente quando, empurrando-se lentamente para a direita a extremidade livre da mola, esta, permanecendo retilínea, encurtou-se de $y_2$.\n\nDetermine a distância inicial, $r$, entre os corpos."
+ ],
+ "III": [
+  "O circuito elétrico da Figura 1 é alimentado por uma fonte de corrente contínua, caracterizada pelos parâmetros físicos $E = 35\\ \\mathrm{V}$ e $r = 2\\ \\Omega$; as resistências conhecidas são $R_1 = 3\\ \\Omega$, $R_2 = 4\\ \\Omega$ e $R_0 = 1\\ \\Omega$; a chave $k$ é ideal; os condutores de ligação têm resistência desprezível; as resistências elétricas $R$ são variáveis; e a resistência da lâmpada incandescente pode assumir os valores:\n$$R_{\\mathrm{B}} = \\begin{cases} 6\\ \\Omega, & I_{\\mathrm{B}} \\le 2.5\\ \\mathrm{A} \\\\ 24\\ \\Omega, & I_{\\mathrm{B}} > 2.5\\ \\mathrm{A} \\end{cases}$$\nem que $I_{\\mathrm{B}}$ é a intensidade da corrente elétrica na lâmpada.\n\nInicialmente, a chave $k$ está na posição aberta.\n{{fig:fig3}}",
+  "Determine o valor da resistência elétrica $R$ para o qual a lâmpada se encontra exatamente no limiar de aquecimento, $I_{\\mathrm{B}} = 2.5\\ \\mathrm{A}$.",
+  "A lâmpada é substituída por um capacitor eletrolítico ideal, de capacitância $C = 4700\\ \\mu\\mathrm{F}$, montado em série com a resistência $R_0$. A tensão nominal do capacitor é $U_0 \\ge 50\\ \\mathrm{V}$. Inicialmente o capacitor está descarregado e, após um tempo suficientemente longo, o circuito atinge o regime estacionário.",
+  "Deduza a expressão matemática da energia eletrostática armazenada no capacitor em função dos parâmetros do circuito e, depois, calcule o seu valor para $R = 27\\ \\Omega$.",
+  "Impõe-se a condição de segurança:\n$$U' \\le 0.6U_0$$\npara que o circuito atinja o regime estacionário, em que $U'$ é a tensão final nos terminais do capacitor. Determine o valor de $R$ para que a energia eletrostática armazenada no capacitor seja máxima, bem como o valor dessa energia.",
+  "A lâmpada e a resistência elétrica $R_0$ são substituídas por um resistor de resistência elétrica $R' = 7\\ \\Omega$. O circuito funciona em regime estacionário, sendo satisfeitas simultaneamente as condições:\n$$\\begin{cases} P_R \\le P_{R,\\mathrm{max}} = 2\\ \\mathrm{W} \\\\ P_r \\ge 0.4P_{R'} \\end{cases}$$\ncom as notações:\n- $P_R$ – a potência dissipada em cada uma das duas resistências variáveis $R$;\n- $P_{R,\\mathrm{max}}$ – a potência máxima dissipada em cada uma das duas resistências variáveis $R$;\n- $P_r$ – a potência dissipada na resistência interna $r$;\n- $P_{R'}$ - a potência dissipada na resistência $R'$.",
+  "Determine a resistência elétrica $R$ para a qual a potência dissipada na resistência elétrica $R'$ é máxima.",
+  "Calcule a potência máxima dissipada na resistência elétrica $R'$.",
+  "Em seguida, do ramo do circuito compreendido entre os terminais C e G retira-se o resistor de resistência $R'$, e ali não resta nenhum elemento de circuito. A chave $k$ passa da posição aberta para a posição fechada.",
+  "Determine o valor máximo da resistência variável $R$ para o qual a variação da queda de tensão entre os pontos B e D, provocada pelo fechamento da chave $k$, é máxima, bem como o valor máximo dessa variação."
+ ],
+ "IV": [
+  "O Telescópio Espacial Hubble (HST), lançado em 1990, um dia será retirado de operação. Ele acionará seus retrofoguetes, reentrará na atmosfera da Terra e cairá, sem causar danos, no Oceano Pacífico. Vamos estudar a dinâmica dessa operação. Suponha que o HST esteja atualmente em uma órbita circular em torno da Terra e que os retrofoguetes sejam acionados exatamente na direção oposta ao seu movimento. O HST tem um período orbital de $95.6$ minutos. Despreza-se o atrito com o ar.\n\nSão conhecidos os valores: da constante gravitacional universal $K = 6.67\\cdot 10^{-11}\\ \\mathrm{m^3\\,kg^{-1}\\,s^{-2}}$; da massa da Terra $M_P = 5.972\\cdot 10^{24}\\ \\mathrm{kg}$; do raio da Terra $R_P = 6.371\\cdot 10^{6}\\ \\mathrm{m}$.",
+  "Qual é o raio da órbita do HST?",
+  "Qual é a velocidade orbital do HST?",
+  "Qual é a variação mínima de velocidade $\\Delta v$ necessária para fazer o HST cair na superfície da Terra? (8,0 pontos)\n\nExplique brevemente por que tal trajetória não seria recomendável. (2,0 pontos)",
+  "A NASA sugere que o HST deveria cair no oceano sob um ângulo de no máximo $75^\\circ$ em relação à vertical. Qual seria a variação de velocidade $\\Delta v$ necessária para isso?"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "2": [
+  "En 1897, le physicien irlandais Joseph Larmor publia un article décrivant le rayonnement des ions accélérés. Bien que la physique des particules n'en fût alors qu'à ses débuts, la formule de Larmor a été utilisée pour étudier divers modèles. La puissance totale rayonnée par une charge ponctuelle accélérée s'écrit habituellement\n\n$$P = \\frac{\\mu_0 q^2 a^2}{6\\pi c}$$\n\noù $q$ est la charge électrique, $a$ l'accélération, $c$ la vitesse de la lumière dans le vide et $\\mu_0$ la perméabilité du vide. On l'appelle aussi formule de Larmor non relativiste.\n\nNous étudions la puissance rayonnée dans trois modèles : un électron uniformément accéléré, un électron assimilé à un oscillateur harmonique simple, et l'atome d'hydrogène. Dans chaque modèle, on ne considère que les pertes d'énergie par rayonnement.",
+  "**Partie A. L'électron comme particule uniformément accélérée**\n\nConsidérez un électron de masse $m$ qui décélère à un taux constant $a$ depuis une vitesse initiale $v_0$ jusqu'à l'arrêt ($v = 0$). Répondez aux questions en supposant $v_0 \\ll c$, de sorte que la formule de Larmor s'applique.",
+  "Déterminez le rapport de l'énergie cinétique perdue par rayonnement à l'énergie cinétique initiale ($\\frac{\\Delta E}{E_0}$), en fonction de $a$, $v_0$, $m$ et des constantes nécessaires énumérées à la fin du problème.",
+  "Déterminez le rapport $\\frac{\\Delta E}{E_0}$ pour $v_0 = 5\\times 10^{4}\\ \\mathrm{m/s}$ et une distance totale parcourue $d = 15\\ \\mathrm{\\mathring{A}}$.",
+  "Pour un électron en chute libre sous l'effet de la gravité, quelle fraction de l'énergie est rayonnée pendant qu'il parcourt un centimètre ?",
+  "**Partie B. L'électron comme oscillateur harmonique simple**\n\nSupposez maintenant que l'électron effectue un mouvement harmonique simple. Supposez que la formule de Larmor non relativiste reste valable.",
+  "Exprimez la puissance rayonnée moyennée sur une période $T$ en fonction de $\\omega$ (fréquence d'oscillation) et de $x_0$ (amplitude).",
+  "Indication :\nLa moyenne de $\\sin^2\\theta(t)$ sur une période $T$ est $\\frac{1}{2}$, où $\\theta(t)$ dépend du temps.\n\nÀ $t = 0$, l'électron commence à se déplacer avec une vitesse $v = (4.030\\times 10^{4})\\cos[2\\pi(6.414\\times 10^{13})t]\\ \\mathrm{m/s}$.",
+  "À l'aide de l'expression précédente, quelle est la puissance totale moyenne rayonnée ?",
+  "**Partie C. Atome d'hydrogène**\n\nDans le modèle de l'atome d'hydrogène de Bohr, un électron non relativiste de masse $m$ est en orbite autour d'un proton avec un moment cinétique $L = \\hbar$ (état fondamental).",
+  "Établissez les expressions de l'énergie $E_0$ et du rayon de Bohr $r_0$ de l'état fondamental.",
+  "Montrez que le rapport du rayon de Bohr $r_0$ à la longueur d'onde de Compton de l'électron $\\lambda_c = \\frac{\\hbar}{m_e c}$ est égal à $\\frac{1}{\\alpha} = 137$, où $\\alpha$ est la constante de structure fine.",
+  "Supposez que le rayonnement se produit dans un modèle classique de l'atome d'hydrogène, sans états stationnaires. Répondez aux questions suivantes.",
+  "Déterminez la puissance totale rayonnée lorsque l'électron est sur une orbite de rayon $r_0$, en fonction de la constante de structure fine $\\alpha$.",
+  "Exprimez en fonction de $\\alpha$ l'énergie rayonnée par tour $\\Delta E$ divisée par l'énergie de l'état fondamental $E_0$, et estimez sa valeur.",
+  "**Constantes**\n\nMasse de l'électron : $m_e = 9.11\\times 10^{-31}\\ \\mathrm{kg}$\nCharge de l'électron : $e = 1.602\\times 10^{-19}\\ \\mathrm{C}$\nPerméabilité du vide : $\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{N\\cdot A^{-2}}$\nVitesse de la lumière dans le vide : $c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\nConstante de Planck : $h = 6.62\\times 10^{-34}\\ \\mathrm{J\\cdot s}$\n$\\hbar = \\frac{h}{2\\pi}$\nPermittivité du vide : $\\epsilon_0 = 8.85\\times 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$\n$1\\ \\mathrm{\\mathring{A}} = 10^{-10}\\ \\mathrm{m}$"
+ ]
+}

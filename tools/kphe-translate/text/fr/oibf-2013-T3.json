@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Une molécule diatomique est constituée de 2 atomes liés chimiquement. Le traitement exact des liaisons chimiques exige la mécanique quantique, mais des approximations classiques sont utiles dans de nombreuses applications.\n\nUn modèle courant relie les atomes par un ressort de raideur $k$ et de séparation d'équilibre $r_0$. Il décrit les vibrations moléculaires aux faibles énergies, mais échoue pour la rupture des liaisons ou les vibrations de haute énergie. Son potentiel d'oscillateur harmonique est :\n\n$$U(r) = \\frac{1}{2}k(r - r_0)^2$$\n\nIci, $r$ est la séparation instantanée des atomes. La valeur de la force interatomique est :\n\n$$F(r) = -k(r - r_0)$$\n\nLes vibrations de haute énergie (de grande amplitude) peuvent en revanche être modélisées par le potentiel de Morse :\n\n$$U(r) = D_e\\left[1 - e^{-a(r - r_0)}\\right]^2$$\n\nIci, $D_e$ et $a$ sont des constantes. Lorsque la séparation interatomique tend vers l'infini, l'énergie potentielle tend vers $D_e$.\n{{fig:fig1}}",
+  "Une molécule diatomique a des masses atomiques $m_1$, $m_2$ et une séparation d'équilibre $r_0$. Déterminez son centre de masse par rapport à $m_1$.",
+  "Considérez la molécule comme rigide et en rotation à la vitesse angulaire $\\omega$ autour d'un axe perpendiculaire à la liaison et passant par son centre de masse. Déterminez son énergie cinétique de rotation en fonction de $m_1$, $m_2$, $r_0$ et $\\omega$.",
+  "Supposez que la molécule vibre sans tourner. Déterminez la pulsation $\\omega_0$ de sa vibration aux faibles énergies.",
+  "La rotation augmente la séparation des atomes, un effet appelé distorsion centrifuge. En l'absence de vibration, déterminez la séparation $r_0'$ qui en résulte en fonction de $\\omega$, $\\omega_0$ et $r_0$.",
+  "Aux petites amplitudes, le potentiel de Morse ressemble à celui d'un oscillateur harmonique. Déterminez la raideur équivalente $k$ du ressort en fonction de $D_e$ et $a$.\n\nIndication : $e^x \\approx 1 + x$ pour $x$ très petit."
+ ]
+}
