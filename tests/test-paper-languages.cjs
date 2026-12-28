@@ -20,8 +20,8 @@ assert.equal(PaperLanguages.files(hu).hu, 'pdfx/eotvos/Eotvos_2026_T_HU.pdf');
 assert.equal(PaperLanguages.label('ru','en'), 'Русский');
 assert.equal(PaperLanguages.label('zh','en'), '中文');
 assert.equal(PaperLanguages.label('hu','en'), 'Magyar');
-// Do not offer an unavailable native paper as if it were translated.
-assert.ok(!PaperLanguages.files(catalogue.cpho['2024'].f.T).zh);
+// The 2024 Chinese original is not on the site: what is offered is HaslaLab's own translation, not a made-up original's name.
+assert.equal(PaperLanguages.files(catalogue.cpho['2024'].f.T).zh, 'pdfx/cpho/CPhO_2024_T_ZH.pdf');
 
 const bundle = PaperLanguages.bundle([cpho], 'en');
 assert.equal(bundle.language, 'en');

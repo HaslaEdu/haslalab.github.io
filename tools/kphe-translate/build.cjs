@@ -292,13 +292,15 @@ const lead = (mark, html) => !mark ? html : /^<p>/.test(html) ? html.replace('<p
 /* the problem's printed title: translations by the English title (titles/<lang>.json) */
 const TITLES = {};
 function titleOf(p, lang) {
-  const en = p.title && p.title.en;
-  if (!en) return '';
+  /* "Long problem 2.1: Magnus effect" under the number 2.1. is the title "Magnus effect", "Question 1.1 (MC)" is none */
+  const bare = t => String(t || '').replace(/^(?:Long problem|Short question|Problem|Question|Experiment|장문 문제|긴 문제|짧은 문제|단답형|문제|문항|실험)[^:]{0,12}\d+\.\d+[^:]{0,8}: */, '').trim();
+  const en = bare(p.title && p.title.en);
+  if (!en || /^Question [\d.]+ \(MC\)$/.test(en)) return '';
   const plain = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   // not where the text itself opens with the title: a first line, or bold words, holding little else
   const first = String((p.blocks[0].text || {}).en || '').trim().split('\n')[0], bold = /^\*\*([^*]+)\*\*/.exec(first);
   if ([first, bold && bold[1]].some(x => x && plain(x).includes(plain(en)) && plain(x).length <= plain(en).length + 30)) return '';
-  if (lang === 'en' || lang === 'ko') return p.title[lang] || en;
+  if (lang === 'en' || lang === 'ko') return bare(p.title[lang]) || en;
   const all = TITLES[lang] || (TITLES[lang] = JSON.parse(fs.readFileSync(path.join(__dirname, 'titles', lang + '.json'), 'utf8')));
   if (!all[en]) throw new Error(lang + ': no title for "' + en + '"');
   return all[en];
@@ -391,8 +393,10 @@ async function main() {
   const langs = (opt('--lang', 'en')).split(','), ids = args.filter((a, i) => args[i - 1] === '--id'), check = args.includes('--check');
   /* --id picks papers, not records: a paper printed from several records is always built whole, or the problems of
      the records left out would vanish from its PDF */
-  const all = records(), key = r => outDir(r) + '/' + outName(r, 'xx'), wanted = new Set(all.filter(r => ids.includes(r.id)).map(key));
+  const everyPaper = records(), all = everyPaper.filter(r => pdfName(r)), key = r => outDir(r) + '/' + outName(r, 'xx'), wanted = new Set(all.filter(r => ids.includes(r.id)).map(key));
   for (const id of ids) if (!all.some(r => r.id === id)) throw new Error('no record ' + id);
+  const nameless = everyPaper.filter(r => !pdfName(r)).map(r => r.id);   // no original on the site to stand beside: nothing to list
+  if (nameless.length) console.log('skip (not on the site)', nameless.join(' '));
   const recs = merged(all.filter(r => !ids.length || wanted.has(key(r))));
   for (const lang of langs) if (!LANGS[lang]) throw new Error('no strings for ' + lang);
   if (check) { for (const lang of langs) console.log(lang, recs.filter(r => complete(r, lang)).length + '/' + recs.length); return; }
