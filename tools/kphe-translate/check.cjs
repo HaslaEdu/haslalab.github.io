@@ -47,7 +47,7 @@ const numbersMatch = (en, t, lang) => {
 const ROMAN_CENTURY = { XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20, XXI: 21 };
 const numbers = t => (t.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\{\{fig:[^}]*\}\}|\[\d+\s*[-–~]\s*\d+\]/g, ' ')
   .replace(/(?<![A-Za-z])(XX?(?:IX|IV|V?I{0,3}))(?=e\b|th\b|[^A-Za-z]|$)/g, m => ROMAN_CENTURY[m] ? ' ' + ROMAN_CENTURY[m] + ' ' : m)
-  .replace(/(?<![\d.,])0,(\d)/g, "0.$1").replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
+  .replace(/(?<![\d.,])0,(\d)/g, "0.$1").replace(/(?<=\d)[,\u202f](?=\d{3}(?!\d))/g, '').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
 
 function checkLang(lang) {
   const errs = [];
