@@ -28,6 +28,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
 
 
+# Every workflow of the repository shares one hourly request allowance. The upload stops short of using it up, so that
+# the site publish and the other workflows still get through (2026-12-28: they were refused while this one ran).
+RESERVE = 400
+
+
+def spare(headers):
+    try:
+        left, reset = int(headers['X-RateLimit-Remaining']), int(headers['X-RateLimit-Reset'])
+    except (KeyError, TypeError, ValueError):
+        return
+    wait = reset - time.time() + 5
+    if left < RESERVE and 0 < wait < 3700:
+        print('%d requests left this hour: waiting %d s' % (left, wait), flush=True)
+        time.sleep(wait)
+
+
 def call(method, url, data=None, ctype='application/json', tries=9):
     body = json.dumps(data).encode() if isinstance(data, dict) else data
     for i in range(tries):
@@ -37,6 +53,7 @@ def call(method, url, data=None, ctype='application/json', tries=9):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 raw = r.read()
+                spare(r.headers)
                 return json.loads(raw) if raw else None
         except urllib.error.HTTPError as e:
             if e.code in (502, 503, 504) or (e.code == 403 and 'rate' in e.read().decode('utf-8', 'replace').lower()):

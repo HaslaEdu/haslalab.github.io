@@ -27,7 +27,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 90
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -37,7 +37,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          t=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo none)
+          # An unanswered question (request allowance used up, network) is asked again; it is not an answer.
+          t=none
+          for wait in 30 60 120 300 600 600 0; do
+            if r=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null); then t="$r"; break; fi
+            sleep "$wait"
+          done
           echo "build_type=$t" >> "$GITHUB_OUTPUT"
           [ "$t" = workflow ] || echo "::notice::Pages still deploys from a branch ($t); switch Settings → Pages → Source to GitHub Actions to use this workflow."
       - uses: actions/checkout@v4
@@ -125,7 +130,7 @@ jobs:
           [ -n "$url" ] && echo "page_url=$url" >> "$GITHUB_OUTPUT"
           echo "Pages deployment $id"
           last=""
-          for i in $(seq 1 270); do
+          for i in $(seq 1 90); do
             st=$(gh api "repos/$GITHUB_REPOSITORY/pages/deployments/$id" --jq .status || true)
             st=${st:-unknown}
             [ "$st" != "$last" ] && echo "$(date -u +%T) $st" && last="$st"
@@ -133,6 +138,6 @@ jobs:
               succeed) echo "published"; exit 0;;
               deployment_failed|deployment_perms_error|deployment_content_failed|deployment_cancelled|deployment_lost) echo "::error::Pages deployment ended as $st"; exit 1;;
             esac
-            sleep 10
+            sleep 30
           done
           echo "::error::the Pages deployment is still '$st' after 45 minutes; it was not cancelled and may still finish"; exit 1
