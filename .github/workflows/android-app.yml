@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write   # the release "app-latest" that the app's update notice reads (app-bridge.js)
 concurrency:
-  group: android-app
+  group: android-app-${{ inputs.device_test && 'test' || 'build' }}
   cancel-in-progress: true
 jobs:
   build:
