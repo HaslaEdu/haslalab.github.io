@@ -39,6 +39,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         /* the photo search's native camera (HlCameraPlugin, ScanCameraActivity) */
         registerPlugin(HlCameraPlugin.class);
+        /* sign-in and downloads inside the app (HlWebPlugin, SignInActivity) */
+        registerPlugin(HlWebPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         keepOutOfSystemBars();
@@ -49,6 +51,11 @@ public class MainActivity extends BridgeActivity {
                out for a phone and their rows ran past its edge */
             android.webkit.WebSettings ws = b.getWebView().getSettings();
             ws.setTextZoom(Math.min(ws.getTextZoom(), 115));
+            /* a file the server sends as an attachment, whatever its address looks like */
+            b.getWebView().setDownloadListener((url, ua, disposition, mime, size) -> {
+                com.getcapacitor.PluginHandle h = b.getPlugin("HlWeb");
+                if (h != null && url.startsWith("https://")) ((HlWebPlugin) h.getInstance()).fetch(url);
+            });
         }
     }
 

@@ -274,7 +274,7 @@
   }
 
   /* ── the learning record on a member's public page ── */
-  const LEVEL={L1:['AP · F=ma','AP · F=ma'],L2:['JEE','JEE'],L3:['올림피아드','Olympiad'],L4:['대학 물리','University']};
+  const LEVEL={L1:['고등학교','High school'],L2:['AP','AP'],L3:['경시대회','Contests'],L4:['올림피아드','Olympiad'],L5:['전공 물리','Physics major']};
   /* what the owner turned on, drawn with the profile's components: the numbers, the level ratings and the badges;
      nothing else about the member is ever in this response (community/src/growth.js learningProfile) */
   const BADGE_ICON={solved:'<path d="M5 12l4 4 10-10"/>',streak:'<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>'};

@@ -11,12 +11,15 @@
   const phone=()=>{try{return matchMedia('(max-width: 640px)').matches;}catch(e){return false;}};
   const still=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
   const visible=el=>{if(!el)return false;const r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';};
+  /* the goals named here are the reader's own: JEE is India's exam, so only a reader in India sees it */
+  const india=()=>{try{return localStorage.getItem('hlCountry')==='IN';}catch(e){return false;}};
+  const goals=()=>ko()?(india()?'JEE·올림피아드 등':'학교 물리·AP·올림피아드 등'):(india()?'JEE, olympiad...':'school physics, AP, olympiad...');
   const T=()=>ko()?{
       next:'다음',done:'시작하기',skip:'건너뛰기',of:(i,n)=>`${i} / ${n}`,
       practice:['연습','매일 내 레벨에 맞는 문제가 나옵니다. 답을 내면 바로 채점해요.'],
-      learnTab:['학습','오늘의 문제, 처음 고른 목표(AP·JEE·올림피아드 등)에 맞춘 문제와 자료, 선생님의 학급 과제가 여기 모여 있어요.'],
+      learnTab:['학습',`오늘의 문제, 처음 고른 목표(${goals()})에 맞춘 문제와 자료, 선생님의 학급 과제가 여기 모여 있어요.`],
       scan:['사진','모르는 문제를 찍으면 비슷한 문제와 풀이를 찾아 주고, 하늘이가 해설도 해 줘요.'],
-      learn:['학습','처음 고른 목표(AP·JEE·올림피아드 등)에 맞춘 문제와 자료, 학급, 로드맵과 개념 노트가 있어요.'],
+      learn:['학습',`처음 고른 목표(${goals()})에 맞춘 문제와 자료, 학급, 로드맵과 개념 노트가 있어요.`],
       classes:['학급','선생님이 낸 과제와 공지를 보고, 코드로 학급에 들어가요.'],
       olympiad:['올림피아드','대회 일정과 기출, 월별 문제는 여기에 있어요.'],
       workshop:['워크샵','선생님이라면 여기서 시험지와 학급 과제를 만들 수 있어요.'],
@@ -27,9 +30,9 @@
     }:{
       next:'Next',done:'Get started',skip:'Skip',of:(i,n)=>`${i} / ${n}`,
       practice:['Practice','Problems at your level every day, graded the moment you answer.'],
-      learnTab:['Learn','Today\'s problems, problems and materials for the goal you picked (AP, JEE, olympiad...), and your teacher\'s class work.'],
+      learnTab:['Learn',`Today's problems, problems and materials for the goal you picked (${goals()}), and your teacher's class work.`],
       scan:['Photo','Snap a problem to find similar ones with solutions, or ask Haneul to explain it.'],
-      learn:['Learn','Problems and materials for your goal (AP, JEE, olympiad...), your classes, the roadmap and concept notes.'],
+      learn:['Learn',`Problems and materials for your goal (${goals()}), your classes, the roadmap and concept notes.`],
       classes:['Classes','Assignments and notices from your teacher; join a class with its code.'],
       olympiad:['Olympiad','Competition calendar, past papers and the monthly problem.'],
       workshop:['Workshop','Teachers make papers and class assignments here.'],

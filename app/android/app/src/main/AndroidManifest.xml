@@ -39,6 +39,14 @@
             android:screenOrientation="portrait"
             android:exported="false" />
 
+        <!-- Kakao, NAVER, GitHub and Discord sign-in (HlWebPlugin): the provider's page in a screen of the app -->
+        <activity
+            android:name=".SignInActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -49,6 +57,13 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
     </application>
+
+    <!-- which browsers can show a sheet over the app (HlWebPlugin.sheet) -->
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
 
     <!-- Permissions -->
 

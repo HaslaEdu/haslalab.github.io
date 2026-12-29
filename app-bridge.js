@@ -1,16 +1,17 @@
 /* HaslaLab phone and tablet app (app/, Capacitor): what the site does only inside the app. In a browser this file does
    nothing. Inside the app the native shell has injected window.Capacitor with its plugins:
-   - sign-in with Google, Naver, Kakao, Discord or GitHub opens in the system browser (providers refuse embedded web
-     views) and comes back on org.haslalab.app://oauth/callback; the code is traded through the desktop handoff
+   - sign-in with Naver, Kakao, Discord or GitHub opens in a screen of the app, and Google (which signs in only in a
+     real browser) in a browser sheet over the app (HlWebPlugin.java); both come back on org.haslalab.app://oauth/callback; the code is traded through the desktop handoff
      (/api/oauth/desktop/*, proof-bound with PKCE) by the listener for 'haslaedu:oauth-desktop' in index.html
    - Android's back button goes back in the page, and leaves the app from the home page
-   - links to other sites open in the system browser
+   - a paper or any other file is downloaded by the app itself into the phone's Downloads/HaslaLab, with a bar at the
+     bottom that opens it; links to other sites open in the system browser
    - a practice reminder for the next seven evenings, skipped on a day whose goal is already met */
 (function () {
   "use strict";
   var C = window.Capacitor;
   if (!C || typeof C.isNativePlatform !== "function" || !C.isNativePlatform()) return;
-  var P = C.Plugins || {}, App = P.App, Browser = P.Browser, LN = P.LocalNotifications;
+  var P = C.Plugins || {}, App = P.App, Browser = P.Browser, Web = P.HlWeb, LN = P.LocalNotifications;
   document.documentElement.classList.add("in-app");
   /* a phone screen never scrolls sideways: a row that is still too wide is cut at the edge, not the whole screen shifted */
   (function () { var st = document.createElement("style"); st.textContent = "html.in-app,html.in-app body{overflow-x:clip;max-width:100vw}"; (document.head || document.documentElement).appendChild(st); })();
@@ -59,7 +60,7 @@
   var rand = function (n) { return b64u(crypto.getRandomValues(new Uint8Array(n))); };
   var KEY = "hlAppOauth", CALLBACK = "org.haslalab.app://oauth/callback";
 
-  /* ── sign-in through the system browser ── */
+  /* ── sign-in ── */
   async function oauth(provider, ticket) {
     var verifier = rand(48), state = rand(32);
     var challenge = b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
@@ -67,6 +68,12 @@
     if (ticket) body.ticket = ticket;
     var r = await window.cmApi("POST", "/oauth/desktop/start", body);
     try { localStorage.setItem(KEY, JSON.stringify({ v: verifier, s: state, at: Date.now() })); } catch (e) {}
+    if (Web && Web.signIn && provider !== "google") {
+      var done = await Web.signIn({ url: r.authorize_url, title: provLabel(provider), close: tr("닫기", "Close") });
+      if (done && done.url) back(done.url);
+      return;
+    }
+    if (Web && Web.sheet) { Web.sheet({ url: r.authorize_url }).catch(function () { Browser.open({ url: r.authorize_url }); }); return; }
     await Browser.open({ url: r.authorize_url, presentationStyle: "popover" });
   }
   function back(url) {
@@ -93,14 +100,70 @@
     App.addListener("resume", function () { remind(); });
   }
 
-  /* ── links to other sites: the system browser ── */
-  var own = /(^|\.)haslalab\.org$|^haslalab-pdf\.haslalab\.workers\.dev$/;
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null; if (!a || !Browser) return;
-    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
-    if (!/^https?:$/.test(u.protocol) || own.test(u.hostname)) return;
-    e.preventDefault(); Browser.open({ url: u.href }).catch(function () {});
-  }, true);
+  /* ── files and links. A file (a paper's PDF, on this site, its PDF server or a competition's own site) is downloaded by
+     the app; a file the page made itself (a drawing, a workshop paper: a blob: link with a download name) is saved the
+     same way, which a web view alone cannot do; any other site opens in the system browser. The site's screens inside
+     frames (practice, the workshop) are watched too. ── */
+  var own = /(^|\.)haslalab\.org$|^haslalab-pdf\.haslalab\.workers\.dev$/, FILE = /\.(pdf|zip|docx?|xlsx?|pptx?|hwpx?)$/i;
+  function saveBlob(blob, name) {
+    return new Promise(function (ok, no) {
+      var f = new FileReader(); f.onerror = no;
+      f.onload = function () { var d = String(f.result); Web.save({ name: name || "HaslaLab", mime: blob.type || "", data: d.slice(d.indexOf(",") + 1) }).then(ok, no); };
+      f.readAsDataURL(blob);
+    });
+  }
+  /* true: the link is dealt with here */
+  function follow(a, win) {
+    var u; try { u = new URL(a.href, win.location.href); } catch (x) { return false; }
+    if (Web && a.hasAttribute("download") && /^(blob|data):$/.test(u.protocol)) {
+      win.fetch(u.href).then(function (r) { return r.blob(); }).then(function (b) { return saveBlob(b, a.download); }).catch(function () {});
+      return true;
+    }
+    if (!/^https?:$/.test(u.protocol)) return false;
+    if (Web && FILE.test(u.pathname)) { Web.download({ url: u.href }).catch(function () {}); return true; }
+    if (own.test(u.hostname) || !Browser) return false;
+    Browser.open({ url: u.href }).catch(function () {}); return true;
+  }
+  function watch(win) {
+    try {
+      if (!win || win.hlAppLinks || !win.document) return; win.hlAppLinks = true;
+      win.document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (a && follow(a, win)) e.preventDefault();
+      }, true);
+      /* a link that is clicked by the page without being on it sends no click through the document */
+      var proto = win.HTMLAnchorElement.prototype, click = proto.click;
+      proto.click = function () { if (!this.isConnected && this.href && follow(this, win)) return; return click.call(this); };
+      win.document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "IFRAME") watch(e.target.contentWindow); }, true);
+    } catch (x) {}   /* another site's frame */
+  }
+  watch(window);
+  window.HL_APP.saveBlob = Web ? saveBlob : null;
+
+  /* the download's bar: what is on its way, then "Open" */
+  var dl = null, dlId = 0, dlTimer = 0;
+  function dlBar(e) {
+    if (!e || (e.id < dlId)) return; dlId = e.id;
+    if (!dl) {
+      var st = document.createElement("style");
+      st.textContent = "#hlDl{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:2147482000;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#2a2430;color:#fff;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden}#hlDl .r{display:flex;align-items:center;gap:8px}#hlDl .t{flex:1;min-width:0}#hlDl small{display:block;font-weight:400;font-size:12px;color:#cfc6dd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hlDl button{border:0;border-radius:12px;min-height:40px;padding:8px 16px;font:inherit;background:#ffc93c;color:#2a2430}#hlDl button[data-d=x]{background:transparent;color:#fff;font-size:20px;padding:4px 10px}#hlDl i{position:absolute;left:0;bottom:0;height:3px;background:#ffc93c;transition:width .2s}";
+      document.head.append(st);
+      dl = document.createElement("div"); dl.id = "hlDl"; dl.setAttribute("role", "status");
+      dl.addEventListener("click", function (ev) {
+        var b = ev.target.closest && ev.target.closest("[data-d]"); if (!b) return; var f = dl.file || {};
+        if (b.dataset.d === "open") Web.open({ uri: f.uri, mime: f.mime }).catch(function () { dl.querySelector("small").textContent = tr("파일을 열 앱이 없어요. 내 파일 앱의 Download/HaslaLab 폴더에 있어요.", "No app can open this file. It is in Download/HaslaLab in your files app."); });
+        else { if (b.dataset.d === "web" && Browser) Browser.open({ url: f.url }).catch(function () {}); dl.remove(); }
+      });
+    }
+    clearTimeout(dlTimer); dl.file = e;
+    var done = e.state === "done", bad = e.state === "failed";
+    dl.innerHTML = '<div class="r"><span class="t">' + esc(done ? tr("내려받았어요", "Saved to Downloads") : bad ? tr("내려받지 못했어요", "Could not download the file.") : tr("내려받는 중…", "Downloading…"))
+      + "<small>" + esc(e.name || "") + "</small></span>" + (done ? '<button type="button" data-d="open">' + esc(tr("열기", "Open")) + "</button>" : bad && e.url ? '<button type="button" data-d="web">' + esc(tr("브라우저로 열기", "Open in browser")) + "</button>" : "")
+      + '<button type="button" data-d="x" aria-label="' + esc(tr("닫기", "Close")) + '">×</button></div>' + (done || bad ? "" : '<i style="width:' + (e.percent > 0 ? e.percent : 4) + '%"></i>');
+    if (!dl.isConnected && (e.state === "start" || done || bad)) document.body.append(dl);
+    if (done || bad) dlTimer = setTimeout(function () { dl.remove(); }, 15000);
+  }
+  if (Web) Web.addListener("download", dlBar);
 
   /* ── practice reminder: 7 pm for the next seven days, today's left out once its goal is met ── */
   function practice() { try { return JSON.parse(localStorage.getItem("hlPractice") || "{}") || {}; } catch (e) { return {}; } }

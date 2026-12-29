@@ -5,9 +5,12 @@ A change to the site reaches the app at once; only a change to this folder needs
 
 What the app adds to the site (`../app-bridge.js`, loaded by `index.html`, does nothing in a browser):
 
-- **Sign-in**: Google, Naver, Kakao, Discord and GitHub refuse to sign in inside an app's web view. In the app the
-  provider's page opens in the system browser, then comes back on `org.haslalab.app://oauth/callback`. The code is
-  traded through the desktop handoff (`community/src/oauth-desktop.js`, proof-bound with PKCE).
+- **Sign-in**: Kakao, Naver, GitHub and Discord open in a screen of the app (`SignInActivity.java`). Google refuses to
+  sign in inside an app's web view, so its page opens in a browser sheet over the app. Both come back on
+  `org.haslalab.app://oauth/callback`. The code is traded through the desktop handoff
+  (`community/src/oauth-desktop.js`, proof-bound with PKCE).
+- **Downloads**: a paper or any other file is downloaded by the app into Downloads/HaslaLab (`HlWebPlugin.java`), with a
+  bar that opens it. `InAppTest.java` checks this and the sign-in on an emulator (run the workflow with `device_test`).
 - **Practice reminders**: a notification at 7 pm for the next seven days, saying how long the streak is. Today's
   reminder is skipped once the daily goal is met. They are set again whenever the app opens.
 - **Back button**: Android's back button goes back in the page and leaves the app from the home page.

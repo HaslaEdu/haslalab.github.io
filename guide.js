@@ -397,7 +397,7 @@
       list.onclick=async e=>{
         const b=e.target.closest('[data-ho]');if(!b)return;const li=b.closest('.ho-item'),h=hs.find(x=>String(x.id)===li.dataset.id);if(!h)return;
         try{
-          if(b.dataset.ho==='open'){const w=window.open('','_blank');const res=await fetch(fileUrl(h),{headers:{Authorization:'Bearer '+(typeof cmTok==='function'?cmTok():'')}});if(!res.ok)throw{code:'not_found'};const url=URL.createObjectURL(await res.blob());if(w)w.location=url;else location.href=url;return;}
+          if(b.dataset.ho==='open'){const app=window.HL_APP?.saveBlob,w=app?null:window.open('','_blank');const res=await fetch(fileUrl(h),{headers:{Authorization:'Bearer '+(typeof cmTok==='function'?cmTok():'')}});if(!res.ok)throw{code:'not_found'};const blob=await res.blob();if(app){await app(blob,(h.title_en||h.title_ko||'handout')+'.pdf');return;}const url=URL.createObjectURL(blob);if(w)w.location=url;else location.href=url;return;}
           if(b.dataset.ho==='toggle'){await api('PATCH','/learn/handouts/'+h.id,{status:h.status==='public'?'hidden':'public'});return load();}
           if(b.dataset.ho==='delete'){if(!confirm(T('이 핸드아웃과 파일을 지울까요? 되돌릴 수 없습니다.','Delete this handout and its file? This cannot be undone.')))return;await api('DELETE','/learn/handouts/'+h.id);return load();}
           if(b.dataset.ho==='edit'){const ed=li.querySelector('.ho-edit');ed.hidden=!ed.hidden;if(!ed.hidden){ed.innerHTML=fieldsHtml(h)+`<p class="ho-row"><button type="button" class="hm-go gd-btn" data-ho="save">${T('저장','Save')}</button></p><p class="ho-msg" role="status"></p>`;}return;}
