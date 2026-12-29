@@ -174,6 +174,8 @@
     while (set[day(d)]) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
+  /* a line in the reader's language, with its numbers put in after the translation is looked up */
+  function say(ko, en) { var a = [].slice.call(arguments, 2); return tr(ko, en).replace(/\{(\d)\}/g, function (m, i) { return a[+i]; }); }
   async function remind() {
     if (!LN) return;
     try {
@@ -190,12 +192,12 @@
       for (var i = 0; i < 7; i++) {
         var at = new Date(); at.setDate(at.getDate() + i); at.setHours(19, 0, 0, 0);
         if (at <= new Date() || (i === 0 && met)) continue;
-        var k = ko(), keep = i === 0 && s > 0;
+        var keep = i === 0 && s > 0;
         /* isExactNotification false: an evening reminder needs no exact alarm, and asking for one (the plugin's default)
            sent the member to Android's "Alarms & reminders" settings right after they allowed notifications */
         list.push({ id: 100 + i, schedule: { at: at, allowWhileIdle: true }, isExactNotification: false, smallIcon: "ic_stat_haslalab",
-          title: k ? (keep ? s + "일 연속 기록을 이어 가세요" : "오늘의 물리 연습") : (keep ? "Keep your " + s + "-day streak" : "Today’s physics practice"),
-          body: k ? "오늘의 문제 10개가 기다리고 있어요. 5분이면 시작할 수 있어요." : "Ten problems are waiting for you. Five minutes is enough to start.",
+          title: keep ? say("{0}일 연속 기록을 이어 가세요", "Keep your {0}-day streak", s) : say("오늘의 물리 연습", "Today’s physics practice"),
+          body: say("오늘의 문제 10개가 기다리고 있어요. 5분이면 시작할 수 있어요.", "Ten problems are waiting for you. Five minutes is enough to start."),
           extra: { href: "#/learn/practice" } });
       }
       /* study goal: 8:30 pm, today only while the goal is not met yet (study-room.js keeps hlStudyToday) */
@@ -210,9 +212,9 @@
           if (at2 <= new Date() || (j === 0 && (done >= goal * 60 || st.state === "study"))) continue;
           var left = j === 0 && done > 0;
           list.push({ id: 120 + j, schedule: { at: at2, allowWhileIdle: true }, isExactNotification: false, smallIcon: "ic_stat_haslalab",
-            title: k0 ? "오늘 목표 " + hm(goal * 60) : "Today’s goal: " + hm(goal * 60),
-            body: left ? (k0 ? hm(done) + " 했어요. " + hm(goal * 60 - done) + " 남았어요." : hm(done) + " done, " + hm(goal * 60 - done) + " to go.")
-              : (k0 ? "하늘이가 책상에서 기다리고 있어요. 공부 시작을 눌러 보세요." : "Haneul is waiting at the desk. Tap start when you are ready."),
+            title: say("오늘 목표 {0}", "Today’s goal: {0}", hm(goal * 60)),
+            body: left ? say("{0} 했어요. {1} 남았어요.", "{0} done, {1} to go.", hm(done), hm(goal * 60 - done))
+              : say("하늘이가 책상에서 기다리고 있어요. 공부 시작을 눌러 보세요.", "Haneul is waiting at the desk. Tap start when you are ready."),
             extra: { href: "#/study" } });
         }
       }
@@ -220,8 +222,8 @@
       if (s > 0 && (p.days || []).indexOf(today) < 0) {
         var late = new Date(); late.setHours(22, 0, 0, 0);
         if (late > new Date()) list.push({ id: 130, schedule: { at: late, allowWhileIdle: true }, isExactNotification: false, smallIcon: "ic_stat_haslalab",
-          title: ko() ? s + "일 연속 기록이 오늘 끊겨요" : "Your " + s + "-day streak ends tonight",
-          body: ko() ? "자정 전에 한 문제만 풀면 이어져요." : "Solve one problem before midnight to keep it.", extra: { href: "#/learn/practice" } });
+          title: say("{0}일 연속 기록이 오늘 끊겨요", "Your {0}-day streak ends tonight", s),
+          body: say("자정 전에 한 문제만 풀면 이어져요.", "Solve one problem before midnight to keep it."), extra: { href: "#/learn/practice" } });
       }
       if (list.length) await LN.schedule({ notifications: list });
     } catch (e) {}
@@ -301,6 +303,7 @@
     + ".as-btns{display:grid;gap:10px}"
     + ".as-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;border:0;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer;width:100%}"
     + ".as-ic{display:inline-flex;width:20px;height:20px}.as-ic:empty{display:none}.as-btn svg{width:20px;height:20px}"
+    + ".as-more{background:none;border:0;color:inherit;opacity:.8;font:inherit;font-size:14px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}"
     + ".as-kakao{background:#FEE500;color:#191919}.as-naver{background:#03C75A;color:#fff}.as-google{background:#fff;color:#1f1f1f}.as-github{background:#24292f;color:#fff}.as-discord{background:#5865F2;color:#fff}"
     + ".as-last{position:absolute;right:12px;top:-14px;background:#111;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px}"
     + ".as-last:after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#111}"
@@ -316,8 +319,10 @@
   function ensureCss() { if (document.getElementById("appStartCss")) return; var st = document.createElement("style"); st.id = "appStartCss"; st.textContent = CSS; document.head.append(st);
     var b = document.createElement("button"); b.type = "button"; b.className = "app-back"; b.setAttribute("aria-label", tr("처음 화면", "Back")); b.textContent = "←";
     b.onclick = function () { location.hash = "#/start"; }; document.body.append(b); }
+  var moreWays = false;   /* "other ways to sign in" was tapped: every provider, for a phone whose language does not tell its country */
   function providers() {
-    var list = korea() ? ["kakao", "naver", "google"] : ["google", "github", "discord"], last = "";
+    var kr = ["kakao", "naver", "google"], world = ["google", "github", "discord"], list = korea() ? kr : world, last = "";
+    if (moreWays) list = list.concat((list === kr ? world : kr).filter(function (p) { return list.indexOf(p) < 0; }));
     try { last = localStorage.getItem(LAST) || ""; } catch (e) {}
     if (list.indexOf(last) > 0) { list.splice(list.indexOf(last), 1); list.unshift(last); }   /* the one used last comes first */
     return { list: list, last: last };
@@ -329,6 +334,8 @@
       return '<button type="button" class="as-btn as-' + p + '" data-p="' + p + '"><i class="as-ic">' + icon(p) + "</i><span>" + esc(provLabel(p)) + "</span>"
         + (p === pv.last ? '<span class="as-last">' + esc(tr("마지막 로그인", "Last used")) + "</span>" : "") + "</button>";
     }).join("");
+    if (!moreWays) { at.insertAdjacentHTML("beforeend", '<button type="button" class="as-more">' + esc(tr("다른 방법으로 로그인", "Other ways to sign in")) + "</button>");
+      at.querySelector(".as-more").onclick = function () { moreWays = true; drawButtons(); }; }
     at.querySelectorAll("[data-p]").forEach(function (b) {
       b.onclick = function () { var p = b.dataset.p; try { localStorage.setItem(LAST, p); sessionStorage.setItem("hlCmBack", "#/"); } catch (e) {}
         b.disabled = true; setTimeout(function () { b.disabled = false; }, 2500);

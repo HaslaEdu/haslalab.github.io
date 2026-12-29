@@ -343,7 +343,15 @@ async function arOauth(root) {
     : `<span class="${p} off" title="${T.oauthOff}">${OAUTH_ICON[p]}${T.oauthWith[p]}</span>`).join("") + (arProvs().some((p) => on.includes(p)) ? "" : `<small>${T.oauthOff}</small>`);
   const or = document.createElement("div"); or.className = "oauth-or"; or.textContent = T.oauthOr;
   form.before(box, or);
-  for (const a of box.querySelectorAll("a[data-p]")) a.onclick = (e) => { e.preventDefault(); arOauthStart(a.dataset.p); };
+  const wire = () => { for (const a of box.querySelectorAll("a[data-p]")) a.onclick = (e) => { e.preventDefault(); arOauthStart(a.dataset.p); }; };
+  wire();
+  /* the other place's buttons, one tap away: a browser's language does not always tell where its reader signs in */
+  const rest = Object.keys(OAUTH_ICON).filter((p) => !arProvs().includes(p) && on.includes(p));
+  if (rest.length) {
+    const more = document.createElement("button"); more.type = "button"; more.className = "oauth-more"; more.textContent = lang === "en" ? "Other ways to sign in" : "다른 방법으로 로그인";
+    more.onclick = () => { more.remove(); box.insertAdjacentHTML("beforeend", rest.map((p) => `<a href="#" data-p="${p}" class="${p}">${OAUTH_ICON[p]}${T.oauthWith[p]}</a>`).join("")); wire(); };
+    box.append(more);
+  }
 }
 /* back from the provider: trade the one-time code for a session */
 async function arOauthBack(root) {

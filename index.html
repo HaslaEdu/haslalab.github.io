@@ -952,6 +952,7 @@ img.cmav{object-fit:cover;background:var(--cm-soft,#eee)}
 .oauth .discord{background:#5865F2;border-color:#5865F2;color:#fff}.oauth .naver{background:#03C75A;border-color:#03C75A;color:#fff}
 .oauth .github{background:#24292f;border-color:#24292f;color:#fff}.oauth .kakao{background:#FEE500;border-color:#FEE500;color:rgba(0,0,0,.85)}
 .oauth .off{opacity:.45;cursor:not-allowed}.oauth small{font-size:11.5px;color:var(--graphite);text-align:center}
+.oauth-more{border:0;background:none;color:var(--graphite);font:inherit;font-size:13px;min-height:36px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .oauth-or{display:flex;align-items:center;gap:10px;color:var(--graphite);font-size:12px;margin:0 0 12px}.oauth-or:before,.oauth-or:after{content:"";flex:1;height:1px;background:var(--cm-line)}
 .acct + .lang{margin-left:10px}
 .acct a{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);padding:5px 10px;border:1px solid var(--grid-bold);border-radius:8px;background:#fff;white-space:nowrap}
@@ -1235,7 +1236,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=49bb57d3db3a"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=d18f74279559"></script>
+<script src="app-bridge.js?v=3e81bcab2a98"></script>
 <script src="archive-navigation.js?v=f7a4f914fa55"></script>
 <script src="site-catalogue.js?v=4a530c3c6ff8"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
@@ -4932,11 +4933,12 @@ let uiLang = new URLSearchParams(location.search).get("lang");
 /* in the phone app the first language is the phone's own (when the site has it); after that it is the account's,
    changed only in Settings */
 /* the app is known by its web view's user agent as well (window.Capacitor can arrive a moment late on a first launch); each
-   of the phone's languages is tried in order, and a phone set to Seoul time reads Korean when none matches */
-const appLang=(()=>{try{if(!window.Capacitor?.isNativePlatform?.()&&!/HaslaLabApp/.test(navigator.userAgent||""))return "";
-  for(const raw of [...(navigator.languages||[]),navigator.language||""]){const n=String(raw).toLowerCase(),c=n.split("-")[0];if(!c)continue;
+   of the phone's languages is tried in order; a phone whose languages the site does not have reads English, and only one
+   that names no language at all goes by its clock (Seoul time: Korean) */
+const appLang=(()=>{let named=false;try{if(!window.Capacitor?.isNativePlatform?.()&&!/HaslaLabApp/.test(navigator.userAgent||""))return "";
+  for(const raw of [...(navigator.languages||[]),navigator.language||""]){const n=String(raw).toLowerCase(),c=n.split("-")[0];if(!c)continue;named=true;
     const hit=UI_LANGS.find(x=>x.toLowerCase()===n)||UI_LANGS.find(x=>x.toLowerCase()===c)||UI_LANGS.find(x=>x.toLowerCase().split("-")[0]===c);if(hit)return hit;}
-  return Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Seoul"?"ko":"";}catch(e){return "";}})();
+  return !named&&Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Seoul"?"ko":"en";}catch(e){return "";}})();
 if(!UI_LANGS.includes(uiLang)) uiLang = UI_LANGS.includes(savedLang)?savedLang:appLang||(returning?"ko":"en");
 let lang = uiLang==="ko" ? "ko" : "en";
 document.documentElement.lang=uiLang;
@@ -11208,14 +11210,19 @@ function cmAuthDone(r){
    where the server says the request comes from Korea: there is no guardian-consent flow, so under-14s cannot join. */
 let cmConsentInfoP=null;
 /* Kakao and NAVER sign-in are offered to readers in Korea only: the country chosen on this device (the welcome sheet or
-   the account) decides; without one, a Korean phone or page language, the Seoul time zone or a request the server sees
-   coming from Korea (/consent/info) counts as Korea */
+   the account) decides; without one, the phone's own languages: Korean among them, or a Korean region (en-KR), is Korea,
+   and any other named region (en-US, ja-JP) is not, wherever the phone is. Only a phone that names no region goes by the
+   Seoul time zone or where the server sees the request coming from (/consent/info). Both sign-in screens keep the other
+   buttons one tap away ("other ways to sign in"), for a Korean member whose phone is set to English (US) */
 function hlIsKorea(){
   try{const c=localStorage.getItem("hlCountry")||"";if(/^[A-Z]{2}$/.test(c))return c==="KR";}catch(e){}
+  if(typeof uiLang==="string"&&uiLang==="ko")return true;
+  const ls=(typeof navigator==="object"?[...(navigator.languages||[]),navigator.language||""]:[]).map(l=>String(l).toLowerCase()).filter(Boolean);
+  if(ls.some(l=>/^ko\b/.test(l)||/-kr$/.test(l)))return true;
+  if(ls.some(l=>/-(?:[a-z]{2}|\d{3})$/.test(l)))return false;
   let ip="";try{ip=sessionStorage.getItem("hlIpCountry")||"";}catch(e){}
   let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
-  const l=String((typeof navigator==="object"&&navigator.language)||"").toLowerCase();
-  return ip==="KR"||tz==="Asia/Seoul"||l.startsWith("ko")||(typeof uiLang==="string"&&uiLang==="ko");
+  return ip==="KR"||tz==="Asia/Seoul";
 }
 /* the same once the server has said where the request comes from (waits at most 1.5 s) */
 function hlKoreaCheck(){
