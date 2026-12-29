@@ -77,11 +77,11 @@
     await Browser.open({ url: r.authorize_url, presentationStyle: "popover" });
   }
   function back(url) {
-    var u; try { u = new URL(url); } catch (e) { return; }
-    if (u.protocol !== "org.haslalab.app:" || u.host !== "oauth") return;
+    /* read as text: a web view before Chrome 130 finds no host in an address of the app's own scheme */
+    if (typeof url !== "string" || !/^org\.haslalab\.app:\/\/oauth\/callback(?:[?#]|$)/i.test(url)) return;
     if (Browser && Browser.close) Browser.close().catch(function () {});
     var mine = null; try { mine = JSON.parse(localStorage.getItem(KEY) || "null"); localStorage.removeItem(KEY); } catch (e) {}
-    var q = u.searchParams, detail = { version: 1 };
+    var q = new URLSearchParams((url.split("#")[0].split("?")[1]) || ""), detail = { version: 1 };
     if (q.get("error") || !mine || mine.s !== q.get("state") || Date.now() - mine.at > 600000) detail.error = q.get("error") || "bad_state";
     else { detail.code = q.get("code"); detail.code_verifier = mine.v; detail.state = mine.s; }
     window.dispatchEvent(new CustomEvent("haslaedu:oauth-desktop", { detail: detail }));
