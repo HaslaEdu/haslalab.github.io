@@ -74,6 +74,7 @@
 .hlsc-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
 .hlsc-stage video,.hlsc-stage .hlsc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hlsc-stage .hlsc-img{object-fit:contain}
+.hlsc-stage .hlsc-img.wait{opacity:.45}.hlsc-off{pointer-events:none}.hlsc-off>*{opacity:.45}
 .hlsc-stage video{opacity:0;transition:opacity .15s}.hlsc-stage video.on{opacity:1}
 .hlsc-wait{position:absolute;left:0;right:0;top:46%;margin:0;display:flex;justify-content:center;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:14px}
 .hlsc-wait i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:hlsc-spin .8s linear infinite}
@@ -104,9 +105,9 @@
 .hlsc-crop .hlsc-pill{top:calc(100% + 18px)}
 .hlsc-big{display:block;width:calc(100% - 32px);margin:10px 16px 18px;min-height:56px;border:0;border-radius:14px;background:#fff;color:#111;font-size:18px;font-weight:700;cursor:pointer}
 .hlsc-all{display:block;width:calc(100% - 32px);margin:-8px 16px 16px;min-height:48px;border:1.5px solid rgba(255,255,255,.7);border-radius:14px;background:transparent;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
-.hlsc-all[hidden],.hlsc-pill[hidden]{display:none}
+.hlsc-all[hidden]{display:block;visibility:hidden}.hlsc-pill[hidden]{display:none}
 .hlsc-pb{position:absolute;border:2px dashed rgba(255,255,255,.75);background:rgba(255,255,255,.06);border-radius:6px;padding:0;cursor:pointer;z-index:2}
-.hlsc-pb span{position:absolute;left:-2px;top:-2px;padding:2px 7px;border-radius:6px 0 6px 0;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700}
+.hlsc-pb span{position:absolute;right:calc(100% + 4px);top:-2px;padding:2px 7px;border-radius:6px;white-space:nowrap;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700}
 .hlsc-crop .hlsc-pill.busy::before{content:"";display:inline-block;width:12px;height:12px;margin:0 8px -1px 0;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:hlscspin .8s linear infinite}
 @keyframes hlscspin{to{transform:rotate(360deg)}}
 .hlsc-mp{margin:0 0 18px}.hlsc-mph{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;padding:0 16px}.hlsc-mph b{font-size:16px}
@@ -395,7 +396,12 @@
   async function usePhoto(src, focusY = 0.5) {
     stopCam(); capturing = false;
     const shot = shotJob = {};
-    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().tidying)}</p></div>`;
+    /* the photo just taken stays on screen, in the same place and size it has on the next screen, while it is tidied */
+    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img wait" alt=""><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().tidying)}</p></div>
+      <div class="hlsc-off" inert>${seg()}<button type="button" class="hlsc-big">${esc(mode === 'find' ? t().go : t().goAi)}</button><button type="button" class="hlsc-all" hidden>&nbsp;</button></div>`;
+    dark(); const early = root.querySelector('.hlsc-img');
+    if (src instanceof HTMLCanvasElement) early.src = src.toDataURL('image/jpeg', 0.7);
+    else if (src instanceof Blob) { const u = URL.createObjectURL(src); early.onload = early.onerror = () => URL.revokeObjectURL(u); early.src = u; }
     try { const c = await cleanPage(src, focusY); if (shot !== shotJob || root.hidden) return; if (c) { src = c.canvas || c.blob; focusY = c.focusY; } }
     catch (e) { /* the scanner could not load or failed: the photo as taken */ }
     if (shot !== shotJob || root.hidden) return;
@@ -450,7 +456,8 @@
     return list.map(pb => {
       const b = pb.box, chars = String(pb.text || '').replace(/\$[^$]*\$/g, 'xxxx').length;
       const lines = Math.max(1, Math.ceil(chars / Math.max(20, b.w * 90))), want = Math.min(0.45, lines * 0.03 + 0.01);
-      if (b.h >= want * 0.8) return pb;
+      /* a short statement keeps the reader's box: growing it put the box over the text below (an olympiad task of one line) */
+      if (lines < 3 || b.h >= want * 0.6) return pb;
       const next = byY.find(o => o !== pb && o.box.y > b.y + b.h * 0.5 && o.box.x < b.x + b.w && o.box.x + o.box.w > b.x);
       const bottom = Math.min(1, next ? Math.max(b.y + b.h, next.box.y - 0.004) : b.y + want, b.y + want * 1.6);
       return {...pb, box: {...b, h: Math.max(b.h, bottom - b.y)}};
@@ -468,12 +475,18 @@
     crop = {...pb.box, view: crop && crop.view, text: pb.text, label: pb.label};
     drawProbs(); placeCrop && placeCrop();
   }
-  let placeCrop = null;
+  let placeCrop = null, stageWatch = null;
+  /* the picture's rectangle on the stage (object-fit: contain) */
+  function viewOf(stage) {
+    const W = stage.clientWidth, H = stage.clientHeight, k = Math.min(W / photo.width, H / photo.height), pw = photo.width * k, ph = photo.height * k;
+    return {px: (W - pw) / 2, py: (H - ph) / 2, pw, ph};
+  }
   /* the other problems' outlines on the photo (tap one to pick it) and the 여러 문제 찾기 button */
   function drawProbs() {
     const stage = root.querySelector('.hlsc-stage'); if (!stage || !photo) return;
     stage.querySelectorAll('.hlsc-pb').forEach(x => x.remove());
-    const v = crop && crop.view; if (!v || !probs) return;
+    if (!crop || !probs) return;
+    const v = viewOf(stage);   /* measured now: a size kept from before a layout change put every outline off its problem */
     probs.forEach((pb, i) => {
       const same = crop.text === pb.text; if (same) return;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'hlsc-pb'; b.dataset.a = 'pick'; b.dataset.i = i;
@@ -554,15 +567,13 @@
   function cropView() {
     dark();
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img" alt=""><div class="hlsc-crop" aria-label="${esc(t().cropHelp)}"><i></i><i></i><i></i><i></i><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b><p class="hlsc-pill">${esc(t().crop)}</p></div></div>
-      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button><button type="button" class="hlsc-all" data-a="all" hidden></button>
+      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button><button type="button" class="hlsc-all" data-a="all" hidden>&nbsp;</button>
 `;
     /* keeping the photo and its use for training are agreed at sign-up (전체 동의) and changed in Settings → Privacy */
     const img = root.querySelector('.hlsc-img'), box = root.querySelector('.hlsc-crop'), stage = root.querySelector('.hlsc-stage');
     img.src = photo.toDataURL('image/jpeg', 0.85);
     const place = () => {
-      /* the picture's rectangle on the stage (object-fit: contain) */
-      const W = stage.clientWidth, H = stage.clientHeight, k = Math.min(W / photo.width, H / photo.height);
-      const pw = photo.width * k, ph = photo.height * k, px = (W - pw) / 2, py = (H - ph) / 2;
+      const H = stage.clientHeight, {px, py, pw, ph} = viewOf(stage);
       if (!crop) crop = {x: .06, y: .3, w: .88, h: .26};
       crop.view = {px, py, pw, ph};
       box.style.left = px + crop.x * pw + 'px'; box.style.top = py + crop.y * ph + 'px';
@@ -594,7 +605,10 @@
     });
     const end = () => { drag = null; box.classList.remove('drag'); };
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-    addEventListener('resize', placeCrop, {once: true});
+    /* the box and the outlines follow the picture whenever its room changes (a turned phone, a split screen, the bars) */
+    if (stageWatch) stageWatch.disconnect();
+    if (window.ResizeObserver) { stageWatch = new ResizeObserver(() => { if (stage.isConnected && !drag) placeCrop(); }); stageWatch.observe(stage); }
+    else addEventListener('resize', () => { if (stage.isConnected) placeCrop(); });
   }
   function croppedCanvas() {
     const c = crop || {x: 0, y: 0, w: 1, h: 1}, sx = Math.round(c.x * photo.width), sy = Math.round(c.y * photo.height);
