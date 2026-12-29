@@ -140,6 +140,10 @@ export const LANG_NAMES = {ko: 'Korean', en: 'English', es: 'Spanish', fr: 'Fren
 export const TUTOR_FREE = 5, TUTOR_PLUS = 100, TUTOR_SCHOOL = 20;
 /* photo gradings of written answers a day (practice-grade.js): a few free, more with any plan */
 export const GRADE_FREE = 10, GRADE_PLAN = 60;
+/* photo searches a day (problem-bank-ocr.js, scan-samples.js): each is one paid reading */
+export const PHOTO_FREE = 7, PHOTO_PLUS = 50;
+/* Plus passes on sale (index.js shop, plus.js): paid once for so many days, never charged again by itself */
+export const PLUS_PASSES = [{id: 'plus30', kind: 'plus', days: 30, krw: 4900}];
 const PLAN_KINDS = ['plus', 'teacher', 'school_seat'];
 const MAX_TRANSLATE = 12, MAX_SOURCE = 6000;
 /* new translations (model calls) a day: a member, a guest's address */
@@ -196,6 +200,31 @@ export async function planOf(env, userId, t) {
   const kinds = new Set(rows.map(r => r.kind).filter(k => PLAN_KINDS.includes(k)));
   const plan = kinds.has('plus') ? 'plus' : kinds.has('school_seat') ? 'school' : kinds.has('teacher') ? 'teacher' : 'free';
   return {plan, kinds: [...kinds], ads: plan === 'free', tutorLimit: plan === 'plus' ? TUTOR_PLUS : plan === 'free' ? TUTOR_FREE : TUTOR_SCHOOL};
+}
+/* photo searches a day for this member; if the plan cannot be read, the free number */
+export async function photoDaily(env, userId, t) {
+  try { await ensureLearnSchema(env); return (await planOf(env, userId, t)).plan === 'plus' ? PHOTO_PLUS : PHOTO_FREE; } catch (e) { return PHOTO_FREE; }
+}
+/* a paid pass, added once per order: it starts now, or when the Plus the member already has ends */
+export async function grantPass(env, order, t) {
+  const pass = PLUS_PASSES.find(x => x.id === order.pack); if (!pass) return false;
+  await ensureLearnSchema(env);
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO entitlements(user_id,kind,starts_at,ends_at,source,ref,created_at)
+      SELECT o.user_id,?1,s.at,s.at+?2,'purchase',o.order_id,?3 FROM pay_orders o,
+        (SELECT MAX(?3,COALESCE((SELECT MAX(ends_at) FROM entitlements WHERE user_id=?4 AND kind=?1),0)) AS at) s
+      WHERE o.order_id=?5 AND o.status='done' AND o.credited=0`).bind(pass.kind, pass.days * 86400, t, order.user_id, order.order_id),
+    env.DB.prepare("UPDATE pay_orders SET credited=1 WHERE order_id=? AND status='done' AND credited=0").bind(order.order_id),
+  ]);
+  return true;
+}
+/* a refunded pass ends now; one that had not started never does */
+export async function revokePass(env, order, t) {
+  await ensureLearnSchema(env);
+  await env.DB.batch([
+    env.DB.prepare("UPDATE entitlements SET starts_at=MIN(starts_at,?1),ends_at=?1 WHERE user_id=?2 AND source='purchase' AND ref=?3 AND ends_at>?1").bind(t, order.user_id, order.order_id),
+    env.DB.prepare("UPDATE pay_orders SET status='canceled',canceled_at=? WHERE order_id=? AND status='done'").bind(t, order.order_id),
+  ]);
 }
 async function usedToday(env, userId, kind, day) {
   const row = await env.DB.prepare('SELECT n FROM ai_usage_daily WHERE user_id=? AND day=? AND kind=?').bind(userId, day, kind).first();

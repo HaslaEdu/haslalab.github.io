@@ -1078,7 +1078,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=4b9b3f49fd65">
+<link rel="stylesheet" href="site-design.css?v=98147b928b85">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1243,6 +1243,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-design.js?v=64f9be064799"></script>
 <script src="hpho.js?v=ea67208eda3b"></script>
 <script src="guides.js?v=0069f37c8d0b"></script>
+<script src="plus.js?v=0"></script>
 <script src="weekly-set.js?v=ed7b549b5b19"></script>
 <script src="guide.js?v=d284d72d0bc0"></script>
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
@@ -11812,6 +11813,7 @@ function setDocTitle(first, second){
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);
   else if(["monthly","weekly","rank"].includes(first)) parts.push(d.navWeekly);
+  else if(first==="plus")        parts.push(lang==="ko"?"플러스":"Plus");
   else if(first==="lab")         parts.push(lang==="ko"?"실전 모드":"Exam mode");
   else if(first==="learn"&&second==="sky") parts.push(cm.me?.role==="admin"?(lang==="ko"?"학습 — 천문 관측 (베타)":"Learn — Sky observation (beta)"):(lang==="ko"?"학습 — 천문 관측":"Learn — Sky observation"));
   else if(first==="learn"&&second==="goal") parts.push(`${d.navLearn} \u2014 ${learnGoalInfo(location.hash.split("?")[0].split("/")[3])?.name||""}`);
@@ -12181,6 +12183,7 @@ function render(){
   else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="learn"; }
   else if(first==="ranking"){     html=viewLeagueRanking(); active="learn"; }
   else if(first==="rating"){      html=viewGoalRanking(); active="learn"; }
+  else if(first==="plus"&&window.HL_PLUS){ html=HL_PLUS.view(); active="me"; }
   else if(first==="achievements"){html=viewAchievements(); active="me"; setTimeout(hlAchSync,0); }
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM){ html=HL_HPHO_EXAM.view(); active="weekly"; }
@@ -12210,6 +12213,7 @@ function render(){
   else if(first==="hpho"&&window.HL_HPHO) HL_HPHO.mount();
   else if(first==="learn"&&second==="roadmap"&&roadmapTab()==="stages"&&window.HL_GUIDES) HL_GUIDES.roadmapMount();
   else if(first==="learn"&&second==="courses"&&window.HL_GUIDES) HL_GUIDES.coursesMount();
+  else if(first==="plus"&&window.HL_PLUS) HL_PLUS.mount();
   else if(first==="learn"&&second==="guide"&&window.HL_GUIDE) HL_GUIDE.mount();
   else if(first==="olympiad"&&second==="schedule"&&window.HL_GUIDES) HL_GUIDES.scheduleMount();
   else if(first==="learn"&&second==="sky") mountLearnSky(generation);

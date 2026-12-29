@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {createLearnRouter, keepsMath, tutorMessages, TUTOR_FREE, TUTOR_PLUS, TRANSLATE_GUEST, utcDay} from './src/learn-services.js';
+import {createLearnRouter, keepsMath, tutorMessages, TUTOR_FREE, TUTOR_PLUS, TRANSLATE_GUEST, utcDay, PLUS_PASSES, grantPass, revokePass, photoDaily, PHOTO_FREE, PHOTO_PLUS} from './src/learn-services.js';
 
 class H extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
 const bad=code=>{throw new H(400,code);};
@@ -219,4 +219,23 @@ test('the class stream as in Classroom: attachments from the Workshop, class com
   s=await route(base+'/stream','GET',null,a);assert.equal(s.posts.find(x=>x.id===p.id).comments.length,1);
   await route(`${base}/posts/${p.id}`,'DELETE',null,t);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM class_post_comments WHERE post_id=?').get(p.id).n,0,'a post\'s comments go with it');
+});
+
+test('a Plus pass: 4,900 won for 30 days, added once per order, after the one before it, and ended by a refund',async()=>{
+  assert.deepEqual(PLUS_PASSES,[{id:'plus30',kind:'plus',days:30,krw:4900}]);
+  const {env,db,route,now,tick}=setup();
+  db.exec("CREATE TABLE pay_orders(order_id TEXT PRIMARY KEY,user_id INTEGER,pack TEXT,status TEXT,credited INTEGER DEFAULT 0,canceled_at INTEGER)");
+  const order=(id,pack='plus30',status='done')=>{db.prepare('INSERT INTO pay_orders(order_id,user_id,pack,status) VALUES(?,?,?,?)').run(id,7,pack,status);return {order_id:id,user_id:7,pack};};
+  const rows=()=>db.prepare("SELECT starts_at s,ends_at e,ref FROM entitlements ORDER BY id").all().map(x=>({...x}));
+  assert.equal(await photoDaily(env,7,now()),PHOTO_FREE);
+  assert.equal(await grantPass(env,order('T','t5'),now()),false,'a token pack is not a pass');
+  await grantPass(env,order('R','plus30','ready'),now());assert.equal(rows().length,0,'an unpaid order gives nothing');
+  const a=order('A'),t0=now();await grantPass(env,a,t0);await grantPass(env,a,t0);
+  assert.deepEqual(rows(),[{s:t0,e:t0+30*86400,ref:'A'}]);
+  assert.equal((await route('/api/learn/plan','GET',null,me)).tutorLimit,TUTOR_PLUS);assert.equal(await photoDaily(env,7,now()),PHOTO_PLUS);
+  const b=order('B');await grantPass(env,b,t0+5);assert.deepEqual(rows()[1],{s:t0+30*86400,e:t0+60*86400,ref:'B'},'the second starts when the first ends');
+  await revokePass(env,b,t0+10);await revokePass(env,a,t0+10);tick(20);
+  assert.equal((await route('/api/learn/plan','GET',null,me)).plan,'free');
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM pay_orders WHERE status='canceled'").get().n,2);
+  tick(35*86400);assert.equal((await route('/api/learn/plan','GET',null,me)).plan,'free','a refunded later pass never starts');
 });

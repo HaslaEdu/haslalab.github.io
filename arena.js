@@ -1180,7 +1180,7 @@ async function arMe(root, alive,overview) {
       ${lab ? `<section class="ds-card" id="arLabMe" aria-labelledby="mePlanH"><div class="ds-card-h"><h2 id="mePlanH">${M.planH}</h2><span class="ds-chip">${M.free}</span></div>
         <ul class="ds-list"><li class="ds-row"><span class="ds-row-main"><span>${M.tokens}</span><small>${M.tokenCost}</small></span><span class="me-num"><b>${overview.tokens}</b></span></li>
         ${overview.active ? `<li><a class="ds-row" href="#/lab"><span class="ds-row-main"><span>${M.active}</span><small>${esc(overview.active.comp.toUpperCase())} ${overview.active.year} · ${esc(LBT[lang === "en" ? "en" : "ko"].st[overview.active.status] || overview.active.status)}</small></span>${ME_ICON.next}</a></li>` : ""}</ul>
-        <p class="me-btns"><a class="ds-btn secondary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></section>` : ""}
+        <p class="me-btns"><a class="ds-btn secondary sm" href="#/plus">${lang === "en" ? "Plus" : "플러스"}</a><a class="ds-btn secondary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></section>` : ""}
       <div id="meBadges" class="me-slot"></div>
       <section class="ds-card" aria-labelledby="meRecentH"><div class="ds-card-h"><h2 id="meRecentH">${M.recentH}</h2></div>
         ${j.subs.length ? `<ul class="ds-list">${j.subs.map((s) => `<li><a class="ds-row" href="#/monthly/p/${s.problem_id}"><span class="ds-row-main"><b>${s.no}. ${esc(lang === "en" ? s.title_en : s.title_ko)}</b><small>${esc(arPeriodLabel(s))} · ${cmShort(s.created_at)}</small></span>${status(s)}</a></li>`).join("")}</ul>`
@@ -1234,7 +1234,7 @@ async function arSettings(root, alive, overview) {
     plan: () => `
       <div class="set-item" id="arLabMe"><h3>${M.tokensH}</h3>${row(`<span>${M.tokens}</span><small>${M.tokenCost}</small>`, `<span class="me-num"><b>${overview.tokens ?? 0}</b></span>`)}
         ${overview.active ? row(`<span>${M.active}</span><small>${esc(overview.active.comp.toUpperCase())} ${overview.active.year}</small>`, `<a class="ds-btn ghost sm" href="#/lab">${LBT[lang === "en" ? "en" : "ko"].resume}</a>`) : ""}
-        <p class="me-btns"><a class="ds-btn primary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></div>
+        <p class="me-btns"><a class="ds-btn primary sm" href="#/plus">${lang === "en" ? "Plus" : "플러스"}</a><a class="ds-btn secondary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></div>
       <div class="set-item"><h3>${M.inviteH}</h3><div id="hlgRef"></div></div>`,
     danger: () => `<div class="set-item"><h3>${M.deleteH}</h3><p class="set-help">${C.delAccHelp}</p><p class="me-btns"><button class="ds-btn danger sm" type="button" id="cmDelAcc">${C.delAcc}</button></p></div>`,
     dev: () => `<div role="navigation" class="set-item" aria-label="${M.groups.dev}"><ul class="ds-list">${[["#/lab/model-test", lang === "en" ? "Model test" : "모델 테스트"], ["#/lab/server-guide", lang === "en" ? "Server & operations guide" : "서버 구조·운영 가이드"],

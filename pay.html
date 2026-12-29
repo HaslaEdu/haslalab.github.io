@@ -31,11 +31,11 @@
 const COMMUNITY_API = "https://haslalab-community-edge.haslalab.workers.dev";
 function apiBase(){let value="";try{value=localStorage.getItem("hlCmApi")||"";}catch(e){}if(!/^(?:https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?|https:\/\/[a-z0-9-]+\.haslalab\.workers\.dev)\/?$/.test(value))value="";const base=(value||COMMUNITY_API).replace(/\/+$/,"");return base==="https://haslalab-community.haslalab.workers.dev"?COMMUNITY_API:base;}
 const Q = new URLSearchParams(location.search), en = (() => { try { return localStorage.getItem("hlLang") === "en"; } catch (e) { return false; } })();
-const T = en ? { checking: "Checking the payment…", ok: "Payment complete", got: (n, t) => `${n} token${n > 1 ? "s" : ""} added · you have ${t}`, bad: "The payment did not go through",
+const T = en ? { plus: "Plus is on from now.", checking: "Checking the payment…", ok: "Payment complete", got: (n, t) => `${n} token${n > 1 ? "s" : ""} added · you have ${t}`, bad: "The payment did not go through",
     canceled: "You cancelled the payment.", back: "Back to exam mode", login: "Please sign in on this browser and try again.", again: "No money was taken for a payment that was not confirmed.",
     waiting: "Paddle is still confirming the payment. The tokens arrive by themselves within a few minutes — you can close this page.",
     opening: "Opening the checkout…", paidLater: "The tokens arrive by themselves within a few minutes." }
-  : { checking: "결제를 확인하는 중…", ok: "결제가 완료되었습니다", got: (n, t) => `토큰 ${n}개를 받았습니다 · 보유 ${t}개`, bad: "결제가 완료되지 않았습니다",
+  : { plus: "지금부터 플러스를 쓸 수 있습니다.", checking: "결제를 확인하는 중…", ok: "결제가 완료되었습니다", got: (n, t) => `토큰 ${n}개를 받았습니다 · 보유 ${t}개`, bad: "결제가 완료되지 않았습니다",
     canceled: "결제를 취소했습니다.", back: "실전 모드로 돌아가기", login: "이 브라우저에서 로그인한 뒤 다시 시도해 주세요.", again: "승인되지 않은 결제는 청구되지 않습니다.",
     waiting: "Paddle이 아직 결제를 확인하는 중입니다. 몇 분 안에 토큰이 저절로 들어오니 이 창을 닫아도 됩니다.",
     opening: "결제창을 여는 중…", paidLater: "몇 분 안에 토큰이 저절로 들어옵니다." };
@@ -53,7 +53,7 @@ const show = (cls, h, lines) => { document.getElementById("box").innerHTML = `<h
     const r = await fetch(api + "/api/pay/confirm", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
       body: JSON.stringify({ paymentKey: Q.get("paymentKey"), orderId: Q.get("orderId"), amount: +Q.get("amount") }) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.ok) show("ok", T.ok, [T.got(j.order.tokens, j.tokens)]);
+    if (r.ok && j.ok) show("ok", T.ok, [/^plus/.test(j.order.pack || "") ? T.plus : T.got(j.order.tokens, j.tokens)]);
     else show("bad", T.bad, [j.message || j.error || String(r.status), T.again]);
   } catch (e) { show("bad", T.bad, [String(e && e.message || e)]); }
 })();

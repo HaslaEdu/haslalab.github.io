@@ -1,12 +1,13 @@
 // Photo transcription for problem search: any signed-in member, a few photos a day (OCR_DAILY), administrators without
 // that cap. This route does not create a monthly submission, store a photo or invoke a grader.
+import { PHOTO_FREE, photoDaily } from './learn-services.js';
 import { boundedForm } from './monthly-photos.js';
 import { visionJSON } from './vision-provider.js';
 
 export const PROBLEM_BANK_OCR_PATH='/api/problem-bank/ocr';
 /* photo readings a member may start a day, shared with the camera search's problem finder (scan-samples.js /scan/locate):
    one key, 'bank-ocr:<id>', so a member's photos cost at most this many paid requests a day */
-export const OCR_DAILY=7;
+export const OCR_DAILY=PHOTO_FREE;
 const MAX_IMAGE=8*1024*1024,MAX_TEXT=12000;
 function imageType(bytes){
   if(bytes.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n))return 'image/png';
@@ -44,7 +45,7 @@ export function createProblemBankOcrRouter({HttpError,currentUser,needUser,limit
     if(bytes.byteLength!==image.size||imageType(bytes)!==image.type)throw new HttpError(400,'invalid_scan');
     if(typeof env.GEMINI_API_KEY!=='string'||!env.GEMINI_API_KEY.trim())throw new HttpError(503,'ocr_unavailable');
     // a valid photo only: the member's daily allowance is spent just before the one paid request
-    if(user.role!=='admin')await limit(env,'bank-ocr:'+user.id,OCR_DAILY,86400);
+    if(user.role!=='admin')await limit(env,'bank-ocr:'+user.id,await photoDaily(env,user.id,Math.floor(Date.now()/1000)),86400);
     let result;
     try{
       // One explicit photo action makes at most one paid request.

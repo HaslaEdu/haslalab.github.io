@@ -2448,3 +2448,13 @@ html[data-theme="dark"] body.hl-site .cx-tabs button[aria-selected="true"]{backg
 body.hl-site .cx-bans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 16px;padding:0 16px;scrollbar-width:none}body.hl-site .cx-ban{flex:0 0 84%;scroll-snap-align:center;min-height:116px}
 body.hl-site .cx-two{grid-template-columns:minmax(0,1fr)}body.hl-site .cx-list{height:auto;max-height:none;overflow:visible}
 body.hl-site .cx-quick{grid-template-columns:minmax(0,1fr)}}
+
+/* Plus (#/plus, plus.js) */
+body.hl-site .plus{max-width:720px;font-family:var(--sans)}
+body.hl-site .pl-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:0 0 20px}
+body.hl-site .pl-price b{font-size:34px;color:var(--text);margin-right:8px}body.hl-site .pl-price span{color:var(--muted);font-size:15px}
+body.hl-site .pl-note{margin:6px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+body.hl-site .pl-wait{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--text);font-size:14.5px;line-height:1.55}
+body.hl-site .pl-on{margin:10px 0;color:var(--accent);font-weight:700}body.hl-site .pl-ok{display:flex;gap:8px;margin:14px 0 12px;font-size:14px;line-height:1.5}
+body.hl-site .pl-table{width:100%;border-collapse:collapse;margin:0 0 12px;background:var(--surface);font-size:14.5px}
+body.hl-site .pl-table :is(th,td){padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;color:var(--text)}body.hl-site .pl-table thead th{color:var(--muted);font-size:13px}

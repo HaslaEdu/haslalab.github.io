@@ -40,7 +40,7 @@ import { createInboxRouter, inboxDeletion, ensureInboxSchema } from './inbox.js'
 import { createTutorRouter, tutorDeletion, ensureTutorSchema } from './tutor-questions.js';
 import { createScanRouter, scanForgetUser, scanPurge } from './scan-samples.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
-import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
+import { createLearnRouter, ensureLearnSchema, PLUS_PASSES, grantPass, revokePass, TUTOR_FREE, TUTOR_PLUS, PHOTO_FREE, PHOTO_PLUS } from './learn-services.js';
 import { createCommunityTranslate, postLang } from './community-translate.js';
 import { createGrowthRouter, ensureGrowthSchema, growthDeletion } from './growth.js';
 import { createBadgeRouter, attachBadges, badgeOf, ensureBadgeSchema, badgeDeletion } from './olympiad-badges.js';
@@ -4701,6 +4701,7 @@ async function paddleWebhook(req, env, cors) {
   return json({ ok: true }, 200, cors);
 }
 async function payCancelTokens(env, o, by, t) {
+  if (PLUS_PASSES.some(x => x.id === o.pack)) return revokePass(env, o, t);
   const half=await halfReady(env),units=tokenUnits(o.tokens),balance=tokenSql(half);
   if (units == null || units <= 0) throw new HttpError(500,'bad_token_amount');
   await env.DB.batch([
@@ -4720,6 +4721,7 @@ async function toss(env, method, path, body) {
 }
 /* the tokens of a paid order, added once: the order is marked credited in the same transaction */
 async function payCredit(env, o, t) {
+  if (await grantPass(env, o, t)) return;                                                // a Plus pass, not tokens
   const half=await halfReady(env),units=tokenUnits(o.tokens);
   if (units == null || units <= 0) throw new HttpError(500,'bad_token_amount');
   await env.DB.batch([
@@ -4734,7 +4736,9 @@ async function shop(p, m, body, me, req, env, url) {
     const ads = adsOf(env);
     return { pay: env.TOSS_CLIENT_KEY && env.TOSS_SECRET_KEY ? { client_key: env.TOSS_CLIENT_KEY, packs: packsOf(env) } : null,
       paddle: paddleCheckout(env) ? { token: env.PADDLE_CLIENT_TOKEN, env: paddleEnv(env), packs: paddlePacks(env).map(p => ({ id: p.id, tokens: p.tokens, price_id: p.price_id, usd: p.usd ?? null })) } : null,
-      ads: ads.unit ? { unit: ads.unit, daily: ads.daily, parts: ads.parts } : null };
+      ads: ads.unit ? { unit: ads.unit, daily: ads.daily, parts: ads.parts } : null,
+      /* Plus (plus.js): the passes and what they lift; on sale once Toss's keys are in place */
+      plus: { on: !!(env.TOSS_CLIENT_KEY && env.TOSS_SECRET_KEY), passes: PLUS_PASSES.map(x => ({ id: x.id, days: x.days, krw: x.krw })), tutor: [TUTOR_FREE, TUTOR_PLUS], photo: [PHOTO_FREE, PHOTO_PLUS] } };
   }
   if (p === "/api/pay/order" && m === "POST" && body.provider === "paddle") {
     needUser(me);
@@ -4763,18 +4767,18 @@ async function shop(p, m, body, me, req, env, url) {
   if (p === "/api/pay/order" && m === "POST") {
     needUser(me);
     if (!env.TOSS_SECRET_KEY) throw new HttpError(503, "pay_off");
-    const pk = packsOf(env).find(x => x.id === body.pack);
+    const pass = PLUS_PASSES.find(x => x.id === body.pack), pk = pass ? { id: pass.id, tokens: 0, krw: pass.krw } : packsOf(env).find(x => x.id === body.pack);
     if (!pk) bad("bad_pack");
     await limit(env, "payorder:" + me.id, 30, 3600);
     const id = "HL" + labScanCode().slice(0, 30);
     await env.DB.prepare("INSERT INTO pay_orders(order_id,user_id,pack,tokens,amount,created_at) VALUES(?,?,?,?,?,?)").bind(id, me.id, pk.id, pk.tokens, pk.krw, t).run();
-    return { order_id: id, amount: pk.krw, tokens: pk.tokens, order_name: `HaslaLab 실전 토큰 ${pk.tokens}개` };
+    return { order_id: id, amount: pk.krw, tokens: pk.tokens, order_name: pass ? `HaslaLab 플러스 ${pass.days}일` : `HaslaLab 실전 토큰 ${pk.tokens}개` };
   }
   if (p === "/api/pay/confirm" && m === "POST") {
     needUser(me);
     const o = await env.DB.prepare("SELECT * FROM pay_orders WHERE order_id=? AND provider='toss'").bind(String(body.orderId || "")).first();
     if (!o || o.user_id !== me.id) throw new HttpError(404, "no_order");
-    if (o.status === "done") { await payCredit(env, o, t); return { ok: true, tokens: await labTokens(env, me.id), order: { id: o.order_id, tokens: o.tokens, amount: o.amount } }; }   // a reload of pay.html
+    if (o.status === "done") { await payCredit(env, o, t); return { ok: true, tokens: await labTokens(env, me.id), order: { id: o.order_id, pack: o.pack, tokens: o.tokens, amount: o.amount } }; }   // a reload of pay.html
     if (o.status !== "ready") throw new HttpError(409, "order_" + o.status);
     const key = String(body.paymentKey || "");
     if (!/^[A-Za-z0-9_-]{1,200}$/.test(key)) bad("bad_payment_key");
@@ -4792,7 +4796,7 @@ async function shop(p, m, body, me, req, env, url) {
     await env.DB.prepare("UPDATE pay_orders SET status='done',payment_key=?,method=?,receipt_url=?,approved_at=? WHERE order_id=? AND status='ready'")
       .bind(key, pay.method || null, (pay.receipt && pay.receipt.url) || null, t, o.order_id).run();
     await payCredit(env, o, t);
-    return { ok: true, tokens: await labTokens(env, me.id), order: { id: o.order_id, tokens: o.tokens, amount: o.amount } };
+    return { ok: true, tokens: await labTokens(env, me.id), order: { id: o.order_id, pack: o.pack, tokens: o.tokens, amount: o.amount } };
   }
   if (p === "/api/pay/orders" && m === "GET") {
     needUser(me);

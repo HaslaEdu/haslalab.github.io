@@ -22,7 +22,7 @@
    the member kept stay until they remove it or delete the account. */
 import { TERMS_VERSION, TRAIN_KEEP_SEC, ensureConsentSchema } from './consent.js';
 import { visionJSON } from './vision-provider.js';
-import { OCR_DAILY } from './problem-bank-ocr.js';
+import { photoDaily } from './learn-services.js';
 
 export const SERVICE_KEEP_SEC = 90 * 86400;
 export const SCAN_IMAGE_MAX = 3 * 1024 * 1024, SCAN_DAILY = 200;
@@ -193,11 +193,11 @@ export function createScanRouter({ HttpError, needUser, now, limit, locate = gem
         .bind(me.id, key, mime, buf.length, crop ? JSON.stringify(crop) : null, cleanLang(meta.lang), train ? 1 : 0, t).run();
       const id = res.meta.last_row_id;
       if (p !== '/api/scan/locate') return { id, train };
-      /* the reader: OCR_DAILY (7) photos a day per member, counted with the photo reading itself (problem-bank-ocr.js);
+      /* the reader: so many photos a day per member (photoDaily: 7, 50 with Plus), counted with the photo reading itself (problem-bank-ocr.js);
          over it the answer is 429 'daily_limit'; off or failing, the phone cuts the problem by hand */
       let problems = null;
       if (typeof env.GEMINI_API_KEY === 'string' && env.GEMINI_API_KEY.trim()) {
-        if (me.role !== 'admin') await limit(env, 'bank-ocr:' + me.id, OCR_DAILY, 86400);
+        if (me.role !== 'admin') await limit(env, 'bank-ocr:' + me.id, await photoDaily(env, me.id, t), 86400);
         try { problems = await locate(env, buf, mime); } catch (e) { problems = null; }
       }
       if (problems?.length) await env.DB.prepare('UPDATE scan_samples SET ocr_text=?, ocr_model=? WHERE id=?')
