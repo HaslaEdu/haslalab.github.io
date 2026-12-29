@@ -99,15 +99,21 @@ jobs:
             nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu $G -memory 3072 > "$RUNNER_TEMP/emu.log" 2>&1 & E=$!
             if timeout 180 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; then
               adb install -r app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || true
-              timeout 420 adb shell am instrument -w org.haslalab.app.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/test.txt" || true
+              # the phone's log is kept outside it, so it is there after a crash; each test is its own run
+              adb logcat -v time > "$RUNNER_TEMP/shots/logcat.txt" 2>/dev/null & L=$!
+              for T in signInStaysInTheApp papersDownloadInTheApp; do
+                timeout 240 adb shell am instrument -w -e class org.haslalab.app.InAppTest#$T org.haslalab.app.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/$T.txt" || true
+              done
+              kill $L 2>/dev/null || true
+              cat "$RUNNER_TEMP"/{signInStaysInTheApp,papersDownloadInTheApp}.txt > "$RUNNER_TEMP/test.txt"
               timeout 60 adb exec-out run-as org.haslalab.app tar c -C files shots | tar x -C "$RUNNER_TEMP" || true
-              timeout 60 adb logcat -d > "$RUNNER_TEMP/shots/logcat.txt" || true; cp "$RUNNER_TEMP/test.txt" "$RUNNER_TEMP/shots/"
+              cp "$RUNNER_TEMP/test.txt" "$RUNNER_TEMP/shots/"
             fi
             cp "$RUNNER_TEMP/emu.log" "$RUNNER_TEMP/shots/"; echo "::endgroup::"
-            if grep -qE "^OK \(|^Tests run" "$RUNNER_TEMP/test.txt"; then break; fi
+            if [ "$(grep -cE "^OK \(|^Tests run" "$RUNNER_TEMP/test.txt" 2>/dev/null)" = 2 ]; then break; fi
             kill -9 $E 2>/dev/null || true; adb kill-server || true; sleep 3
           done
-          grep -q "^OK (" "$RUNNER_TEMP/test.txt"
+          [ "$(grep -c "^OK (" "$RUNNER_TEMP/test.txt")" = 2 ]
       - uses: actions/upload-artifact@v4
         if: always() && inputs.device_test
         with:

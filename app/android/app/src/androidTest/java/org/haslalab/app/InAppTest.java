@@ -53,7 +53,7 @@ public class InAppTest {
         String v = "";
         for (int i = 0; i < seconds * 2; i++) { v = js(code); if (v.equals("1") || v.equals("true")) return; Thread.sleep(500); }
         shot("stuck");
-        throw new AssertionError(code + " → " + v);
+        throw new AssertionError(code + " → " + v + " · page: " + js("JSON.stringify({at:location.hash,got:window.gotOauth,err:window.oauthErr,kept:!!localStorage.getItem('hlAppOauth')})"));
     }
 
     private void shot(String name) {
@@ -122,7 +122,9 @@ public class InAppTest {
             /* the way back, with a code the server never gave: only the page's side is checked */
             String state = js("JSON.parse(localStorage.getItem('hlAppOauth')).s").replace("\"", "");
             in.runOnMainSync(() -> w.evaluateJavascript("location.href='org.haslalab.app://oauth/callback?state=" + state + "&code=test-code'", null));
-            until("window.gotOauth&&window.gotOauth.code==='test-code'&&!window.gotOauth.error?1:0", 20);
+            android.util.Log.i("InAppTest", p + " sent back, state " + state);
+            until("'" + p + "'&&window.gotOauth&&window.gotOauth.code==='test-code'&&!window.gotOauth.error?1:0", 20);
+            android.util.Log.i("InAppTest", p + " came back");
         }
         js("HL_APP.oauth('google');1");
         Thread.sleep(12000);
