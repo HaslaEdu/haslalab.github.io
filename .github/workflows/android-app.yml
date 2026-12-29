@@ -81,7 +81,7 @@ jobs:
           ./gradlew --no-daemon bundleRelease assembleDebug
       - name: Test on an emulator
         if: inputs.device_test
-        timeout-minutes: 15
+        timeout-minutes: 30
         working-directory: app/android
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -92,13 +92,21 @@ jobs:
           IMG="system-images;android-34;google_apis;x86_64"
           (yes || true) | sdkmanager "$IMG" emulator platform-tools > /dev/null
           echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6
-          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$RUNNER_TEMP/emu.log" 2>&1 &
-          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -40 "$RUNNER_TEMP/emu.log"; cp "$RUNNER_TEMP/emu.log" "$RUNNER_TEMP/shots/"; exit 1; }
-          adb install -r app/build/outputs/apk/debug/app-debug.apk
-          adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-          timeout 420 adb shell am instrument -w org.haslalab.app.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/test.txt" || true
-          mkdir -p "$RUNNER_TEMP/shots" && timeout 60 adb exec-out run-as org.haslalab.app tar c -C files shots | tar x -C "$RUNNER_TEMP" || true
-          timeout 60 adb logcat -d > "$RUNNER_TEMP/shots/logcat.txt" || true; cp "$RUNNER_TEMP/emu.log" "$RUNNER_TEMP/shots/"; cp "$RUNNER_TEMP/test.txt" "$RUNNER_TEMP/shots/"
+          # The emulator itself crashes now and then (its software graphics). Only a run it did not finish is tried
+          # again, with other graphics; a test that failed stays failed.
+          for G in "swiftshader_indirect -feature -Vulkan" "swangle_indirect" "swiftshader_indirect"; do
+            echo "::group::emulator with $G"
+            nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu $G -memory 3072 > "$RUNNER_TEMP/emu.log" 2>&1 & E=$!
+            if timeout 180 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; then
+              adb install -r app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || true
+              timeout 420 adb shell am instrument -w org.haslalab.app.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/test.txt" || true
+              timeout 60 adb exec-out run-as org.haslalab.app tar c -C files shots | tar x -C "$RUNNER_TEMP" || true
+              timeout 60 adb logcat -d > "$RUNNER_TEMP/shots/logcat.txt" || true; cp "$RUNNER_TEMP/test.txt" "$RUNNER_TEMP/shots/"
+            fi
+            cp "$RUNNER_TEMP/emu.log" "$RUNNER_TEMP/shots/"; echo "::endgroup::"
+            if grep -qE "^OK \(|^Tests run" "$RUNNER_TEMP/test.txt"; then break; fi
+            kill -9 $E 2>/dev/null || true; adb kill-server || true; sleep 3
+          done
           grep -q "^OK (" "$RUNNER_TEMP/test.txt"
       - uses: actions/upload-artifact@v4
         if: always() && inputs.device_test
