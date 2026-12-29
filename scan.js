@@ -646,15 +646,17 @@
      statements), and the book's own number the reader printed (4.37) is sent apart so the bank can match it */
   /* a long problem's task is searched with what its page says around it: the paper and number in the heading and the
      setup the tasks share (scan-samples.js page). One more try when the bank's server is busy for a moment. */
-  async function textSearch(text, label, turn = 0) {
-    const pg = {}; for (const k of ['contest', 'year', 'code', 'title']) if (page && typeof page[k] === 'string' && page[k]) pg[k] = page[k].slice(0, 160);
-    const setup = page && typeof page.setup === 'string' && page.setup.length > 20 ? page.setup.slice(0, 1200) : '';
+  async function textSearch(text, label, turn = 0, bare = false) {
+    const pg = {}; for (const k of ['contest', 'year', 'code', 'title']) if (!bare && page && typeof page[k] === 'string' && page[k]) pg[k] = page[k].slice(0, 160);
+    const setup = !bare && page && typeof page.setup === 'string' && page.setup.length > 20 ? page.setup.slice(0, 1200) : '';
     try {
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
       const headers = {'Content-Type': 'application/json'}; if (token()) headers.Authorization = 'Bearer ' + token();
       const r = await fetch(API, {method: 'POST', headers, body: JSON.stringify({text: text.slice(0, 3000), lang: bankLang(), limit: 8, ...(label ? {label: String(label).slice(0, 24)} : {}), ...(setup ? {context: setup} : {}), ...(Object.keys(pg).length ? {page: pg} : {})}), credentials: 'omit', cache: 'no-store', signal: ac.signal});
       clearTimeout(to);
-      if (r.status >= 500 && turn < 2) { await sleep(500 + 700 * turn); return textSearch(text, label, turn + 1); }
+      if (r.status >= 500 && turn < 2) { await sleep(500 + 700 * turn); return textSearch(text, label, turn + 1, bare); }
+      /* a server from before the page's heading was sent refuses it: the text alone, then */
+      if (r.status === 400 && (setup || Object.keys(pg).length)) return textSearch(text, label, turn, true);
       const data = await r.json().catch(() => ({}));
       return r.ok ? {data: {...data, recognized_text: text}} : {err: 'fail'};
     } catch (e) { return {err: 'fail'}; }
