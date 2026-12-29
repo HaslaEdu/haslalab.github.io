@@ -495,3 +495,35 @@ test('a textbook photo finds its own problem: the book number is a label, partic
   assert.equal(r.items[0].id,Q3,'the number alone finds the book\'s own problem');
   assert.equal((await f.call('/identify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,label:{}})})).status,400);
 });
+
+test('one task of a long contest problem finds the whole problem, by its passage or by the paper its page names',async t=>{
+  const f=fixture(t),filler=Array.from({length:60},(_,i)=>`Part ${i} describes a satellite in orbit ${i} and asks for its period with drag coefficient ${i*3}.`).join('\n\n');
+  const task='A.7 Determine the critical magnetic field above which the electrons emitted by the cathode no longer reach the coaxial anode.';
+  const set=(id,text,num)=>f.index.prepare('UPDATE bank_search_documents SET text=?,search_text=?,original_number=? WHERE question_id=? AND language=?').run(text,problemBankIndexText(text),num,id,'en');
+  set(Q1,filler+'\n\nThe magnetron has a cylindrical cathode.\n\n'+task+'\n\n'+filler,'2');set(Q3,filler,'3');
+  f.index.prepare('INSERT INTO bank_question_catalogue VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(Q1,S1,'contest','ipho',2019,null,'theory','T2','Magnetron',null,'physics','ipho/2019/0/2',sha(statement),sha('meta'),'now');
+  const post=body=>f.call('/identify',{user:null,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:'en',...body})}),ask=async body=>{const r=await post(body);assert.equal(r.status,200);return r.json();};
+  let r=await ask({text:task.replace('critical','critcal')});
+  assert.equal(r.items[0].id,Q1);assert.ok(r.items[0].match>0.85,'the passage deep in the statement counts: '+r.items[0].match);
+  assert.match(r.items[0].snippet,/^… .*critical magnetic field/s,'the card shows that passage');
+  assert.ok(r.items.slice(1).every(x=>x.match<0.45),'the others read apart');
+  assert.ok(!JSON.stringify(r).includes(filler),'the whole statement is not sent');
+  /* a task in a language the bank does not have: the heading alone leads to it */
+  r=await ask({text:'アノードに到達しなくなる臨界磁場を求めよ。',page:{contest:'IPhO 2019',year:'2019',code:'Q2-3'}});
+  assert.equal(r.items[0].id,Q1);assert.equal(r.items[0].page_match,true);
+  r=await ask({text:'アノードに到達しなくなる臨界磁場を求めよ。',page:{contest:'IPhO 2019',code:'Q3-1'}});
+  assert.ok(!r.items.some(x=>x.page_match),'another number of the same paper is no match');
+  /* a short task leans on the page's setup */
+  r=await ask({text:'Find the field.',context:'The magnetron has a cylindrical cathode. The electrons emitted by the cathode reach the coaxial anode.'});
+  assert.equal(r.items[0].id,Q1);
+  for(const bad of [{context:5},{page:[]},{page:'x'},{context:'x'.repeat(3001)}])assert.equal((await post({text:task,...bad})).status,400);
+});
+
+test('a read the database drops for a moment is asked again; a real fault is not',async t=>{
+  const f=fixture(t),db=f.env.BANK_SEARCH,prepare=db.prepare.bind(db);let drop=2,tries=0;
+  db.prepare=sql=>{const s=prepare(sql);return {bind(...a){const b=s.bind(...a),all=b.all;b.all=async()=>{if(/MATCH/.test(sql)){tries++;if(drop-->0)throw Error('D1_ERROR: Network connection lost.');}return all();};return b;}};};
+  assert.equal((await f.call('/search?lang=en&q=block+acceleration')).status,200);assert.equal(tries,3);
+  const log=console.error;console.error=()=>{};
+  try{db.prepare=()=>({bind:()=>({async all(){tries++;throw Error('no such column: x');}})});tries=0;
+    const r=await f.call('/search?lang=en&q=block');assert.equal(r.status,503);assert.doesNotMatch(await r.text(),/column/);}finally{console.error=log;}
+});

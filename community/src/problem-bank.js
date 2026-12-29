@@ -2,6 +2,7 @@
 // existing adapter; this module has no provider credentials or model implementation.
 // The dedicated search database contains canonical statement drafts, not solutions.
 import {BANK_CATALOGUE_SCHEMA,BANK_DISCIPLINES,BANK_SOURCE_KINDS,BANK_PAPER_TYPES,catalogueFields,safeBankCatalogue,sourceKind,encodeSourceCursor,decodeSourceCursor,naturalProblemKey} from './problem-bank-catalogue.js';
+import {problemMatch,passageOf,pageClue,sameProblem} from './problem-match.js';
 import {BANK_SUBJECTS,BANK_FACETS_SCHEMA,difficultyInfo,starsFromRubric,recommendProblems,BANK_METHOD,ratingFromStars,RATING_MIN,RATING_MAX} from './problem-bank-model.js';
 import {BANK_SOURCE_ALIASES,BANK_SOURCE_MEMBERS,BANK_RETAINED_SOURCE_QUESTIONS,BANK_QUESTION_ALIASES,BANK_QUESTION_VARIANTS} from './problem-bank-source-aliases.js';
 export const PROBLEM_BANK_SEARCH_SCHEMA = `
@@ -66,8 +67,17 @@ const fail = (status, code) => { throw new BankError(status, code); };
 const json = (body,status=200) => new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});
 const parse = (value,fallback={}) => { try { return typeof value==='string'?JSON.parse(value):value??fallback; } catch { return fallback; } };
 const array = value => { const x=parse(value,[]); return Array.isArray(x)?x:[]; };
-const rows = async (db,sql,args=[]) => (await db.prepare(sql).bind(...args).all()).results ?? [];
-const first = async (db,sql,args=[]) => db.prepare(sql).bind(...args).first();
+/* D1 now and then drops a read when several searches arrive at once (network lost, overloaded, reset). A read may be
+   asked again, so it is, twice, after a short pause; the reason goes to the Worker's own log, never to the reader. */
+const TRANSIENT=/network connection lost|overloaded|timeout|timed out|storage caused object to be reset|reset because|internal error|too many requests|cannot resolve d1|please retry/i;
+async function again(read){
+  for(let turn=0;;turn++)try{return await read();}catch(e){
+    if(turn>=2||!TRANSIENT.test(String(e?.message??e)))throw e;
+    await new Promise(ok=>setTimeout(ok,120*(turn+1)+Math.random()*120));
+  }
+}
+const rows = async (db,sql,args=[]) => (await again(()=>db.prepare(sql).bind(...args).all())).results ?? [];
+const first = async (db,sql,args=[]) => /^\s*(?:SELECT|WITH)\b/i.test(sql)?again(()=>db.prepare(sql).bind(...args).first()):db.prepare(sql).bind(...args).first();
 const binding = (env,key) => env[key]?.prepare ? env[key] : fail(503,'problem_bank_unavailable');
 const routeDb = (env,name) => DATABASES[name] ? binding(env,DATABASES[name]) : fail(503,'problem_bank_route_unavailable');
 const validId = (id,pattern,code='invalid_id') => pattern.test(id??'') ? id : fail(400,code);
@@ -397,7 +407,9 @@ async function questionContext(env,id,lang,{depth,limit},user,scope=null) {
     unavailable_links:graph.unavailable,depth_limit:depth,context_limit:limit,...PRIVATE};
 }
 
-async function search(env,text,opts,{exclude=null,label=''}={}) {
+/* a result's whole statement, for the comparison in identify; a symbol, so it never reaches the answer */
+const FULL=Symbol('full text');
+async function search(env,text,opts,{exclude=null,label='',keepText=false}={}) {
   const db=binding(env,'BANK_SEARCH'),query=ftsQuery(text,label),args=[],where=['d.language=?']; args.push(opts.lang);
   if(query&&opts.cursor)fail(400,'invalid_cursor');
   if(opts.cursor&&opts.offset)fail(400,'invalid_pagination');
@@ -416,8 +428,13 @@ async function search(env,text,opts,{exclude=null,label=''}={}) {
   else if(opts.cursor){where.push('d.question_id>?');args.push(opts.cursor);}
   if(exclude){where.push('d.question_id!=?');args.push(exclude);}
   const cap=query?Math.min(430,opts.offset+opts.limit+100):opts.offset+opts.limit+1;
-  let sql=`SELECT d.question_id,d.source_id,d.locator,d.original_number,d.chapter,${facets?'COALESCE(f.subjects_json,d.subjects_json)':'d.subjects_json'} AS subjects_json,d.level,d.language,d.source_title,d.review_status,d.unresolved_source,d.text_sha256,substr(d.text,1,${opts.summary&&!query?500:12000}) AS text${facets?',f.stars,f.rating,f.difficulty_status,f.confidence,f.reason_codes_json,f.collection':''}${catalogue?',c.source_kind,c.competition,c.year,c.round,c.problem_type,c.problem_code,c.title_en,c.title_ko,c.discipline,'+SOURCE_ORDER_SQL+' AS sort_key':''}`;
-  if(query){sql+=`,bm25(bank_search_fts) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d.id=bank_search_fts.rowid ${join} WHERE bank_search_fts MATCH ? AND `;args.unshift(query);}
+  let sql=`SELECT d.question_id,d.source_id,d.locator,d.original_number,d.chapter,${facets?'COALESCE(f.subjects_json,d.subjects_json)':'d.subjects_json'} AS subjects_json,d.level,d.language,d.source_title,d.review_status,d.unresolved_source,d.text_sha256,substr(d.text,1,${keepText?28000:opts.summary&&!query?500:12000}) AS text${facets?',f.stars,f.rating,f.difficulty_status,f.confidence,f.reason_codes_json,f.collection':''}${catalogue?',c.source_kind,c.competition,c.year,c.round,c.problem_type,c.problem_code,c.title_en,c.title_ko,c.discipline,'+SOURCE_ORDER_SQL+' AS sort_key':''}`;
+  /* a photographed statement's words touch up to 50,000 rows. They are ranked in the index first, and only the best are
+     joined to their documents. A narrow filter may keep few of the best, so a filtered search ranks them all. */
+  const narrow=!!(opts.source||opts.competition||opts.year||opts.type||opts.kind||opts.collection||opts.subject||opts.stars||opts.ratingMin!=null||opts.ratingMax!=null||(opts.chapter!==null&&opts.chapter!==undefined));
+  const ranked=narrow?'bank_search_fts':'(SELECT rowid AS rowid,bm25(bank_search_fts) AS fts_rank FROM bank_search_fts WHERE bank_search_fts MATCH ? ORDER BY fts_rank LIMIT 1500) bank_search_fts';
+  if(query){sql+=narrow?`,bm25(bank_search_fts) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d.id=bank_search_fts.rowid ${join} WHERE bank_search_fts MATCH ? AND `
+    :`,bank_search_fts.fts_rank AS fts_rank FROM ${ranked} CROSS JOIN bank_search_documents d ON d.id=bank_search_fts.rowid ${join} WHERE `;args.unshift(query);}
   else sql+=`,0 AS fts_rank FROM bank_search_documents d ${join} WHERE `;
   sql+=where.join(' AND ')+(query?' ORDER BY fts_rank,d.question_id':opts.sort==='source'?' ORDER BY sort_key,d.question_id':' ORDER BY d.question_id')+' LIMIT ?';args.push(cap);
   const candidates=await rows(db,sql,args),f=features(text,label);
@@ -425,7 +442,7 @@ async function search(env,text,opts,{exclude=null,label=''}={}) {
      by statements that merely mention the number (index bank_search_number) */
   if(query&&f.label&&!opts.offset){
     const have=new Set(candidates.map(x=>x.question_id)),nums=[f.label,'P'+f.label,f.label.replace(/\./g,'-')];
-    const lsql=sql.replace(/,bm25\(bank_search_fts\) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d\.id=bank_search_fts\.rowid /,',0 AS fts_rank FROM bank_search_documents d ')
+    const lsql=sql.replace(narrow?',bm25(bank_search_fts) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d.id=bank_search_fts.rowid ':`,bank_search_fts.fts_rank AS fts_rank FROM ${ranked} CROSS JOIN bank_search_documents d ON d.id=bank_search_fts.rowid `,',0 AS fts_rank FROM bank_search_documents d ')
       .replace('bank_search_fts MATCH ? AND ','').replace(/ ORDER BY fts_rank,d\.question_id LIMIT \?$/,` AND d.original_number IN (?,?,?) LIMIT 40`);
     if(lsql!==sql)for(const x of await rows(db,lsql,[...args.slice(1,-1),...nums]))if(!have.has(x.question_id)){have.add(x.question_id);candidates.push(x);}
   }
@@ -439,7 +456,7 @@ async function search(env,text,opts,{exclude=null,label=''}={}) {
     let wm=0;for(const t of f.words)if(w.has(t)||(hangulPrefix(t)&&ws.some(word=>word.startsWith(t))))wm+=wordWeight(t);
     const labelMatch=!!f.label&&labelKey(x.original_number)===f.label;
     const score=query?Number((4*Math.max(0,Math.min(1,Number(x.fts_rank||0)/best))+7*(wTotal?wm/wTotal:0)+(f.numeric.length?Math.min(4,1.5*Math.min(3,f.numeric.length))*nm/f.numeric.length:0)+(labelMatch?6:0)).toFixed(6)):0;
-    return {id:x.question_id,source_id:x.source_id,display_source_id:canonicalSource(x.source_id),...variantInfo(x.question_id,opts.lang),source_title:x.source_title,locator:x.locator,original_number:x.original_number,chapter:x.chapter,subjects:array(x.subjects_json),level:x.level,language:x.language,snippet:x.text.slice(0,360),score,matched_numeric_factors:nm,label_match:labelMatch,review_status:x.review_status,unresolved_source:!!x.unresolved_source,text_sha256:x.text_sha256,...facetInfo(x),...catalogueFields({kind:x.source_kind,competition:x.competition,year:x.year,round:x.round,problem_type:x.problem_type,problem_code:x.problem_code,title_en:x.title_en,title_ko:x.title_ko,discipline:x.discipline}),...PRIVATE};
+    return {id:x.question_id,source_id:x.source_id,display_source_id:canonicalSource(x.source_id),...variantInfo(x.question_id,opts.lang),source_title:x.source_title,locator:x.locator,original_number:x.original_number,chapter:x.chapter,subjects:array(x.subjects_json),level:x.level,language:x.language,snippet:x.text.slice(0,360),...(keepText?{[FULL]:x.text}:{}),score,matched_numeric_factors:nm,label_match:labelMatch,review_status:x.review_status,unresolved_source:!!x.unresolved_source,text_sha256:x.text_sha256,...facetInfo(x),...catalogueFields({kind:x.source_kind,competition:x.competition,year:x.year,round:x.round,problem_type:x.problem_type,problem_code:x.problem_code,title_en:x.title_en,title_ko:x.title_ko,discipline:x.discipline}),...PRIVATE};
   });if(query)scored.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
   // Search rows are derived data. Only current registry routes admit results.
   const sources=[...new Set(scored.flatMap(x=>[x.source_id,canonicalSource(x.source_id)]))];
@@ -480,8 +497,9 @@ async function identifyInput(req,ocr,scope=null) {
   const type=req.headers.get('content-type')??'';
   if(/^application\/json(?:\s*;|\s*$)/i.test(type)) {
     const body=identifyBodyScope(await boundedJson(req),scope);
-    if(Object.keys(body).some(k=>!['text','label','lang','subject','source','collection','stars','kind','competition','year','type','limit'].includes(k)))fail(400,'text_identification_only');
+    if(Object.keys(body).some(k=>!['text','label','context','page','lang','subject','source','collection','stars','kind','competition','year','type','limit'].includes(k)))fail(400,'text_identification_only');
     if(body.label!=null&&(typeof body.label!=='string'||body.label.length>24))fail(400,'invalid_identification_text');
+    if(body.context!=null&&(typeof body.context!=='string'||body.context.length>3000)||body.page!=null&&(typeof body.page!=='object'||Array.isArray(body.page)))fail(400,'invalid_identification_text');
     if(typeof body.text!=='string'||body.text.trim().length<5||body.text.length>12000||body.text.includes('\0'))fail(400,'invalid_identification_text');
     return {body,text:body.text,ocr_used:false};
   }
@@ -639,7 +657,11 @@ export async function problemBankRoute(req,env,url,{user,ocr,member=false}={}) {
       const input=await identifyInput(req,ocr,opts),{body}=input;
       const params=new URLSearchParams();for(const k of ['lang','subject','source','collection','stars','kind','competition','year','type','limit'])if(body[k]!=null)params.set(k,String(body[k]));
       const preferred=options(params),other=preferred.lang==='ko'?'en':'ko',label=typeof body.label==='string'?body.label.slice(0,24):'';
-      const results=await Promise.all([search(env,input.text,preferred,{label}),search(env,input.text,{...preferred,lang:other},{label})]);
+      /* one task of a long problem says little by itself ("Find the pressure."): the page's setup text searches with it */
+      const context=typeof body.context==='string'?body.context:'',asked=context&&input.text.length<220?input.text+'\n'+context.slice(0,700):input.text,clue=pageClue(body.page),wide={...preferred,limit:Math.max(16,preferred.limit)};
+      const results=await Promise.all([search(env,asked,wide,{label,keepText:true}),search(env,asked,{...wide,lang:other},{label,keepText:true}),
+        /* the paper the page names (IPhO 2019), whatever its words are */
+        ...(clue?.year&&!body.competition&&!body.source?[search(env,'',{...wide,competition:clue.competition,year:clue.year,limit:30},{keepText:true}).catch(()=>({items:[]}))]:[])]);
       /* a Korean photo matched against the English statements shares only symbols and values with them: the side
          whose script the text is written in is trusted, the other is kept for a statement the bank has in one
          language only, at a discount */
@@ -651,8 +673,15 @@ export async function problemBankRoute(req,env,url,{user,ocr,member=false}={}) {
         const old=combined.get(item.id);
         if(!old||item.score>old.score||(item.score===old.score&&item.language===preferred.lang))combined.set(item.id,item);
       }
-      const all=[...combined.values()].sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)),items=all.slice(0,preferred.limit);
-      return json({...results[0],items,candidates:items,recognized_text:input.text,requested_language:preferred.lang,searched_languages:[preferred.lang,other],has_more:all.length>preferred.limit||results.some(r=>r.has_more),ocr_used:input.ocr_used,ocr_confidence:input.ocr_confidence??null,identification_status:'candidates_only',automatic_match_confirmed:false});
+      /* the order: how much of the photographed text stands together somewhere in the statement (problem-match.js), then
+         the paper and the number the page prints, then the search's own score */
+      const top=Math.max(1e-9,...[...combined.values()].map(x=>x.score));
+      const all=[...combined.values()].map(x=>{
+        const full=x[FULL]??x.snippet,hit=problemMatch(input.text,context,full),same=sameProblem(clue,x),{[FULL]:_,...item}=x;
+        const match=same===2?Math.max(hit.match,0.88):hit.match;
+        return {rank:match+(same===2?0.4:same===1?0.08:0)+(x.label_match?0.1:0)+0.15*x.score/top,item:{...item,snippet:passageOf(full,hit.match>=0.4?hit:null),match,...(same===2?{page_match:true}:{})}};
+      }).sort((a,b)=>b.rank-a.rank||b.item.score-a.item.score||a.item.id.localeCompare(b.item.id)).map(x=>x.item),items=all.slice(0,preferred.limit);
+      return json({...results[0],items,candidates:items,limit:preferred.limit,recognized_text:input.text,requested_language:preferred.lang,searched_languages:[preferred.lang,other],has_more:all.length>preferred.limit||results.slice(0,2).some(r=>r.has_more),ocr_used:input.ocr_used,ocr_confidence:input.ocr_confidence??null,identification_status:'candidates_only',automatic_match_confirmed:false});
     }
     const write=suffix.match(/^\/questions\/([^/]+)\/(feedback|difficulty-review)$/);
     if(req.method==='POST'&&write){validId(write[1],QID);return json(await (write[2]==='feedback'?writeFeedback(req,env,write[1],user,opts):reviewDifficulty(req,env,write[1],user,opts)));}
@@ -728,6 +757,7 @@ export async function problemBankRoute(req,env,url,{user,ocr,member=false}={}) {
   } catch(error) {
     if(error instanceof BankError)return json({error:error.code,...PRIVATE},error.status);
     // Never expose SQL, private filesystem paths, provider messages or credentials.
+    console.error('problem bank',url.pathname.slice(0,80),String(error?.message??error).slice(0,160));
     return json({error:'problem_bank_unavailable',...PRIVATE},503);
   }
 }

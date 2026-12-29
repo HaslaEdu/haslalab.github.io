@@ -18,7 +18,7 @@
 (() => {
   'use strict';
   const API = 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/identify';
-  const MAX_SIDE = 2600, MIN_CROP = 48, WAIT_MIN = 2200, MIN_SIM = 30;
+  const MAX_SIDE = 2600, MIN_CROP = 48, WAIT_MIN = 2200, MIN_SIM = 30, MIN_WHOLE = 45;
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
   /* the site's language (site-i18n.js: ko en es fr de pt ru ja zh vi id hi bn ar). The problem bank keeps Korean and
      English texts, so its search runs in Korean for Korean and in English otherwise; a question to a tutor keeps the
@@ -187,7 +187,7 @@
   let shotJob = null;
   let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
   /* what the server's reader found on this photo: [{box, label, text}] (null while it reads or when it could not), and the kept sample's id */
-  let probs = null, locJob = null, sampleP = null, multi = null, locLimited = false, capturing = false;
+  let probs = null, page = null, locJob = null, sampleP = null, multi = null, locLimited = false, capturing = false;
 
   function build() {
     if (root) return;
@@ -228,7 +228,7 @@
     }, fail);
   }
   function cameraView() {
-    stopCam(); photo = null; crop = null; probs = null; locJob = null; sampleP = null; shotJob = null; dark();
+    stopCam(); photo = null; crop = null; probs = null; page = null; locJob = null; sampleP = null; shotJob = null; dark();
     const nc = nativeCam(); if (nc) { nativeView(nc); return; }
     root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p>
@@ -414,7 +414,7 @@
     const s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    photo = c; probs = null; sampleP = null; multi = null; locLimited = false;
+    photo = c; probs = null; page = null; sampleP = null; multi = null; locLimited = false;
     try { crop = autoCrop(c, focusY); } catch (e) { crop = null; }
     cropView();
     locate(focusY);
@@ -443,7 +443,7 @@
       if (r && r.limited) { locLimited = true; return; }
       const list = r && Array.isArray(r.problems) ? r.problems.filter(x => x && x.box && typeof x.text === 'string') : [];
       if (!list.length) return;
-      probs = grow(list);
+      probs = grow(list); page = r.page && typeof r.page === 'object' ? r.page : null;
       if (!crop || !crop.moved) {
         const fy = focusY, d = b => fy < b.y ? b.y - fy : fy > b.y + b.h ? fy - b.y - b.h : 0;
         pick([...list].sort((a, b) => d(a.box) - d(b.box))[0]);
@@ -473,7 +473,7 @@
   }
   function pick(pb) {
     if (!pb) return;
-    crop = {...pb.box, view: crop && crop.view, text: pb.text, label: pb.label};
+    crop = {...pb.box, view: crop && crop.view, text: pb.text, label: pb.label, figure: pb.figure};
     drawProbs(); placeCrop && placeCrop();
   }
   let placeCrop = null, stageWatch = null;
@@ -644,27 +644,64 @@
   /* a problem the reader already transcribed: searched by its text (no second reading, no photo allowance spent) */
   /* signed in, the search also sees the members-only textbooks (Halliday, Savchenko, …: a quarter of the Korean
      statements), and the book's own number the reader printed (4.37) is sent apart so the bank can match it */
-  async function textSearch(text, label) {
+  /* a long problem's task is searched with what its page says around it: the paper and number in the heading and the
+     setup the tasks share (scan-samples.js page). One more try when the bank's server is busy for a moment. */
+  async function textSearch(text, label, turn = 0) {
+    const pg = {}; for (const k of ['contest', 'year', 'code', 'title']) if (page && typeof page[k] === 'string' && page[k]) pg[k] = page[k].slice(0, 160);
+    const setup = page && typeof page.setup === 'string' && page.setup.length > 20 ? page.setup.slice(0, 1200) : '';
     try {
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
       const headers = {'Content-Type': 'application/json'}; if (token()) headers.Authorization = 'Bearer ' + token();
-      const r = await fetch(API, {method: 'POST', headers, body: JSON.stringify({text: text.slice(0, 3000), lang: bankLang(), limit: 8, ...(label ? {label: String(label).slice(0, 24)} : {})}), credentials: 'omit', cache: 'no-store', signal: ac.signal});
+      const r = await fetch(API, {method: 'POST', headers, body: JSON.stringify({text: text.slice(0, 3000), lang: bankLang(), limit: 8, ...(label ? {label: String(label).slice(0, 24)} : {}), ...(setup ? {context: setup} : {}), ...(Object.keys(pg).length ? {page: pg} : {})}), credentials: 'omit', cache: 'no-store', signal: ac.signal});
       clearTimeout(to);
+      if (r.status >= 500 && turn < 2) { await sleep(500 + 700 * turn); return textSearch(text, label, turn + 1); }
       const data = await r.json().catch(() => ({}));
       return r.ok ? {data: {...data, recognized_text: text}} : {err: 'fail'};
     } catch (e) { return {err: 'fail'}; }
   }
+  const raw = data => data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
   const matches = (data, text) => {
-    const items = data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
+    const items = raw(data);
+    /* the bank held the text against every passage of the whole statement (community/src/problem-match.js): the same
+       problem reads 88 % and more there, another one about 26 %, hardly ever over 41 % */
+    const whole = items.some(x => typeof x.match === 'number'), least = whole ? MIN_WHOLE : MIN_SIM;
+    for (const x of items) if (typeof x.match === 'number') x.near = Math.round(Math.min(0.99, x.match) * 100);
     for (const x of items) x.sim = Math.round(Math.min(0.99, similarity(text, x.snippet || x.text || '')) * 100);
     /* the bank always answers with its nearest few, even for a problem it does not have (a textbook's 문제 4.37 came
        back as "Fig. 4.37" of another book, a rope on a floor, Earth's rotation, all under 5 %); the same problem reads
        57–92 % and a closely related one 45–60 %, so under MIN_SIM nothing is shown and the page says none was found */
     /* the same book number with a statement that agrees in part (a textbook's own translation words it otherwise than
        the bank's: 공/구, 전위/퍼텐셜) is the same problem */
-    for (const x of items) if (x.label_match && x.sim >= 12) x.sim = Math.max(x.sim, 86);
-    return items.filter(x => x.sim >= MIN_SIM).sort((a, b) => b.sim - a.sim || (b.score || 0) - (a.score || 0));
+    for (const x of items) {
+      const agrees = x.label_match && x.sim >= 12 && (x.near === undefined || x.near >= 30);
+      if (x.near !== undefined) x.sim = x.near;
+      if (agrees) x.sim = Math.max(x.sim, 86);
+    }
+    return items.filter(x => x.sim >= least).sort((a, b) => !!b.page_match - !!a.page_match || b.sim - a.sim || (b.score || 0) - (a.score || 0));
   };
+  /* the last look (community /scan/match): when the text alone does not settle it (nothing reads as the same problem, or
+     two do), a small model holds the photo against the best five. It names the same problem even when a translation words
+     it otherwise, and keeps the ones that practise the same idea as 비슷한 문제. No answer in 9 s: the text's order stays. */
+  const settled = items => items.length > 0 && items[0].sim >= 86 && !(items[1] && items[1].sim >= 80 && items[1].sim > items[0].sim - 6 && !(items[0].page_match || items[0].label_match));
+  async function lastLook(data, text, items, extra) {
+    const five = [...items, ...raw(data).filter(x => !items.includes(x))].slice(0, 5);
+    if (!five.length || settled(items) || !token() || typeof cmApi !== 'function') return items;
+    const id = await Promise.race([Promise.resolve(extra.sample), sleep(1500)]).catch(() => null);
+    const r = await Promise.race([cmApi('POST', '/scan/match', {sample: Number(id) || 0, text: text.slice(0, 2000), label: String(extra.label || ''), context: page && page.setup || '', figure: extra.figure || '',
+      candidates: five.map(x => ({id: x.id, title: [x.source_title, x.original_number].filter(Boolean).join(' · ').slice(0, 160), text: String(x.snippet || '').slice(0, 900)}))}).catch(() => null), sleep(9000)]);
+    const v = r && r.verdict; if (!v) return items;
+    const order = [v.same, ...(v.similar || [])].filter(Boolean);
+    const kept = five.filter(x => order.includes(x.id) || items.includes(x));
+    for (const x of kept) { x.same = x.id === v.same; x.looked = true; }
+    const at = x => { const i = order.indexOf(x.id); return i < 0 ? 99 : i; };
+    return kept.sort((a, b) => at(a) - at(b) || b.sim - a.sim);
+  }
+  /* the bank's statements mark headings and task numbers with **: the card is plain text */
+  const plain = s => String(s || '').replace(/\*\*/g, '').replace(/^#{1,4} /gm, '');
+  const isSame = x => x.looked ? x.same : x.sim >= 85;
+  /* a match the model saw but the letters do not show has no percentage to give */
+  const simText = x => x.looked && x.sim < MIN_WHOLE ? '' : `${esc(t().sim)} ${x.sim}%`;
+
   /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
   function grams(s) {
@@ -724,11 +761,12 @@
     if (job !== busy) return clearInterval(creep);
     if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); if (!text.replace(/\s/g, '')) err = 'unread'; }
     else if (!err) err = srv.err === 'limit' ? 'limit' : 'fail';
+    let items = matches(data, text);
+    if (data && !err) items = await lastLook(data, text, items, {sample, label: crop && crop.label, figure: known && crop.figure});
     if (job !== busy) return clearInterval(creep);
     const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     clearInterval(creep);
     if (job !== busy || root.hidden) return;
-    const items = matches(data, text);
     if (sample) noteSample(sample, {...(known ? {} : {ocr_text: text, ocr_model: 'gemini'}), ...(crop && crop.label ? {label: crop.label} : {}), results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
     last = {canvas, blob, text, items, err, sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
     resultView();
@@ -746,7 +784,9 @@
     waitView(); progress(20, t().searching);
     const sample = saveSample();
     let done = 0;
-    const res = await Promise.all(list.map(pb => textSearch(pb.text, pb.label).then(r => { done++; progress(20 + 70 * done / list.length); return r; })));
+    /* two at a time: eight searches at once were more than the bank's server answered */
+    const res = []; let next = 0;
+    await Promise.all([0, 1].map(async () => { while (next < list.length) { const i = next++; res[i] = await textSearch(list[i].text, list[i].label); done++; progress(20 + 70 * done / list.length); } }));
     const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     if (job !== busy || root.hidden) return;
     multi = list.map((pb, i) => {
@@ -760,8 +800,8 @@
     root.classList.add('light'); last = null;
     const secs = multi.map((m, i) => `<section class="hlsc-mp"><div class="hlsc-mph"><b>${esc(t().problemN(m.label))}</b><button type="button" class="hlsc-link" data-a="one" data-i="${i}">${esc(t().more)} ›</button></div>
       <button type="button" class="hlsc-shotimg" data-a="one" data-i="${i}"><img src="${m.img}" alt=""></button>
-      ${m.items.length ? m.items.slice(0, 2).map(x => `<a class="hlsc-card hlsc-item" href="#/learn/physics/search?${esc(new URLSearchParams({q: m.text.replace(/\s+/g, ' ').trim().slice(0, 180), open: x.id}))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(String(x.snippet || '').slice(0, 300))}</div>
-        <div class="meta"><b>${esc(x.sim >= 85 ? t().same : t().similar)}</b><span>${esc(t().sim)} ${x.sim}%</span><span class="go">${esc(t().open)} ›</span></div></a>`).join('') : `<p class="hlsc-n">${esc(m.err ? t().fail : t().noneShort)}</p>`}</section>`).join('');
+      ${m.items.length ? m.items.slice(0, 2).map(x => `<a class="hlsc-card hlsc-item" href="#/learn/physics/search?${esc(new URLSearchParams({q: m.text.replace(/\s+/g, ' ').trim().slice(0, 180), open: x.id}))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(plain(x.snippet).slice(0, 300))}</div>
+        <div class="meta"><b>${esc(isSame(x) ? t().same : t().similar)}</b><span>${simText(x)}</span><span class="go">${esc(t().open)} ›</span></div></a>`).join('') : `<p class="hlsc-n">${esc(m.err ? t().fail : t().noneShort)}</p>`}</section>`).join('');
     root.innerHTML = `<div class="hlsc-head">${closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
       <div class="hlsc-res"><p class="hlsc-n">${esc(t().allHead(multi.length))}</p>${secs}</div>`;
     if (typeof archiveMath === 'function') try { archiveMath(root.querySelector('.hlsc-res')); } catch (e) {}
@@ -773,9 +813,9 @@
     const L = last, q = L.text.replace(/\s+/g, ' ').trim().slice(0, 180);
     const link = id => `#/learn/physics/search?${new URLSearchParams({q, open: id})}`;
     const askCard = `<div class="hlsc-card hlsc-ask"><p>${esc(t().askQ)}<b>${esc(t().askQ2)}</b></p><button type="button" class="hlsc-btn pri" data-a="ask">${esc(t().askBtn)}</button><small>${I.badge}${esc(t().askBadge)}</small></div>`;
-    const found = L.items.map(x => `<a class="hlsc-card hlsc-item" href="${esc(link(x.id))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(String(x.snippet || '').slice(0, 600))}</div>
+    const found = L.items.map(x => `<a class="hlsc-card hlsc-item" href="${esc(link(x.id))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(plain(x.snippet).slice(0, 600))}</div>
       <div class="src">${esc([String(x.source_title || '').slice(0, 80), x.original_number || x.locator || ''].filter(Boolean).join(' · '))}</div>
-      <div class="meta"><b>${esc(x.sim >= 85 ? t().same : t().similar)}</b><span class="bar"></span><span>${esc(t().sim)} ${x.sim}%</span><span class="go">${esc(t().open)} ›</span></div></a>`).join('');
+      <div class="meta"><b>${esc(isSame(x) ? t().same : t().similar)}</b>${simText(x) ? `<span class="bar"></span><span>${simText(x)}</span>` : ''}<span class="go">${esc(t().open)} ›</span></div></a>`).join('');
     const msg = L.err === 'limit' ? t().limit : L.err === 'unread' ? t().unreadSrv : L.err === 'login' ? t().loginFind : L.err ? t().fail : '';
     const body = L.tab === 'ai'
       ? `<div class="hlsc-card hlsc-ai"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().aiHead)}</b><p>${esc(t().aiText)}</p><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().aiBtn)}</button></div>`

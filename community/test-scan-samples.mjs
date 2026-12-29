@@ -165,3 +165,27 @@ test('history and the note: my searches only, the read text, feedback and saved;
 test('a reader that says it could not read gives no problem', () => {
   assert.deepEqual(cleanProblems([{ box_2d: [200, 250, 830, 860], text: 'The image is too blurry to read the text or identify the problem number.' }]), []);
 });
+
+test('the reader\'s page heading and the last look are cleaned; the last look sees only the member\'s own photo', async () => {
+  const { cleanPage, cleanVerdict, createScanRouter } = await import('./src/scan-samples.js');
+  assert.equal(cleanPage({ contest: '', year: '' }), null); assert.equal(cleanPage('x'), null);
+  assert.deepEqual(cleanPage({ contest: ' IPhO 2019 ', year: 2019, code: 'Q2-3', setup: 'a'.repeat(5000) }), { contest: 'IPhO 2019', year: '2019', code: 'Q2-3', title: '', setup: 'a'.repeat(1200) });
+  const ids = [1, 2, 3].map(n => ({ id: 'q_' + String(n).repeat(64) }));
+  assert.deepEqual(cleanVerdict({ same: 2, similar: [3, 2, 9, 3] }, ids), { same: ids[1].id, similar: [ids[2].id] });
+  assert.deepEqual(cleanVerdict({ same: 0 }, ids), { same: null, similar: [] });
+  assert.equal(cleanVerdict({ same: 7 }, ids), null); assert.equal(cleanVerdict(null, ids), null);
+  const h = fixture(), id = (await (await h.req('/scan/samples', 'POST', form(), 'a')).json()).id;
+  for (const [k, v] of h.files) h.files.set(k, { arrayBuffer: async () => new Uint8Array(v).buffer });
+  class HttpError extends Error { constructor(s, c) { super(c); this.status = s; } }
+  const seen = [], limits = [];
+  const route = createScanRouter({ HttpError, needUser: u => { if (!u) throw new HttpError(401, 'login_required'); return u; }, now: () => h.at, limit: async (e, k, n) => limits.push([k, n]),
+    match: async (env, photo, q, list) => { seen.push({ photo: !!photo, q, n: list.length }); return { same: list[0].id, similar: [] }; } });
+  const env = { ...h.env, GEMINI_API_KEY: 'test' }, body = { sample: id, text: 'Find the critical field.', candidates: [...ids, { id: 'bad', text: 'x' }].map(c => ({ ...c, title: 'T', text: 'statement' })) };
+  const ask = (me, b = body, e = env) => route('/api/scan/match', 'POST', b, me, new Request('https://x/'), e);
+  await assert.rejects(ask(null), e => e.status === 401);
+  assert.equal((await ask({ id: 1, role: 'user' })).verdict.same, ids[0].id);
+  assert.deepEqual([seen[0].photo, seen[0].n, limits[0]], [true, 3, ['scan-match:1', 21]]);
+  await ask({ id: 2, role: 'user' }); assert.equal(seen[1].photo, false, 'another member\'s photo is never read');
+  assert.deepEqual(await ask({ id: 1, role: 'user' }, body, { ...env, GEMINI_API_KEY: '' }), { verdict: null });
+  await assert.rejects(ask({ id: 1, role: 'user' }, { text: 'abcdef', candidates: [] }));
+});
