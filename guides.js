@@ -37,9 +37,11 @@
       <p class="lede">${K?'처음 배우는 물리부터 입시, 올림피아드, 학부까지 단계마다 무엇을 공부하고 무엇으로 연습할지 정리했습니다. 외부 자료는 저자가 무료로 공개한 것 위주이고, 링크는 원래 사이트로 갑니다.':'What to study at each stage, from a first physics course through entrance exams and olympiads to university, and where to practise it. Outside material is mostly free from its authors; links go to their own sites.'}</p></div>${tabs||''}
       <div id="roadmap"><p class="note">${K?'불러오는 중…':'Loading…'}</p></div></div>`;
   }
+  /* India's own exam papers are listed to readers in India only */
+  const forReader=rm=>rm&&{...rm,stages:(rm.stages||[]).map(x=>({...x,resources:(x.resources||[]).filter(r=>INDIA||!/JEE/.test(r.title))}))};
   async function roadmapMount(){
     const box=document.getElementById('roadmap');if(!box)return;const K=ko();
-    let d;try{d=await get('data/roadmap.json');}catch(e){box.innerHTML=`<p class="note">${K?'로드맵을 불러오지 못했습니다.':'Could not load the roadmap.'}</p>`;return;}
+    let d;try{d=forReader(await get('data/roadmap.json'));}catch(e){box.innerHTML=`<p class="note">${K?'로드맵을 불러오지 못했습니다.':'Could not load the roadmap.'}</p>`;return;}
     if(!document.body.contains(box))return;
     const res=r=>{const u=safe(r.url);return `<li><span class="rk">${esc(pick(KIND[r.kind]||{ko:r.kind,en:r.kind},K?'ko':'en'))}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:`<b>${esc(r.title)}</b>`}${r.author?` <small>${esc(r.author)}</small>`:''}${r.free===false?` <small class="paid">${K?'유료':'paid'}</small>`:''}${pick(r,'note')?`<p>${esc(pick(r,'note'))}</p>`:''}</li>`;};
     /* a long page on a phone: a sticky row to jump to a stage (buttons, so the route never changes), and each stage
@@ -69,32 +71,65 @@
     const K=ko();
     return `<div class="shell guide courses"><div class="phead"><p class="eyebrow"><a href="#/learn">${K?'학습':'Learn'}</a> / ${K?'강좌':'Courses'}</p><h1>${K?'강좌':'Courses'}</h1>
       <p class="lede">${K?'레벨마다 단원을 공부할 순서대로 묶었습니다. 단원마다 그 레벨의 연습 문제와 개념 시뮬레이션, 계산물리 문제가 연결됩니다.':'The units of each level in the order to study them. Each unit links that level\'s practice problems, and its concept simulation and computational problem where there is one.'}</p>
-      <p class="co-soon-line">${K?'강의 영상은 아직 없습니다. 문제, 시뮬레이션, 로드맵 자료로 공부합니다.':'No video lectures yet: each course is its problems, simulations and roadmap resources.'}</p></div>
+      <p class="co-soon-line">${K?'영상 강의는 칸아카데미와 MIT가 무료로 공개한 것을 연결합니다. 하슬라랩이 만든 영상은 아직 없습니다.':'The video lectures are the free ones from Khan Academy and MIT. HaslaLab has none of its own yet.'}</p></div>
       <div id="courses"><p class="note">${K?'불러오는 중…':'Loading…'}</p></div></div>`;
   }
   async function coursesMount(){
     const box=document.getElementById('courses');if(!box)return;const K=ko();
-    let d,rm=null;try{[d,rm]=await Promise.all([get('data/courses.json'),get('data/roadmap.json').catch(()=>null)]);}catch(e){box.innerHTML=`<p class="note">${K?'강좌를 불러오지 못했습니다.':'Could not load the courses.'}</p>`;return;}
+    let d,rm=null;try{[d,rm]=await Promise.all([get('data/courses.json'),get('data/roadmap.json').then(forReader).catch(()=>null)]);}catch(e){box.innerHTML=`<p class="note">${K?'강좌를 불러오지 못했습니다.':'Could not load the courses.'}</p>`;return;}
     if(!document.body.contains(box))return;
     const P=window.HL_LEARN_PATH,unitName=u=>{const x=P?.SUBTOPICS.get(u);return x?tl(x.sub.name):u;},areaName=a=>tl(P?.AREAS.find(x=>x.key===a)?.name)||a;
     const simsOf=u=>d.sims.filter(x=>x.u===u),codeOf=u=>d.compute.filter(x=>x.u===u);
     const extra=list=>list.map(x=>`<a class="co-sim" href="#/learn/concepts?sim=${esc(x.id)}">${K?'시뮬레이션':'Simulation'}: ${esc(tl(x.name))}</a>`).join('');
     const code=list=>list.map(x=>`<a class="co-code" href="#/learn/compute?problem=${esc(x.id)}">${K?'계산물리':'Computational'}: ${esc(tl(x.name))}</a>`).join('');
-    let level=new URLSearchParams(location.hash.split('?')[1]||'').get('level');if(!LEVEL_KEY.test(level||''))level='L1';
+    /* the course the address names, else the reader's own level (picked at sign-up), else the first */
+    let level=new URLSearchParams(location.hash.split('?')[1]||'').get('level');
+    if(!LEVEL_KEY.test(level||''))try{level=localStorage.getItem('hlStudyLevel');}catch(e){}
+    if(!LEVEL_KEY.test(level||''))level='L1';
+    let tab='course';
+    /* the chapters of the concept notes, for the unit rows and the notes tab; the page does without them when they fail */
+    const notes=await get('guide/index.json').then(x=>x.chapters||[]).catch(()=>[]);if(!document.body.contains(box))return;
+    const notesOf=u=>notes.filter(x=>x.unit===u),noteHref=x=>'#/learn/guide/'+x.unit+'/'+x.slug;
+    const ART={mechanics:'<path d="M12 74L62 24M62 24h-18M62 24v18"/><circle cx="24" cy="62" r="9"/>',waves:'<path d="M4 50c8-34 18-34 26 0s18 34 26 0 18-34 26 0"/>',optics:'<path d="M44 14c14 20 14 48 0 68-14-20-14-48 0-68z"/><path d="M4 30h36l40 34M4 66h36l40-34"/>',
+      em:'<path d="M48 10L22 52h20l-6 34 28-44H44z"/>',thermal:'<path d="M36 16a8 8 0 0 1 16 0v38a16 16 0 1 1-16 0z"/><path d="M44 34v30"/>',modern:'<circle cx="44" cy="48" r="6"/><ellipse cx="44" cy="48" rx="38" ry="14"/><ellipse cx="44" cy="48" rx="38" ry="14" transform="rotate(60 44 48)"/><ellipse cx="44" cy="48" rx="38" ry="14" transform="rotate(120 44 48)"/>',
+      video:'<rect x="8" y="20" width="72" height="50" rx="8"/><path d="M37 34v22l19-11z"/>',note:'<path d="M20 12h36l14 14v58H20z"/><path d="M32 40h26M32 52h26M32 64h16"/>'};
+    const art=k=>`<svg viewBox="0 0 88 96" aria-hidden="true">${ART[k]||ART.mechanics}</svg>`;
     const paint=()=>{
       const L=d.levels.find(x=>x.key===level)||d.levels[0],n=L.key.slice(1);
-      const has=(K?L.has.ko:L.has.en)||[];
+      const has=((K?L.has.ko:L.has.en)||[]).filter(x=>INDIA||!/JEE/.test(x));   /* India's own exam is named there only */
       const groups=[];for(const u of L.units){const a=u.u.split('/')[0];let g=groups.find(x=>x.a===a);if(!g)groups.push(g={a,units:[]});g.units.push(u);}
       let i=0;
-      const unitRows=groups.map(g=>`<li class="co-area"><h3>${esc(areaName(g.a))}</h3><ol class="co-units">${g.units.map(u=>`<li><span class="co-no mono">${++i}</span><div><b>${esc(unitName(u.u))}</b>
+      const unitRows=groups.map(g=>`<li class="co-area" id="co-${esc(g.a)}"><h3>${esc(areaName(g.a))}</h3><ol class="co-units">${g.units.map(u=>`<li><span class="co-no mono">${++i}</span><div><b>${esc(unitName(u.u))}</b>
           <span class="co-meta">${K?`문제 ${u.n}개 · 단계 ${u.steps[0]}${u.steps[1]!==u.steps[0]?'–'+u.steps[1]:''}`:`${u.n} problem${u.n===1?'':'s'} · step ${u.steps[0]}${u.steps[1]!==u.steps[0]?'–'+u.steps[1]:''}`}</span>
-          <span class="co-links"><a href="#/learn/practice?mode=custom&amp;level=${L.key}&amp;unit=${esc(u.u)}">${K?'문제 풀기':'Practise'}</a>${extra(simsOf(u.u))}${code(codeOf(u.u))}</span></div></li>`).join('')}</ol></li>`).join('');
+          <span class="co-links"><a href="#/learn/practice?mode=custom&amp;level=${L.key}&amp;unit=${esc(u.u)}">${K?'문제 풀기':'Practise'}</a>${notesOf(u.u).map(x=>`<a href="${noteHref(x)}">${K?'개념 노트':'Concept note'}: ${esc(tl(x.title))}</a>`).join('')}${extra(simsOf(u.u))}${code(codeOf(u.u))}</span></div></li>`).join('')}</ol></li>`).join('');
       const areaRows=L.areas.map(x=>{const inArea=list=>list.filter(y=>y.u.startsWith(x.area+'/'));return `<li><span class="co-no mono">${++i}</span><div><b>${esc(areaName(x.area))}</b>
           <span class="co-links"><a href="#/learn/physics/search?subject=${esc(x.bank)}">${K?'교재 · 대학 문제 찾기':'Find textbook and university problems'}</a>${extra(inArea(d.sims))}${code(inArea(d.compute))}</span></div></li>`;}).join('');
       const contests=L.contests.filter(c=>c.n).map(c=>`<li><a href="#/learn/practice?mode=contest">${esc(tl(d.contestNames[c.key]))}</a> <span class="co-meta">${K?`${c.n}문제`:`${c.n} problems`}</span></li>`).join('');
       const stages=(rm?.stages||[]).filter(s=>L.roadmap.includes(s.key));
       const res=r=>{const u=safe(r.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}${r.author?` <small>${esc(r.author)}</small>`:''}</li>`;};
-      box.innerHTML=`<div class="co-tabs" role="tablist" aria-label="${K?'레벨':'Levels'}">${d.levels.map(x=>`<button type="button" role="tab" data-level="${x.key}" aria-selected="${x.key===L.key}"><span class="mono">${K?'레벨':'Level'} ${x.key.slice(1)}</span>${esc(tl(x.name))}</button>`).join('')}</div>
+      /* the portal above the course: the side menu (a computer), the banners, a panel with three tabs and the shortcuts.
+         Everything in it exists: a course is one field of the level, a lecture one of the roadmap's free courses */
+      const own=stages.flatMap(x=>(x.resources||[]).filter(y=>y.kind==='course'||y.kind==='video')),videos=[...own,...(rm?.stages||[]).filter(x=>!stages.includes(x)).flatMap(x=>(x.resources||[]).filter(y=>y.kind==='course'||y.kind==='video'))].filter((x,k,all)=>safe(x.url)&&all.findIndex(y=>y.url===x.url)===k);
+      const row=(href,k,name,sub,tag,out)=>`<li><a href="${esc(href)}"${out?' target="_blank" rel="noopener"':''}${href==='#'?` data-co-go="${esc(k)}"`:''}><i class="cx-ic cx-${esc(k)}">${art(k)}</i><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><em>${esc(tag)}</em></a></li>`;
+      const lists={
+        course:groups.map(g=>{const sum=g.units.reduce((t,u)=>t+u.n,0),sm=g.units.reduce((t,u)=>t+simsOf(u.u).length,0);
+          return row('#',g.a,`${tl(L.name)} ${areaName(g.a)}`,K?`${g.units.length}단원 · 문제 ${sum}개${sm?` · 시뮬레이션 ${sm}개`:''}`:`${g.units.length} unit${g.units.length===1?'':'s'} · ${sum} problems${sm?` · ${sm} simulation${sm===1?'':'s'}`:''}`,K?'보기':'Open');}),
+        video:videos.map(x=>row(safe(x.url),'video',x.title,`${x.author||''}${pick(x,'note')?' · '+pick(x,'note'):''}`,own.includes(x)?(K?'이 레벨':'This level'):(K?'무료':'Free'),true)),
+        note:notes.map(x=>row(noteHref(x),'note',tl(x.title),tl(x.summary),K?'읽기':'Read'))};
+      const TABS=[['course',K?'강좌':'Courses'],['video',K?'영상 강의':'Video lectures'],['note',K?'개념 노트':'Concept notes']].filter(x=>lists[x[0]].length);
+      if(!TABS.some(x=>x[0]===tab))tab=TABS[0][0];
+      const banner=(c,href,small,big,k,out)=>`<a class="cx-ban ${c}" href="${esc(href)}"${out?' target="_blank" rel="noopener"':''}><span><small>${esc(small)}</small><b>${esc(big)}</b></span>${art(k)}</a>`;
+      const QUICK=[['#/learn/practice',K?'오늘의 문제 풀기':"Today's problems"],['#/learn/roadmap',K?'로드맵: 무엇을 어떤 순서로':'Roadmap: what, in what order'],['#/learn/lab',K?'시뮬레이션으로 이해하기':'Simulations'],['#/olympiad',K?'대회 기출과 일정':'Olympiad papers and dates'],['#/classes',K?'선생님 학급 들어가기':"Join a teacher's class"]];
+      const side=(h,items)=>`<h3>${h}</h3><ul>${items.join('')}</ul>`;
+      box.innerHTML=`<div class="cx"><nav class="cx-side" aria-label="${K?'강좌 메뉴':'Course menu'}"><b class="cx-side-t">${K?'강좌':'Courses'}</b>
+          ${side(K?'레벨별 강좌':'By level',d.levels.map(x=>`<li><button type="button" data-co-level="${x.key}"${x.key===L.key?' aria-current="true"':''}>${esc(tl(x.name))}</button></li>`))}
+          ${groups.length?side(K?'분야별 강좌':'By field',groups.map(g=>`<li><button type="button" data-co-go="${esc(g.a)}">${esc(areaName(g.a))}</button></li>`)):''}
+          ${side(K?'같이 보는 자료':'Alongside',[['#/learn/guide',K?'개념 노트':'Concept notes'],['#/learn/lab',K?'시뮬레이션':'Simulations'],['#/learn/roadmap',K?'로드맵':'Roadmap'],['#/learn/physics/search',K?'문제 검색':'Problem search']].map(([h,t])=>`<li><a href="${h}">${t}</a></li>`))}</nav>
+        <div class="cx-main">
+        <div class="co-tabs" role="tablist" aria-label="${K?'레벨':'Levels'}">${d.levels.map(x=>`<button type="button" role="tab" data-level="${x.key}" aria-selected="${x.key===L.key}"><span class="mono">${K?'레벨':'Level'} ${x.key.slice(1)}</span>${esc(tl(x.name))}</button>`).join('')}</div>
+        <div class="cx-bans">${banner('a',`#/learn/practice?mode=custom&level=${L.key}`,K?'단원 순서대로, 채점은 바로':'In order, graded at once',K?`${tl(L.name)} 문제로 시작`:`Start with ${tl(L.name)}`,groups[0]?.a||'mechanics')}${videos[0]?banner('b',safe(videos[0].url),`${videos[0].author||''} · ${K?'무료 영상 강의':'free lectures'}`,videos[0].title,'video',true):''}${notes[0]?banner('c',noteHref(notes[0]),K?'유도부터 예제까지':'From derivation to example',tl(notes[0].title),'note'):''}</div>
+        <div class="cx-two"><section class="cx-panel"><div class="cx-tabs" role="tablist" aria-label="${K?'강좌와 강의':'Courses and lectures'}">${TABS.map(([k,n2])=>`<button type="button" role="tab" data-co-tab="${k}" aria-selected="${k===tab}">${n2}</button>`).join('')}</div><ul class="cx-list" tabindex="0">${lists[tab].join('')}</ul></section>
+          <ul class="cx-quick">${QUICK.map(([h,t])=>`<li><a href="${h}">${t}<i aria-hidden="true">›</i></a></li>`).join('')}</ul></div>
         <section class="co-course" aria-labelledby="coH"><h2 id="coH">${K?'레벨':'Level'} ${n} · ${esc(tl(L.name))}</h2>
           <p class="co-has">${K?'들어 있는 문제':'In the bank'}: ${has.map(esc).join(' · ')}</p>
           <p><a class="hm-go" href="#/learn/practice?mode=custom&amp;level=${L.key}">${K?'이 레벨 문제로 세트 시작':'Start a set at this level'}</a></p>
@@ -102,8 +137,10 @@
           ${L.areas.length?`<h3 class="co-h">${K?'분야 순서':'Fields in order'}</h3><p class="note">${K?'이 레벨의 교재 · 대학 문제는 문제 은행에 분야별로 있습니다.':'This level\'s textbook and university problems are in the problem bank, by field.'}</p><ol class="co-units">${areaRows}</ol>`:''}
           ${contests?`<h3 class="co-h">${K?'대회 기출':'Competition problems'}</h3><ul class="co-contests">${contests}</ul>`:''}
           ${stages.length?`<h3 class="co-h">${K?'로드맵 자료':'Roadmap resources'}</h3>${stages.map(s=>`<details class="co-rm"><summary><a href="#/learn/roadmap?stage=${esc(s.key)}">${esc(pick(s,'name')||stageName(s.key))}</a> <span class="co-meta">${K?`자료 ${(s.resources||[]).length}개`:`${(s.resources||[]).length} resources`}</span></summary><ul>${(s.resources||[]).map(res).join('')}</ul></details>`).join('')}`:''}
-        </section>`;
-      box.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;try{history.replaceState(null,'','#/learn/courses?level='+level);}catch(e){}paint();});
+        </section></div></div>`;
+      box.querySelectorAll('[data-co-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.coTab;paint();box.querySelector('[data-co-tab="'+tab+'"]')?.focus({preventScroll:true});});
+      box.querySelectorAll('[data-co-go]').forEach(b=>b.onclick=e=>{e.preventDefault();document.getElementById('co-'+b.dataset.coGo)?.scrollIntoView({block:'start',behavior:matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'});});
+      box.querySelectorAll('[data-level],[data-co-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level||b.dataset.coLevel;try{history.replaceState(null,'','#/learn/courses?level='+level);}catch(e){}paint();});
     };
     paint();
   }

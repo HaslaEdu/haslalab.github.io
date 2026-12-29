@@ -2404,3 +2404,47 @@ html[data-theme=dark] .ss-d.ss-study .ss-dt{color:#5fe39b}
 .ss-poke{margin-top:4px;border:1px solid var(--ds-line,#ddd);background:transparent;color:inherit;border-radius:14px;padding:4px 10px;font:600 12px/1.2 inherit;cursor:pointer}.ss-poke.done,.ss-poke:disabled{opacity:.5;cursor:default}
 .ss-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2a2430;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}.ss-toast.on{opacity:1;transform:translate(-50%,0)}
 .ss-scene{display:grid}.ss-scene img{grid-area:1/1;transition:opacity .5s ease}.ss-scene img.ss-fade{opacity:0}.ss-scene img.ss-fade.in{opacity:1}.ss-scene img.out{opacity:0}
+
+/* ═══════ the course page (#/learn/courses, guides.js): side menu, banners, a tabbed panel and shortcuts ═══════ */
+body.hl-site .shell.courses{max-width:1180px}
+body.hl-site .courses .phead{padding:16px 0 12px;margin:0 0 16px;border:0}body.hl-site .courses .phead h1{font-size:28px;margin:4px 0 6px}
+body.hl-site .courses .phead .lede{font-size:14.5px;line-height:1.55;margin:0}body.hl-site .courses .co-soon-line{margin-top:2px}
+body.hl-site .cx{display:grid;grid-template-columns:196px minmax(0,1fr);gap:24px;align-items:start;font-family:var(--sans)}
+body.hl-site .cx-side{display:block;position:sticky;top:84px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);overflow:hidden;padding-bottom:10px}
+body.hl-site .cx-side-t{display:block;padding:18px 16px;background:var(--accent-soft);color:var(--text);font-size:18px;text-align:center}
+body.hl-site .cx-side h3{margin:14px 16px 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}
+body.hl-site .cx-side-t+h3{border-top:0;padding-top:0}
+body.hl-site .cx-side ul{list-style:none;margin:0;padding:0 8px}
+body.hl-site .cx-side :is(a,button){display:block;width:100%;box-sizing:border-box;padding:6px 8px;border:0;border-radius:6px;background:none;color:var(--muted);font:400 14px/1.4 var(--sans);text-align:left;text-decoration:none;cursor:pointer}
+body.hl-site .cx-side :is(a,button):hover{color:var(--accent)}body.hl-site .cx-side button[aria-current]{color:var(--accent);font-weight:700}
+body.hl-site .cx-bans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+body.hl-site .cx-ban{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:128px;box-sizing:border-box;padding:18px;border-radius:14px;color:#1d2340;text-decoration:none;overflow:hidden}
+body.hl-site .cx-ban.a{background:#ddd5f7}body.hl-site .cx-ban.b{background:#cfe5f7}body.hl-site .cx-ban.c{background:#d3eee2}
+body.hl-site .cx-ban small{display:block;font-size:12.5px;line-height:1.4;color:#3d4566;margin-bottom:4px}body.hl-site .cx-ban b{font-size:18px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+body.hl-site :is(.cx-ban,.cx-ic) svg{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+body.hl-site .cx-ban svg{flex:0 0 56px;width:56px;height:62px;opacity:.4}
+body.hl-site .cx-two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;margin:0 0 28px}
+body.hl-site .cx-panel{border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);padding:14px 6px 6px;min-width:0}
+body.hl-site .cx-tabs{display:flex;gap:6px;padding:0 10px 10px;overflow-x:auto}
+body.hl-site .cx-tabs button{flex:0 0 auto;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--text);font:600 14px var(--sans);cursor:pointer}
+body.hl-site .cx-tabs button[aria-selected="true"]{background:#2a2540;border-color:#2a2540;color:#fff}
+body.hl-site .cx-list{list-style:none;margin:0;padding:0 4px;height:308px;overflow-y:auto}
+body.hl-site .cx-list a{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;box-sizing:border-box;padding:8px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+body.hl-site .cx-list li:last-child a{border-bottom:0}body.hl-site .cx-list a:hover b{color:var(--accent)}
+body.hl-site .cx-list b{display:block;font-size:15px;line-height:1.35}body.hl-site .cx-list small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.45;color:var(--muted)}
+body.hl-site .cx-list em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--accent);white-space:nowrap}
+body.hl-site .cx-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}body.hl-site .cx-ic svg{width:24px;height:26px;stroke-width:6}
+body.hl-site .cx-quick{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-auto-rows:1fr}
+body.hl-site .cx-quick a{display:flex;align-items:center;justify-content:space-between;height:100%;min-height:52px;box-sizing:border-box;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);color:var(--text);font-size:14.5px;font-weight:600;text-decoration:none}
+body.hl-site .cx-quick a:hover{border-color:var(--accent);color:var(--accent)}body.hl-site .cx-quick i{font-style:normal;color:var(--muted);font-size:18px}
+body.hl-site .co-area{scroll-margin-top:90px}
+html[data-theme="dark"] body.hl-site :is(.cx-side,.cx-panel,.cx-quick a){background:#1b1825}
+html[data-theme="dark"] body.hl-site .cx-ban{color:#f1edfb}html[data-theme="dark"] body.hl-site .cx-ban small{color:#d5cee8}
+html[data-theme="dark"] body.hl-site .cx-ban.a{background:#3a2f5c}html[data-theme="dark"] body.hl-site .cx-ban.b{background:#233f56}html[data-theme="dark"] body.hl-site .cx-ban.c{background:#23483a}
+html[data-theme="dark"] body.hl-site .cx-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#1b1825}
+@media(min-width:901px){body.hl-site .cx .co-tabs{display:none}}
+@media(max-width:900px){body.hl-site .cx{grid-template-columns:minmax(0,1fr)}body.hl-site .cx-side{display:none}}
+@media(max-width:640px){
+body.hl-site .cx-bans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 16px;padding:0 16px;scrollbar-width:none}body.hl-site .cx-ban{flex:0 0 84%;scroll-snap-align:center;min-height:116px}
+body.hl-site .cx-two{grid-template-columns:minmax(0,1fr)}body.hl-site .cx-list{height:auto;max-height:none;overflow:visible}
+body.hl-site .cx-quick{grid-template-columns:minmax(0,1fr)}}

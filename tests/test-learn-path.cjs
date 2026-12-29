@@ -341,15 +341,17 @@ test('the courses: one per study level from the repository\'s own data, every li
   ctx.document={getElementById:id=>id==='courses'?box:null,body:{contains:()=>true}};
   vm.createContext(ctx);vm.runInContext(read('guides.js'),ctx);
   const view=vm.runInContext('window.HL_GUIDES.coursesView()',ctx);
-  /* no video yet: one muted line, not a banner */
-  assert.match(view,/<p class="co-soon-line">강의 영상은 아직 없습니다\./);assert.doesNotMatch(view,/co-soon"|role="note"/);assert.doesNotMatch(view,PLAIN);
+  /* whose videos these are: one muted line, not a banner */
+  assert.match(view,/<p class="co-soon-line">영상 강의는 칸아카데미와 MIT가[^<]*하슬라랩이 만든 영상은 아직 없습니다\./);assert.doesNotMatch(view,/co-soon"|role="note"/);assert.doesNotMatch(view,PLAIN);
   return vm.runInContext('window.HL_GUIDES.coursesMount()',ctx).then(()=>{
     const html=box.innerHTML;
     assert.equal((html.match(/data-level="L\d"/g)||[]).length,5);
     assert.ok(links(html).includes('#/learn/practice?mode=custom&amp;level=L1&amp;unit=mechanics/newton'));
     assert.ok(links(html).includes('#/learn/concepts?sim=pulley-cart'));
     assert.ok(links(html).some(h=>h.startsWith('#/learn/roadmap?stage=')));
-    assert.match(html,/data-level="L2"[^<]*><span class="mono">레벨 2<\/span>AP</);assert.match(html,/인도: JEE Main/);
+    assert.match(html,/data-level="L2"[^<]*><span class="mono">레벨 2<\/span>AP</);assert.doesNotMatch(html,/JEE/,'JEE is named to readers in India only');
+    for(const [,h] of html.matchAll(/data-co-go="([a-z]+)"/g))assert.ok(html.includes(`id="co-${h}"`),h);
+    assert.ok(links(html).includes('#/learn/guide/mechanics/energy/conservation-of-energy'));
     assert.doesNotMatch(html,/Physics Bowl 기출|co-later|준비 중/,'each level lists what it holds today, not what is coming');
   });
 });
@@ -366,7 +368,7 @@ test('the roadmap on a phone: a jump row of buttons to each stage, four resource
   assert.deepEqual([...jump.matchAll(/data-rm-jump="([a-z0-9]+)"/g)].map(m=>m[1]),d.stages.map(s=>s.key),'one button a stage');
   assert.doesNotMatch(jump,/href=/,'buttons, so the route never changes');
   for(const s of d.stages){
-    const at=html.indexOf(`id="rm-${s.key}"`),next=html.indexOf('class="rm-stage"',at+1),stage=html.slice(at,next>0?next:html.indexOf('</ol>',at)),n=(s.resources||[]).length;
+    const at=html.indexOf(`id="rm-${s.key}"`),next=html.indexOf('class="rm-stage"',at+1),stage=html.slice(at,next>0?next:html.indexOf('</ol>',at)),n=(s.resources||[]).filter(r=>!/JEE/.test(r.title)).length;   /* JEE papers: readers in India only */
     assert.equal((/<ul class="rm-res">([\s\S]*?)<\/ul>/.exec(stage)[1].match(/<li>/g)||[]).length,Math.min(4,n),s.key);
     if(n>4)assert.match(stage,new RegExp(`<details class="rm-more"><summary>자료 ${n-4}개 더 보기</summary>`),s.key);
     else assert.doesNotMatch(stage,/rm-more/,s.key);

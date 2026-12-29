@@ -99,6 +99,7 @@
 .hlsc-shot{width:76px;height:76px;border-radius:50%;border:5px solid rgba(255,255,255,.45);background:#fff;background-clip:padding-box;cursor:pointer}
 .hlsc-shot:active{transform:scale(.94)}
 .hlsc-crop{position:absolute;border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);touch-action:none;transition:left .25s,top .25s,width .25s,height .25s}
+.hlsc-crop>i{max-width:40%;max-height:55%;box-sizing:border-box}
 .hlsc-crop.drag{transition:none}
 .hlsc-crop b{position:absolute;width:44px;height:44px;margin:-22px;touch-action:none}
 .hlsc-crop b[data-h=nw]{left:0;top:0}.hlsc-crop b[data-h=ne]{left:100%;top:0}.hlsc-crop b[data-h=sw]{left:0;top:100%}.hlsc-crop b[data-h=se]{left:100%;top:100%}
