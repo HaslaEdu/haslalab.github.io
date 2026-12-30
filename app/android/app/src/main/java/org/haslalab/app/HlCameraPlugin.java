@@ -16,7 +16,7 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
 /**
- * window.Capacitor.Plugins.HlCamera.capture({hint, labels:[close, album, light, shutter]}) → {path, focusY} or
+ * window.Capacitor.Plugins.HlCamera.capture({hint, labels:[close, album, light, shutter]}) → {path} or
  * {cancelled:true}: the photo search's native camera (ScanCameraActivity). The page reads the picture through
  * Capacitor.convertFileSrc(path).
  */
@@ -60,7 +60,6 @@ public class HlCameraPlugin extends Plugin {
             return;
         }
         out.put("path", d.getStringExtra(ScanCameraActivity.EXTRA_PATH));
-        out.put("focusY", d.getFloatExtra(ScanCameraActivity.EXTRA_FOCUS, 0.43f));
         call.resolve(out);
     }
 }

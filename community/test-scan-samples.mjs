@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import worker from './src/index.js';
-import { scanPurge, SERVICE_KEEP_SEC, cleanProblems } from './src/scan-samples.js';
+import { scanPurge, SERVICE_KEEP_SEC, cleanProblems, wholeProblems } from './src/scan-samples.js';
 import { TERMS_VERSION, TRAIN_KEEP_SEC } from './src/consent.js';
 
 function fixture() {
@@ -188,4 +188,20 @@ test('the reader\'s page heading and the last look are cleaned; the last look se
   await ask({ id: 2, role: 'user' }); assert.equal(seen[1].photo, false, 'another member\'s photo is never read');
   assert.deepEqual(await ask({ id: 1, role: 'user' }, body, { ...env, GEMINI_API_KEY: '' }), { verdict: null });
   await assert.rejects(ask({ id: 1, role: 'user' }, { text: 'abcdef', candidates: [] }));
+});
+
+test('the tasks of one long olympiad problem come back as one cut-out; textbook problems stay apart', () => {
+  const page = { code: 'Q2', setup: 'A thin rod of length L hangs from a pivot.' };
+  const task = (n, y0, y1) => ({ box_2d: [y0, 120, y1, 900], label: n, text: `Find the quantity ${n}.`, part_of: 'Q2', figure: '' });
+  const one = wholeProblems(cleanProblems([task('A.1', 400, 450), task('A.2', 600, 680)]), page, [80, 100, 700, 930]);
+  assert.equal(one.length, 1);
+  assert.deepEqual(one[0].box, { x: 0.1, y: 0.08, w: 0.83, h: 0.62 });
+  assert.equal(one[0].label, 'Q2'); assert.equal(one[0].whole, true);
+  assert.equal(one[0].text, 'A thin rod of length L hangs from a pivot.\nA.1 Find the quantity A.1.\nA.2 Find the quantity A.2.');
+  /* another problem on the same page stays its own, and a whole-page box that would swallow it is not used */
+  const two = wholeProblems(cleanProblems([task('A.1', 100, 200), task('A.2', 250, 400), { box_2d: [600, 100, 900, 900], label: '3', text: 'A ball rolls down.' }]), page, [50, 50, 950, 950]);
+  assert.equal(two.length, 2); assert.equal(two[0].box.h, 0.3); assert.deepEqual([two[1].label, two[1].whole], ['3', undefined]);
+  const book = cleanProblems([{ box_2d: [100, 100, 300, 900], label: '4.42', text: 'First problem.' }, { box_2d: [320, 100, 500, 900], label: '4.43', text: 'Second problem.' }]);
+  assert.deepEqual(wholeProblems(book, null, undefined), book);
+  assert.equal(wholeProblems(null, null), null);
 });

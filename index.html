@@ -758,15 +758,10 @@ img.cmav{object-fit:cover;background:var(--cm-soft,#eee)}
 .cmbtn.pri:hover{background:var(--cm-acc2)}
 .cmbtn.sm{padding:5px 10px;font-size:12px}
 .cmbtn[disabled]{opacity:.5;pointer-events:none}
-.cmbar2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--cm-line);background:var(--cm-soft)}
 .cmseg{display:inline-flex;border:1px solid var(--cm-line);border-radius:8px;overflow:hidden;background:#fff}
 .cmseg a,.cmseg button{padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--graphite);border:0;background:none;cursor:pointer;font-family:inherit}
 .cmseg a+a,.cmseg button+button{border-left:1px solid var(--cm-line)}
 .cmseg .on{background:var(--cm-acc);color:#fff}
-.cmtags{display:flex;gap:5px;flex-wrap:wrap}
-.cmtags a{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--cm-line);background:#fff;color:var(--graphite)}
-.cmtags a.on{border-color:var(--cm-acc);color:var(--cm-acc);font-weight:700}
-.cmbar2 .sp{flex:1}
 .cm .cmsel{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--cm-line);border-radius:7px;background:#fff;color:var(--ink);width:auto}
 
 /* the numbered list */
@@ -796,31 +791,12 @@ img.cmav{object-fit:cover;background:var(--cm-soft,#eee)}
 @media(max-width:760px){.cm .cmm{display:inline-flex}}
 .cmempty{padding:52px 16px;text-align:center;color:var(--graphite);font-size:14px}
 
-/* the card view */
-.cmcards{display:flex;flex-direction:column}
-.cmcard{display:flex;gap:0;border-bottom:1px solid var(--cm-line)}
-.cmcard:hover{background:#fbfcfe}
-.cmvote{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;width:52px;flex:none;background:var(--cm-soft)}
-.cmvote button{width:30px;height:26px;border:0;background:none;border-radius:6px;cursor:pointer;color:#8a96a6;font-size:15px;line-height:1}
-.cmvote button:hover{background:#e9edf3}
-.cmvote button.up.on{color:var(--cm-up)}.cmvote button.dn.on{color:var(--cm-down)}
-.cmvote b{font-size:13px;font-family:var(--mono)}
-.cmcard .bd{padding:10px 14px;min-width:0;flex:1}
-.cmcard .mt{font-size:12px;color:var(--graphite);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.cmcard .mt b{color:var(--ink)}
-.cmcard h3{font-size:16px;margin:5px 0 4px;letter-spacing:-.01em;word-break:break-word}
-.cmcard h3 a:hover{color:var(--cm-acc)}
-.cmcard .sn{font-size:13.5px;color:#4b5563;line-height:1.55;max-height:3.1em;overflow:hidden;word-break:break-word}
-.cmcard .ft{display:flex;gap:14px;margin-top:8px;font-size:12px;color:var(--graphite)}
-
 /* bottom: search + pages */
 .cmfoot{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
 .cmpg{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
 .cmpg a,.cmpg span{min-width:30px;padding:5px 8px;text-align:center;font-size:13px;border-radius:6px;color:var(--ink)}
 .cmpg a:hover{background:var(--cm-soft)}
 .cmpg span{background:var(--cm-acc);color:#fff;font-weight:700}
-.cmsrch{display:flex;gap:6px;width:100%;max-width:520px}
-.cmsrch input{flex:1;min-width:0}
 
 /* side cards */
 .cmright{grid-area:side;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -1079,7 +1055,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=98147b928b85">
+<link rel="stylesheet" href="site-design.css?v=6e5dd03ada4a">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1277,7 +1253,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=47083a152f1e"></script>
-<script src="scan.js?v=4e17d347f5a4"></script>
+<script src="scan.js?v=ce5c651511b5"></script>
 <script src="study-room.js?v=215adaf66c8a"></script>
 <script src="scan-history.js?v=244bf1f650e0"></script>
 <script src="inbox-ui.js?v=3e332390033a"></script>
@@ -10243,7 +10219,7 @@ const CMT = {
                free:"무엇이든 이야기하세요.", qna:"실험 문제, 측정, 오차 분석에 대한 질문과 답변.",
                sim:"시뮬레이터의 오류나 실제 장비와 다른 점을 알려 주세요.", study:"스터디 모집, 공부 자료와 후기."},
     tags:{gen:"일반", q:"질문", info:"정보", review:"후기", bug:"버그", notice:"공지"}, tagAll:"전체",
-    sorts:{new:"최신순", hot:"인기순", top:"추천순", cmt:"댓글순"}, vList:"목록", vCard:"카드",
+    sorts:{new:"최신순", hot:"인기순", top:"추천순", cmt:"댓글순"},
     cols:{no:"번호", tag:"분류", title:"제목", au:"글쓴이", dt:"작성일", v:"조회", r:"추천"},
     login:"로그인", signup:"회원가입", logout:"로그아웃", account:"내 정보", settings:"설정", write:"글쓰기",
     search:"검색", fAll:"제목+내용", fTitle:"제목", fAuthor:"글쓴이", searchPh:"검색어", loading:"불러오는 중…",
@@ -10320,8 +10296,8 @@ const CMT = {
     boardDesc:{all:"Posts from every board in one place.", best:"Only posts the community voted up.", hot:"What people are reacting to right now.",
                free:"Talk about anything.", qna:"Questions and answers on problems, measurement and error analysis.",
                sim:"Bugs, or places where a simulator differs from the real apparatus.", study:"Study groups, material and write-ups."},
-    tags:{gen:"General", q:"Question", info:"Info", review:"Review", bug:"Bug", notice:"Notice"}, tagAll:"All",
-    sorts:{new:"New", hot:"Hot", top:"Top", cmt:"Most comments"}, vList:"List", vCard:"Cards",
+    tags:{gen:"General", q:"Question", info:"Info", review:"Experience", bug:"Bug", notice:"Notice"}, tagAll:"All",
+    sorts:{new:"Newest", hot:"Most popular", top:"Most upvoted", cmt:"Most comments"},
     cols:{no:"No.", tag:"Category", title:"Title", au:"Author", dt:"Date", v:"Views", r:"Votes"},
     login:"Log in", signup:"Sign up", logout:"Log out", account:"Profile", settings:"Settings", write:"New post",
     search:"Search", fAll:"Title + text", fTitle:"Title", fAuthor:"Author", searchPh:"Search", loading:"Loading…",
@@ -10403,8 +10379,7 @@ const cmFlag=cc=>`<img class="cm-flag" src="https://flagcdn.com/w40/${cc}.png" w
 const cmIsBoard=b=>CM_BOARDS.includes(b)||cmIsGallery(b)||cmIsNational(b);
 /* a board's name: the fixed boards from CMT, a gallery from the list loaded on the gallery pages (cm.galleries) */
 const cmBoardName=b=>cmIsNational(b)?(lang==="ko"?`${cmCountryName(b.slice(2))} 커뮤니티`:`${cmCountryName(b.slice(2))} community`):CMT[lang].boards[b]||(typeof cm!=="undefined"&&cm.galleries?.[b]?.name)||(cmIsGallery(b)?b.slice(2):b);
-const cm = { me:null, meChecked:false, seq:0, draft:{}, v:0, boards:null, view:"list" };
-try{ cm.view = localStorage.getItem("hlCmView")==="card" ? "card" : "list"; }catch(e){}
+const cm = { me:null, meChecked:false, seq:0, draft:{}, v:0, boards:null };
 
 function cmBase(){
   /* the API base may be overridden for local development only: a script that set it elsewhere would get every request */
@@ -10594,6 +10569,11 @@ const p2 = n => String(n).padStart(2,"0");
 function cmTime(s){                            /* "3분 전", "2시간 전", then the date */
   const T=CMT[lang], d=Math.floor(Date.now()/1000)-s;
   if(d<60) return T.justNow;
+  /* the other languages: the browser's own words for "10 minutes ago" and its date order */
+  const L=(document.documentElement?.lang||"").split("-")[0];
+  if(L&&L!=="ko"&&L!=="en") try{ const R=new Intl.RelativeTimeFormat(L,{style:"short"});
+    if(d<86400*7) return d<3600?R.format(-Math.floor(d/60),"minute"):d<86400?R.format(-Math.floor(d/3600),"hour"):R.format(-Math.floor(d/86400),"day");
+    return new Intl.DateTimeFormat(L,{dateStyle:"medium"}).format(new Date(s*1000)); }catch(e){}
   if(d<3600) return Math.floor(d/60)+T.minAgo;
   if(d<86400) return Math.floor(d/3600)+T.hrAgo;
   if(d<86400*7) return Math.floor(d/86400)+T.dayAgo;
@@ -10677,10 +10657,10 @@ async function cmTranslate(to,req){
   return out;
 }
 function cmReadLangPicker(){
-  const T=CMT[lang], rl=cmReadLang();
-  return `<label class="cm-rl"><span>${lang==="ko"?"번역":"Translate"}</span><select class="cmsel" id="cmReadLang" aria-label="${lang==="ko"?"글을 읽을 언어":"Read posts in"}">
-    <option value="off" ${rl==="off"?"selected":""}>${lang==="ko"?"끄기 (원문)":"Off (original)"}</option>
-    ${Object.entries(CM_READ_LANGS).map(([k,v])=>`<option value="${k}" ${rl===k?"selected":""} lang="${k}">${v}</option>`).join("")}</select></label>`;
+  const rl=cmReadLang(),ko=lang==="ko";
+  return `<label class="cm-f"><b>${ko?"글을 읽을 언어":"Read posts in"}</b><select class="cmsel" id="cmReadLang">
+    ${Object.entries(CM_READ_LANGS).map(([k,v])=>`<option value="${k}" ${rl===k?"selected":""} lang="${k}">${v}</option>`).join("")}
+    <option value="off" ${rl==="off"?"selected":""}>${ko?"번역 끄기 (원문)":"Off (original)"}</option></select></label>`;
 }
 /* list URLs: #/community/<all|best|hot|board>/<page>?tag=&sort=&q=&field= */
 function cmListHref(o){
@@ -10720,8 +10700,7 @@ function cmRailHtml(active){
     <div class="sec">${ko?"국가별 커뮤니티":"Your country"}<small class="cm-secnote">${ko?"같은 나라 회원만 · 번역 없음":"Members from your country · not translated"}</small></div>
     ${nat}
     <div class="sec cm-global">${ko?"전체 커뮤니티":"Global community"}<small class="cm-secnote">${ko?"모든 나라 · 자동 번역":"Every country · auto-translated"}</small></div>
-    <div class="sec">${T.secMore}</div>
-    ${ch("all",T.all,"≡")}${ch("best",T.best,"★")}${ch("hot",T.hot,"↑")}
+    ${ch("all",T.all,"≡")}${ch("hot",T.hot,"↑")}
     <div class="sec">${T.secBoards}</div>
     ${CM_BOARDS.map(b=>ch(b,T.boards[b],"#",cnt(b))).join("")}
     <div class="sec">${T.secMinor}</div>
@@ -10756,9 +10735,9 @@ async function cmRight(where,alive=()=>true){
   const T=CMT[lang], B=cm.boards||{}, isB=cmIsBoard(where);
   const tot=isB ? (B[where]||{n:0,today:0}) : Object.values(B).reduce((a,b)=>({n:a.n+(b.n||0),today:a.today+(b.today||0)}),{n:0,today:0});
   el.innerHTML=`
-    <div class="cmside"><h3>${T.aboutH}</h3><div class="in">${cmIsGallery(where)?esc(cm.galleries?.[where]?.intro||cmBoardName(where))+(cm.galleries?.[where]?`<br><small>${T.galOwner} · ${esc(cm.galleries[where].owner)}</small>`:""):(cmIsNational(where)?(lang==="ko"?`${esc(cmCountryName(where.slice(2)))} 회원끼리 이야기하는 곳입니다. 계정에 같은 나라를 정한 회원만 보고 쓸 수 있고, 자동 번역 없이 쓴 그대로 보입니다.`:`A place for members from ${esc(cmCountryName(where.slice(2)))}. Only members whose account country matches can read and write here, and posts are shown as written, without translation.`):(T.boardDesc[where]||T.boardDesc.all))}
+    <div class="cmside cm-pc"><h3>${T.aboutH}</h3><div class="in">${cmIsGallery(where)?esc(cm.galleries?.[where]?.intro||cmBoardName(where))+(cm.galleries?.[where]?`<br><small>${T.galOwner} · ${esc(cm.galleries[where].owner)}</small>`:""):(cmIsNational(where)?(lang==="ko"?`${esc(cmCountryName(where.slice(2)))} 회원끼리 이야기하는 곳입니다. 계정에 같은 나라를 정한 회원만 보고 쓸 수 있고, 자동 번역 없이 쓴 그대로 보입니다.`:`A place for members from ${esc(cmCountryName(where.slice(2)))}. Only members whose account country matches can read and write here, and posts are shown as written, without translation.`):(T.boardDesc[where]||T.boardDesc.all))}
       <div class="stat"><div><b>${tot.n}</b><span>${T.stPosts}</span></div><div><b>${tot.today}</b><span>${T.stToday}</span></div></div></div></div>
-    <div class="cmside"><h3>${T.hotH}</h3><div class="in hot" id="cmHot">…</div></div>`;
+    <div class="cmside cm-pc"><h3>${T.hotH}</h3><div class="in hot" id="cmHot">…</div></div>`;
   cmTutorQueue().then(q=>{ if(!q||!q.tutor||!alive()||!el.isConnected)return; const L=CMTU[lang]||CMTU.en, n=q.items.filter(x=>!x.answered).length;
     const box=document.createElement("div");box.className="cmside";box.innerHTML=`<h3>${L.h}</h3><div class="in"><a href="#/community/tutor">${esc(L.n.replace("{n}",n))} ›</a></div>`;el.prepend(box); });
   /* the gallery's manager (or an administrator) edits its introduction or closes it */
@@ -10775,6 +10754,8 @@ async function cmRight(where,alive=()=>true){
     const h=document.getElementById("cmHot"); if(!h||!alive()) return;
     const top=j.posts.slice(0,6);
     h.innerHTML=top.length ? top.map(p=>`<a href="#/community/post/${p.id}"><em>${cmScore(p)}</em><span>${esc(p.title)}</span></a>`).join("") : `<span>${T.empty}</span>`;
+    const rl=cmReadLang(),far=cmIsNational(where)||rl==="off"?[]:top.filter(p=>p.lang&&p.lang!==rl);
+    if(far.length)cmTranslate(rl,{titles:far.map(p=>p.id)}).then(tr=>{if(alive())for(const p of far)if(tr.titles[p.id]){const a=h.querySelector(`a[href="#/community/post/${p.id}"] span`);if(a){a.textContent=tr.titles[p.id];a.title=p.title;}}},()=>{});
   }catch(e){ const h=document.getElementById("cmHot"); if(h) h.textContent=""; }
 }
 
@@ -10822,7 +10803,7 @@ async function cmMount(){
   const national=!where?Promise.resolve():identity.then(()=>{ if(!cm.me){cm.national=null;return;} if(cm.national&&cm.national.uid===cm.me.id&&Date.now()-(cm.nationalAt||0)<30000)return;
     return cmApi("GET","/national").then(async r=>{ const kept=!r.board&&cmKeptCountry(); if(kept){ try{ await cmSaveCountry(kept); r=await cmApi("GET","/national"); }catch(e){} } cm.national={...r,uid:cm.me.id};cm.nationalAt=Date.now();if(r.board){cm.boards=cm.boards||{};cm.boards[r.board]={n:r.n,today:r.today||0};}},()=>{cm.national=null;}); });
   const galleries=!(where||a==="galleries")||cm.galleries&&Date.now()-(cm.galleriesAt||0)<60000?Promise.resolve():cmLoadGalleries();
-  const paintRail=()=>{if(!alive())return;const rail=document.getElementById("cmRail");if(rail)rail.innerHTML=cmRailHtml(where||a);cmWire(document.querySelector(".cm"));};
+  const paintRail=()=>{if(!alive())return;const rail=document.getElementById("cmRail");if(rail)rail.innerHTML=cmRailHtml(where||a);const tabs=where&&root.querySelector?.(".cmtabs");if(tabs){const x=tabs.scrollLeft;tabs.outerHTML=cmTabs(where);const now=root.querySelector(".cmtabs");if(now)now.scrollLeft=x;}cmWire(document.querySelector(".cm"));};
   paintRail();
   Promise.allSettled([identity,settings,boards,galleries,national]).then(()=>{if(!alive())return;paintRail();const count=document.querySelectorAll("#cmRight .stat b"),B=cm.boards||{},isBoard=cmIsBoard(where);const total=isBoard?(B[where]||{n:0,today:0}):Object.values(B).reduce((a,b)=>({n:a.n+(b.n||0),today:a.today+(b.today||0)}),{n:0,today:0});if(count[0])count[0].textContent=total.n;if(count[1])count[1].textContent=total.today;});
   if(["write","edit","login","signup","account","new-gallery","tutor"].includes(a))await identity;
@@ -10870,6 +10851,16 @@ async function cmVote(id, v){
   catch(e){ cmToast(cmErr(e)); return null; }
 }
 
+const CM_ICONS=(p=>({find:p('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),set:p('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+  pen:p('<path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/>'),cmt:p('<path d="M4 5.5h16v11H11l-4 3.5v-3.5H4z"/>')}))(d=>`<svg class="cmi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
+/* the places as one row of tabs (phones; wide screens have the menu on the left) */
+function cmTabs(where){
+  const T=CMT[lang],ko=lang==="ko",N=cm.national,mine=N&&N.board;
+  const tab=(k,label,to)=>`<a href="${to||"#/community/"+k}" ${where===k?'class="on" aria-current="page"':""}>${label}</a>`;
+  const nat=mine?tab(mine,`${cmFlag(mine.slice(2))}${ko?"내 나라":"My country"}`):tab("nat",ko?"내 나라":"My country",cm.me?"#/me/settings?section=profile":"#/community/login");
+  const group=cmIsGallery(where)?tab(where,esc(cmBoardName(where))):"";
+  return `<nav class="cmtabs" aria-label="${T.secBoards}">${tab("all",T.tagAll)}${tab("hot",ko?"인기":"Popular")}${group}${nat}${["qna","free","study","sim"].map(b=>tab(b,T.boards[b])).join("")}${tab("galleries",T.secMinor)}</nav>`;
+}
 async function cmList(root, o, alive,preloaded){
   const T=CMT[lang], qs=new URLSearchParams({page:o.page, lang:"all", nl:lang});
   if(cmIsBoard(o.where)) qs.set("board",o.where);
@@ -10886,72 +10877,50 @@ async function cmList(root, o, alive,preloaded){
   const nat=cmIsNational(o.where);if(nat)qs.delete("board");
   const j=preloaded||await cmApi("GET",(nat?"/national/posts?":"/posts?")+qs,null,nat?undefined:{onRefresh:refresh});
   if(!alive()) return;
-  const name = cmIsBoard(o.where) ? esc(cmBoardName(o.where)) : o.where==="best" ? T.best : o.where==="hot" ? T.hot : T.all;
-  const icon = cmIsGallery(o.where) ? "ㅁ" : cmIsBoard(o.where) ? "#" : o.where==="best" ? "★" : o.where==="hot" ? "↑" : "≡";
-  const href = x => cmListHref({...o, page:1, ...x});
+  const ko=lang==="ko", href = x => cmListHref({...o, page:1, ...x});
   const isNew = p => Date.now()/1000-p.created_at < 12*3600;
-  const total=j.total, notices=j.notices||[];
-  const no = i => total-((o.page-1)*j.per)-i;
-  let body;
-  if(!j.posts.length && !notices.length) body=`<p class="cmempty">${o.q?T.noResult:T.empty}</p>`;
-  else if(cm.view==="card"){
-    const card=p=>`<div class="cmcard" data-id="${p.id}">
-        <div class="cmvote"><button class="up" type="button" data-v="1" aria-label="${T.up}">▲</button><b>${cmScore(p)}</b><button class="dn" type="button" data-v="-1" aria-label="${T.down}">▼</button></div>
-        <div class="bd"><div class="mt">${cmTag(p.tag)}${cmPinBadge(p)}<b>${esc(cmBoardName(p.board))}</b> · ${cmAv(p.gone?"?":p.nickname,"s",p.gone?null:p.av)} ${cmName(p)} · ${cmTime(p.created_at)}${isNew(p)?'<span class="nb">N</span>':""}</div>
-          <h3><a href="#/community/post/${p.id}">${esc(p.title)}</a></h3>
-          ${p.snip?`<div class="sn">${esc(p.snip)}</div>`:""}
-          <div class="ft"><span>${T.comments} ${p.n_comments}</span><span>${T.cols.v} ${p.views}</span></div></div></div>`;
-    body=`<div class="cmcards">${[...notices,...j.posts].map(card).join("")}</div>`;
-  } else {
-    const row=(p,i,nt)=>`<tr class="${nt?"nt":""}">
-        <td class="c-no">${nt?`<span class="cmtag notice">${T.tags.notice}</span>`:no(i)}</td>
-        <td class="c-tag">${nt?"":cmTag(p.tag)}</td>
-        <td class="t">${cmScore(p)>=3&&!nt?'<span class="bs">★</span>':""}${cmPinBadge(p)}<a href="#/community/post/${p.id}">${esc(p.title)}</a>${p.n_comments?`<span class="cc">[${p.n_comments}]</span>`:""}${isNew(p)?'<span class="nb">N</span>':""}
-          <div class="mm">${cmTag(p.tag)} ${cmName(p)} · ${cmShort(p.created_at)} · ${T.views} ${p.views} · ${T.cols.r} ${cmScore(p)}</div></td>
-        <td class="c-au">${cmName(p)}</td><td class="c-dt">${cmShort(p.created_at)}</td><td class="c-v">${p.views}</td><td class="c-r">${cmScore(p)}</td></tr>`;
-    body=`<table class="cmtbl"><thead><tr><th class="c-no">${T.cols.no}</th><th class="c-tag">${T.cols.tag}</th><th>${T.cols.title}</th><th class="c-au">${T.cols.au}</th><th class="c-dt">${T.cols.dt}</th><th class="c-v">${T.cols.v}</th><th class="c-r">${T.cols.r}</th></tr></thead>
-      <tbody>${notices.map((p,i)=>row(p,i,true)).join("")}${j.posts.map((p,i)=>row(p,i,false)).join("")}</tbody></table>`;
-  }
+  const total=j.total, notices=j.notices||[], rl=cmReadLang(), I=CM_ICONS;
+  /* one post: its title, then one quiet line (the board where it is not already known, the writer, when) and the comments */
+  const row=(p,nt)=>`<li class="cmli${nt?" nt":""}"><div class="bd">
+      <a class="t" href="#/community/post/${p.id}">${esc(p.title)}</a>
+      <div class="mm">${nt?`<span class="cmtag notice">${T.tags.notice}</span>`:""}${!nt&&!cmIsBoard(o.where)?`<span>${esc(cmBoardName(p.board))}</span>`:""}${nt?"":`<span>${cmName(p)}</span>`}<time datetime="${new Date(p.created_at*1000).toISOString()}">${cmTime(p.created_at)}</time>${isNew(p)?`<span class="nw">${ko?"새 글":"New"}</span>`:""}${cmScore(p)>0?`<span>▲ ${cmScore(p)}</span>`:""}</div></div>
+      ${p.n_comments?`<a class="cc" href="#/community/post/${p.id}" tabindex="-1" aria-label="${T.comments} ${p.n_comments}">${I.cmt}${p.n_comments}</a>`:""}</li>`;
+  const writeTo = cmIsBoard(o.where) ? "/"+o.where : "", writeHref=`#/community/write${writeTo}`;
+  const body=(notices.length?`<ul class="cmls nts">${notices.slice(0,1).map(p=>row(p,true)).join("")}</ul>${notices.length>1?`<details class="cmmore"><summary>${T.tags.notice} · +${notices.length-1}</summary><ul class="cmls nts">${notices.slice(1).map(p=>row(p,true)).join("")}</ul></details>`:""}`:"")
+    +(j.posts.length?`<ul class="cmls">${j.posts.map(p=>row(p,false)).join("")}</ul>`
+      :`<div class="cmempty"><p>${o.q?T.noResult:T.empty}</p>${o.q?"":`<a class="cmbtn pri" href="${writeHref}">${T.write}</a>`}</div>`);
   const pages=Math.max(1,Math.ceil(total/j.per)), ph=n=>cmListHref({...o,page:n});
-  let pg=""; const lo=Math.max(1,o.page-4), hi=Math.min(pages,lo+9);
-  if(o.page>1) pg+=`<a href="${ph(1)}">«</a><a href="${ph(o.page-1)}">‹</a>`;
-  for(let n=lo;n<=hi;n++) pg+= n===o.page?`<span>${n}</span>`:`<a href="${ph(n)}">${n}</a>`;
-  if(o.page<pages) pg+=`<a href="${ph(o.page+1)}">›</a><a href="${ph(pages)}">»</a>`;
-  const writeTo = cmIsBoard(o.where) ? "/"+o.where : "";
-  root.innerHTML=`<div class="cmpanel">
-    <div class="cmbh"><div><h2><span>${icon}</span> ${name}</h2><p>${T.boardDesc[o.where]||""}</p></div><span class="sp"></span>
-      ${cm.me?`<a class="cmbtn cmm" href="#/me" aria-label="${T.account}">${cmAv(cm.me.nickname,"s",cm.me.avatar)}</a>`:`<a class="cmbtn cmm" href="#/community/login">${T.login}</a>`}
-      <a class="cmbtn pri" href="#/community/write${writeTo}">✎ ${T.write}</a></div>
-    <div class="cmbar2">
-      <div class="cmseg"><a href="${cmListHref({...o,where:cmIsBoard(o.where)?o.where:"all",page:1})}" class="${o.where!=="best"?"on":""}">${T.all}</a><a href="${cmListHref({...o,where:"best",page:1})}" class="${o.where==="best"?"on":""}">★ ${T.best}</a></div>
-      <div class="cmtags"><a href="${href({tag:""})}" class="${!o.tag?"on":""}">${T.tagAll}</a>${CM_TAGS.filter(t=>t!=="notice").map(t=>`<a href="${href({tag:t})}" class="${o.tag===t?"on":""}">${T.tags[t]}</a>`).join("")}</div>
-      <span class="sp"></span>
-      ${cmIsNational(o.where)?`<span class="cm-rl cm-nontr">${lang==="ko"?"번역 없음 · 쓴 그대로":"Not translated"}</span>`:cmReadLangPicker()}
-      <select class="cmsel" id="cmSort" aria-label="sort">${Object.entries(T.sorts).map(([k,v])=>`<option value="${k}" ${sort===k?"selected":""}>${v}</option>`).join("")}</select>
-      <div class="cmseg"><button type="button" data-view="list" class="${cm.view==="list"?"on":""}">☰ ${T.vList}</button><button type="button" data-view="card" class="${cm.view==="card"?"on":""}">▦ ${T.vCard}</button></div>
+  const pg=pages>1?`<nav class="cmpg" aria-label="${ko?"쪽":"Pages"}">${o.page>1?`<a href="${ph(o.page-1)}" aria-label="${ko?"이전 쪽":"Previous page"}">‹</a>`:""}<span>${o.page} / ${pages}</span>${o.page<pages?`<a href="${ph(o.page+1)}" aria-label="${ko?"다음 쪽":"Next page"}">›</a>`:""}</nav>`:"";
+  /* what is not the usual list shows as a chip that takes it away */
+  const chip=(x,label)=>`<a class="cmon" href="${href(x)}" aria-label="${esc(label)} · ${ko?"빼기":"Remove"}">${esc(label)} ✕</a>`;
+  const on=(o.q?chip({q:"",field:""},"“"+o.q+"”"):"")+(o.tag&&T.tags[o.tag]?chip({tag:""},T.tags[o.tag]):"")+(o.sort&&o.sort!=="new"&&T.sorts[o.sort]?chip({sort:""},T.sorts[o.sort]):"");
+  const set=(k,cur,list)=>`<div class="cmchips">${list.map(([v,label])=>`<a href="${href({[k]:v})}" ${cur===v?'class="on" aria-current="true"':""}>${esc(label)}</a>`).join("")}</div>`;
+  root.innerHTML=`<div class="cmpanel cmlist">
+    <div class="cmhd">
+      <form class="cmfind" id="cmSearch" role="search">${I.find}<input type="search" name="q" value="${esc(o.q)}" placeholder="${ko?"글 검색":"Search posts"}" aria-label="${ko?"글 검색":"Search posts"}" enterkeyhint="search"></form>
+      <button type="button" class="cmflt" id="cmFlt" aria-expanded="false" aria-controls="cmSheet" aria-label="${ko?"보기 설정":"View options"}">${I.set}</button>
+      <a class="cmbtn pri cmwr" href="${writeHref}">${I.pen}<span>${T.write}</span></a>
     </div>
+    ${cmTabs(o.where)}
+    <div class="cmsheet" id="cmSheet" hidden>
+      <div class="cm-f"><b>${ko?"정렬":"Sort by"}</b>${set("sort",sort,Object.entries(T.sorts))}</div>
+      <div class="cm-f"><b>${ko?"주제":"Topic"}</b>${set("tag",o.tag||"",[["",T.tagAll],...CM_TAGS.filter(t=>t!=="notice").map(t=>[t,T.tags[t]])])}</div>
+      ${cmIsNational(o.where)?`<p class="cm-nontr">${ko?"내 나라 게시판은 번역하지 않고 쓴 그대로 보여요.":"Your country's board is shown as written, without translation."}</p>`:cmReadLangPicker()}
+      <details class="cm-rl2"><summary>${T.rulesH}</summary><ol>${T.rules.map(r=>`<li>${r}</li>`).join("")}</ol></details>
+    </div>
+    ${on?`<div class="cmons">${on}</div>`:""}
     ${body}
-    <div class="cmfoot">
-      ${pages>1?`<nav class="cmpg">${pg}</nav>`:""}
-      <form class="cmsrch" id="cmSearch" role="search">
-        <select class="cmsel" name="field" style="width:auto">${[["all",T.fAll],["title",T.fTitle],["author",T.fAuthor]].map(([k,v])=>`<option value="${k}" ${(o.field||"all")===k?"selected":""}>${v}</option>`).join("")}</select>
-        <input type="search" name="q" value="${esc(o.q)}" placeholder="${T.searchPh}" aria-label="${T.search}">
-        <button class="cmbtn" type="submit">${T.search}</button>
-      </form>
-    </div></div>`;
-  root.querySelector("#cmSort").onchange=e=>{ location.hash=cmListHref({...o,page:1,sort:e.target.value}); };
+    ${pg?`<div class="cmfoot">${pg}</div>`:""}</div>`;
+  const sheet=root.querySelector("#cmSheet"),flt=root.querySelector("#cmFlt");
+  if(flt)flt.onclick=()=>{ sheet.hidden=!sheet.hidden; flt.setAttribute("aria-expanded",String(!sheet.hidden)); };
+  { const tab=root.querySelector(".cmtabs .on"); if(tab&&tab.parentNode&&tab.offsetLeft>60) tab.parentNode.scrollLeft=tab.offsetLeft-60; }
   const rlSel=root.querySelector("#cmReadLang"); if(rlSel) rlSel.onchange=e=>{ cmSetReadLang(e.target.value); cmMount(); };
-  { const rl=cmReadLang(), list=[...notices,...j.posts].filter(x=>x.lang&&x.lang!==rl);
+  /* posts from other countries: the title in the reader's language, and the language it was written in */
+  { const list=[...notices,...j.posts].filter(x=>x.lang&&x.lang!==rl);
     if(rl!=="off"&&!cmIsNational(o.where)&&list.length) cmTranslate(rl,{titles:list.map(x=>x.id)}).then(tr=>{ if(!alive()) return;
       for(const x of list){ const t=tr.titles[x.id]; if(!t) continue;
-        root.querySelectorAll(`a[href="#/community/post/${x.id}"]`).forEach(a=>{ if(a.closest(".cmhot")) return; a.textContent=t; a.title=x.title; a.insertAdjacentHTML("afterend",`<span class="cm-trmark" title="${esc(lang==="ko"?"자동 번역 · 원문: ":"Translated · original: ")+esc(x.title)}">${lang==="ko"?"번역":"translated"}</span>`); }); } }); }
-  root.querySelectorAll("[data-view]").forEach(bn=>bn.onclick=()=>{ cm.view=bn.dataset.view; try{localStorage.setItem("hlCmView",cm.view);}catch(e){} cmMount(); });
-  root.querySelector("#cmSearch").onsubmit=e=>{ e.preventDefault(); const f=e.target; location.hash=cmListHref({...o,page:1,q:f.q.value.trim(),field:f.field.value}); };
-  root.querySelectorAll(".cmcard").forEach(cd=>cd.querySelectorAll(".cmvote button").forEach(bn=>bn.onclick=async()=>{
-    const r=await cmVote(+cd.dataset.id,+bn.dataset.v); if(!r) return;
-    cd.querySelector(".cmvote b").textContent=(r.n_likes||0)-(r.n_dislikes||0);
-    cd.querySelector(".up").classList.toggle("on",r.my===1||r.liked===true); cd.querySelector(".dn").classList.toggle("on",r.my===-1);
-  }));
+        root.querySelectorAll(`a.t[href="#/community/post/${x.id}"]`).forEach(a=>{ a.textContent=t; a.title=x.title; a.parentNode.querySelector(".mm")?.insertAdjacentHTML("beforeend",`<span class="cm-trmark" title="${esc(x.title)}">${ko?`${esc(cmLangName(x.lang))}에서 번역`:`${esc(cmLangName(x.lang))} · translated`}</span>`); }); } }); }
+  root.querySelector("#cmSearch").onsubmit=e=>{ e.preventDefault(); location.hash=cmListHref({...o,page:1,q:e.target.q.value.trim(),field:""}); };
   painted=true;if(refreshed)await refresh(refreshed);
 }
 
@@ -11164,6 +11133,7 @@ function cmWrite(root, post, board, requestedTag, prefill){
         <label>${T.board}<select name="board">${(cmIsGallery(d.board)?[d.board]:[...(cm.national?.board?[cm.national.board]:cmIsNational(d.board)?[d.board]:[]),...CM_BOARDS]).map(b=>`<option value="${b}" ${b===d.board?"selected":""}>${esc(cmBoardName(b))}</option>`).join("")}</select></label>
         <label>${T.tag}<select name="tag">${tags.map(t=>`<option value="${t}" ${t===d.tag?"selected":""}>${T.tags[t]}</option>`).join("")}</select></label>
       </div>`}
+      ${noticeMode||cmIsNational(d.board)?"":`<p class="cm-any">${lang==="ko"?"편한 언어로 쓰세요. 읽는 사람의 언어로 자동 번역돼요.":"Write in any language. Readers see it in their own."}</p>`}
       <label>${T.title}<input type="text" name="title" maxlength="120" required value="${esc(d.title)}" placeholder="${T.titlePh}"></label>
       <div class="row"><div class="cmseg"><button type="button" data-tab="w" class="on">${T.editTab}</button><button type="button" data-tab="p">${T.preview}</button></div>
         <span class="sp"></span><span class="cnt" id="cmCnt"></span></div>

@@ -2,10 +2,7 @@ package org.haslalab.app;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -46,18 +43,15 @@ import java.util.concurrent.TimeUnit;
 /**
  * The photo search's camera (scan.js, through HlCameraPlugin): the phone's own camera pipeline (CameraX, the main back
  * lens, still capture at the highest resolution with the quality-first mode), so the picture is as sharp as the phone's
- * camera app, not a frame of a web video stream. A guide box in the middle, tap to focus, a light for dim rooms, the
- * album, and the shutter. Returns the JPEG's path and where the guide box's middle sat (0–1 of the picture's height).
+ * camera app, not a frame of a web video stream. The whole picture is on screen, with no frame to aim: the page is
+ * photographed whole and scan.js cuts its problems out. Tap to focus, a light for dim rooms, the album, the shutter.
+ * Returns the JPEG's path.
  */
 public class ScanCameraActivity extends AppCompatActivity {
 
     public static final String EXTRA_PATH = "path";
-    public static final String EXTRA_FOCUS = "focusY";
     public static final String EXTRA_HINT = "hint";
     public static final String EXTRA_LABELS = "labels";
-
-    /* the guide box: 30–56 % of the screen's height, as in scan.js */
-    private static final float GUIDE_TOP = 0.30f, GUIDE_BOTTOM = 0.56f;
 
     private PreviewView preview;
     private ImageCapture capture;
@@ -78,19 +72,19 @@ public class ScanCameraActivity extends AppCompatActivity {
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
         preview = new PreviewView(this);
-        preview.setScaleType(PreviewView.ScaleType.FILL_CENTER);
+        preview.setScaleType(PreviewView.ScaleType.FIT_CENTER);
         preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
         root.addView(preview, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        root.addView(new Guide(this), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        /* the hint under the guide box */
+        /* the hint above the bar */
         if (hint != null && !hint.isEmpty()) {
             TextView pill = text(hint, 15);
             pill.setBackground(round(0xB8000000, dp(8)));
             pill.setPadding(dp(14), dp(8), dp(14), dp(8));
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+            lp.leftMargin = lp.rightMargin = dp(16);
+            lp.bottomMargin = dp(76 + 12 + 28 + 14);   /* the bar's height and a little air */
             root.addView(pill, lp);
-            root.post(() -> pill.setY(root.getHeight() * GUIDE_BOTTOM + dp(16)));
         }
 
         /* ✕ */
@@ -158,7 +152,7 @@ public class ScanCameraActivity extends AppCompatActivity {
         future.addListener(() -> {
             try {
                 ProcessCameraProvider provider = future.get();
-                /* the largest 4:3 still the sensor gives (the whole sensor; the screen shows its middle) */
+                /* the largest 4:3 still the sensor gives (the whole sensor, all of it on screen) */
                 ResolutionSelector best = new ResolutionSelector.Builder()
                     .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
                     .setResolutionStrategy(ResolutionStrategy.HIGHEST_AVAILABLE_STRATEGY)
@@ -191,21 +185,9 @@ public class ScanCameraActivity extends AppCompatActivity {
         preview.animate().alpha(0.3f).setDuration(80).withEndAction(() -> preview.animate().alpha(1f).setDuration(160));
         capture.takePicture(new ImageCapture.OutputFileOptions.Builder(out).build(), ContextCompat.getMainExecutor(this),
             new ImageCapture.OnImageSavedCallback() {
-                @Override public void onImageSaved(@NonNull ImageCapture.OutputFileResults r) { done(out, focusY()); }
+                @Override public void onImageSaved(@NonNull ImageCapture.OutputFileResults r) { done(out); }
                 @Override public void onError(@NonNull ImageCaptureException e) { busy = false; }
             });
-    }
-
-    /* where the guide box's middle sits in the saved picture: the preview fills the screen from a 4:3 picture, so on a
-       tall phone the picture's full height is on screen and the sides are cut */
-    private float focusY() {
-        float h = preview.getHeight(), w = preview.getWidth();
-        if (h <= 0 || w <= 0) return 0.43f;
-        float mid = h * (GUIDE_TOP + GUIDE_BOTTOM) / 2f;
-        float picH = w * 4f / 3f;                    /* portrait 4:3: height = width × 4/3 at the width's scale */
-        if (picH <= h) return mid / h;               /* the picture's height fits the screen */
-        float top = (picH - h) / 2f;                 /* more picture above and below than the screen shows */
-        return (top + mid) / picH;
     }
 
     private void fromAlbum(Uri uri) {
@@ -217,11 +199,11 @@ public class ScanCameraActivity extends AppCompatActivity {
             int n;
             while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
         } catch (Exception e) { return; }
-        done(out, 0.5f);
+        done(out);
     }
 
-    private void done(File f, float focus) {
-        setResult(Activity.RESULT_OK, new Intent().putExtra(EXTRA_PATH, f.getAbsolutePath()).putExtra(EXTRA_FOCUS, focus));
+    private void done(File f) {
+        setResult(Activity.RESULT_OK, new Intent().putExtra(EXTRA_PATH, f.getAbsolutePath()));
         finish();
     }
 
@@ -255,31 +237,5 @@ public class ScanCameraActivity extends AppCompatActivity {
         g.setColor(color);
         g.setCornerRadius(r);
         return g;
-    }
-
-    /* the four white corners of the guide box, the rest of the screen a little darker */
-    private class Guide extends View {
-        private final Paint shade = new Paint(), line = new Paint(Paint.ANTI_ALIAS_FLAG);
-        Guide(android.content.Context c) {
-            super(c);
-            shade.setColor(0x66000000);
-            line.setColor(Color.WHITE);
-            line.setStyle(Paint.Style.STROKE);
-            line.setStrokeWidth(dp(4));
-            line.setStrokeCap(Paint.Cap.ROUND);
-        }
-        @Override protected void onDraw(@NonNull Canvas c) {
-            float w = getWidth(), h = getHeight(), m = w * 0.06f;
-            RectF r = new RectF(m, h * GUIDE_TOP, w - m, h * GUIDE_BOTTOM);
-            c.drawRect(0, 0, w, r.top, shade);
-            c.drawRect(0, r.bottom, w, h, shade);
-            c.drawRect(0, r.top, r.left, r.bottom, shade);
-            c.drawRect(r.right, r.top, w, r.bottom, shade);
-            float k = dp(28);
-            c.drawLine(r.left, r.top, r.left + k, r.top, line); c.drawLine(r.left, r.top, r.left, r.top + k, line);
-            c.drawLine(r.right, r.top, r.right - k, r.top, line); c.drawLine(r.right, r.top, r.right, r.top + k, line);
-            c.drawLine(r.left, r.bottom, r.left + k, r.bottom, line); c.drawLine(r.left, r.bottom, r.left, r.bottom - k, line);
-            c.drawLine(r.right, r.bottom, r.right - k, r.bottom, line); c.drawLine(r.right, r.bottom, r.right, r.bottom - k, line);
-        }
     }
 }

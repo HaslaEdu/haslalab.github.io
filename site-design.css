@@ -249,12 +249,12 @@ html[data-theme="dark"] body.hl-site .cmrail a.ch.on{background:#362a45;color:#e
 html[data-theme="dark"] body.hl-site .cmrail .servers button span{background:#2b2437}
 html[data-theme="dark"] body.hl-site .cmrail .servers button.on span{background:#786295}
 html[data-theme="dark"] body.hl-site .cmrail .auth .pri{color:#1a1224}
-html[data-theme="dark"] body.hl-site :is(.cmseg,.cmtags a,.cm .cmsel,.cmbtn,.cmrec button,.arweeks a,.arseg button[aria-selected="true"]){
+html[data-theme="dark"] body.hl-site :is(.cmseg,.cm .cmsel,.cmbtn,.cmrec button,.arweeks a,.arseg button[aria-selected="true"]){
   background:#231d2c;border-color:#45394f;color:#ddd4e9;
 }
 html[data-theme="dark"] body.hl-site :is(.cmseg .on,.cmbtn.pri,.cmactivitytabs a[aria-current],.cmpg span){background:#bca0ed;border-color:#bca0ed;color:#1c1228}
 html[data-theme="dark"] body.hl-site .cmbtn.pri:hover{background:#ceb4fa}
-html[data-theme="dark"] body.hl-site :is(.cmtags a.on,.cmtext a,.cmactivity .source){color:#cfb4fa;border-color:#80659e}
+html[data-theme="dark"] body.hl-site :is(.cmtext a,.cmactivity .source){color:#cfb4fa;border-color:#80659e}
 html[data-theme="dark"] body.hl-site .cm :is(input,select,textarea){background:#141019;color:#ebe8f5;border-color:#51435f;color-scheme:dark}
 html[data-theme="dark"] body.hl-site .cm :is(input,select,textarea)::placeholder{color:#9b8eac}
 html[data-theme="dark"] body.hl-site .cm :is(input,select,textarea):focus{border-color:#bca0ed;box-shadow:0 0 0 3px #bca0ed22}
@@ -961,14 +961,10 @@ body.hl-site[data-site-route="community"] .cmrail .auth .sec2{background:var(--c
 body.hl-site[data-site-route="community"] .cmpanel{border-radius:14px;border:1px solid var(--cm-line);background:var(--cm-card);padding:4px 16px 14px}
 body.hl-site[data-site-route="community"] .cmbh{border-bottom:1px solid var(--cm-row);padding:12px 0 10px;background:transparent}
 body.hl-site[data-site-route="community"] .cmbh h2{font-size:21px;font-weight:700;color:var(--cm-ink);letter-spacing:-.025em}
-body.hl-site[data-site-route="community"] .cmbar2{background:transparent;border-bottom:1px solid var(--cm-row);padding:10px 0}
 body.hl-site[data-site-route="community"] .cmseg{border:1px solid var(--cm-line);border-radius:9px;gap:2px;padding:3px;background:var(--cm-card)}
 body.hl-site[data-site-route="community"] .cmseg a,body.hl-site[data-site-route="community"] .cmseg button{border:0!important;border-radius:6px;padding:4px 11px;color:var(--cm-muted);font-weight:550}
 body.hl-site[data-site-route="community"] .cmseg a:hover,body.hl-site[data-site-route="community"] .cmseg button:hover{background:#f1f5f9;color:var(--cm-ink)}
 body.hl-site[data-site-route="community"] .cmseg .on{background:var(--cm-rail);color:#fff;font-weight:650}
-body.hl-site[data-site-route="community"] .cmtags a{border:1px solid transparent;border-radius:999px;padding:3px 10px;color:var(--cm-muted)}
-body.hl-site[data-site-route="community"] .cmtags a:hover{border-color:var(--cm-line);color:var(--cm-ink)}
-body.hl-site[data-site-route="community"] .cmtags a.on{color:var(--cm-acc2);background:var(--cm-accsoft);text-decoration:none}
 body.hl-site[data-site-route="community"] .cmtbl{font-size:13.5px;border-top:0;margin-top:8px}
 body.hl-site[data-site-route="community"] .cmtbl th{background:none;color:var(--cm-muted);font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--cm-line)}
 body.hl-site[data-site-route="community"] .cmtbl td{padding:9px 6px;border-bottom:1px solid var(--cm-row);font-size:12.5px;color:var(--cm-muted)}
@@ -1749,9 +1745,55 @@ body.hl-site .rm-math summary h2{margin:0}
 body.hl-site .rm-math summary::after{content:"";flex:none;width:8px;height:8px;margin-left:var(--s3);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
 body.hl-site .rm-math[open] summary::after{transform:translateY(2px) rotate(225deg)}
 /* the community: one place in every language, read through machine translation (index.html cmTranslate) */
-body.hl-site .cm-rl{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--t-xs);color:var(--muted)}
-body.hl-site .cm-rl .cmsel{max-width:150px}
-body.hl-site .cm-trmark{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px;line-height:1.5;color:var(--muted);vertical-align:1px;cursor:help}
+/* the list: a search field, one row of places, then the posts (a title and one quiet line each); everything else is
+   behind the one options button */
+body.hl-site .cm .cmi{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.hl-site .cm .cmhd{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) 0 var(--s2)}
+body.hl-site .cm .cmfind{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s2);min-height:var(--tap);margin:0;padding:0 var(--s3);border-radius:12px;background:var(--soft);color:var(--muted)}
+body.hl-site .cm .cmfind:focus-within{outline:2px solid var(--accent);outline-offset:0}
+body.hl-site .cm .cmfind input[type=search]{flex:1;min-width:0;min-height:var(--tap);padding:0;border:0!important;background:none!important;box-shadow:none!important;color:var(--text);font:400 16px var(--sans);outline:0}
+body.hl-site .cm .cmflt{display:grid;place-items:center;flex:none;width:var(--tap);height:var(--tap);border:0;border-radius:12px;background:var(--soft);color:var(--text);cursor:pointer}
+body.hl-site .cm .cmflt[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+body.hl-site .cm .cmwr{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 var(--s4);border-radius:12px;background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:15px;font-weight:600}
+body.hl-site .cm .cmtabs{display:none;gap:var(--s4);overflow-x:auto;scrollbar-width:none;border:0;border-bottom:1px solid var(--line);position:relative;margin:0;padding:0;font-family:var(--sans)}
+body.hl-site .cm .cmtabs a{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:var(--tap);padding:0;color:var(--muted);font:500 16px var(--sans);letter-spacing:0;white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent}
+body.hl-site .cm .cmtabs a.on{color:var(--text);font-weight:700;border-bottom-color:var(--accent)}
+body.hl-site .cm .cmsheet{padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+body.hl-site .cm .cmsheet[hidden]{display:none}
+body.hl-site .cm .cm-f{display:block;margin:0 0 var(--s4)}
+body.hl-site .cm .cm-f>b{display:block;margin:0 0 var(--s2);font-size:14px;font-weight:600;color:var(--muted)}
+body.hl-site .cm .cm-f .cmsel{width:100%;max-width:320px;min-height:var(--tap);font-size:16px;color:var(--text);background:var(--surface)}
+body.hl-site .cm .cmchips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+body.hl-site .cm :is(.cmchips a,.cmon){display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--soft);color:var(--text);font-size:15px;text-decoration:none}
+body.hl-site .cm :is(.cmchips a.on,.cmon){background:var(--accent-soft);color:var(--accent);font-weight:600}
+body.hl-site .cm .cmons{display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s3) 0 0}
+body.hl-site .cm .cm-nontr{margin:0 0 var(--s4);color:var(--muted);font-size:14px}
+body.hl-site .cm .cm-rl2 summary,body.hl-site .cm .cmmore summary{display:flex;align-items:center;min-height:var(--tap);cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
+body.hl-site .cm .cm-rl2 summary::after{content:"";width:7px;height:7px;margin:-4px 10px 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+@media(min-width:761px){body.hl-site .cm .cm-rl2{display:none}}
+body.hl-site .cm .cm-rl2 ol{margin:0;padding:0 0 0 20px;font-size:15px;line-height:1.6}
+body.hl-site .cm .cmls{list-style:none;margin:0;padding:0}
+body.hl-site .cm .cmli{position:relative;display:flex;align-items:center;gap:var(--s3);margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+body.hl-site .cm .cmli .bd{flex:1;min-width:0}
+body.hl-site .cm .cmli a.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--text);font-size:17px;font-weight:500;line-height:1.45;overflow-wrap:anywhere;unicode-bidi:plaintext;text-decoration:none}
+/* the whole row opens the post; the writer's name keeps its own link */
+body.hl-site .cm .cmli a.t::after{content:"";position:absolute;inset:0}
+body.hl-site .cm .cmli .cmuser{position:relative;z-index:1}
+body.hl-site .cm .cmli:hover a.t{color:var(--accent)}
+body.hl-site .cm .cmli a.t:focus-visible{outline:none}body.hl-site .cm .cmli:has(a.t:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+body.hl-site .cm .cmli .mm{display:flex;flex-wrap:wrap;align-items:center;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.5}
+body.hl-site .cm .cmli .mm>*:not(:last-child)::after{content:"·";margin:0 6px;color:var(--muted);font-weight:400}
+body.hl-site .cm .cmli .mm>.cmtag:not(:last-child)::after{content:none}body.hl-site .cm .cmli .mm>.cmtag{margin-inline-end:8px}
+body.hl-site .cm .cmli .cmuser{color:inherit}
+body.hl-site .cm .cmli .nw{color:var(--accent);font-weight:600}
+body.hl-site .cm .cmli.nt a.t{font-size:15px;-webkit-line-clamp:1}
+body.hl-site .cm .cmli .cc{display:inline-flex;align-items:center;gap:5px;flex:none;margin:0;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none}
+body.hl-site .cm .cmempty{display:grid;justify-items:center;gap:var(--s3)}body.hl-site .cm .cmempty p{margin:0}
+body.hl-site .cm .cmpg{display:flex;justify-content:center;align-items:center;gap:var(--s3);width:auto;margin:0;padding:0;border:0;overflow:visible}
+body.hl-site .cm .cmpg a{display:grid;place-items:center;min-width:var(--tap);min-height:var(--tap);border-radius:12px;background:var(--soft);font-size:22px;color:var(--text)}
+html body.hl-site .cm nav.cmpg span{background:none;border:0;color:var(--muted);font-weight:600;font-size:15px}
+body.hl-site .cm .cm-any{margin:0;color:var(--muted);font-size:14px}
+body.hl-site .cm-trmark{white-space:nowrap}
 body.hl-site .cm-trbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--surface-2,var(--surface));border:1px solid var(--line);font-size:var(--t-sm);color:var(--muted)}
 body.hl-site .cm-trbar[hidden]{display:none}
 body.hl-site .cm-trbar button{min-height:36px;padding:0 var(--s2);border:0;background:none;color:var(--accent);font:600 var(--t-sm) var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1764,16 +1806,15 @@ body.hl-site .cm-trbar button{min-height:36px;padding:0 var(--s2);border:0;backg
   body.hl-site .hm[data-home]{padding-top:var(--s2)}
   body.hl-site .me-page{padding-top:var(--s2)}
   body.hl-site .cm .cmtop{display:none}
-  body.hl-site .cm .cmgrid{margin-top:var(--s2)}
-  body.hl-site .cmrail{background:none;border:0;padding:0 0 var(--s1);gap:var(--s1);border-radius:0}
-  body.hl-site .cmrail a.ch{min-height:36px;padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font-size:var(--t-sm)}
-  body.hl-site .cmrail a.ch.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-  body.hl-site .cmrail a.ch .hash,body.hl-site .cmrail a.ch .cnt{display:none}
-  body.hl-site .cmrail :is(a.ch-best,a.ch-hot,a.ch-new-gallery){display:none}
-  html[data-theme="dark"] body.hl-site .cmrail{background:none}
-  html[data-theme="dark"] body.hl-site .cmrail a.ch{color:var(--text)}
-  html[data-theme="dark"] body.hl-site .cmrail a.ch.on{color:var(--on-accent)}
-  body.hl-site .cm-rl span{display:none}
+  body.hl-site .cm .cmgrid{display:block;margin-top:0}
+  body.hl-site .cm .cmright{margin-top:var(--s4)}
+  body.hl-site .cm .cmpanel{margin-top:var(--s3)}
+  /* the list without a box, its places as tabs, writing one round button away; the menu and the side boxes stay on wide screens */
+  body.hl-site .cm .cmrail,body.hl-site .cm .cmrules,body.hl-site .cm .cm-pc{display:none}
+  body.hl-site .cm .cmtabs{display:flex}
+  body.hl-site[data-site-route="community"] .cm .cmpanel.cmlist{margin:0 -18px;padding:0 18px 84px;border:0;border-radius:0;background:var(--surface);overflow:visible}
+  body.hl-site .cm .cmhd{padding:var(--s2) 0 0}
+  body.hl-site .cm .cmwr{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;min-height:52px;border-radius:999px;box-shadow:0 6px 20px rgba(20,10,50,.28)}
 }
 
 /* ═══════ purposes (purpose.js): the first-visit sheet, home's "Your places" and the Settings chips ═══════ */
@@ -2185,9 +2226,6 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
   body.hl-site .cmbh{flex-wrap:wrap}
   body.hl-site .cmbh>div:first-child{flex:1 1 100%;min-width:0}
   body.hl-site .cmbh .sp{display:none}
-  body.hl-site .cmbar2 .sp{display:none}
-  body.hl-site .cmbar2 .cm-rl{flex:1 1 40%;min-width:0}
-  body.hl-site .cmbar2 .cm-rl .cmsel{max-width:none;width:100%;min-width:0}
 }
 
 /* home ask bar (index.html homeAskBar): a big bar to ask 하늘, a camera to snap a problem, and three quick actions */
