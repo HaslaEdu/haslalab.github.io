@@ -17,12 +17,12 @@
     {code:'es',name:'Español',en:'Spanish'},{code:'fr',name:'Français',en:'French'},{code:'de',name:'Deutsch',en:'German'},
     {code:'pt',name:'Português',en:'Portuguese (Brazil)'},{code:'ru',name:'Русский',en:'Russian'},{code:'ja',name:'日本語',en:'Japanese'},
     {code:'zh',name:'简体中文',en:'Chinese (Simplified)'},{code:'vi',name:'Tiếng Việt',en:'Vietnamese'},{code:'id',name:'Bahasa Indonesia',en:'Indonesian'},
-    {code:'hi',name:'हिन्दी',en:'Hindi'},{code:'bn',name:'বাংলা',en:'Bengali'},{code:'ar',name:'العربية',en:'Arabic'}];
+    {code:'hi',name:'हिन्दी',en:'Hindi'},{code:'bn',name:'বাংলা',en:'Bengali'},{code:'ar',name:'العربية',en:'Arabic'},{code:'th',name:'ไทย',en:'Thai'}];
   const CODES=LANGS.map(l=>l.code),isLang=c=>CODES.includes(c),OWN=c=>c==='ko'||c==='en';
 
   /* the flags: flags/lang/<code>.svg, from flag-icons (MIT, flags/lang/LICENSE-flag-icons.txt), served from this site.
      All are 4:3, so every flag gets the same box (CSS .lflag) and the full design, coats of arms included. */
-  const FLAG_OF={ko:'kr',en:'gb',es:'es',fr:'fr',de:'de',pt:'br',ru:'ru',ja:'jp',zh:'cn',vi:'vn',id:'id',hi:'in',bn:'bd',ar:'sa'};
+  const FLAG_OF={ko:'kr',en:'gb',es:'es',fr:'fr',de:'de',pt:'br',ru:'ru',ja:'jp',zh:'cn',vi:'vn',id:'id',hi:'in',bn:'bd',ar:'sa',th:'th'};
   const flagBase=(()=>{try{const src=typeof document!=='undefined'&&document.currentScript?.src;return src?new URL('.',src).href:'';}catch(e){return '';}})();
   const flagSvg=(code,cls='lflag')=>FLAG_OF[code]?`<img class="${cls}" data-flag="${code}" src="${flagBase}flags/lang/${code}.svg" width="20" height="15" alt="" decoding="async">`:'';
 
@@ -53,8 +53,20 @@
   const seen=new WeakMap();
   function swap(s){
     if(!dict||!worth(s))return null;
-    const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),{key,nums}=tmpl(m[2]),v=dict[key];
-    return v==null?null:m[1]+fill(v,nums)+m[3];
+    const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),v=whole(m[2])??pieces(m[2]);
+    return v==null?null:m[1]+v+m[3];
+  }
+  function whole(s){const {key,nums}=tmpl(s),v=dict[key];return v==null?null:fill(v,nums);}
+  /* text put together at run time: "OPhO 2021 · Mechanics" is looked up part by part (a contest's name stays as it is),
+     and "Question E1" as "Question {0}" with E1 in the number's place */
+  function pieces(s){
+    const q=/^(Question|Problem) ([A-Z]\d{1,2}[a-z]?)$/.exec(s);
+    if(q){const v=dict[q[1]+' {0}'];return v==null?null:v.replace('{0}',q[2]);}
+    const h=/^(Concept note|Simulation): ([\s\S]+)$/.exec(s);
+    if(h){const v=dict[h[1]];return v==null?null:v+': '+(whole(h[2])??h[2]);}
+    if(!s.includes(' · '))return null;
+    let hit=false;const out=s.split(' · ').map(p=>{const v=worth(p)?whole(p)??pieces(p):null;if(v!=null)hit=true;return v??p;});
+    return hit?out.join(' · '):null;
   }
   const skipped=el=>!el||!!el.closest?.(SKIP);
   function doText(n){

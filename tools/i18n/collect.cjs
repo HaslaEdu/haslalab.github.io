@@ -28,7 +28,8 @@ function add(s,from,table=false){
 const SOURCES=['index.html','purpose.js','learner-form.js','home-show.js','site-ux.js','site-tour.js','haneul.js','ai-chat.js','guides.js','guide.js',
   'hpho.js','hpho-exam.js','hpho-phone.js','growth.js','olympiad-badges.js','profile-view.js','league-view.js','share-card.js','share-publish.js','workshop-share.js',
   'workshop-projects.js','workshop-compute.js','workshop-connectors.js','workshop-class-storage.js','practice.js','practice-tools.js','learn-path.js',
-  'concepts.js','compute.js','mock-exam.js','studio.js','create.js','create-studio.js','teach.js','teach-write.js','math-editor.js','problemset.js','math-input.js','teach-tools.js','draw.js','problem-search.js','share-makers.js','sim-templates.js','account-page.js','account-ui.js','archive-library.js','archive-navigation.js','weekly-set.js','site-design.js'];
+  'concepts.js','compute.js','mock-exam.js','studio.js','create.js','create-studio.js','teach.js','teach-write.js','math-editor.js','problemset.js','math-input.js','teach-tools.js','draw.js','problem-search.js','share-makers.js','sim-templates.js','account-page.js','account-ui.js','archive-library.js','archive-navigation.js','weekly-set.js','site-design.js',
+  'arena.js','app-bridge.js','plus.js','study-room.js','scan.js','scan-history.js','inbox-ui.js','monthly-figures.js','rupho-archive.js'];
 const LIT=String.raw`(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\`(?:[^\`\\]|\\.)*\`)`;
 const unq=s=>s.slice(1,-1);
 for(const f of SOURCES){
@@ -88,7 +89,7 @@ async function crawl(){
   await p.evaluate(()=>{localStorage.setItem('hlPurposeAsked','1');localStorage.setItem('hlHaneulHello','1');localStorage.setItem('hlTourDone','1');});
   const routes=['/','/learn','/learn/roadmap','/learn/roadmap?view=units','/learn/courses','/learn/guide','/learn/lab','/learn/practice','/olympiad','/olympiad/schedule',
     '/archive/contests','/ipho','/apho','/eupho','/ipho/2023','/monthly','/hpho','/workshop','/workshop/make','/workshop/draw','/workshop/create','/workshop/share','/workshop/storage',
-    '/community','/me','/me/settings','/login','/signup','/about','/teachers','/ranking','/lab'];
+    '/community','/me','/me/settings','/login','/signup','/about','/teachers','/ranking','/lab','/plus','/courses','/problems','/study'];
   for(const r of routes){try{await p.goto('http://site.test/?lang=en#'+r);await p.waitForTimeout(r.includes('practice')?4000:1800);await harvest(p,'#'+r);}catch(e){console.warn(r,e.message);}}
   /* the tour and the AI chat */
   try{await p.goto('http://site.test/?lang=en#/');await p.waitForTimeout(1500);await p.click('[data-tour]');await p.waitForTimeout(600);

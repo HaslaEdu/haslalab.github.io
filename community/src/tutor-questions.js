@@ -35,7 +35,7 @@ export const tutorDeletion = (env, userId) => [
 /* a country's main language among the site's (purpose.js COUNTRY_LANG); English elsewhere */
 export const COUNTRY_LANG = Object.freeze({KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
   FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',
-  VN:'vi',ID:'id',IN:'en',BD:'bn',SA:'ar',AE:'ar',EG:'ar',JO:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',MA:'ar',DZ:'ar',TN:'ar',IQ:'ar',LB:'ar'});
+  VN:'vi',ID:'id',IN:'en',BD:'bn',SA:'ar',AE:'ar',EG:'ar',JO:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',MA:'ar',DZ:'ar',TN:'ar',IQ:'ar',LB:'ar',TH:'th'});
 /* the languages a member reads: the site language they chose and their country's; English when neither is known */
 export function readerLangs(row) {
   const out = new Set(), l = String(row?.ui_lang || '').toLowerCase().split('-')[0], c = String(row?.country || '').toUpperCase();

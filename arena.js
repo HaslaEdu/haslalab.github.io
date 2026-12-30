@@ -369,7 +369,7 @@ async function arOauthBack(root) {
   try { sessionStorage.removeItem(AR_OAUTH_NONCE); } catch (e) {}
   try {
     const r = await cmApi("POST", "/oauth/redeem", {code: q.get("c")});
-    cmTok(r.token); cm.me = r.user; cm.meChecked = true; arChip(); if (typeof cmLangSync === "function") cmLangSync();
+    cmTok(r.token); cm.me = r.user; cm.meChecked = true; arChip(); if (typeof cmLangSync === "function") cmLangSync(true);
     if(r.user?.username_required){location.hash='#/me';return;}
     if (q.get("linked")) { try { sessionStorage.removeItem("hlCmBack"); } catch (e) {} cmToast(T.linked); location.hash = "#/me"; return; }
     /* a new social account answers the two sign-up questions (country, daily goal) before going on */

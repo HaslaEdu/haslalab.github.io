@@ -29,3 +29,14 @@ test('the Korean/English-only frames load the translator and get the reader lang
   assert.equal((html.match(/if\(uiLang!=="ko"&&uiLang!=="en"\)query\.set\("tl",uiLang\);/g)||[]).length,5);
   assert.match(fs.readFileSync(path.join(root,'site-i18n.js'),'utf8'),/p\.get\('tl'\)/);
 });
+test('text put together at run time is translated part by part',()=>{
+  const src=fs.readFileSync(path.join(root,'site-i18n.js'),'utf8'),from=src.indexOf('  function whole('),to=src.indexOf('  const skipped=');
+  assert.ok(from>0&&to>from);
+  const dict={'Mechanics':'กลศาสตร์','Question {0}':'คำถาม {0}','Concept note':'โน้ตแนวคิด'};
+  const fill=(v,n)=>v.replace(/\{(\d+)\}/g,(m,i)=>n[i]);
+  const pieces=Function('dict','tmpl','fill','worth',src.slice(from,to)+';return pieces;')(dict,I.tmpl,fill,I.worth);
+  assert.equal(pieces('OPhO 2021 · Mechanics'),'OPhO 2021 · กลศาสตร์');
+  assert.equal(pieces('Question E1'),'คำถาม E1');
+  assert.equal(pieces('Concept note: Mechanics'),'โน้ตแนวคิด: กลศาสตร์');
+  assert.equal(pieces('HaslaLab · MinGyuSong'),null);
+});

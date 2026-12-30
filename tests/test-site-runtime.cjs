@@ -741,7 +741,7 @@ test('signed period and rank URLs remain stable while anonymous reads carry thei
   }
 });
 
-test('a first visit starts in English; a returning Korean reader keeps Korean',()=>{
+test('a device that names no language: a first visit starts in English; a returning Korean reader keeps Korean',()=>{
   assert.equal(app({saved:[]}).run('uiLang'),'en');
   assert.equal(app({saved:[['hlPurposeAsked','1']]}).run('uiLang'),'ko');
   assert.equal(app().run('uiLang+lang'),'koko');

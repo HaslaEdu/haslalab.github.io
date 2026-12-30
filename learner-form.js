@@ -4,7 +4,7 @@
 (function(root,factory){
   const api=factory();
   if(typeof module==='object'&&module.exports)module.exports=api;
-  if(root)root.HL_LEARNER_FORM=api;
+  if(root){root.HL_LEARNER_FORM=api;api.placeStart();}
 })(typeof window==='object'?window:null,function(){
   /* ISO 3166-1 alpha-2, every officially assigned code */
   const COUNTRIES=Object.freeze(('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ '
@@ -36,14 +36,35 @@
     'Asia/Ho_Chi_Minh':'VN','Asia/Bangkok':'TH','Asia/Jakarta':'ID','Asia/Manila':'PH','Asia/Kuala_Lumpur':'MY','Asia/Dubai':'AE','Asia/Karachi':'PK','Asia/Dhaka':'BD',
     'Europe/London':'GB','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Moscow':'RU','Europe/Kyiv':'UA','Europe/Istanbul':'TR',
     'Europe/Warsaw':'PL','Europe/Amsterdam':'NL','Australia/Sydney':'AU','Australia/Melbourne':'AU','Pacific/Auckland':'NZ','America/Toronto':'CA','America/Vancouver':'CA',
-    'America/Mexico_City':'MX','America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','Africa/Lagos':'NG','Africa/Cairo':'EG','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE'};
+    'America/Mexico_City':'MX','America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','Africa/Lagos':'NG','Africa/Cairo':'EG','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE',
+    'Asia/Saigon':'VN','Asia/Riyadh':'SA','Asia/Almaty':'KZ','Asia/Tashkent':'UZ','Asia/Baku':'AZ','Asia/Tbilisi':'GE','Asia/Yerevan':'AM','Asia/Tehran':'IR','Asia/Jerusalem':'IL','Asia/Colombo':'LK','Asia/Kathmandu':'NP','Asia/Katmandu':'NP','Asia/Ulaanbaatar':'MN','Asia/Makassar':'ID',
+    'Europe/Bucharest':'RO','Europe/Budapest':'HU','Europe/Sofia':'BG','Europe/Athens':'GR','Europe/Lisbon':'PT','Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Brussels':'BE','Europe/Prague':'CZ','Europe/Stockholm':'SE','Europe/Tallinn':'EE','Europe/Helsinki':'FI','Europe/Minsk':'BY','Europe/Kiev':'UA',
+    'America/Bogota':'CO','America/Lima':'PE','America/Santiago':'CL','America/Buenos_Aires':'AR'};
+  const zoneCountry=tz=>ZONES[tz]||(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky)/.test(tz||'')||tz==='Pacific/Honolulu'?'US':'');
   function guessCountry(lang,timeZone,languages){
     for(const l of languages||[]){const m=/^[a-z]{2,3}-([A-Z]{2})$/i.exec(String(l));if(m&&isCountry(m[1].toUpperCase()))return m[1].toUpperCase();}
-    if(ZONES[timeZone])return ZONES[timeZone];
-    if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky)/.test(timeZone||'')||timeZone==='Pacific/Honolulu')return 'US';
-    return lang==='ko'?'KR':'US';
+    return zoneCountry(timeZone)||(lang==='ko'?'KR':'US');
   }
+  /* the device's country (hlCountry), read by every page that fits itself to a country. Before signing in it is where
+     the phone is: its clock's zone at once, then where the server sees the request coming from (index.html
+     hlPlaceCheck), marked hlCountryBy=place. A country the reader chose, or the account's, has no mark and is never
+     replaced by a place. */
+  const kept=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
+  const chosenCountry=()=>{const c=kept('hlCountry');return isCountry(c)&&!kept('hlCountryBy')?c:'';};
+  const deviceCountry=()=>{const c=kept('hlCountry');return isCountry(c)?c:'';};
+  /* both return true when the device's country changed */
+  function setPlace(cc){
+    if(!isCountry(cc)||chosenCountry()||kept('hlCountry')===cc)return false;
+    try{localStorage.setItem('hlCountryBy','place');localStorage.setItem('hlCountry',cc);return true;}catch(e){return false;}
+  }
+  function setCountry(cc){
+    if(!isCountry(cc))return false;const was=deviceCountry();
+    try{localStorage.setItem('hlCountry',cc);localStorage.removeItem('hlCountryBy');}catch(e){}
+    return was!==cc;
+  }
+  function placeStart(){if(deviceCountry())return;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}setPlace(zoneCountry(tz));}
   function browserGuess(lang){
+    if(deviceCountry())return deviceCountry();
     let tz='',langs=[];
     try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
     try{langs=navigator.languages?.length?navigator.languages:[navigator.language];}catch(e){}
@@ -131,5 +152,5 @@
 .lf-acts button{min-height:44px;padding:0 16px}
 @media (min-width:720px){.lf-prompt .lf{grid-template-columns:1fr 1fr;align-items:start}}`;
   function addStyle(doc){if(!doc||doc.getElementById('lfStyle'))return;const s=doc.createElement('style');s.id='lfStyle';s.textContent=CSS;doc.head.append(s);}
-  return{COUNTRIES,GOAL_MIN,GOAL_MAX,GOAL_PICKS,DEFAULT_GOAL,isDailyGoal,clampGoal,goalBonus,goalHtml,wireGoal,isCountry,countryName,flagEmoji,flagImg,guessCountry,browserGuess,regionOf,fieldsHtml,wire,addStyle,TEXT:T};
+  return{COUNTRIES,GOAL_MIN,GOAL_MAX,GOAL_PICKS,DEFAULT_GOAL,isDailyGoal,clampGoal,goalBonus,goalHtml,wireGoal,isCountry,countryName,flagEmoji,flagImg,guessCountry,browserGuess,zoneCountry,chosenCountry,deviceCountry,setPlace,setCountry,placeStart,regionOf,fieldsHtml,wire,addStyle,TEXT:T};
 });

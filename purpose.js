@@ -157,7 +157,7 @@
   /* the language a country's readers most likely want; the reader confirms it */
   const COUNTRY_LANG={KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
     FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',
-    VN:'vi',ID:'id',IN:'en',BD:'bn',SA:'ar',AE:'ar',EG:'ar',JO:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',MA:'ar',DZ:'ar',TN:'ar',IQ:'ar',LB:'ar'};
+    VN:'vi',ID:'id',IN:'en',BD:'bn',SA:'ar',AE:'ar',EG:'ar',JO:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',MA:'ar',DZ:'ar',TN:'ar',IQ:'ar',LB:'ar',TH:'th'};
   const langFor=cc=>COUNTRY_LANG[cc]||'en';
 
   /* after sign-up: a sheet over the page, one question at a time. 1 language and country (shown in English to
@@ -168,7 +168,7 @@
   const sheetStep=()=>{try{return Math.max(0,Math.min(LAST,Number(localStorage.getItem(STEP_KEY))||0));}catch(e){return 0;}};
   /* the country, once per device: the sheet asks it only while none is kept here (hlCountry), and sign-up carries it
      into the account's information */
-  function countryKept(){try{return /^[A-Z]{2}$/.test(localStorage.getItem('hlCountry')||'');}catch(e){return false;}}
+  function countryKept(){try{return /^[A-Z]{2}$/.test(localStorage.getItem('hlCountry')||'')&&!localStorage.getItem('hlCountryBy');}catch(e){return false;}}
   function openWelcome(doc,{lang,uiLang,countryHtml='',wireCountry=null,langs=[],flagSvg=null,onLang,onSave,step:at}={}){
     if(!doc||doc.getElementById('ppSheet'))return null;
     const L=uiLang||lang,cur=read();let step=Number.isInteger(at)?at:sheetStep();
@@ -223,7 +223,7 @@
     box.querySelector('[data-pp="back"]').onclick=()=>{step=Math.max(first,step-1);paint();};
     form.onsubmit=e=>{e.preventDefault();
       if(step===0){
-        const country=readCountry();if(country?.country){try{localStorage.setItem('hlCountry',country.country);}catch(x){}}
+        const country=readCountry();if(country?.country){try{localStorage.setItem('hlCountry',country.country);localStorage.removeItem('hlCountryBy');}catch(x){}}
         const pick=box.querySelector('input[name=pplang]:checked')?.value||L;
         step=1;try{localStorage.setItem(STEP_KEY,'1');}catch(x){}
         if(pick!==L&&onLang){close();onLang(pick);return;}

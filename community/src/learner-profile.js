@@ -65,7 +65,7 @@ export function cleanIdentity(data, bad) {
   return { role, school: raw || null, school_public: !!data?.school_public && !!raw };
 }
 /* the site's languages (site-i18n.js): the one the member reads in, kept with the account so the web and the app agree */
-export const UI_LANGS = Object.freeze(['ko', 'en', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'vi', 'id', 'hi', 'bn', 'ar']);
+export const UI_LANGS = Object.freeze(['ko', 'en', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'vi', 'id', 'hi', 'bn', 'ar', 'th']);
 export const isCountry = c => typeof c === 'string' && COUNTRY_SET.has(c);
 /* the two fields as the page sends them; anything else is refused with the field's own error code */
 export function cleanLearner(body, bad) {
