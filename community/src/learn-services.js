@@ -434,11 +434,11 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
         variants = (Array.isArray(out?.variants) ? out.variants : []).map(v => cleanVariant(v, format)).filter(Boolean).slice(0, n);
       } catch (e) { variants = []; }
       if (!variants.length) { await giveBack(env, me.id, 'variant', day); throw new HttpError(503, 'ai_failed'); }
-      /* a second solve that does not see the answer */
-      for (const v of variants) {
+      /* a second solve that does not see the answer; all of them at once */
+      await Promise.all(variants.map(async v => {
         try { v.check = str(parseJson(await generate(env, 'SOLVER', checkMessages(v.q + (v.choices ? '\n' + v.choices.map((c, i) => `(${i + 1}) ${c}`).join(' ') : ''), lang), 8000, null, {reasoning: true}))?.answer, 200); }
         catch (e) { v.check = ''; }
-      }
+      }));
       return {variants, left: Math.max(0, max - used), plan: plan.plan};
     }
     if (p === '/api/learn/meetings') return classRoute(p, m, req?.url ? Object.fromEntries(new URL(req.url).searchParams) : body || {}, me, env, t);

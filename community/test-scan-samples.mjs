@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import worker from './src/index.js';
-import { scanPurge, SERVICE_KEEP_SEC, cleanProblems, wholeProblems } from './src/scan-samples.js';
+import { scanPurge, SERVICE_KEEP_SEC, cleanProblems, wholeProblems, geminiLocate, joinReading } from './src/scan-samples.js';
 import { TERMS_VERSION, TRAIN_KEEP_SEC } from './src/consent.js';
 
 function fixture() {
@@ -204,4 +204,38 @@ test('the tasks of one long olympiad problem come back as one cut-out; textbook 
   const book = cleanProblems([{ box_2d: [100, 100, 300, 900], label: '4.42', text: 'First problem.' }, { box_2d: [320, 100, 500, 900], label: '4.43', text: 'Second problem.' }]);
   assert.deepEqual(wholeProblems(book, null, undefined), book);
   assert.equal(wholeProblems(null, null), null);
+});
+
+test('boxes and texts come from two readings at once: the boxes first, then the same problems with their texts', async () => {
+  const cuts = { problems: [{ box_2d: [100, 50, 300, 950], label: '3.8', start: '유전체 속의 구형 공동' }, { box_2d: [320, 50, 500, 950], label: '', start: '반복된 전기용량 부호가 반대이고' }, { box_2d: [520, 50, 700, 950], label: '3.20', start: '아무도 읽지 못한' }] };
+  const read = { problems: [{ box_2d: [300, 0, 480, 900], label: '3.18', text: '반복된 전기용량 (Stony Brook) 부호가 반대이고 크기가 다른 두 점전하' }, { box_2d: [90, 0, 290, 900], label: '문제 3.8', text: '유전체 속의 구형 공동 (Princeton) 반지름 R인 공동', figure: 'a cavity' }], page: { contest: '', year: '' } };
+  let early = null, readDone = false, sawEarly = false;
+  const ask = { cuts: async () => ({ raw: cuts }), read: () => new Promise(ok => setTimeout(() => { readDone = true; ok({ raw: read }); }, 20)) };
+  const out = await geminiLocate({}, JPEG, 'image/jpeg', c => { early = c; sawEarly = !readDone; }, ask);
+  assert.ok(sawEarly, 'the boxes do not wait for the texts'); assert.equal(early.length, 3); assert.equal(early[0].text, undefined);
+  assert.deepEqual(out.map(p => p.box), early.map(p => p.box));
+  assert.match(out[0].text, /Princeton/); assert.equal(out[0].figure, 'a cavity'); assert.match(out[1].text, /Stony Brook/, 'by its first words'); assert.equal(out[2].text, '', 'read when it is searched');
+  /* either reading alone still serves */
+  assert.equal((await geminiLocate({}, JPEG, 'image/jpeg', null, { ...ask, cuts: async () => { throw new Error('x'); } })).length, 2);
+  assert.equal((await geminiLocate({}, JPEG, 'image/jpeg', null, { ...ask, read: async () => { throw new Error('x'); } })).length, 3);
+  assert.equal(await geminiLocate({}, JPEG, 'image/jpeg', null, { cuts: async () => { throw new Error('x'); }, read: async () => { throw new Error('x'); } }), null);
+  /* a long problem is one cut in both lines */
+  const long = await geminiLocate({}, JPEG, 'image/jpeg', c => { early = c; }, { cuts: async () => ({ raw: { problems: ['B.1', 'B.2'].map((label, i) => ({ box_2d: [300 + 100 * i, 100, 380 + 100 * i, 900], label, start: 'a', part_of: 'Q1' })), page: { code: 'Q1', long_box_2d: [100, 80, 600, 920] } } }),
+    read: async () => ({ raw: { problems: ['B.1', 'B.2'].map(label => ({ box_2d: [300, 100, 380, 900], label, text: 'Find the pressure at ' + label, part_of: 'Q1' })), page: { contest: 'ISPhO 2026', year: '2026', code: 'Q1', setup: 'Grains fill a tube.' } } }) });
+  assert.equal(early.length, 1); assert.equal(early[0].whole, true); assert.equal(long.length, 1); assert.deepEqual(long[0].box, early[0].box);
+  assert.match(long[0].text, /Grains fill a tube[\s\S]*B\.1[\s\S]*B\.2/); assert.equal(long.page.contest, 'ISPhO 2026');
+  assert.deepEqual(joinReading([{ box: 1, label: '1', start: '' }], []).map(x => x.text), ['']);
+});
+
+test('the phone may take the answer in lines: the boxes, then everything', async () => {
+  const h = fixture(); h.env.GEMINI_API_KEY = 'test';
+  const realFetch = globalThis.fetch, say = o => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 1, candidatesTokenCount: 1, totalTokenCount: 2 } });
+  globalThis.fetch = async (url, init) => /first six words/.test(init.body) ? say({ problems: [{ box_2d: [100, 100, 300, 900], label: '1.1', start: 'A chain of mass' }] }) : say({ problems: [{ box_2d: [90, 90, 300, 900], label: '1.1', text: 'A chain of mass M falls on a scale.' }] });
+  try {
+    const r = await worker.fetch(new Request('https://worker.local/api/scan/locate', { method: 'POST', headers: { Authorization: 'Bearer ' + 'a'.repeat(48), Accept: 'application/x-ndjson' }, body: form() }), h.env);
+    assert.equal(r.status, 200); assert.match(r.headers.get('Content-Type'), /ndjson/);
+    const lines = (await r.text()).trim().split('\n').map(l => JSON.parse(l));
+    assert.equal(lines.length, 2); assert.equal(lines[0].cuts[0].label, '1.1'); assert.equal(lines[1].problems[0].text, 'A chain of mass M falls on a scale.'); assert.ok(lines[1].id);
+    assert.match(h.sql.prepare('SELECT ocr_text FROM scan_samples WHERE id=?').get(lines[1].id).ocr_text, /falls on a scale/);
+  } finally { globalThis.fetch = realFetch; }
 });

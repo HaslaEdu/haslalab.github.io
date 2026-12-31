@@ -5,6 +5,8 @@
      they are (유사도: character 3-gram overlap of the text read and the problem's text, computed here); one opens on the
      search page with its solution. While it searches, a short waiting screen with an ad slot (a HaslaLab card while ads
      are off) and a progress bar.
+   - 문제 만들기: new problems like the picked ones (only the numbers changed, another situation, or another question), each
+     answer solved a second time by the server before it is called checked.
    - AI 해설: the photo goes to 하늘 (ai-chat.js) with a request for a step-by-step explanation.
    - 질문하기: the photo and a short note become a Q&A post in the community (#/community/qna), where teachers and
      olympiad medalists answer, their badges beside their names; or the question goes to 하늘.
@@ -28,7 +30,7 @@
   const bankLang = () => ko() ? 'ko' : 'en';
   const langName = code => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], {type: 'language'}).of(code) || code; } catch (e) { return code; } };
   const T = {
-    ko: {close: '닫기', find: '풀이 찾기', explain: 'AI 해설', tipFind: '페이지 전체를 찍으면 문제별로 잘라 드려요', tipExplain: '페이지 전체를 찍고, 물어볼 문제를 고르세요',
+    ko: {close: '닫기', find: '풀이 찾기', explain: 'AI 해설', make: '문제 만들기', tipFind: '페이지 전체를 찍으면 문제별로 잘라 드려요', tipExplain: '페이지 전체를 찍고, 물어볼 문제를 고르세요', tipMake: '페이지를 찍으면 비슷한 문제를 새로 만들어 드려요',
       gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기', camWait: '카메라 켜는 중…',
       pickHint: n => `문제 ${n}개를 찾았어요`, pickOne: '문제를 찾았어요', pickSub: '검색할 문제를 고르세요', pickSubAi: '물어볼 문제를 고르세요 (3개까지)', none0: '문제를 찾지 못했어요. 직접 잘라 주세요.', selAll: '모두 선택', selNone: '선택 해제', goAll: n => `모두 검색 (${n})`, goN: n => `선택한 문제 검색 (${n})`, byHand: '직접 자르기', addCut: '이 부분 추가', back: '문제 다시 고르기',
       crop: '한 문제만 잘라주세요', cropHelp: '모서리를 끌어 범위를 맞춰요', retake: '다시 찍기', go: '검색하기', goAi: '하늘에게 묻기',
@@ -42,9 +44,10 @@
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', aiAskMany: '이 문제들을 하나씩 단계별로 풀어서 설명해 줘.', limit: '사진 검색은 하루 7번까지예요. 오늘 몫을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
-      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', tidying: '종이를 반듯하게 펴는 중…', toAi: 'AI 해설 바로 보기', fbQ: '찾던 문제가 맞나요?', fbYes: '맞아요', fbNo: '아니에요', fbThanks: '알려주셔서 고마워요', save: '오답노트에 저장', saved: '저장됨 ✓', notes: '오답노트 보기', allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
-      houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
-    en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Photograph the whole page. Each problem is cut out for you', tipExplain: 'Photograph the whole page, then pick what to ask',
+      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', toAi: 'AI 해설 바로 보기', fbQ: '찾던 문제가 맞나요?', fbYes: '맞아요', fbNo: '아니에요', fbThanks: '알려주셔서 고마워요', save: '오답노트에 저장', saved: '저장됨 ✓', notes: '오답노트 보기', allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
+      houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제',
+      byNo: '번호와 내용이 같아요', from: '기출', makeUses: n => `오늘 만들기 횟수 중 ${n}번을 써요`, goMake: '비슷한 문제 만들기', pickSubMake: '비슷한 문제를 만들 문제를 고르세요 (3개까지)', makeHow: '어떻게 바꿀까요?', mNumbers: '숫자만 바꾸기', mNumbersSub: '상황은 그대로, 값만 새로', mContext: '상황 바꾸기', mContextSub: '같은 풀이법, 다른 상황', mNew: '같은 개념, 새 문제', mNewSub: '묻는 것을 다르게', easier: '더 쉽게', same0: '같은 난이도', harder: '더 어렵게', perN: n => `문제마다 ${n}개`, makeGo: '만들기', making: '문제를 만들고 답을 검산하는 중… 1분 넘게 걸릴 수 있어요', madeOf: n => `문제 ${n}번으로 만든 문제`, showAns: '정답과 풀이 보기', answer: '정답', checked: '검산 완료', unchecked: '검산 답이 달라요. 직접 확인해 주세요', copy: '모두 복사', copied: '복사했어요', makeMore: '다시 만들기', makeLeft: n => `오늘 ${n}번 더 만들 수 있어요`, makeLimit: '오늘 만들 수 있는 횟수를 다 썼어요. 내일 다시 만들 수 있어요.', makeFail: '문제를 만들지 못했어요. 잠시 뒤 다시 해 주세요.', makeLogin: '문제 만들기는 로그인하면 쓸 수 있어요.'},
+    en: {close: 'Close', find: 'Find solution', explain: 'AI help', make: 'Make similar', tipFind: 'Photograph the whole page. Each problem is cut out for you', tipExplain: 'Photograph the whole page, then pick what to ask', tipMake: 'Photograph a page and get new problems like it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
       pickHint: n => `${n} problems found`, pickOne: 'Problem found', pickSub: 'Pick what to search', pickSubAi: 'Pick what to ask (up to 3)', none0: 'No problem was found. Crop it by hand.', selAll: 'Select all', selNone: 'Clear', goAll: n => `Search all (${n})`, goN: n => `Search selected (${n})`, byHand: 'Crop by hand', addCut: 'Add this part', back: 'Pick again',
       crop: 'Crop just one problem', cropHelp: 'Drag the corners to fit it', retake: 'Retake', go: 'Search', goAi: 'Ask Haneul',
@@ -58,8 +61,9 @@
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', aiAskMany: 'Please solve these problems one by one and explain each step by step.', limit: 'Photo search is limited to 7 a day, and you have used today’s. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
-      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', tidying: 'Straightening the page…', toAi: 'See AI help now', fbQ: 'Is this the problem you wanted?', fbYes: 'Yes', fbNo: 'No', fbThanks: 'Thanks for telling us', save: 'Save to my notes', saved: 'Saved ✓', notes: 'Open my notes', allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
-      houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
+      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', toAi: 'See AI help now', fbQ: 'Is this the problem you wanted?', fbYes: 'Yes', fbNo: 'No', fbThanks: 'Thanks for telling us', save: 'Save to my notes', saved: 'Saved ✓', notes: 'Open my notes', allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
+      houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems',
+      byNo: 'Same number and content', from: 'past exam question', makeUses: n => `Uses ${n} of today’s runs`, goMake: 'Make similar problems', pickSubMake: 'Pick problems to make similar ones from (up to 3)', makeHow: 'What should change?', mNumbers: 'Only the numbers', mNumbersSub: 'Same situation, new values', mContext: 'The situation', mContextSub: 'Same method, another setting', mNew: 'A new question', mNewSub: 'Same idea, asked differently', easier: 'Easier', same0: 'Same level', harder: 'Harder', perN: n => `${n} for each problem`, makeGo: 'Make', making: 'Writing the problems and checking the answers. This can take over a minute', madeOf: n => `Made from problem ${n}`, showAns: 'Show answer and solution', answer: 'Answer', checked: 'Answer checked', unchecked: 'A second solution disagreed. Check this answer yourself', copy: 'Copy all', copied: 'Copied', makeMore: 'Make again', makeLeft: n => `${n} more runs today`, makeLimit: 'You have used all of today’s runs. They come back tomorrow.', makeFail: 'The problems could not be made. Please try again in a moment.', makeLogin: 'Sign in to make similar problems.'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -91,7 +95,7 @@
 .hlsc-pill.tip{bottom:14px;max-width:calc(100% - 24px);box-sizing:border-box;width:max-content;white-space:normal;text-align:center}.hlsc-pill.mid{top:46%}
 .hlsc-nocam{position:absolute;inset:0;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font-size:15px;line-height:1.5;color:#ddd}
 .hlsc-seg{display:flex;margin:12px 16px 4px;padding:4px;border-radius:999px;background:#3a3a3e}
-.hlsc-seg button{flex:1;border:0;background:none;color:#9a9aa0;font-weight:700;font-size:16px;padding:12px 8px;border-radius:999px;cursor:pointer}
+.hlsc-seg button{flex:1 1 auto;min-width:0;border:0;background:none;color:#b4b4bb;font-weight:700;font-size:15px;line-height:1.2;padding:12px 6px;border-radius:999px;cursor:pointer}
 .hlsc-seg button[aria-pressed="true"]{background:#000;color:#fff}
 .hlsc-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 28px 18px}
 .hlsc-gal{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;justify-self:start}
@@ -151,6 +155,7 @@
 /* the results */
 .hlsc-head{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff}
 .hlsc-head .grow{flex:1}
+.hlsc.light .hlsc-wtop{background:#fff;color:#111}
 .hlsc-res{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .hlsc-shotimg{position:relative;background:#e9e9ee;border:0;padding:0;width:100%;display:block;cursor:zoom-in}
 .hlsc-shotimg img{display:block;width:100%;max-height:150px;object-fit:cover;object-position:top}
@@ -190,7 +195,28 @@
 .hlsc-sheet input,.hlsc-sheet textarea{width:100%;box-sizing:border-box;border:1px solid #d9d9de;border-radius:12px;padding:12px;font:16px/1.45 inherit;font-family:inherit;margin:0 0 12px;background:#fff;color:#111}
 .hlsc-sheet textarea{min-height:96px;resize:vertical}
 .hlsc-sheet .row{display:flex;gap:10px}.hlsc-sheet .row>*{flex:1}
-@media(prefers-color-scheme:dark){html[data-theme="dark"] .hlsc.light{background:#121016;color:#eee}}
+.hlsc-sch{font-weight:500;color:#666;font-size:14px}
+.hlsc-mods{display:grid;gap:8px;margin:0 0 14px}.hlsc-mods .hlsc-opt{margin:0;padding:13px 16px}.hlsc-opt[aria-pressed=true]{border-color:#5d43b0;box-shadow:inset 0 0 0 1px #5d43b0}
+.hlsc-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.hlsc-row .hlsc-chip{min-height:44px}
+.hlsc-made{padding:16px 18px}.hlsc-made .q{font-size:16px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}.hlsc-made .q+.q{margin-top:8px}
+.hlsc-made details{margin-top:12px;border-top:1px solid #ececf0;padding-top:4px}.hlsc-made summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#5d43b0;font-weight:700;font-size:15px}
+.hlsc-made ol{margin:8px 0 0;padding-left:1.6em;line-height:1.65}
+.hlsc-made .chk{display:inline-block;margin:0 0 8px;font-size:13px;font-weight:600;color:#1b7a43}.hlsc-made .chk.no{color:#9a5b00}
+.hlsc-busy{display:flex;gap:10px;align-items:center;margin:0 16px 14px;color:#666;font-size:15px;line-height:1.5}.hlsc-busy::before{content:"";flex:none;width:16px;height:16px;border:2px solid #ccc;border-top-color:#5d43b0;border-radius:50%;animation:hlscspin .8s linear infinite}
+.hlsc-acts{display:flex;gap:10px;margin:0 16px 24px}.hlsc-acts>*{flex:1}
+/* dark theme: the white result screens too (their text turned light on white before) */
+html[data-theme="dark"] .hlsc.light{background:#121016;color:#eee}
+html[data-theme="dark"] .hlsc.light :is(.hlsc-head,.hlsc-top,.hlsc-wt){background:#1a1820!important;color:#eee!important}
+html[data-theme="dark"] .hlsc.light :is(.hlsc-card,.hlsc-fb,.hlsc-sheet,.hlsc-opt,.hlsc-btn:not(.pri),.hlsc-chip,.hlsc-sheet input,.hlsc-sheet textarea){background:#23202b;color:#f1eff6;border-color:#443f52}
+html[data-theme="dark"] .hlsc.light :is(.txt,.hlsc-ask p,.hlsc-ask p b,.hlsc-item .meta b,.hlsc-ai b,.hlsc-house b,.hlsc-prog span,.hlsc-fb>span){color:#f1eff6}
+html[data-theme="dark"] .hlsc.light :is(.src,.hlsc-n,.hlsc-msg,.hlsc-step,.hlsc-sch,.hlsc-busy,.hlsc-ask small,.hlsc-ai p,.hlsc-house p,.hlsc-opt small,.hlsc-sheet label,.meta span:not(.go,.bar)){color:#b9b4c6}
+html[data-theme="dark"] .hlsc.light :is(.go,.hlsc-link,.hlsc-notes,summary){color:#b9a5ff}
+html[data-theme="dark"] .hlsc.light :is(.hlsc-item .meta,.hlsc-made details){border-color:#383343}
+html[data-theme="dark"] .hlsc.light :is(.hlsc-tabs,.hlsc-prog){background:#2a2733}html[data-theme="dark"] .hlsc.light .hlsc-prog i{background:#5d43b0}
+html[data-theme="dark"] .hlsc.light .hlsc-tabs button{color:#b9b4c6}html[data-theme="dark"] .hlsc.light .hlsc-tabs button[aria-selected=true]{background:#454052;color:#fff}
+html[data-theme="dark"] .hlsc.light .hlsc-chip[aria-pressed=true]{background:#5d43b0;border-color:#5d43b0;color:#fff}html[data-theme="dark"] .hlsc.light .hlsc-opt[aria-pressed=true]{border-color:#a98bff;box-shadow:inset 0 0 0 1px #a98bff}
+html[data-theme="dark"] .hlsc.light .hlsc-made .chk{color:#7fdca4}html[data-theme="dark"] .hlsc.light .hlsc-made .chk.no{color:#f2bd6b}
+html[data-theme="dark"] .hlsc.light :is(.hlsc-opt,.hlsc-ask small) svg{stroke:#b9a5ff}
 `;
   const I = {
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -204,7 +230,7 @@
     ai: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>'
   };
 
-  let shotJob = null;
+  let shotJob = null, readingP = null, made = null;
   let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
   /* the cut-outs of this photo: [{box, label, text, figure, whole, hand}] (null while they are looked for) and which are picked */
   let cuts = null, picked = new Set(), page = null, locJob = null, sampleP = null, multi = null, locLimited = false, capturing = false;
@@ -220,7 +246,7 @@
     root.addEventListener('submit', onSubmit);
   }
   const closeBtn = () => `<button type="button" class="hlsc-ic" data-a="close" aria-label="${esc(t().close)}">${I.x}</button>`;
-  const seg = () => `<div class="hlsc-seg" role="group"><button type="button" data-m="find" aria-pressed="${mode === 'find'}">${esc(t().find)}</button><button type="button" data-m="explain" aria-pressed="${mode === 'explain'}">${esc(t().explain)}</button></div>`;
+  const seg = () => `<div class="hlsc-seg" role="group"><button type="button" data-m="find" aria-pressed="${mode === 'find'}">${esc(t().find)}</button><button type="button" data-m="explain" aria-pressed="${mode === 'explain'}">${esc(t().explain)}</button><button type="button" data-m="make" aria-pressed="${mode === 'make'}">${esc(t().make)}</button></div>`;
   const dark = () => root.classList.remove('light');
 
   /* 1. the camera */
@@ -235,10 +261,10 @@
     } catch (e) { return null; }
   }
   function nativeView(nc) {
-    root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
+    root.setAttribute('aria-label', t()[mode]);
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p></div>`;
     const fail = () => { nativeFailed = true; if (!root.hidden) cameraView(); };
-    nc.capture({hint: mode === 'find' ? t().tipFind : t().tipExplain, labels: [t().close, t().gallery, t().light, t().shoot]}).then(r => {
+    nc.capture({hint: mode === 'find' ? t().tipFind : mode === 'make' ? t().tipMake : t().tipExplain, labels: [t().close, t().gallery, t().light, t().shoot]}).then(r => {
       if (root.hidden) return;
       if (r && r.path) {
         fetch(window.Capacitor.convertFileSrc(r.path)).then(x => { if (!x.ok) throw new Error('read'); return x.blob(); })
@@ -250,9 +276,9 @@
   function cameraView() {
     stopCam(); photo = null; crop = null; cuts = null; picked = new Set(); page = null; locJob = null; sampleP = null; shotJob = null; dark();
     const nc = nativeCam(); if (nc) { nativeView(nc); return; }
-    root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
+    root.setAttribute('aria-label', t()[mode]);
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p>
-      <p class="hlsc-pill tip">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>
+      <p class="hlsc-pill tip">${esc(mode === 'find' ? t().tipFind : mode === 'make' ? t().tipMake : t().tipExplain)}</p></div>
       ${seg()}
       <div class="hlsc-bar"><label class="hlsc-gal" aria-label="${esc(t().gallery)}">${I.gal}<input type="file" accept="image/*"></label>
       <button type="button" class="hlsc-shot" data-a="shoot" aria-label="${esc(t().shoot)}"></button><button type="button" class="hlsc-gal hlsc-native" data-a="capture" aria-label="${esc(t().nativeCam)}">${I.cam}<small>${esc(t().nativeShort)}</small></button></div>
@@ -325,38 +351,10 @@
     usePhoto(c);
   }
 
-  /* 1b. the page cut out and flattened before anything reads it, with the scanner of the olympiad answer sheets
-     (sim/labscan/scanner.js: the paper's four edges found on the phone, the perspective undone from the full photo,
-     uneven light and shadow evened out in its colour mode, so figures keep their colours). When no page is found for
-     certain, the whole photo is only evened out. Nothing leaves the phone for this. */
-  let scannerP = null;
-  const scanner = () => scannerP ||= import(new URL('sim/labscan/scanner.js?v=83f84d19686e', document.baseURI).href).catch(e => { scannerP = null; throw e; });
-  async function cleanPage(src) {
-    const S = await scanner();
-    if (!S.canProcess || !S.canProcess()) return null;
-    let file = src;
-    if (src instanceof HTMLCanvasElement) file = await toBlob(src, 0.95);
-    if (!file) return null;
-    /* flattened only (original colours, 300 dpi so small print stays sharp); the scanner's own colour mode evens the
-       light by the local average, which greys out dense text, so the page is evened out here by its paper instead */
-    const r = await Promise.race([S.processShot(file, {mode: 'original', pageFormat: 'auto', dpi: 300}), sleep(12000).then(() => null)]);
-    /* the page is most of a photo of a whole page: a small «page» inside it (a box, a lit patch) would cost the rest */
-    const area = q => Math.abs(q.reduce((sum, c, i) => { const d = q[(i + 1) % q.length]; return sum + c.x * d.y - d.x * c.y; }, 0)) / 2;
-    if (r && r.blob && r.warpApplied && r.cornersReliable !== false && r.corners && r.baseW && r.baseH && area(r.corners) > 0.35 * r.baseW * r.baseH) {
-      const wb = await S.loadBitmap(r.blob);
-      try { return paperTidy(S.toCanvas(wb, MAX_SIDE)); }
-      finally { try { wb.close && wb.close(); } catch (e) {} }
-    }
-    /* the page's edges not certain (one runs off the photo, a hand covers a corner): neither flattened nor cut down to a
-       guessed paper, which would bend or clip the problems at its edge; the whole photo is only evened out */
-    const bmp = await S.loadBitmap(file);
-    try { return paperTidy(S.toCanvas(bmp, MAX_SIDE)); }
-    finally { try { bmp.close && bmp.close(); } catch (e) {} }
-  }
   /* the paper made white and the print dark, without greying dense text: the paper's brightness is taken from the
      brightest pixels around each spot (ink is never the brightest), smoothed, and divided out; a gentle curve then
      deepens the ink. Shadows and a yellow lamp go, figures keep their colours. */
-  function paperTidy(c) {
+  async function paperTidy(c) {
     const W = c.width, H = c.height; if (!W || !H) return c;
     const cell = Math.max(4, Math.round(Math.max(W, H) / 160)), sw = Math.ceil(W / cell), sh = Math.ceil(H / cell);
     const sm = document.createElement('canvas'); sm.width = sw; sm.height = sh;
@@ -365,6 +363,7 @@
     const ctx = c.getContext('2d', {willReadFrequently: true});
     const mx = new Float32Array(sw * sh);
     for (let y0 = 0; y0 < H; y0 += cell * 16) {
+      await sleep(0);
       const hh = Math.min(cell * 16, H - y0), d = ctx.getImageData(0, y0, W, hh).data;
       for (let y = 0; y < hh; y++) for (let x = 0; x < W; x++) {
         const o = (y * W + x) * 4, g = 0.3 * d[o] + 0.59 * d[o + 1] + 0.11 * d[o + 2], k = (((y0 + y) / cell) | 0) * sw + ((x / cell) | 0);
@@ -389,6 +388,7 @@
     const ox = out.getContext('2d');
     const lut = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) lut[v] = Math.round(255 * Math.pow(Math.min(1, v / 250), 1.45));
     for (let y0 = 0; y0 < H; y0 += 256) {
+      await sleep(0);
       const hh = Math.min(256, H - y0), d = ctx.getImageData(0, y0, W, hh), b = bx.getImageData(0, y0, W, hh).data, p = d.data;
       for (let i = 0; i < p.length; i += 4) {
         const k = 245 / Math.max(60, b[i]);
@@ -401,26 +401,34 @@
   async function usePhoto(src) {
     stopCam(); capturing = false;
     const shot = shotJob = {};
-    /* the photo just taken stays on screen, in the same place and size it has on the next screen, while it is tidied */
-    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img wait" alt=""><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().tidying)}</p></div>
-      <div class="hlsc-off" inert>${trayHtml()}${seg()}<button type="button" class="hlsc-big">${esc(mode === 'find' ? t().go : t().goAi)}</button></div>`;
+    /* the photo just taken stays on screen, in the same place and size it has on the next screen, while it is opened */
+    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img wait" alt=""><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().locating)}</p></div>
+      <div class="hlsc-off" inert>${trayHtml()}${seg()}<button type="button" class="hlsc-big">${esc(goText())}</button></div>`;
     dark(); const early = root.querySelector('.hlsc-img');
     if (src instanceof HTMLCanvasElement) early.src = src.toDataURL('image/jpeg', 0.7);
     else if (src instanceof Blob) { const u = URL.createObjectURL(src); early.onload = early.onerror = () => URL.revokeObjectURL(u); early.src = u; }
-    try { const c = await cleanPage(src); if (shot !== shotJob || root.hidden) return; if (c) src = c; }
-    catch (e) { /* the scanner could not load or failed: the photo as taken */ }
-    if (shot !== shotJob || root.hidden) return;
     let bmp = src;
     if (!(src instanceof HTMLCanvasElement)) {
       try { bmp = window.createImageBitmap ? await createImageBitmap(src, {imageOrientation: 'from-image'}) : await viaImg(src); }
       catch (e) { try { bmp = await viaImg(src); } catch (_) { return; } }
     }
+    if (shot !== shotJob || root.hidden) return;
     const s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    photo = c; cuts = null; picked = new Set(); page = null; sampleP = null; multi = null; locLimited = false; crop = null;
+    photo = c; cuts = null; picked = new Set(); page = null; sampleP = null; multi = null; locLimited = false; crop = null; readingP = null;
+    /* the photo goes to the reader as it was taken, at once; its light is evened out meanwhile, for the eye and for the
+       cut-outs, without moving anything (it used to be flattened first: seconds of waiting for a page the reader reads
+       as well slanted) */
     if (!locate()) phoneCuts();
     pickView();
+    try {
+      const tidy = await paperTidy(c); if (shot !== shotJob || root.hidden || photo !== c) return;
+      photo = tidy; for (const x of cuts || []) x.img = null;
+      const img = root.querySelector('.hlsc-stage .hlsc-img');
+      if (img) { img.photo = photo; img.src = photo.toDataURL('image/jpeg', 0.85); }
+      if (root.querySelector('.hlsc-tray')) pickView();
+    } catch (e) { /* the photo as taken */ }
   }
   /* no reader (signed out, offline, today's photos used up): the page's blocks of print, cut on the phone */
   function phoneCuts() {
@@ -435,29 +443,70 @@
   function locate() {
     if (!token() || typeof cmApi !== 'function' || !photo) return false;
     const job = locJob = {}, shot = photo; hands = [];
+    let early = null;
+    const show = list => { picked = new Set(hands.length ? list.map((c, i) => i).filter(i => list[i].hand) : list.length === 1 ? [0] : []); cuts = list; hands = []; if (root.querySelector('.hlsc-tray')) pickView(); };
+    /* the boxes come first: the problems can be picked while their texts are still being read */
+    const onCuts = list => {
+      if (job !== locJob || early) return;
+      const good = (Array.isArray(list) ? list : []).filter(x => x && x.box); if (!good.length) return;
+      early = good.map(x => ({...x, reading: true})); show(early.concat(hands));
+    };
     const p = (async () => {
-      const s = Math.min(1, 2400 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
-      c.width = Math.round(shot.width * s); c.height = Math.round(shot.height * s); c.getContext('2d').drawImage(shot, 0, 0, c.width, c.height);
-      const blob = await toBlob(c, 0.85); if (!blob) return null;
+      const s = Math.min(1, 2000 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
+      c.width = Math.round(shot.width * s); c.height = Math.round(shot.height * s);
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(shot, 0, 0, c.width, c.height);
+      const blob = await toBlob(c, 0.82); if (!blob) return null;
       const f = new FormData(); f.set('image', new File([blob], 'photo.jpg', {type: 'image/jpeg'}));
       f.set('meta', JSON.stringify({crop: {x: 0, y: 0, w: 1, h: 1}, lang: siteLang()}));
-      return cmApi('POST', '/scan/locate', f);
+      return askReader(f, onCuts);
     })().catch(e => e && e.status === 429 ? {limited: true} : null);
     sampleP = p.then(r => r && r.id || null);
-    p.then(r => {
-      if (job !== locJob || photo !== shot) return;
+    readingP = p.then(r => {
+      if (job !== locJob) return;
       locJob = null;
       /* today's photo searches are used up: the search says so instead of reading the photo again */
       if (r && r.limited) locLimited = true;
-      const list = r && Array.isArray(r.problems) ? r.problems.filter(x => x && x.box && typeof x.text === 'string') : [];
+      const all = r && Array.isArray(r.problems) ? r.problems.filter(x => x && x.box && typeof x.text === 'string') : [];
       page = r && r.page && typeof r.page === 'object' ? r.page : null;
-      const had = hands.length;
-      if (list.length) { cuts = grow(list).concat(hands); hands = []; picked = new Set(had ? cuts.map((c, i) => i).filter(i => cuts[i].hand) : cuts.length === 1 ? [0] : []); }
-      else phoneCuts();
-      if (root.querySelector('.hlsc-tray')) pickView();
+      if (early) {
+        /* the same problems in the same order: each cut-out gets its text, and what was picked stays picked */
+        const fit = all.length === early.length;
+        early.forEach((c, i) => { c.reading = false; const x = fit ? all[i] : null; if (x) for (const k of ['label', 'text', 'figure', 'whole']) if (x[k]) c[k] = x[k]; });
+        if (root.querySelector('.hlsc-tray')) pickView();
+      } else {
+        const list = all.filter(x => x.text);
+        if (list.length) show(grow(list).concat(hands));
+        else { phoneCuts(); if (root.querySelector('.hlsc-tray')) pickView(); }
+      }
+      ahead();
     });
     return true;
   }
+  /* the reader's answer: a line with the boxes, then a line with everything (community scan-samples.js); a server that
+     answers in one piece is read as before */
+  async function askReader(form, onCuts) {
+    if (typeof cmBase !== 'function' || !window.ReadableStream) return cmApi('POST', '/scan/locate', form);
+    const r = await fetch(cmBase() + '/api/scan/locate', {method: 'POST', headers: {Authorization: 'Bearer ' + token(), Accept: 'application/x-ndjson'}, body: form});
+    if (!r.ok) throw {status: r.status};
+    if (!/ndjson/.test(r.headers.get('Content-Type') || '') || !r.body) return r.json();
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', out = null;
+    const take = l => { if (!l.trim()) return; const o = JSON.parse(l); if (o.cuts) onCuts(o.cuts); else out = o; };
+    for (;;) {
+      const {done, value} = await rd.read(); buf += dec.decode(value || new Uint8Array(), {stream: !done});
+      const lines = buf.split('\n'); buf = done ? '' : lines.pop(); lines.forEach(take);
+      if (done) break;
+    }
+    return out && !out.error ? out : null;
+  }
+  /* searched ahead: as soon as a problem's text is known its search starts, two at a time, so its result is there by the
+     time the member has picked it */
+  function seek(c) { return c.hit ||= textSearch(c.text, labelOf(c)).then(r => { if (r.err) c.hit = null; return r; }); }
+  async function ahead() {
+    if (mode !== 'find') return;
+    const list = (cuts || []).filter(c => c.text && !c.hit).slice(0, 8), mine = cuts; let i = 0;
+    await Promise.all([0, 1].map(async () => { while (i < list.length && cuts === mine && !root.hidden) await seek(list[i++]); }));
+  }
+  const readAll = async list => { if (readingP && list.some(c => c.reading)) await readingP; };
   /* a reader's box that holds only the problem's first line (a long statement in a box one line high, as the small
      model drew them) is grown down to where the next problem starts, or by the lines its text needs */
   function grow(list) {
@@ -479,10 +528,10 @@
   const noHtml = i => `<span class="hlsc-no">${picked.has(i) ? I.ok : ''}${esc(nameOf(i))}</span>`;
   function trayHtml() {
     const n = cuts ? cuts.length : 0;
-    return `<div class="hlsc-tray"><div class="hlsc-trayh"><p aria-live="polite">${cuts ? `<b>${esc(!n ? t().none0 : n === 1 ? t().pickOne : t().pickHint(n))}</b>${n > 1 ? esc(mode === 'find' ? t().pickSub : t().pickSubAi) : ''}` : `<b>${esc(t().locating)}</b>`}</p>${n > 1 && mode === 'find' ? `<button type="button" data-a="selall">${esc(picked.size === n ? t().selNone : t().selAll)}</button>` : ''}</div>
+    return `<div class="hlsc-tray"><div class="hlsc-trayh"><p aria-live="polite">${cuts ? `<b>${esc(!n ? t().none0 : n === 1 ? t().pickOne : t().pickHint(n))}</b>${n > 1 ? esc(mode === 'find' ? t().pickSub : mode === 'make' ? t().pickSubMake : t().pickSubAi) : ''}` : `<b>${esc(t().locating)}</b>`}</p>${n > 1 && mode === 'find' ? `<button type="button" data-a="selall">${esc(picked.size === n ? t().selNone : t().selAll)}</button>` : ''}</div>
       ${n ? `<div class="hlsc-cuts" role="group" aria-label="${esc(t().pickSub)}">${cuts.map((c, i) => `<button type="button" class="hlsc-cut" data-a="pick" data-i="${i}" aria-pressed="${picked.has(i)}" aria-label="${esc(t().problemN(nameOf(i)))}"><img src="${c.img ||= cutOf(c.box, 420).toDataURL('image/jpeg', 0.75)}" alt="">${noHtml(i)}</button>`).join('')}</div>` : ''}</div>`;
   }
-  const goText = () => { const k = chosen().length, n = cuts ? cuts.length : 0; return mode !== 'find' ? t().goAi : n < 2 ? t().go : k ? t().goN(k) : t().goAll(n); };
+  const goText = () => { const k = chosen().length, n = cuts ? cuts.length : 0; return mode === 'make' ? t().goMake : mode !== 'find' ? t().goAi : n < 2 ? t().go : k ? t().goN(k) : t().goAll(n); };
   function pickView() {
     dark(); last = null; multi = null; crop = null;
     const left = root.querySelector('.hlsc-cuts')?.scrollLeft || 0, same = root.querySelector('.hlsc-stage.pick .hlsc-img');
@@ -533,7 +582,7 @@
   function toggle(i) {
     if (!cuts || !cuts[i]) return;
     if (picked.has(i)) picked.delete(i);
-    else { if (mode === 'explain' && picked.size >= 3) picked.delete([...picked][0]); picked.add(i); }
+    else { if (mode !== 'find' && picked.size >= 3) picked.delete([...picked][0]); picked.add(i); }
     pickView();
     root.querySelector(`.hlsc-cut[data-i="${i}"]`)?.scrollIntoView({block: 'nearest', inline: 'nearest'});
   }
@@ -744,20 +793,23 @@
     for (const x of items) {
       const agrees = x.label_match && x.sim >= 12 && (x.near === undefined || x.near >= 30);
       if (x.near !== undefined) x.sim = x.near;
-      if (agrees) x.sim = Math.max(x.sim, 86);
+      /* the bank is sure by the book's number and the telling words, however its own wording differs (problem-bank.js) */
+      x.sure = x.number_match === true;
+      if (agrees || x.sure) x.sim = Math.max(x.sim, 86);
     }
-    return items.filter(x => x.sim >= least).sort((a, b) => !!b.page_match - !!a.page_match || b.sim - a.sim || (b.score || 0) - (a.score || 0));
+    return items.filter(x => x.sim >= least).sort((a, b) => !!b.page_match - !!a.page_match || !!b.sure - !!a.sure || b.sim - a.sim || (b.score || 0) - (a.score || 0));
   };
   /* the last look (community /scan/match): when the text alone does not settle it (nothing reads as the same problem, or
      two do), a small model holds the photo against the best five. It names the same problem even when a translation words
-     it otherwise, and keeps the ones that practise the same idea as 비슷한 문제. No answer in 9 s: the text's order stays. */
-  const settled = items => items.length > 0 && items[0].sim >= 86 && !(items[1] && items[1].sim >= 80 && items[1].sim > items[0].sim - 6 && !(items[0].page_match || items[0].label_match));
+     it otherwise, and keeps the ones that practise the same idea as 비슷한 문제. No answer in 6 s: the text's order stays.
+     The photo goes along only when the text says little by itself; without it the answer comes in about a second. */
+  const settled = items => items.length > 0 && items[0].sim >= 86 && (items[0].sure || !(items[1] && items[1].sim >= 80 && items[1].sim > items[0].sim - 6 && !(items[0].page_match || items[0].label_match)));
   async function lastLook(data, text, items, extra) {
     const five = [...items, ...raw(data).filter(x => !items.includes(x))].slice(0, 5);
     if (!five.length || settled(items) || !token() || typeof cmApi !== 'function') return items;
-    const id = await Promise.race([Promise.resolve(extra.sample), sleep(1500)]).catch(() => null);
+    const id = text.replace(/\s/g, '').length >= 60 ? 0 : await Promise.race([Promise.resolve(extra.sample), sleep(1500)]).catch(() => null);
     const r = await Promise.race([cmApi('POST', '/scan/match', {sample: Number(id) || 0, text: text.slice(0, 2000), label: String(extra.label || ''), context: page && page.setup || '', figure: extra.figure || '',
-      candidates: five.map(x => ({id: x.id, title: [x.source_title, x.original_number].filter(Boolean).join(' · ').slice(0, 160), text: String(x.snippet || '').slice(0, 900)}))}).catch(() => null), sleep(9000)]);
+      candidates: five.map(x => ({id: x.id, title: [x.source_title, x.original_number].filter(Boolean).join(' · ').slice(0, 160), text: String(x.snippet || '').slice(0, 900)}))}).catch(() => null), sleep(6000)]);
     const v = r && r.verdict; if (!v) return items;
     const order = [v.same, ...(v.similar || [])].filter(Boolean);
     const kept = five.filter(x => order.includes(x.id) || items.includes(x));
@@ -769,7 +821,7 @@
   const plain = s => String(s || '').replace(/\*\*/g, '').replace(/^#{1,4} /gm, '');
   const isSame = x => x.looked ? x.same : x.sim >= 85;
   /* a match the model saw but the letters do not show has no percentage to give */
-  const simText = x => x.looked && x.sim < MIN_WHOLE ? '' : `${esc(t().sim)} ${x.sim}%`;
+  const simText = x => x.sure ? esc(t().byNo) : x.looked && x.sim < MIN_WHOLE ? '' : `${esc(t().sim)} ${x.sim}%`;
 
   /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
@@ -791,7 +843,7 @@
   function waitView() {
     root.classList.add('light');
     const ads = typeof hlNoAds === 'function' && !hlNoAds() && typeof mountHaslaAdFit === 'function';
-    root.innerHTML = `<div class="hlsc-top" style="background:#fff;color:#111">${closeBtn()}<span></span></div><div class="hlsc-wt">
+    root.innerHTML = `<div class="hlsc-top hlsc-wtop">${closeBtn()}<span></span></div><div class="hlsc-wt">
       <div class="hlsc-ad">${ads ? `<small>${esc(t().ad)}</small><aside class="adfit-banner adfit-banner--secondary" aria-label="${esc(t().ad)}" style="margin:0"><div class="adfit-banner-slot haslalab-adfit-slot" data-ad-placement="secondary"></div></aside>`
         : `<small>${esc(t().house)}</small><div class="hlsc-house"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().houseT)}</b><p>${esc(t().houseB)}</p><a href="#/learn/practice" data-a="leave">${esc(t().houseGo)}</a></div>`}</div>
       <div><div class="hlsc-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><span>${esc(t().prep)}</span></div><p class="hlsc-step" aria-live="polite">${esc(t().reading)}</p></div></div>`;
@@ -819,26 +871,29 @@
 
   /* a long problem is found by its page's heading; its number alone (2) would point at every problem 2 of the bank */
   const labelOf = c => c.whole ? '' : c.label || '';
+  /* the shortest time the waiting screen stays: only where it carries an ad */
+  const least = () => root.querySelector('.hlsc-ad .adfit-banner') ? WAIT_MIN : 0;
   async function find(cut) {
     const canvas = cutOf(cut.box), blob = await toBlob(canvas); if (!blob) return;
     const job = busy = {}, started = Date.now();
     waitView(); progress(12, t().reading);
+    await readAll([cut]); if (job !== busy) return;
     let creep = setInterval(() => { const b = root.querySelector('.hlsc-prog i'); if (!b) return; const w = parseFloat(b.style.width) || 0; if (w < 82) b.style.width = (w + (82 - w) * 0.06) + '%'; }, 400);
     let data = null, text = '', err = '';
     if (!token()) err = 'login';
     const sample = err ? null : saveSample(), known = cut.text;
-    const srv = err ? {} : known ? await textSearch(known, labelOf(cut)) : locLimited ? {err: 'limit'} : await serverRead(blob);
+    const srv = err ? {} : known ? await seek(cut) : locLimited ? {err: 'limit'} : await serverRead(blob);
     if (job !== busy) return clearInterval(creep);
     if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); if (!text.replace(/\s/g, '')) err = 'unread'; }
     else if (!err) err = srv.err === 'limit' ? 'limit' : 'fail';
     let items = matches(data, text);
     if (data && !err) items = await lastLook(data, text, items, {sample, label: cut.label, figure: known && cut.figure});
     if (job !== busy) return clearInterval(creep);
-    const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
+    const wait = least() - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     clearInterval(creep);
     if (job !== busy || root.hidden) return;
     if (sample) noteSample(sample, {...(known ? {} : {ocr_text: text, ocr_model: 'gemini'}), ...(cut.label ? {label: cut.label} : {}), results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
-    last = {canvas, blob, text, items, err, sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
+    last = {canvas, blob, text, items, err, sample, label: cut.label, figure: cut.figure, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
     resultView();
   }
 
@@ -848,6 +903,7 @@
     if (!token()) { find(list[0]); return; }
     const job = busy = {}, started = Date.now();
     waitView(); progress(20, t().searching);
+    await readAll(list); if (job !== busy) return;
     const sample = saveSample();
     let done = 0;
     /* two at a time: eight searches at once were more than the bank's server answered */
@@ -855,16 +911,20 @@
     await Promise.all([0, 1].map(async () => {
       while (next < list.length) {
         const i = next++, c = list[i]; let r;
-        if (c.text) r = await textSearch(c.text, labelOf(c));
+        if (c.text) r = await seek(c);
         else if (spent) r = {err: 'limit'};
         else { const b = await toBlob(cutOf(c.box)); r = b ? await serverRead(b) : {err: 'fail'}; if (r.err === 'limit') spent = true; }
+        /* and the same last look as for one problem, when the text does not settle it */
+        const text = c.text || String(r.data && r.data.recognized_text || '');
+        r = {...r, text, items: r.data ? matches(r.data, text) : []};
+        if (r.data && text) r.items = await lastLook(r.data, text, r.items, {sample, label: c.label, figure: c.figure});
         res[i] = r; done++; progress(20 + 70 * done / list.length);
       }
     }));
-    const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
+    const wait = least() - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     if (job !== busy || root.hidden) return;
     multi = list.map((c, i) => {
-      const canvas = cutOf(c.box), text = c.text || String(res[i].data && res[i].data.recognized_text || ''), items = res[i].data ? matches(res[i].data, text) : [];
+      const canvas = cutOf(c.box), {text, items} = res[i];
       return {canvas, text, label: c.label || String(cuts.indexOf(c) + 1), items, err: res[i].err || (text ? '' : 'unread'), sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
     });
     noteSample(sample, {results: multi.flatMap(m => m.items.slice(0, 3)).map(x => ({id: x.id, sim: x.sim / 100}))});
@@ -872,14 +932,23 @@
   }
   /* back (to the cut-outs, or from one problem to the list), a new photo, close */
   const headHtml = (act, label) => `<div class="hlsc-head"><button type="button" class="hlsc-ic" data-a="${act}" aria-label="${esc(label)}">${I.back}</button><span class="grow"></span><button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button>${closeBtn()}</div>`;
+  const srcHtml = x => `<div class="src">${esc([String(x.source_title || '').slice(0, 80), x.original_number || x.locator || ''].filter(Boolean).join(' · '))}</div>`;
+  /* the school whose exam the problem comes from, as books of qualifying-exam problems print it: "(Princeton)",
+     "(Stony Brook)", "(UC, Berkeley)" */
+  const SCHOOLS = /^(?:Princeton|MIT|Columbia|Stony Brook|SUNY.*|Wisconsin.*|(?:UC,? ?)?Berkeley|Chicago|Buffalo|CUSPEA|CUS|CCT|Harvard|Yale|Stanford|Caltech|Cornell|Michigan.*|Maryland.*|Rutgers|Boston.*|Tennessee.*|Colorado.*|Texas.*|Moscow.*|Kyiv|Kiev|St\.? Petersburg|Leningrad.*|Cambridge|Oxford|Toronto|서울대.*|KAIST|카이스트|포스텍|POSTECH|연세대.*|고려대.*)$/i;
+  function schoolOf(text) {
+    for (const m of String(text || '').matchAll(/\(([^()$\n]{2,60})\)/g)) { const v = m[1].trim(); if ((/^UC,/i.test(v) ? [v] : v.split(/\s*[,;]\s*/)).every(x => SCHOOLS.test(x))) return v; }
+    return '';
+  }
+  const schoolHtml = text => { const v = schoolOf(text); return v ? ` <span class="hlsc-sch">· <span>${esc(v)}</span> <span>${esc(t().from)}</span></span>` : ''; };
   function multiView() {
     root.classList.add('light'); last = null;
-    const secs = multi.map((m, i) => `<section class="hlsc-mp"><div class="hlsc-mph"><b>${esc(t().problemN(m.label))}</b><button type="button" class="hlsc-link" data-a="one" data-i="${i}">${esc(t().more)}<i> ›</i></button></div>
+    const secs = multi.map((m, i) => `<section class="hlsc-mp"><div class="hlsc-mph"><b>${esc(t().problemN(m.label))}${schoolHtml(m.text)}</b><button type="button" class="hlsc-link" data-a="one" data-i="${i}">${esc(t().more)}<i> ›</i></button></div>
       <button type="button" class="hlsc-shotimg" data-a="one" data-i="${i}"><img src="${m.img}" alt=""></button>
-      ${m.items.length ? m.items.slice(0, 2).map(x => `<a class="hlsc-card hlsc-item" href="#/learn/physics/search?${esc(new URLSearchParams({q: m.text.replace(/\s+/g, ' ').trim().slice(0, 180), open: x.id}))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(plain(x.snippet).slice(0, 300))}</div>
+      ${m.items.length ? m.items.slice(0, 2).map(x => `<a class="hlsc-card hlsc-item" href="#/learn/physics/search?${esc(new URLSearchParams({q: m.text.replace(/\s+/g, ' ').trim().slice(0, 180), open: x.id}))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(plain(x.snippet).slice(0, 300))}</div>${srcHtml(x)}
         <div class="meta"><b>${esc(isSame(x) ? t().same : t().similar)}</b><span>${simText(x)}</span><span class="go">${esc(t().open)}<i> ›</i></span></div></a>`).join('') : `<p class="hlsc-n">${esc(m.err === 'limit' ? t().limit : m.err === 'unread' ? t().unreadSrv : m.err ? t().fail : t().noneShort)}</p>`}</section>`).join('');
     root.innerHTML = `${headHtml('cuts', t().back)}
-      <div class="hlsc-res"><p class="hlsc-n">${esc(t().allHead(multi.length))}</p>${secs}</div>`;
+      <div class="hlsc-res"><p class="hlsc-n">${esc(t().allHead(multi.length))}</p>${secs}<button type="button" class="hlsc-btn pri hlsc-toai" data-a="make">${esc(t().goMake)}</button></div>`;
     if (typeof archiveMath === 'function') try { archiveMath(root.querySelector('.hlsc-res')); } catch (e) {}
   }
 
@@ -890,12 +959,12 @@
     const link = id => `#/learn/physics/search?${new URLSearchParams({q, open: id})}`;
     const askCard = `<div class="hlsc-card hlsc-ask"><p>${esc(t().askQ)}<b>${esc(t().askQ2)}</b></p><button type="button" class="hlsc-btn pri" data-a="ask">${esc(t().askBtn)}</button><small>${I.badge}${esc(t().askBadge)}</small></div>`;
     const found = L.items.map(x => `<a class="hlsc-card hlsc-item" href="${esc(link(x.id))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(plain(x.snippet).slice(0, 600))}</div>
-      <div class="src">${esc([String(x.source_title || '').slice(0, 80), x.original_number || x.locator || ''].filter(Boolean).join(' · '))}</div>
+      ${srcHtml(x)}
       <div class="meta"><b>${esc(isSame(x) ? t().same : t().similar)}</b>${simText(x) ? `<span class="bar"></span><span>${simText(x)}</span>` : ''}<span class="go">${esc(t().open)}<i> ›</i></span></div></a>`).join('');
     const msg = L.err === 'limit' ? t().limit : L.err === 'unread' ? t().unreadSrv : L.err === 'login' ? t().loginFind : L.err ? t().fail : '';
     const body = L.tab === 'ai'
       ? `<div class="hlsc-card hlsc-ai"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().aiHead)}</b><p>${esc(t().aiText)}</p><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().aiBtn)}</button></div>`
-      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>${L.err === 'login' ? `<a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none;margin:0 0 14px">${esc(t().loginBtn)}</a>` : ''}` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>${L.items.length ? '' : `<button type="button" class="hlsc-btn pri hlsc-toai" data-tab="ai">${esc(t().toAi)}</button>`}`}${askCard}${found}${L.sample && !L.err ? feedbackBar(L) : ''}`;
+      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>${L.err === 'login' ? `<a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none;margin:0 0 14px">${esc(t().loginBtn)}</a>` : ''}` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>${L.items.length ? '' : `<button type="button" class="hlsc-btn pri hlsc-toai" data-tab="ai">${esc(t().toAi)}</button>`}`}${found}${L.err ? '' : `<button type="button" class="hlsc-btn hlsc-toai" data-a="make">${esc(t().goMake)}</button>`}${askCard}${L.sample && !L.err ? feedbackBar(L) : ''}`;
     root.innerHTML = `${multi ? headHtml('list', t().allHead(multi.length)) : headHtml('cuts', t().back)}
       <div class="hlsc-res"><button type="button" class="hlsc-shotimg" data-a="expand" aria-label="${esc(t().expand)}"><img src="${L.img}" alt=""><i>${I.exp}</i></button>
       <div class="hlsc-tabs" role="tablist"><button type="button" role="tab" data-tab="find" aria-selected="${L.tab === 'find'}">${esc(t().tabFind)}</button><button type="button" role="tab" data-tab="ai" aria-selected="${L.tab === 'ai'}">${esc(t().tabAi)}</button></div>
@@ -903,6 +972,69 @@
     const res = root.querySelector('.hlsc-res');
     if (L.items.length && typeof archiveMath === 'function') try { archiveMath(res); } catch (e) {}
   }
+
+  /* 5b. 비슷한 문제 만들기: new problems from the picked ones, by the workshop's variant maker (/learn/variants: it writes them,
+     then solves each a second time without seeing the answer; three runs a day free, one run per problem here) */
+  const MODES = [['numbers', 'mNumbers'], ['context', 'mContext'], ['new', 'mNew']], LEVELS = [['easier', 'easier'], ['same', 'same0'], ['harder', 'harder']];
+  let how = {mode: 'numbers', level: 'same', n: 1};
+  function makeSheet(list) {
+    if (list) made = {list, res: []};
+    if (!made || !made.list.length) return;
+    root.querySelector('.hlsc-sheetbg')?.remove();
+    const bg = document.createElement('div'); bg.className = 'hlsc-sheetbg'; bg.dataset.a = 'unsheet';
+    bg.innerHTML = !token() ? `<div class="hlsc-sheet" role="dialog" aria-label="${esc(t().goMake)}"><h2>${esc(t().goMake)}</h2><p class="hlsc-msg" style="margin:8px 0 16px">${esc(t().makeLogin)}</p><div class="row"><a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none">${esc(t().loginBtn)}</a></div></div>`
+      : `<div class="hlsc-sheet" role="dialog" aria-label="${esc(t().makeHow)}"><h2>${esc(t().makeHow)}</h2>
+      <div class="hlsc-mods" role="group">${MODES.map(([v, k]) => `<button type="button" class="hlsc-opt" data-how="mode" data-v="${v}" aria-pressed="${how.mode === v}"><span><b>${esc(t()[k])}</b><small>${esc(t()[k + 'Sub'])}</small></span></button>`).join('')}</div>
+      <div class="hlsc-row" role="group">${LEVELS.map(([v, k]) => `<button type="button" class="hlsc-chip" data-how="level" data-v="${v}" aria-pressed="${how.level === v}">${esc(t()[k])}</button>`).join('')}</div>
+      <div class="hlsc-row" role="group">${[1, 2, 3].map(n => `<button type="button" class="hlsc-chip" data-how="n" data-v="${n}" aria-pressed="${how.n === n}">${esc(t().perN(n))}</button>`).join('')}</div>
+      <button type="button" class="hlsc-btn pri" style="width:100%" data-a="makego">${esc(t().makeGo)}</button><p class="hlsc-n" style="margin:12px 0 0;text-align:center">${esc(t().makeUses(made.list.length))}</p></div>`;
+    root.append(bg);
+  }
+  /* the answer's number, by the site's own parser; null for a formula */
+  const value = v => { const M = window.HL_MATH, m = /^\s*([-+]?\d[\d.,]*(?:\s*[eE][-+]?\d+)?(?:\s*[*×x]\s*10\s*\^\s*\(?[-+]?\d+\)?)?)\s*[A-Za-zΩμ°/^·\s0-9-]*$/.exec(v || ''); try { const a = M.parse(m ? m[1].replace(/,/g, '').replace(/[×x]/, '*') : v); if (M.vars(a).size) return null; const n = M.evaluate(a, {}); return Number.isFinite(n) ? n : null; } catch (e) { return null; } };
+  function agreed(v) {
+    if (!v.check || !window.HL_MATH) return false;
+    const a = value(v.answer), c = value(v.check);
+    if (a !== null || c !== null) return a !== null && c !== null && Math.abs(a - c) <= 0.03 * Math.max(Math.abs(a), Math.abs(c), 1e-300);
+    try { return window.HL_MATH.check(v.check, window.HL_MATH.answerOf(v.answer), 0.03).ok; } catch (e) { return false; }
+  }
+  let mathP = null;
+  const needMath = () => window.HL_MATH ? Promise.resolve() : mathP ||= new Promise(ok => { const x = document.createElement('script'); x.src = 'math-input.js'; x.onload = ok; x.onerror = () => { mathP = null; ok(); }; document.head.append(x); });
+  async function makeRun() {
+    const M = made, job = busy = {}, o = {...how}; if (!M) return;
+    M.res = M.list.map(() => ({wait: true})); M.left = null; makeView();
+    await Promise.all([readAll(M.list), needMath()]);
+    let spent = false;
+    await Promise.all(M.list.map(async (c, i) => {
+      let r;
+      try {
+        let text = c.text;
+        if (!text && c.box) { const b = await toBlob(cutOf(c.box)), s = b ? await serverRead(b) : {err: 'fail'}; text = c.text = String(s.data && s.data.recognized_text || ''); }
+        if (!String(text || '').trim()) r = {err: 'unread'};
+        else {
+          const a = await cmApi('POST', '/learn/variants', {source: {q: (text + (c.figure ? `\n(Figure: ${c.figure})` : '')).slice(0, 4000)}, n: o.n, mode: o.mode, level: o.level, format: 'free', lang: siteLang()});
+          r = {list: (a.variants || []).filter(v => v && v.q).map(v => ({...v, ok: agreed(v)}))}; if (!r.list.length) r = {err: 'fail'};
+          if (Number.isFinite(a.left)) M.left = M.left === null ? a.left : Math.min(M.left, a.left);
+        }
+      } catch (e) { r = {err: e && e.code === 'variant_limit' ? 'limit' : 'fail'}; if (r.err === 'limit') spent = true; }
+      M.res[i] = r; if (spent) M.left = 0;
+      if (job === busy && made === M && !root.hidden) makeView();
+    }));
+  }
+  function makeView() {
+    root.classList.add('light');
+    const M = made, top = root.querySelector('.hlsc-made') && root.querySelector('.hlsc-res')?.scrollTop || 0, openNow = new Set([...root.querySelectorAll('.hlsc-made details[open]')].map(d => d.dataset.k));
+    const secs = M.list.map((c, i) => {
+      const r = M.res[i] || {}, no = c.label || String(i + 1);
+      return `<section class="hlsc-mp"><div class="hlsc-mph"><b>${esc(/^[\d.]+$/.test(no) ? t().madeOf(no) : t().problemN(no))}</b></div>${r.wait ? `<p class="hlsc-busy" role="status">${esc(t().making)}</p>` : r.err ? `<p class="hlsc-n">${esc(r.err === 'limit' ? t().makeLimit : r.err === 'unread' ? t().unreadSrv : t().makeFail)}</p>`
+        : r.list.map((v, k) => `<div class="hlsc-card hlsc-made"><div class="q">${esc(v.q)}</div><details data-k="${i}-${k}"${openNow.has(i + '-' + k) ? ' open' : ''}><summary>${esc(t().showAns)}</summary><span class="chk${v.ok ? '' : ' no'}">${esc(v.ok ? t().checked : t().unchecked)}</span><div class="q"><b>${esc(t().answer)}</b>: ${esc(v.answer)}${v.unit ? ' ' + esc(v.unit) : ''}</div>${v.sol ? `<div class="q">${esc(v.sol)}</div>` : ''}</details></div>`).join('')}</section>`;
+    }).join('');
+    const over = M.res.every(r => !r.wait), some = M.res.some(r => r.list);
+    root.innerHTML = `${headHtml(M.from || 'cuts', t().back)}<div class="hlsc-res" style="padding-top:12px">${secs}${over && M.left !== null ? `<p class="hlsc-n">${esc(t().makeLeft(M.left))}</p>` : ''}${over ? `<div class="hlsc-acts">${some ? `<button type="button" class="hlsc-btn" data-a="makecopy">${esc(t().copy)}</button>` : ''}${M.left === 0 ? '' : `<button type="button" class="hlsc-btn pri" data-a="makeagain">${esc(t().makeMore)}</button>`}</div>` : ''}</div>`;
+    const res = root.querySelector('.hlsc-res'); if (some && typeof archiveMath === 'function') try { archiveMath(res); } catch (e) {}
+    res.scrollTop = top;
+  }
+  const madeText = () => made.list.flatMap((c, i) => (made.res[i].list || []).map(v => `${v.q}\n\n${t().answer}: ${v.answer}${v.unit ? ' ' + v.unit : ''}\n${v.sol || ''}`.trim())).join('\n\n---\n\n');
 
   /* did the search find it: 네 / 아니요 under the results (kept with the photo, so the bank's matching can be
      measured), and 저장 keeps the problem in 내 사진 검색 › 저장한 문제 (오답노트) */
@@ -960,16 +1092,24 @@
 
   async function onClick(e) {
     const m = e.target.closest('[data-m]');
-    if (m) { mode = m.dataset.m; if (mode === 'explain') picked = new Set(chosen().slice(0, 3)); if (photo) pickView(); else cameraView(); return; }
+    if (m) { mode = m.dataset.m; if (mode !== 'find') picked = new Set(chosen().slice(0, 3)); if (photo) { pickView(); ahead(); } else cameraView(); return; }
+    const hw = e.target.closest('[data-how]');
+    if (hw) { how[hw.dataset.how] = hw.dataset.how === 'n' ? +hw.dataset.v : hw.dataset.v; hw.parentNode.querySelectorAll('[data-how]').forEach(x => x.setAttribute('aria-pressed', x === hw)); return; }
     const tb = e.target.closest('[data-tab]'); if (tb && last) { last.tab = tb.dataset.tab; resultView(); return; }
     const a = e.target.closest('[data-a]'); if (!a) return;
     const act = a.dataset.a;
     if (act === 'unsheet') { if (e.target === a || a.tagName === 'BUTTON') root.querySelector('.hlsc-sheetbg')?.remove(); return; }
     if (act === 'close') close();
+    else if (act === 'make') { const from = last ? (multi ? 'list1' : 'one0') : 'list'; makeSheet(last ? [{text: last.text, label: last.label || '', figure: last.figure}] : (multi || []).filter(m => m.text).slice(0, 3)); if (made) made.from = from; if (last) made.back = last; }
+    else if (act === 'makego') makeRun();
+    else if (act === 'makeagain') makeSheet();
+    else if (act === 'makecopy') { try { await navigator.clipboard.writeText(madeText()); a.textContent = t().copied; } catch (x) {} }
+    else if (act === 'list1' || act === 'one0') { busy = null; last = made && made.back; if (last) resultView(); }
     else if (act === 'shoot') shoot();
     else if (act === 'capture') { capturing = true; stopCam(); root.querySelector('.hlsc-cap')?.click(); }
     else if (act === 'retake' || act === 'again') { last = null; multi = null; cuts = null; locJob = null; cameraView(); }
     else if (act === 'go') {
+      if (mode === 'make') { const l = (chosen().length ? chosen() : (cuts || []).map((c, i) => i).slice(0, 3)).map(i => cuts[i]); makeSheet(l); return; }
       if (mode !== 'find') { explain(); return; }
       const list = (chosen().length ? chosen() : (cuts || []).map((c, i) => i)).map(i => cuts[i]).slice(0, 12);
       if (list.length === 1) find(list[0]); else if (list.length) findMany(list);
@@ -996,7 +1136,7 @@
   }
 
   function open(m) {
-    build(); mode = m === 'explain' ? 'explain' : 'find'; last = null;
+    build(); mode = m === 'explain' || m === 'make' ? m : 'find'; last = null;
     root.hidden = false; document.documentElement.classList.add('hlsc-on');
     /* the back button closes the camera first */
     if (!pushed) { try { history.pushState({hlScan: 1}, ''); pushed = true; } catch (e) {} }
@@ -1004,7 +1144,7 @@
   }
   function close(leaving) {
     if (!root || root.hidden) return;
-    stopCam(); busy = null; root.hidden = true; root.innerHTML = ''; photo = null; crop = null; cuts = null; picked = new Set(); hands = []; multi = null; locJob = null; sampleP = null; root.classList.remove('light');
+    stopCam(); busy = null; root.hidden = true; root.innerHTML = ''; photo = null; crop = null; cuts = null; picked = new Set(); hands = []; multi = null; made = null; locJob = null; sampleP = null; readingP = null; shotJob = null; root.classList.remove('light');
     document.documentElement.classList.remove('hlsc-on');
     if (pushed) { pushed = false; if (!leaving) { try { history.back(); } catch (e) {} } }
   }

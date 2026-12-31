@@ -486,12 +486,15 @@ test('a textbook photo finds its own problem: the book number is a label, partic
   let r=await ask({text});
   assert.equal(r.items[0].id,Q3,'the bank\'s own 4.37, worded otherwise, comes first');
   assert.equal(r.items[0].label_match,true);
+  assert.equal(r.items[0].number_match,r.items[0].score>=12?true:undefined,'number and words together are said to be sure');
+  assert.ok(!r.items.slice(1).some(x=>x.number_match));
   assert.ok(!r.items.slice(1).some(x=>x.label_match),'a statement that merely holds the value 4.37 is no label match');
   r=await ask({text:text.replace('문제 4.37 ',''),label:'4.37'});
   assert.equal(r.items[0].id,Q3,'the number the reader gave apart counts the same');
   r=await ask({text:'문제 4.37 질량 가속도 경사면',limit:10});
   assert.ok(r.items.some(x=>x.id===Q3&&x.label_match),'the problem with that number joins even when its words do not match');
   r=await ask({text:'문제 4.37',limit:5});
+  assert.ok(!r.items[0].number_match,'the number alone is not');
   assert.equal(r.items[0].id,Q3,'the number alone finds the book\'s own problem');
   assert.equal((await f.call('/identify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,label:{}})})).status,400);
 });

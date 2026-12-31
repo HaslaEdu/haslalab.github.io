@@ -676,10 +676,14 @@ export async function problemBankRoute(req,env,url,{user,ocr,member=false}={}) {
       /* the order: how much of the photographed text stands together somewhere in the statement (problem-match.js), then
          the paper and the number the page prints, then the search's own score */
       const top=Math.max(1e-9,...[...combined.values()].map(x=>x.score));
+      /* the book's printed number and the statement's telling words together name the problem even when the bank words it
+         otherwise (its Korean of PNS and GTP is its own: the letters agree 22–40 %). Measured on 22 problems of those books
+         worded as printed: 13.4 points and more, the next one at least a third lower; a problem the bank does not hold: 9.4 */
+      const byScore=[...combined.values()].sort((a,b)=>b.score-a.score),lead=byScore[0],sure=lead&&lead.label_match&&lead.score>=12&&lead.score>=1.35*(byScore[1]?.score??0)?lead.id:null;
       const all=[...combined.values()].map(x=>{
         const full=x[FULL]??x.snippet,hit=problemMatch(input.text,context,full),same=sameProblem(clue,x),{[FULL]:_,...item}=x;
         const match=same===2?Math.max(hit.match,0.88):hit.match;
-        return {rank:match+(same===2?0.4:same===1?0.08:0)+(x.label_match?0.1:0)+0.15*x.score/top,item:{...item,snippet:passageOf(full,hit.match>=0.4?hit:null),match,...(same===2?{page_match:true}:{})}};
+        return {rank:match+(x.id===sure?0.5:0)+(same===2?0.4:same===1?0.08:0)+(x.label_match?0.1:0)+0.15*x.score/top,item:{...item,snippet:passageOf(full,hit.match>=0.4?hit:null),match,...(same===2?{page_match:true}:{}),...(x.id===sure?{number_match:true}:{})}};
       }).sort((a,b)=>b.rank-a.rank||b.item.score-a.item.score||a.item.id.localeCompare(b.item.id)).map(x=>x.item),items=all.slice(0,preferred.limit);
       return json({...results[0],items,candidates:items,limit:preferred.limit,recognized_text:input.text,requested_language:preferred.lang,searched_languages:[preferred.lang,other],has_more:all.length>preferred.limit||results.slice(0,2).some(r=>r.has_more),ocr_used:input.ocr_used,ocr_confidence:input.ocr_confidence??null,identification_status:'candidates_only',automatic_match_confirmed:false});
     }
