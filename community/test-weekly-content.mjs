@@ -188,7 +188,10 @@ test('opening the weekly list or a direct problem link publishes through the exi
   } finally { globalThis.caches = originalCaches; }
 });
 
-test('published native problems use authenticated, evidence-backed grading and remain practice after closing', async () => {
+test('published native problems use authenticated, evidence-backed grading and remain practice after closing', async ctx => {
+  /* the set's own (extended) deadline passed on 2027-01-01: the clock stands while it is open, and the test closes a problem itself */
+  const t = Date.parse('2026-12-15T12:00:00+09:00') / 1000;
+  ctx.mock.timers.enable({ apis: ['Date'], now: t * 1000 });
   const db = database();
   await publishWeeklyContent(d1(db), content);
   const token = 'w'.repeat(48);

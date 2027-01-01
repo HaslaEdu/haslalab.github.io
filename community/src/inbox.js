@@ -4,7 +4,9 @@
    What is "new" is what came after the member last opened the list (inbox_reads).
    Routes (signed in):
      GET  /api/me/inbox       → {tokens, unread, read_at, items:[{kind,at,...}]}
-     kinds: comment, reply, class, assignment, notice (site notices), achievement, token,
+     kinds: comment, reply, class, assignment, notice (site notices), token,
+           achievement (only one whose token still waits to be accepted, with reward: its tokens; achievements.js. It neither
+           ages out nor goes with "clear all": only accepting it takes it away),
            tutor (a photo question assigned to the member as a tutor, tutor-questions.js),
            nudge (a study-group member's 콕 찌르기, study.js), study (a member of a group made with friends started studying;
            the groups everyone joins by school or goal are left out, they are too big for this)
@@ -12,6 +14,7 @@
      POST /api/me/inbox/hide {keys:[…]}  → {ok:true}   one notification gone for good (each item carries its key)
      POST /api/me/inbox/clear            → {ok:true, cleared_at}   every notification up to now gone (token history stays) */
 import { tokensOf } from './lab-tokens.js';
+import { ACH_REWARD } from './achievements.js';
 
 export const INBOX_DAYS = 30, INBOX_MAX = 60;
 export const INBOX_SCHEMA = [
@@ -45,8 +48,10 @@ async function rows(env, sql, ...args) {
   catch (e) { if (/no such (table|column)/i.test(String(e?.message || e))) return []; throw e; }
 }
 export function mergeItems(lists, readAt, hidden = new Set(), clearedAt = 0) {
-  const gone = x => x.kind !== 'token' && (x.at <= clearedAt || hidden.has(itemKey(x)));
-  const all = lists.flat().filter(x => x && Number.isFinite(x.at) && !gone(x)).sort((a, b) => b.at - a.at).slice(0, INBOX_MAX);
+  const gone = x => x.kind !== 'token' && !x.reward && (x.at <= clearedAt || hidden.has(itemKey(x)));
+  const live = lists.flat().filter(x => x && Number.isFinite(x.at) && !gone(x)).sort((a, b) => b.at - a.at);
+  let room = INBOX_MAX - live.filter(x => x.reward).length;
+  const all = live.filter(x => x.reward || room-- > 0);
   return { items: all.map(x => ({ ...x, key: itemKey(x), new: x.at > readAt })), unread: all.filter(x => x.at > readAt && x.kind !== 'token').length };
 }
 
@@ -93,7 +98,7 @@ export function createInboxRouter({ HttpError, needUser, now }) {
         WHERE cp.author_id<>? AND cp.created_at>? ORDER BY cp.id DESC LIMIT 20`, me.id, me.id, from),
       rows(env, `SELECT created_at AS at,delta,reason FROM lab_ledger WHERE user_id=? AND created_at>? ORDER BY id DESC LIMIT 30`, me.id, from),
       rows(env, `SELECT id,created_at AS at,board,title FROM posts WHERE tag='notice' AND created_at>? ORDER BY id DESC LIMIT 10`, from),
-      rows(env, `SELECT ach_id,earned_at AS at FROM user_achievements WHERE user_id=? AND earned_at>? ORDER BY earned_at DESC LIMIT 20`, me.id, from),
+      rows(env, `SELECT ach_id,earned_at AS at FROM user_achievements WHERE user_id=? AND pending=1 ORDER BY earned_at DESC LIMIT 60`, me.id),
       rows(env, `SELECT ta.assigned_at AS at,ta.post_id,ta.lang,p.title FROM tutor_assign ta JOIN posts p ON p.id=ta.post_id
         WHERE ta.tutor_id=? AND ta.assigned_at>? ORDER BY ta.post_id DESC LIMIT 20`, me.id, from),
       rows(env, `SELECT n.at,n.from_id,u.nickname FROM study_nudges n JOIN users u ON u.id=n.from_id
@@ -112,7 +117,7 @@ export function createInboxRouter({ HttpError, needUser, now }) {
       asked.map(r => ({ kind: 'tutor', at: r.at, post_id: r.post_id, lang: String(r.lang || ''), title: snip(r.title, 60) })),
       nudges.map(r => ({ kind: 'nudge', at: r.at, user_id: r.from_id, who: r.nickname || '' })),
       studying.map(r => ({ kind: 'study', at: r.at, user_id: r.user_id, who: r.nickname || '' })),
-      achs.map(r => ({ kind: 'achievement', at: r.at, ach_id: String(r.ach_id || '').slice(0, 40) })),
+      achs.map(r => ({ kind: 'achievement', at: r.at, ach_id: String(r.ach_id || '').slice(0, 40), reward: ACH_REWARD / 10 })),
       ledger.map(r => ({ kind: 'token', at: r.at, delta: Math.round((Number(r.delta) || 0) * 10) / 10, reason: String(r.reason || '').slice(0, 24) })),
     ];
     const { items, unread } = mergeItems(lists, readAt, hidden, readRow?.cleared_at || 0);

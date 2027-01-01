@@ -33,6 +33,18 @@ export async function spendTenths(env, userId, units, reason, note, t) {
   ]);
   return (rows[0]?.results?.length || 0) > 0;
 }
+/* tenths for things that wait to be accepted: mark(key) is the UPDATE that takes one (RETURNING a row only when it was
+   still waiting). Taking, paying and the ledger line are one batch, each step running only when the one before changed a
+   row, so a second tap or a second device pays nothing. → the keys paid */
+export async function claimTenths(env, userId, units, reason, keys, t, mark) {
+  const half = await hasHalf(env), bal = tokenSql(half);
+  const out = await env.DB.batch(keys.flatMap(k => [
+    mark(k),
+    env.DB.prepare(`UPDATE users SET ${tokenSet(`${bal}+?`, half)} WHERE id=? AND changes()>0`).bind(units, userId),
+    env.DB.prepare(`INSERT INTO lab_ledger(user_id,delta,reason,note,created_at) SELECT ?,?,?,?,? WHERE changes()>0`).bind(userId, units / TOKEN_SCALE, reason, k, t),
+  ]));
+  return keys.filter((k, i) => (out[i * 3]?.results?.length || 0) > 0);
+}
 export async function giveTenths(env, userId, units, reason, note, t) {
   const half = await hasHalf(env), bal = tokenSql(half);
   await env.DB.batch([

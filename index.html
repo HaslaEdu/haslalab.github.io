@@ -1055,7 +1055,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=6e5dd03ada4a">
+<link rel="stylesheet" href="site-design.css?v=4f4a50f6b9ac">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1256,7 +1256,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="scan.js?v=06912be4edf9"></script>
 <script src="study-room.js?v=215adaf66c8a"></script>
 <script src="scan-history.js?v=244bf1f650e0"></script>
-<script src="inbox-ui.js?v=3e332390033a"></script>
+<script src="inbox-ui.js?v=23a79430d246"></script>
 <script src="site-tour.js?v=81dd515eb215"></script>
 <script>
 "use strict";
@@ -11683,21 +11683,23 @@ function mountLearnerPrompt(){
   },()=>{});
 }
 /* achievements on the account: what this device has earned goes to /api/me/achievements, which counts again what it can
-   from the account's records and pays 0.1 token for each new one (community/src/achievements.js). The answer is kept
+   from the account's records; each new one's 0.1 token waits in the notifications to be accepted (community/src/achievements.js). The answer is kept
    (hlAchServer) so the lists show what the account earned on other devices too. */
 let hlAchBusy=false;
 async function hlAchSync(){
   const S=window.HL_HOME_SHOW;if(hlAchBusy||!S||!cmTok())return;hlAchBusy=true;
   try{
     const device=S.achievements(lang,S.record()).filter(a=>a.done).map(a=>a.id);
-    const r=await cmApi("POST","/me/achievements",{device});
+    const r=await cmApi("POST","/me/achievements",{device,claim:true});
     try{localStorage.setItem("hlAchServer",JSON.stringify({earned:r.earned||[],posts:r.posts|0,comments:r.comments|0,at:Date.now()}));}catch(e){}
     const ko=lang==="ko";
     if(r.new?.length){
       const names=S.achievements(lang,S.record()).filter(a=>r.new.includes(a.id)).map(a=>a.title).slice(0,3).join(", ");
       const n=r.new.length,t=document.createElement("div");t.className="hl-ach-toast";t.setAttribute("role","status");
-      t.innerHTML=`<b>${ko?"업적 달성":"Achievement earned"}</b> ${esc(names)}${n>3?(ko?` 외 ${n-3}개`:` and ${n-3} more`):""} <span>+${(n*(r.reward||0.1)).toFixed(1)} ${ko?"토큰":"tokens"}</span>`;
-      document.body.append(t);setTimeout(()=>t.remove(),5200);
+      window.HL_INBOX?.refresh(true);
+      t.innerHTML=`<b>${ko?"업적 달성":"Achievement earned"}</b> ${esc(names)}${n>3?(ko?` 외 ${n-3}개`:` and ${n-3} more`):""} <span>+${(n*(r.reward||0.1)).toFixed(1)} ${ko?"토큰":"tokens"}</span>${window.HL_INBOX?`<button type="button">${ko?"받기":LX("Claim")}</button>`:""}`;
+      t.querySelector("button")?.addEventListener("click",()=>{t.remove();HL_INBOX.open("bell");});
+      document.body.append(t);setTimeout(()=>t.remove(),8000);
     }
     for(const box of document.querySelectorAll(".hm-ach-box")){const all=box.classList.contains("all");box.innerHTML=S.achievementsHtml(lang);if(all)box.classList.add("all");}
   }catch(e){/* tried again on the next visit */}
@@ -11707,7 +11709,7 @@ async function hlAchSync(){
 function viewAchievements(){
   const ko=lang==="ko",S=window.HL_HOME_SHOW;
   return `<div class="shell"><div class="phead"><h1>${ko?"업적":LX("Achievements")}</h1>
-    <div class="sub">${ko?"이 기기와 계정의 기록으로 셉니다. 업적 하나마다 0.1토큰을 드려요(계정당 한 번). 조건을 숨긴 업적도 있어요.":LX("Counted from this device and your account. Each achievement earns 0.1 token, once per account. Some keep their requirement hidden.")}</div></div>
+    <div class="sub">${ko?"이 기기와 계정의 기록으로 셉니다. 업적을 달성하면 알림에서 0.1토큰을 받을 수 있어요(계정당 한 번). 조건을 숨긴 업적도 있어요.":LX("Counted from this device and your account. Each achievement brings 0.1 token to accept in your notifications, once per account. Some keep their requirement hidden.")}</div></div>
     <p class="hm-more"><a href="#/rating">${ko?"레이팅 순위":LX("Rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
     <section class="hm-ach"><div class="hm-ach-box all">${S?S.achievementsHtml(lang):""}</div></section></div>`;
 }

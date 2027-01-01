@@ -1,9 +1,11 @@
-/* Achievements on the account: each one earned pays 0.1 token, once per account (user_achievements keeps which).
+/* Achievements on the account: each one earned is worth 0.1 token, once per account (user_achievements keeps which).
+   The token waits in the notifications until the member accepts it (pending=1 → POST /api/me/achievements/claim). A page
+   from before that button exists (it does not send claim:true) is paid at once, as it always was; so are all old rows.
    The page (home-show.js) counts every achievement on the device; the server counts again those it can from the account's
    own records (practice attempts, community posts and comments, questions to Haneul, unit ratings) and takes those from
    its own count, never from the page. The rest live only on the device (petting Haneul, the simulators, a fast first try,
    the site language): the page reports them, and only names from DEVICE_ONLY are taken, each paid once. */
-import { giveTenths } from './lab-tokens.js';
+import { giveTenths, claimTenths, tokensOf } from './lab-tokens.js';
 import { listRating } from './practice-rating.js';
 
 /* Grandmaster: a branch at 2500 on the shown scale (the rated problem list's, 800-3500), the top few percent */
@@ -15,12 +17,15 @@ export const ACH_SCHEMA = [
      user_id INTEGER NOT NULL,
      ach_id TEXT NOT NULL,
      earned_at INTEGER NOT NULL,
+     pending INTEGER NOT NULL DEFAULT 0,
      PRIMARY KEY (user_id, ach_id))`,
 ];
 const ready = new WeakSet();
 export async function ensureAchSchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of ACH_SCHEMA) await env.DB.prepare(sql).run();
+  try { await env.DB.prepare('ALTER TABLE user_achievements ADD COLUMN pending INTEGER NOT NULL DEFAULT 0').run(); }
+  catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
   ready.add(env.DB);
 }
 
@@ -85,25 +90,41 @@ export async function serverEarned(env, userId) {
   return { earned, posts, comments, aiAsk };
 }
 
-/* record what is new and pay for it: one statement batch per achievement, the payment only when the row was new */
-export async function claimAchievements(env, userId, deviceIds, t) {
+/* record what is new; its token waits for the member (wait), or is paid at once when the row was new */
+export async function claimAchievements(env, userId, deviceIds, t, wait = false) {
   await ensureAchSchema(env);
   const counted = await serverEarned(env, userId);
   const device = (Array.isArray(deviceIds) ? deviceIds : []).filter(id => typeof id === 'string' && DEVICE_ONLY.includes(id));
   const want = [...new Set([...counted.earned, ...device])].slice(0, 120);
   const fresh = [];
   for (const id of want) {
-    const r = await env.DB.prepare('INSERT OR IGNORE INTO user_achievements(user_id,ach_id,earned_at) VALUES(?,?,?) RETURNING ach_id').bind(userId, id, t).all();
-    if ((r.results || []).length) { fresh.push(id); await giveTenths(env, userId, ACH_REWARD, 'achievement', id, t); }
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO user_achievements(user_id,ach_id,earned_at,pending) VALUES(?,?,?,?) RETURNING ach_id').bind(userId, id, t, wait ? 1 : 0).all();
+    if ((r.results || []).length) { fresh.push(id); if (!wait) await giveTenths(env, userId, ACH_REWARD, 'achievement', id, t); }
   }
   const have = ((await env.DB.prepare('SELECT ach_id FROM user_achievements WHERE user_id=? ORDER BY earned_at').bind(userId).all()).results || []).map(r => r.ach_id);
-  return { earned: have, new: fresh, reward: ACH_REWARD / 10, posts: counted.posts, comments: counted.comments, ai_asks: counted.aiAsk };
+  return { earned: have, new: fresh, pending: wait, reward: ACH_REWARD / 10, posts: counted.posts, comments: counted.comments, ai_asks: counted.aiAsk };
+}
+
+/* the waiting tokens accepted: the named achievements, or all of them (ids = null); each is paid once however often it is asked */
+export async function acceptRewards(env, userId, ids, t) {
+  await ensureAchSchema(env);
+  const waiting = ((await env.DB.prepare('SELECT ach_id FROM user_achievements WHERE user_id=? AND pending=1 ORDER BY earned_at').bind(userId).all()).results || []).map(r => r.ach_id);
+  const want = ids === null ? waiting : waiting.filter(id => ids.includes(id));
+  const accepted = want.length ? await claimTenths(env, userId, ACH_REWARD, 'achievement', want, t, id => env.DB.prepare('UPDATE user_achievements SET pending=0 WHERE user_id=? AND ach_id=? AND pending=1 RETURNING ach_id').bind(userId, id)) : [];
+  return { accepted, added: accepted.length * ACH_REWARD / 10, left: waiting.length - want.length, tokens: await tokensOf(env, userId) };
 }
 
 export function createAchievementRouter({ HttpError, needUser, limit, now }) {
   return async function achievementRoute(p, m, body, me, req, env) {
-    if (p !== '/api/me/achievements') return undefined;
+    if (p !== '/api/me/achievements' && p !== '/api/me/achievements/claim') return undefined;
     needUser(me);
+    if (p.endsWith('/claim')) {
+      if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      const ids = body?.all === true ? null : Array.isArray(body?.ids) ? body.ids.filter(x => typeof x === 'string').slice(0, 120) : [];
+      if (ids && !ids.length) throw new HttpError(400, 'bad_ids');
+      await limit(env, 'ach-claim:' + me.id, 120, 3600);
+      return acceptRewards(env, me.id, ids, now());
+    }
     if (m === 'GET') {
       await ensureAchSchema(env);
       const have = ((await env.DB.prepare('SELECT ach_id FROM user_achievements WHERE user_id=? ORDER BY earned_at').bind(me.id).all()).results || []).map(r => r.ach_id);
@@ -111,6 +132,6 @@ export function createAchievementRouter({ HttpError, needUser, limit, now }) {
     }
     if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
     await limit(env, 'ach:' + me.id, 60, 3600);
-    return claimAchievements(env, me.id, body?.device, now());
+    return claimAchievements(env, me.id, body?.device, now(), body?.claim === true);
   };
 }
