@@ -17,7 +17,7 @@ Each box is filled with its background colour and the text is drawn in it, sized
 label lying over a drawing or a grid does not cut it; the new text then gets a thin halo. A box with "text": ""
 only erases. "text" may also be {lang: text, ...}: the figure is then drawn once per site language (other than the
 paper's source language) from the untouched <fig>.png into <fig>_<lang>.png and recorded as figures[].variants[lang];
-a language missing from the dict takes the "en" text, and CJK, Devanagari, Bengali and Arabic get Noto fonts
+a language missing from the dict takes the "en" text, and CJK, Devanagari, Bengali, Thai and Arabic get Noto fonts
 (apt-get install fonts-noto-cjk fonts-noto-core). The site shows the reader's language, else English, else the original. Run it after crop.py (a new crop overwrites the edits), then record the new hashes:
     python3 tools/archive-text/crop.py ... is not needed again; relabel.py rewrites sha256/width/height itself.
 """
@@ -38,8 +38,10 @@ CJK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 CJK_BOLD = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 LANG_FONTS = {'ja': (CJK, 0), 'ko': (CJK, 1), 'zh': (CJK, 2),
               'hi': (NOTO + 'NotoSansDevanagari-Regular.ttf', 0), 'bn': (NOTO + 'NotoSansBengali-Regular.ttf', 0),
+              'th': (NOTO + 'NotoSansThai-Regular.ttf', 0),
               'ar': ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 0)}  # DejaVu: Arabic and Latin in one font
-LATIN = NOTO + 'NotoSans-Regular.ttf'  # for the Latin letters (z, 4a) the Devanagari and Bengali fonts lack
+SPLIT = {LANG_FONTS[l][0] for l in ('hi', 'bn', 'th')}
+LATIN = NOTO + 'NotoSans-Regular.ttf'  # for the Latin letters (z, 4a) the Devanagari, Bengali and Thai fonts lack
 _CMAPS = {}
 
 
@@ -60,9 +62,9 @@ def runs(font, text):
 
 
 def text_len(font, text):
-    return sum(f.getlength(t) for t, f in runs(font, text)) if font.path in (LANG_FONTS['hi'][0], LANG_FONTS['bn'][0]) else font.getlength(text)
+    return sum(f.getlength(t) for t, f in runs(font, text)) if font.path in SPLIT else font.getlength(text)
 # the site's languages: a figure whose spec gives "text" as {lang: text} gets <fig>_<lang>.png for each of them
-SITE_LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'pt', 'fr', 'de', 'ru', 'vi', 'id', 'hi', 'bn', 'ar']
+SITE_LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'pt', 'fr', 'de', 'ru', 'vi', 'id', 'hi', 'bn', 'ar', 'th']
 
 
 def load_font(e, size):
@@ -221,7 +223,7 @@ def draw_text(img, e, bg):
         else:
             ty = i * lh + (lh - (asc + desc)) / 2 + 1 + halo
         x = lx + 2 + halo
-        for t, f in (runs(font, l) if font.path in (LANG_FONTS['hi'][0], LANG_FONTS['bn'][0]) else [(l, font)]):
+        for t, f in (runs(font, l) if font.path in SPLIT else [(l, font)]):
             d.text((x, ty + font.getmetrics()[0]), t, font=f, anchor='ls', fill=colour + (255,),
                    stroke_width=halo, stroke_fill=bg + (255,))
             x += f.getlength(t)

@@ -19,7 +19,7 @@ const STORE = /^X[a-z]+_(?=[A-Za-z0-9])/;
 /* GitHub keeps at most 1000 assets in one release, so the translations of the big folders sit in one release per
  * language, pdf-x<folder>-<lang> (tools/pdfx_release.py SHARDED); the originals stay in pdf-x<folder>. */
 const SHARDED = new Set(["ipho", "apho", "rupho", "ruphox", "ruphoy", "physcup"]);
-const SHARD_LANG = /_(ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN)\.pdf$/;
+const SHARD_LANG = /_(ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN|TH)\.pdf$/;
 function releaseTag(prefix, name) {
   const folder = prefix.slice(1).toLowerCase(), lang = SHARD_LANG.exec(name);
   return prefix[0] === "X" && SHARDED.has(folder) && lang ? `pdf-x${folder}-${lang[1].toLowerCase()}` : `pdf-${prefix.toLowerCase()}`;
@@ -31,7 +31,7 @@ const CACHE_V = 110;         // every translated paper rebuilt with its sub-ques
 /* The translated papers (~19,000 files) are being rebuilt together and the release upload takes 1,000 requests an
  * hour, so for days a release would still hold the old file.  Until it has caught up, these are read from the
  * repository first and from the release only when that fails.  Remove once pdfx-release.yml reports nothing to do. */
-const REPO_FIRST = /_(EN|KO|ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN)\.pdf$/;
+const REPO_FIRST = /_(EN|KO|ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN|TH)\.pdf$/;
 
 export default {
   async fetch(req, env, ctx) {

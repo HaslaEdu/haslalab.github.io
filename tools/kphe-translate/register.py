@@ -15,7 +15,7 @@ import pymupdf
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NAMES = {'EN': 'English', 'ES': 'Spanish', 'PT': 'Portuguese', 'ID': 'Indonesian', 'VI': 'Vietnamese', 'FR': 'French',
-         'DE': 'German', 'RU': 'Russian', 'JA': 'Japanese', 'ZH': 'Chinese', 'HI': 'Hindi', 'BN': 'Bengali', 'AR': 'Arabic', 'KO': 'Korean'}
+         'DE': 'German', 'RU': 'Russian', 'JA': 'Japanese', 'ZH': 'Chinese', 'HI': 'Hindi', 'BN': 'Bengali', 'AR': 'Arabic', 'TH': 'Thai', 'KO': 'Korean'}
 
 
 SOURCE = {'KO': 'Korean', 'EN': 'English', 'RU': 'Russian', 'ZH': 'Chinese', 'ID': 'Indonesian', 'HU': 'Hungarian', 'JA': 'Japanese',

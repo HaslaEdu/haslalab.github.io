@@ -3,7 +3,7 @@
 const MATH = /(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /* scripts without an italic: a short phrase is printed bold, a whole sentence plain */
-const UPRIGHT = new Set(['ja', 'zh', 'ko', 'ar', 'hi', 'bn']);
+const UPRIGHT = new Set(['ja', 'zh', 'ko', 'ar', 'hi', 'bn', 'th']);
 function emphasis(t, lang) {
   const italic = x => {
     if (!UPRIGHT.has(lang)) return '<i>' + x + '</i>';

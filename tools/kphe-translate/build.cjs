@@ -276,7 +276,7 @@ function fitWidth() {
 const few = n => Number.isInteger(n) && n >= 3 && n <= 10;
 const POINTS = { en: n => n + (n === 1 ? ' point' : ' points'), ko: n => n + '점', es: n => n + (n === 1 ? ' punto' : ' puntos'), pt: n => n + (n === 1 ? ' ponto' : ' pontos'),
   fr: n => n + (n < 2 ? ' point' : ' points'), de: n => n + (n === 1 ? ' Punkt' : ' Punkte'), ru: n => n + ' балл.', id: n => n + ' poin', vi: n => n + ' điểm',
-  ja: n => n + '点', zh: n => n + '分', ar: n => n + (few(n) ? ' نقاط' : ' نقطة'), hi: n => n + ' अंक', bn: n => n + ' নম্বর' };
+  ja: n => n + '点', zh: n => n + '分', ar: n => n + (few(n) ? ' نقاط' : ' نقطة'), hi: n => n + ' अंक', bn: n => n + ' নম্বর', th: n => n + ' คะแนน' };
 // not where the text gives them itself: "(2 marks)", "**Problem 2 (100 points)**"
 const saysPoints = (text, n) => new RegExp('(?<![\\d.])' + reEsc(String(n)) + '(?:\\.0)?[\\s~-]*(?:points?|marks?|pts?|p)\\b|^\\W*\\(' + reEsc(String(n)) + '\\)|\\(' + reEsc(String(n)) + "['′]\\)", 'i').test(text || '');
 const pointsHtml = (n, text, lang) => n == null || !+n || saysPoints(text, n) ? '' : `<span class="pt">(${esc(POINTS[lang](+n))})</span> `;

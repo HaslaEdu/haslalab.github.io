@@ -30,7 +30,7 @@ STOP = {'en': ['the', 'of', 'and', 'is'], 'es': ['el', 'la', 'de', 'que'], 'pt':
         'id': ['yang', 'dan', 'adalah', 'pada'], 'fr': ['le', 'la', 'de', 'est'], 'de': ['der', 'die', 'und', 'ist'],
         'vi': ['của', 'là', 'và', 'có'], 'ru': ['и', 'в', 'на', 'что']}
 SCRIPT = {'ko': r'[가-힣]', 'ja': r'[\u3040-\u30ff\u4e00-\u9fff]', 'zh': r'[\u4e00-\u9fff]', 'hi': r'[\u0900-\u097f]',
-          'bn': r'[\u0980-\u09ff]', 'ar': r'[\u0600-\u06ff]'}
+          'bn': r'[\u0980-\u09ff]', 'ar': r'[\u0600-\u06ff]', 'th': r'[\u0e00-\u0e7f]'}
 
 
 def records(contest='kphe'):

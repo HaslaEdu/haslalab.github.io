@@ -26,7 +26,11 @@ const NUMWORDS = {
   pt: { dobro: 2, dobra: 2, duplica: 2, dois: 2, duas: 2, triplo: 3, triplica: 3, três: 3, quatro: 4, quádruplo: 4 },
   id: { dua: 2, tiga: 3, empat: 4 },
 };
-const words = (t, lang) => { const m = NUMWORDS[lang] || {}; return (t.toLowerCase().match(/[a-záéíóúâêôãõç]+/g) || []).filter(w => m[w]).map(w => String(m[w])); };
+/* Thai writes no spaces between words: its number words are found inside the text (the check only asks that each digit is accounted for) */
+const TH_NUM = { 'หนึ่ง': 1, 'เดียว': 1, 'แรก': 1, 'สอง': 2, 'คู่': 2, 'เท่าตัว': 2, 'สาม': 3, 'สี่': 4, 'ห้า': 5, 'หก': 6, 'เจ็ด': 7, 'แปด': 8, 'เก้า': 9, 'สิบเอ็ด': 11, 'สิบสอง': 12, 'ยี่สิบ': 20, 'สิบ': 10, 'ศตวรรษ': 100, 'ร้อย': 100, 'พัน': 1000, 'ล้าน': 1000000,
+  'มกราคม': 1, 'กุมภาพันธ์': 2, 'มีนาคม': 3, 'เมษายน': 4, 'พฤษภาคม': 5, 'มิถุนายน': 6, 'กรกฎาคม': 7, 'สิงหาคม': 8, 'กันยายน': 9, 'ตุลาคม': 10, 'พฤศจิกายน': 11, 'ธันวาคม': 12 };
+const TH_RE = new RegExp(Object.keys(TH_NUM).sort((a, b) => b.length - a.length).join('|'), 'g');
+const words = (t, lang) => { if (lang === 'th') return (t.match(TH_RE) || []).map(w => String(TH_NUM[w])); const m = NUMWORDS[lang] || {}; return (t.toLowerCase().match(/[a-záéíóúâêôãõç]+/g) || []).filter(w => m[w]).map(w => String(m[w])); };
 /* compare with number words read as digits on both sides: "twice" and "2 kali" agree */
 const numbersMatch = (en, t, lang) => {
   const a = numbers(en).split(' ').filter(Boolean), b = numbers(t).split(' ').filter(Boolean);
@@ -36,6 +40,7 @@ const numbersMatch = (en, t, lang) => {
   const covers = (x, y) => { const c = {}; y.forEach(v => c[v] = (c[v] || 0) + 1); return x.every(v => c[v]-- > 0); };
   if (covers(a, B) && covers(b, A)) return true;
   // large numbers in the units each language counts in: "7 billion" and "70億" / "70亿" / "7 mil millones" agree
+  if (lang === 'th') { const U = { 'พันล้าน': 1e9, 'แสนล้าน': 1e11, 'ล้าน': 1e6, 'แสน': 1e5, 'หมื่น': 1e4, 'พัน': 1e3 }; t = t.replace(/(?<![\d.])(\d+(?:\.\d+)?)\s*(แสนล้าน|พันล้าน|ล้าน|แสน|หมื่น|พัน)/g, (m, n, u) => ' ' + String(Math.round(parseFloat(n) * U[u])) + ' '); }
   const big = (x, re, unit) => x.replace(re, (m, n, u) => ' ' + String(Math.round(parseFloat(n) * unit[u.toLowerCase()])) + ' ');
   const en2 = big(en, /(?<![\d.])(\d+(?:\.\d+)?)\s*(billion|million|thousand)\b/gi, { billion: 1e9, million: 1e6, thousand: 1e3 });
   const t2 = big(t, /(?<![\d.])(\d+(?:\.\d+)?)\s*(億|亿|萬|万)/g, { '億': 1e8, '亿': 1e8, '萬': 1e4, '万': 1e4 });
@@ -113,4 +118,4 @@ if (require.main === module) {
   }
   process.exit(bad ? 1 : 0);
 }
-module.exports = { checkLang, dump };
+module.exports = { checkLang, dump, numbersMatch, figs, maths, marks, letters, panels };
