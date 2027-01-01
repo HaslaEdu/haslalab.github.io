@@ -81,7 +81,7 @@ function checkLang(lang) {
           if (fn(en) !== fn(t)) { errs.push(`${rec.id} #${p.n}.${i}: ${name} differ: en «${fn(en).slice(0, 160)}» vs «${fn(t).slice(0, 160)}»`); ok = false; }
         }
         /* choices that are only statement letters (② ㄱ, ㄷ) must match the English line for line */
-        const letterChoices = x => (x.match(/[①-⑩][^\n①-⑩]*/g) || []).filter(c => /^[①-⑩]\s*[ㄱ-ㅎ ,，、]+\s*$/.test(c)).map(c => c.replace(/[\s,，、]/g, '')).join('|');
+        const letterChoices = x => (x.match(/[①-⑩][^\n①-⑩]*/g) || []).filter(c => /^[①-⑩]\s*[ㄱ-ㅎ][ㄱ-ㅎ ,，、]*$/.test(c)).map(c => c.replace(/[\s,，、]/g, '')).join('|');
         if (letterChoices(en) !== letterChoices(t)) { errs.push(`${rec.id} #${p.n}.${i}: letter choices differ: en «${letterChoices(en)}» vs «${letterChoices(t)}»`); ok = false; }
         if (!numbersMatch(en, t, lang)) { errs.push(`${rec.id} #${p.n}.${i}: numbers differ: en «${numbers(en)}» vs «${numbers(t)}»`); ok = false; }
         if (/[가-힣]{2,}/.test(t.replace(/<보기>/g, '').replace(/\\text\{[^}]*\}/g, '').replace(/\[[^\]]*\]/g, '')) && !/[가-힣]{2,}/.test(en.replace(/\\text\{[^}]*\}/g, '').replace(/\[[^\]]*\]/g, '')))
