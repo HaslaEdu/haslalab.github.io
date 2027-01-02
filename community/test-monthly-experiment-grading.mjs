@@ -33,7 +33,7 @@ async function environment(run){
     const hash=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('base64url');
     sql.prepare("INSERT INTO users(id,username,nickname,pw,role,created_at) VALUES(?,?,?,'unused',?,?)")
       .run(id,'instrument-grade-'+id,'Instrument '+id,id===3?'admin':'user',NOW-100);
-    sql.prepare('INSERT INTO sessions(token_hash,user_id,created_at,expires_at) VALUES(?,?,?,?)').run(hash,id,NOW-100,NOW+60*86400);
+    sql.prepare('INSERT INTO sessions(token_hash,user_id,created_at,expires_at) VALUES(?,?,?,?)').run(hash,id,NOW-100,NOW+180*86400);
   }
   const env={DB,ALLOWED_ORIGINS:'http://localhost:8765',GEMINI_API_KEY:'local-stand-in-only',LAB_KEEP_HOURS:'off'};
   const calls={screen:0,grade:0,ocr:0,extract:0},grades=[];
