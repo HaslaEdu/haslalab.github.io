@@ -244,7 +244,8 @@ function blockHtml(rec, text, lang) {
     out.push(`<div class="ch" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">` + items.map(x => '<div>' + inline(x, lang) + '</div>').join('') + '</div>');
     choices = [];
   };
-  for (const raw of lines) {
+  // a choice that is a figure, "(A) {{fig:…}}": its letter on a line, the figure under it
+  for (const raw of lines.flatMap(l => { const m = /^\s*(\([A-E1-9]\))\s*(\{\{fig:[\w-]+\}\})\s*$/.exec(l); return m ? ['', m[1], m[2]] : [l]; })) {
     const line = raw.trimEnd();
     const fig = /^\s*\{\{fig:([\w-]+)\}\}\s*$/.exec(line);
     if (fig) { flushPara(); flushTable(); flushChoices(); out.push(figureHtml(rec, fig[1], lang)); continue; }
