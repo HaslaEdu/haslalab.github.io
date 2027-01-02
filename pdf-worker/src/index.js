@@ -27,7 +27,7 @@ function releaseTag(prefix, name) {
 const DAY = 86400;
 /* Replacing assets in place keeps their download URLs, so cached copies would
  * outlive the swap.  Bump this after re-uploading files to drop every cached copy. */
-const CACHE_V = 110;         // every translated paper rebuilt with its sub-question numbers, points and titles
+const CACHE_V = 111;         // 22 Chinese and Japanese papers with damaged fonts and 19 Hindi papers rebuilt
 /* The translated papers (~19,000 files) are being rebuilt together and the release upload takes 1,000 requests an
  * hour, so for days a release would still hold the old file.  Until it has caught up, these are read from the
  * repository first and from the release only when that fails.  Remove once pdfx-release.yml reports nothing to do. */
