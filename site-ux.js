@@ -306,4 +306,27 @@
     open, noticeHtml, noticeRoute
   };
   addEventListener("hashchange", () => setTimeout(() => { try { tabs(); } catch (e) {} }, 0));
+
+  /* ── computers: the menu words and the tools share one row. Where the words are long (German, French, Spanish…) the
+     menu would run under the bell and the search: first the tools become icons, then the menu tightens, then it takes a
+     second row. Where everything fits (Korean) nothing changes. Below 1101 px site-design.css already uses two rows. ── */
+  const FIT = ["hd-fit1", "hd-fit2", "hd-fit3"];
+  function fitHeader() {
+    const nav = document.getElementById("nav"), row = nav && nav.parentElement; if (!row || !row.classList || !row.classList.contains("hrow")) return;
+    row.classList.add("hd-measure");   /* no transitions while measuring: a button still shrinking would give the old width */
+    row.classList.remove(...FIT);
+    if (innerWidth > 1100) for (const c of FIT) { if (nav.scrollWidth <= nav.clientWidth + 1) break; row.classList.add(c); }
+    void row.offsetWidth; row.classList.remove("hd-measure");
+  }
+  let fitting = 0;
+  const fitSoon = () => { if (!fitting) fitting = requestAnimationFrame(() => { fitting = 0; try { fitHeader(); } catch (e) {} }); };
+  function watchHeader() {
+    const nav = document.getElementById("nav"), tools = document.getElementById("hdTools"); if (!nav || typeof MutationObserver !== "function") return;
+    const seen = new MutationObserver(fitSoon);
+    for (const el of [nav, tools]) if (el) seen.observe(el, { childList: true, subtree: true, characterData: true });
+    addEventListener("resize", fitSoon);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
+    fitSoon();
+  }
+  if (typeof requestAnimationFrame === "function" && typeof document.getElementById === "function") { try { watchHeader(); } catch (e) {} }
 })();

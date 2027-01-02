@@ -161,6 +161,7 @@ html[data-theme="dark"] .tour-card{background:#241f2f;color:#ebe8f5}html[data-th
   }
   window.HL_TOUR={start,end,steps};
   /* also when someone arrives on home later, e.g. the phone app after signing in */
-  addEventListener('hashchange',()=>{if(!state&&((location.hash||'#/')==='#/'))setTimeout(()=>auto(0),900);});
+  addEventListener('hashchange',()=>{if(state){end();return;}   /* the page changed under the guide (Back button): it closes instead of covering the next page's own card */
+    if(!state&&((location.hash||'#/')==='#/'))setTimeout(()=>auto(0),900);});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(auto,1400));else setTimeout(auto,1400);
 })();
