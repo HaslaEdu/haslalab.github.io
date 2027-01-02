@@ -3,7 +3,8 @@
 import reviewed from '../weekly/2026-W44.json' with { type: 'json' };
 import greenhouse from '../weekly/2026-11-greenhouse-part-d.json' with { type: 'json' };
 import pressureWave from '../weekly/2026-11-pressure-wave.json' with { type: 'json' };
-import { isProblemPeriod, CURRENT_MONTHLY_PERIOD, LEGACY_MONTHLY_PERIOD, MONTHLY_CLOSES_AT, MONTHLY_EXTENDED_CLOSES_AT } from './problem-period.js';
+import { isProblemPeriod, CURRENT_MONTHLY_PERIOD, LEGACY_MONTHLY_PERIOD, MONTHLY_CLOSES_AT, MONTHLY_EXTENDED_CLOSES_AT,
+  MONTHLY_FEBRUARY_CLOSES_AT } from './problem-period.js';
 import { retireIntroMonthlyProblems } from './monthly-answers.js';
 import { ensureAstronomyRevision } from './astronomy-revision.js';
 
@@ -63,6 +64,7 @@ export const GREENHOUSE_PUBLICATION_ID = 'monthly-2026-11-greenhouse-part-d-v1';
 export const PRESSURE_WAVE_MONTHLY_CONTENT = validateContent(pressureWave);
 export const PRESSURE_WAVE_PUBLICATION_ID = 'monthly-2026-11-pressure-wave-v1';
 export const MONTHLY_EXTENSION_ID = 'monthly-2026-11-extend-2027-01-v1';
+export const MONTHLY_FEBRUARY_ID = 'monthly-2026-11-extend-2027-03-v1';
 
 export async function publishWeeklyContent(db, content = REVIEWED_WEEKLY_CONTENT, publicationId = WEEKLY_PUBLICATION_ID) {
   validateContent(content);
@@ -149,6 +151,31 @@ export async function extendMonthlyDeadline(db) {
   return { changed: result[0].meta?.changes || 0, applied: !!result[1].meta?.changes };
 }
 
+// The second transition, made on 2027-01-02 after the set had already closed on January 1: it opens again until the end of
+// February, which takes the worked solutions and marking items back behind the deadline. The result of the January 1 closing
+// is withdrawn with it, so that the month is settled at its new deadline, but only when nobody was ranked or paid by it;
+// otherwise nothing changes here and the transition stays unapplied.
+export async function extendMonthlyToFebruary(db) {
+  const { results } = await db.prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name='monthly_result_publications'`).all();
+  if (await db.prepare('SELECT id FROM weekly_publications WHERE id=?').bind(MONTHLY_FEBRUARY_ID).first()) {
+    return { changed: 0, applied: false };
+  }
+  const settled = results.length > 0;
+  if (settled && await db.prepare('SELECT 1 x FROM monthly_result_rows WHERE period=? LIMIT 1').bind(CURRENT_MONTHLY_PERIOD).first()) {
+    return { changed: 0, applied: false };
+  }
+  const pending = 'NOT EXISTS(SELECT 1 FROM weekly_publications WHERE id=?)';
+  const result = await db.batch([
+    db.prepare(`UPDATE problems SET closes_at=? WHERE week=? AND closes_at=? AND ${pending}`)
+      .bind(MONTHLY_FEBRUARY_CLOSES_AT, CURRENT_MONTHLY_PERIOD, MONTHLY_EXTENDED_CLOSES_AT, MONTHLY_FEBRUARY_ID),
+    ...(settled ? [db.prepare(`DELETE FROM monthly_result_publications WHERE period=? AND ${pending}
+      AND NOT EXISTS(SELECT 1 FROM monthly_result_rows WHERE period=?)`)
+      .bind(CURRENT_MONTHLY_PERIOD, MONTHLY_FEBRUARY_ID, CURRENT_MONTHLY_PERIOD)] : []),
+    db.prepare(`INSERT INTO weekly_publications(id,problems,created_at) VALUES(?,?,?) ON CONFLICT(id) DO NOTHING`)
+      .bind(MONTHLY_FEBRUARY_ID, 0, Math.floor(Date.now() / 1000))]);
+  return { changed: result[0].meta?.changes || 0, applied: !!result.at(-1).meta?.changes };
+}
+
 const initialized = new WeakMap();
 export function ensureWeeklyContent(db, cacheKey = db) {
   let promise = initialized.get(cacheKey);
@@ -158,7 +185,8 @@ export function ensureWeeklyContent(db, cacheKey = db) {
       greenhouse: await publishWeeklyContent(db,GREENHOUSE_MONTHLY_CONTENT,GREENHOUSE_PUBLICATION_ID),
       astronomy: await ensureAstronomyRevision(db,cacheKey),
       pressureWave: await publishWeeklyContent(db,PRESSURE_WAVE_MONTHLY_CONTENT,PRESSURE_WAVE_PUBLICATION_ID),
-      extension: await extendMonthlyDeadline(db) }));
+      extension: await extendMonthlyDeadline(db),
+      february: await extendMonthlyToFebruary(db) }));
     initialized.set(cacheKey, promise);
     promise.catch(() => { if (initialized.get(cacheKey) === promise) initialized.delete(cacheKey); });
   }

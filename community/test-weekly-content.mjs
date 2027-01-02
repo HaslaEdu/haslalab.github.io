@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import worker from './src/index.js';
-import { validateContent, publishWeeklyContent, ensureWeeklyContent, WEEKLY_PUBLICATION_ID, MONTHLY_PUBLICATION_ID, GREENHOUSE_PUBLICATION_ID, PRESSURE_WAVE_PUBLICATION_ID, MONTHLY_EXTENSION_ID } from './src/weekly-content.js';
+import { validateContent, publishWeeklyContent, ensureWeeklyContent, WEEKLY_PUBLICATION_ID, MONTHLY_PUBLICATION_ID, GREENHOUSE_PUBLICATION_ID, PRESSURE_WAVE_PUBLICATION_ID, MONTHLY_EXTENSION_ID, MONTHLY_FEBRUARY_ID, extendMonthlyToFebruary } from './src/weekly-content.js';
 import { MONTHLY_RETIREMENT_ID } from './src/monthly-answers.js';
 import { ASTRONOMY_REVISION_ID } from './src/astronomy-revision.js';
 import { getMonthlyAnswerSheet } from '../monthly-problems.mjs';
@@ -145,7 +145,7 @@ test('simultaneous requests share publication and a failed batch can be retried'
     const retry = ensureWeeklyContent(binding, key);
     assert.equal((await retry).inserted, 3);
     assert.equal(ensureWeeklyContent(binding, key), retry);
-    assert.equal(calls, 9, 'failed seed, successful retry, monthly transition, answer schema, introductory retirement, greenhouse addition, astronomy revision, pressure-wave addition and the December extension');
+    assert.equal(calls, 10, 'failed seed, successful retry, monthly transition, answer schema, introductory retirement, greenhouse addition, astronomy revision, pressure-wave addition, the December extension and the February one');
     assert.equal(db.prepare('SELECT COUNT(*) n FROM problems').get().n, 8);
     assert.equal(db.prepare("SELECT COUNT(*) n FROM problems WHERE week='2026-11'").get().n, 8);
     assert.deepEqual(db.prepare(`SELECT p.id,p.no FROM problems p WHERE NOT EXISTS(
@@ -168,7 +168,7 @@ test('opening the weekly list or a direct problem link publishes through the exi
         const data = await response.json();
         assert.equal(db.prepare('SELECT COUNT(*) n FROM problems').get().n, 8);
         assert.deepEqual(db.prepare('SELECT id FROM weekly_publications ORDER BY id').all().map(row => row.id),
-          [WEEKLY_PUBLICATION_ID, MONTHLY_PUBLICATION_ID, MONTHLY_RETIREMENT_ID,GREENHOUSE_PUBLICATION_ID,ASTRONOMY_REVISION_ID,PRESSURE_WAVE_PUBLICATION_ID,MONTHLY_EXTENSION_ID].sort(), 'each independent publication, transition and revision runs once');
+          [WEEKLY_PUBLICATION_ID, MONTHLY_PUBLICATION_ID, MONTHLY_RETIREMENT_ID,GREENHOUSE_PUBLICATION_ID,ASTRONOMY_REVISION_ID,PRESSURE_WAVE_PUBLICATION_ID,MONTHLY_EXTENSION_ID,MONTHLY_FEBRUARY_ID].sort(), 'each independent publication, transition and revision runs once');
         if (path.startsWith('/weekly')) assert.deepEqual(data.problems.map(p => p.id), [4, 5, 6, 7, 8]);
         else if (path.startsWith('/problems/4')) assert.equal(data.problem.body, monthlyPublicPresentation({ ...content.problems.find(p => p.no === 4), id: 4 }).body_ko);
         const astronomy = path.startsWith('/weekly') ? data.problems.find(p => p.no === 4) : path.startsWith('/problems/7') ? data.problem : null;
@@ -188,8 +188,47 @@ test('opening the weekly list or a direct problem link publishes through the exi
   } finally { globalThis.caches = originalCaches; }
 });
 
+test('the closed November set opens again until the end of February, and its empty January result is withdrawn', async () => {
+  const JANUARY = Date.parse('2027-01-01T00:00:00+09:00') / 1000, FEBRUARY = Date.parse('2027-03-01T00:00:00+09:00') / 1000;
+  const closed = async (ranked, byHand) => {
+    const db = database(), base = d1(db);
+    await ensureWeeklyContent(base, {});
+    db.prepare("DELETE FROM weekly_publications WHERE id=?").run(MONTHLY_FEBRUARY_ID);
+    db.prepare("UPDATE problems SET closes_at=? WHERE week='2026-11'").run(JANUARY);
+    if (byHand) db.prepare("UPDATE problems SET closes_at=? WHERE week='2026-11' AND id=4").run(byHand);
+    db.exec(`CREATE TABLE IF NOT EXISTS monthly_result_publications (period TEXT PRIMARY KEY, announcement_at INTEGER NOT NULL, published_at INTEGER, policy_version TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS monthly_result_rows (period TEXT NOT NULL, rank INTEGER NOT NULL, user_id INTEGER NOT NULL);
+      INSERT INTO monthly_result_publications VALUES('2026-11',${JANUARY},${JANUARY + 4},'v1'),('2026-10',1,2,'v1')`);
+    if (ranked) db.exec("INSERT INTO monthly_result_rows VALUES('2026-11',1,7)");
+    return { db, base };
+  };
+  const deadlines = db => db.prepare("SELECT DISTINCT closes_at c FROM problems WHERE week='2026-11' ORDER BY c").all().map(r => r.c);
+  const results = db => db.prepare('SELECT period FROM monthly_result_publications ORDER BY period').all().map(r => r.period);
+  {
+    const { db, base } = await closed(false);
+    assert.deepEqual(await extendMonthlyToFebruary(base), { changed: 8, applied: true });
+    assert.deepEqual(deadlines(db), [FEBRUARY]);
+    assert.deepEqual(results(db), ['2026-10'], 'only this set is settled again, at its new deadline');
+    assert.deepEqual(await extendMonthlyToFebruary(base), { changed: 0, applied: false }, 'once');
+    db.close();
+  }
+  {
+    const { db, base } = await closed(false, JANUARY + 60);
+    await extendMonthlyToFebruary(base);
+    assert.deepEqual(deadlines(db), [JANUARY + 60, FEBRUARY], 'a deadline set by hand is kept');
+    db.close();
+  }
+  {
+    const { db, base } = await closed(true);
+    assert.deepEqual(await extendMonthlyToFebruary(base), { changed: 0, applied: false });
+    assert.deepEqual(deadlines(db), [JANUARY], 'a month already ranked and paid is not opened again');
+    assert.deepEqual(results(db), ['2026-10', '2026-11']);
+    db.close();
+  }
+});
+
 test('published native problems use authenticated, evidence-backed grading and remain practice after closing', async ctx => {
-  /* the set's own (extended) deadline passed on 2027-01-01: the clock stands while it is open, and the test closes a problem itself */
+  /* the clock stands while it is open, and the test closes a problem itself */
   const t = Date.parse('2026-12-15T12:00:00+09:00') / 1000;
   ctx.mock.timers.enable({ apis: ['Date'], now: t * 1000 });
   const db = database();

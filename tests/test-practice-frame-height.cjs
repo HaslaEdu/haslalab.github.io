@@ -50,7 +50,7 @@ test('practice frame: after a slow figure load the page scrolls to the last line
       try{
         for(const [shape,options] of shapes){
           const {defaultBrowserType,...opts}=options;const context=await browser.newContext(opts);
-          await context.addInitScript(()=>{try{localStorage.setItem('hl-notice-2026-12-monthly-extended','never');
+          await context.addInitScript(()=>{try{localStorage.setItem('hl-notice-2027-02-monthly-extended','never');
             if(!localStorage.getItem('hlPractice'))localStorage.setItem('hlPractice',JSON.stringify({profile:{region:'kr',level:'',goal:'',oly:0,daily:10,quick:true,at:1},studyLevel:'L2'}));}catch(e){}});
           await context.route('**/*',async route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();
             if(/\/practice\/fig\//.test(url))await new Promise(r=>setTimeout(r,1500));return route.continue();});

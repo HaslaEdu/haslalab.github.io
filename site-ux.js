@@ -269,9 +269,9 @@
   /* ── time-bound news: one line under the header in the Olympiad section only, never a dialog. It shows once per visit
      (closing it hides it until the next visit); "다시 보지 않기" hides it for good on this device. It ends by itself. ── */
   const NOTICE_TEXT = {
-    ko: { text: "11월 월별문제 마감을 12월 31일까지 늘렸습니다. 상위 3명은 AI 채점 토큰 9·6·3개를 받습니다.", go: "월별문제 보기", close: "알림 닫기", never: "다시 보지 않기" },
-    en: { text: "The November Monthly Problems now close on December 31. The top 3 get 9, 6 and 3 AI-grading tokens.", go: "See the Monthly Problems", close: "Dismiss", never: "Don't show again" } };
-  const NOTICE = { key: "hl-notice-2026-12-monthly-extended", until: Date.parse("2027-01-01T00:00:00+09:00"), href: "#/monthly" };
+    ko: { text: "11월 월별문제 마감을 2월 28일까지 늘렸습니다. 상위 3명은 AI 채점 토큰 9·6·3개를 받습니다.", go: "월별문제 보기", close: "알림 닫기", never: "다시 보지 않기" },
+    en: { text: "The November Monthly Problems now close on February 28. The top 3 get 9, 6 and 3 AI-grading tokens.", go: "See the Monthly Problems", close: "Dismiss", never: "Don't show again" } };
+  const NOTICE = { key: "hl-notice-2027-02-monthly-extended", until: Date.parse("2027-03-01T00:00:00+09:00"), href: "#/monthly" };
   /* where the banner may appear: the Olympiad home and the archive, nowhere else (not home, no exam, no account page) */
   const noticeRoute = (first, second) => (first === "olympiad" && second !== "exam") || first === "archive" || first === "comps";
   function noticeHtml(lg, at) {

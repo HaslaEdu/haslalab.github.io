@@ -9,15 +9,15 @@ const ctx={esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 vm.createContext(ctx);vm.runInContext(ux.slice(start,end)+';this.noticeHtml=noticeHtml;this.noticeRoute=noticeRoute;this.NOTICE=NOTICE;',ctx);
 
 test('the notice is an inline banner with a link and a close button, never a dialog',()=>{
-  const at=Date.parse('2026-12-05T12:00:00+09:00');
+  const at=Date.parse('2027-01-05T12:00:00+09:00');
   for(const lg of ['ko','en']){
     const html=ctx.noticeHtml(lg,at);
-    assert.match(html,/^<aside class="ds-banner" data-notice="hl-notice-2026-12-monthly-extended"/);
+    assert.match(html,/^<aside class="ds-banner" data-notice="hl-notice-2027-02-monthly-extended"/);
     assert.match(html,/<a href="#\/monthly">/);
     assert.match(html,/<button type="button" class="ds-icon-btn" data-notice-close aria-label="[^"]+">/,'closable, with a label');
     assert.doesNotMatch(html,/role="dialog"|aria-modal/);
   }
-  assert.match(ctx.noticeHtml('en',at),/December 31/);assert.match(ctx.noticeHtml('ko',at),/12월 31일/);
+  assert.match(ctx.noticeHtml('en',at),/February 28/);assert.match(ctx.noticeHtml('ko',at),/2월 28일/);
   assert.doesNotMatch(ux,/hlx-notice/,'the old modal is gone');
 });
 
@@ -26,7 +26,7 @@ test('it shows only in the Olympiad section, once a visit, and ends by itself',(
   assert.equal(ctx.noticeRoute('archive','contests'),true);
   for(const [a,b] of [['',''],['problems',''],['olympiad','exam'],['me',''],['learn','practice'],['community','account'],['monthly','']])
     assert.equal(ctx.noticeRoute(a,b),false,a+'/'+b);
-  assert.equal(ctx.noticeHtml('ko',Date.parse('2027-01-01T00:00:00+09:00')),'','after its end the banner is empty');
+  assert.equal(ctx.noticeHtml('ko',Date.parse('2027-03-01T00:00:00+09:00')),'','after its end the banner is empty');
   assert.match(ux,/localStorage\.setItem\(NOTICE\.key, "never"\)/,'"don\'t show again" is remembered on this device');
   assert.match(ux,/sessionStorage\.setItem\(NOTICE\.key, "shown"\)/,'it shows once a visit');
   assert.match(ctx.noticeHtml('ko',Date.parse('2026-12-10T00:00:00+09:00')),/다시 보지 않기/);

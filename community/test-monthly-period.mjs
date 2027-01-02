@@ -11,8 +11,8 @@ import { isProblemPeriod, isoMonth, canonicalProblemPeriod, CURRENT_MONTHLY_PERI
 const seconds = iso => Date.parse(iso) / 1000;
 const OCTOBER_NOW = seconds('2026-10-30T22:00:00+09:00');
 const NOVEMBER_END = seconds('2026-12-01T00:00:00+09:00');
-// the November set, extended to the end of December (exclusive cutoff 2027-01-01 00:00 KST)
-const EXTENDED_END = seconds('2027-01-01T00:00:00+09:00');
+// the November set, extended to the end of February (exclusive cutoff 2027-03-01 00:00 KST)
+const EXTENDED_END = seconds('2027-03-01T00:00:00+09:00');
 
 function database() {
   const sql = new DatabaseSync(':memory:');
@@ -177,7 +177,7 @@ test('October visitors see the active November month, and legacy weekly API link
   });
 });
 
-test('December 31 remains ranked through 23:59:59 KST; January begins practice and releases solutions', async t => {
+test('February 28 remains ranked through 23:59:59 KST; March begins practice and releases solutions', async t => {
   t.mock.timers.enable({ apis: ['Date'], now: new Date((EXTENDED_END - 1) * 1000) });
   await environment(async ({ sql, binding, env }) => {
     await publishWeeklyContent(binding);
