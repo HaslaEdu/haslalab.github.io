@@ -70,7 +70,9 @@ function checkLang(lang) {
       p.blocks.forEach((b, i) => {
         // an English ordinal written as maths ($18^{\mathrm{th}}$) may be written the language's own way: it counts as its number
         const ord = x => x.replace(/\$\s*(\d+)\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, ' $1 ').replace(/\$\s*([a-zA-Z])\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, '$$$1$$');
-        let en = ord(b.text.en), t = typeof tr[i] === 'string' ? ord(tr[i]) : tr[i];
+        // "XVIII$^{\mathrm{th}}$ century": the ending alone is set as maths, and another language has none
+        const ending = x => x.replace(/\$\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, '');
+        let en = ending(ord(b.text.en)), t = typeof tr[i] === 'string' ? ending(ord(tr[i])) : tr[i];
         // "$2.5$ billion" may become "$25$ 亿": the plain number leaves the maths and is compared with its unit
         if (typeof t === 'string' && /\$\d+(?:\.\d+)?\$\s*[億亿萬万]/.test(t)) {
           en = en.replace(/\$(\d+(?:\.\d+)?)\$(?=\s*(?:billion|million|thousand)\b)/gi, '$1');
