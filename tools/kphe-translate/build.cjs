@@ -33,6 +33,16 @@ const { inline } = require('./emphasis.cjs');
 
 /* which contest: kphe (default) or any contest transcribed in tools/archive-text (--contest usapho, or CONTEST=…) */
 const contestArg = () => { const a = process.argv.indexOf('--contest'); return a >= 0 ? process.argv[a + 1] : process.env.CONTEST || 'kphe'; };
+/* answer choices a transcription keeps beside the blocks (problem.choices: [{label, text}]) are set as the problem's last
+   block, "(A) …" a line, as the other papers write them; a problem whose blocks already hold its choices stays as it is */
+function choiceBlock(p) {
+  if (!Array.isArray(p.choices) || !p.choices.length || p.blocks.some(b => /^\([A-E1-9]\)/m.test((b.text || {}).en || ''))) return p;
+  const text = {};
+  for (const lang of Object.keys(p.choices[0].text))
+    text[lang] = p.choices.map(c => `(${c.label}) ${String(c.text[lang]).replace(/\s*\n\s*/g, ' ')}`).join('\n');
+  return { ...p, blocks: [...p.blocks, { label: null, points: null, text }] };
+}
+
 /* the papers: the archive-text records of the contest */
 function records(contest = contestArg()) {
   const out = [];
@@ -40,7 +50,7 @@ function records(contest = contestArg()) {
     for (const line of fs.readFileSync(path.join(RESULTS, f), 'utf8').split('\n')) {
       if (!line.trim()) continue;
       const r = JSON.parse(line);
-      if (r.contest === contest) out.push(r);
+      if (r.contest === contest) out.push({ ...r, problems: r.problems.map(choiceBlock) });
     }
   return out.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));   // problem 2 before problem 10
 }
